@@ -183,6 +183,11 @@ P = [
  # 2 Dec: picking a hero/base made the page jump — the sparkle burst was aimed at the hidden old layout (x ≈ -9860), which widened the page for a moment. Only burst on-screen, on the new logos.
  ('burst on screen only', "const burst=(el,n)=>{if(!el)return;const r=el.getBoundingClientRect();if(!r.width)return;", "const burst=(el,n)=>{if(!el)return;const r=el.getBoundingClientRect();if(!r.width||r.right<0||r.left>innerWidth||r.bottom<0||r.top>innerHeight)return;"),
  ('burst new logos', "burst(document.getElementById('hroi')||document.querySelector('#mb .stb3 .hro'),16);burst(document.querySelector('#mb .pb.sel'),8)", "burst(document.querySelector('#mb .b4c.on')||document.getElementById('hroi'),12)"),
+
+ # 2 Dec: new base models (20b_nb4.js) — painted texture as-is, and the base tile is rebuilt when a newer model arrives
+ ('nb4 material', "const mat=nbM[bt]||(nbM[bt]=mkTex(B.map,0xffffff,Mt.ry));", "const mat=B.v4?(B.mat||(B.mat=(()=>{const q=mkTex(B.map,0xffffff,-99);q.fragmentShader='uniform sampler2D mp;varying vec2 vU;void main(){gl_FragColor=vec4(texture2D(mp,vU).rgb,1.);}';q.userData.__pcel=1;return q})())):(nbM[bt]||(nbM[bt]=mkTex(B.map,0xffffff,Mt.ry)));"),
+ ('nb4 rebuild', "if(bt&&window.__BG[bt]&&o.__nbk!==bt){o.t=null;G.setTile(i)}", "if(bt&&window.__BG[bt]&&(o.__nbk!==bt||o.__nbB!==window.__BG[bt])){o.t=null;G.setTile(i)}"),
+ ('nb4 mark', "g.add(m);try{G.tiles[i].__nbk=bt}catch(e){}return g}", "g.add(m);try{G.tiles[i].__nbk=bt;G.tiles[i].__nbB=B}catch(e){}return g}"),
 ]
 import os
 def tile_model(s):

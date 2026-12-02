@@ -3174,9 +3174,9 @@ setInterval(()=>{try{const M=$('menu'),b=document.getElementById('v3tq');if(tab=
   m.scale.set(s*best.sx,s,s);m.rotation.y=best.r;const l=rot([Mt.px*best.sx*s,Mt.pz*s],best.r);m.position.set(cx-l[0],.56-Mt.plat*s,cz-l[1])};
  const newBases=()=>{const PR=G.PR,V=G.V;if(!PR||!PR.base||!window.__BG||!mkTex)return;
   if(!PR.__nb){PR.__nb=1;const ob=PR.base;PR.base=i=>{const g=ob(i);let bt=null;try{bt=P[i?1:0].bt}catch(e){}const B=window.__BG[bt],Mt=window.__BGM&&window.__BGM[bt];if(!B||!Mt)return g;
-    g.traverse(c=>{if(c.isMesh)c.visible=false});const mat=nbM[bt]||(nbM[bt]=mkTex(B.map,0xffffff,Mt.ry));mat.userData.__ct=1;mat.uniforms.ck.value=window.__baseCk||1.6;if(mat.uniforms.tb)mat.uniforms.tb.value=window.__baseTb||1.8;if(window.__TOY!==0&&mat.uniforms.ty){mat.uniforms.ty.value=1;mat.uniforms.yr.value.set(-.37,window.__baseCliffY||-.13)}mat.uniforms.cq.value=window.__baseCq||9;
-    const m=new V.Mesh(B.geo,mat),w0=G.W(i),wb=G.WB(i);alignM(m,i,Mt,2.15/Mt.ext,wb.x-w0.x,wb.z-w0.z);m.position.y-=.5;m.userData.__mine=1;m.userData.__nb=1;if(i===0||i===12){const BS=1.2;m.updateMatrix();const pp=new V.Vector3(Mt.px,Mt.plat,Mt.pz).applyMatrix4(m.matrix);m.scale.multiplyScalar(BS);m.position.sub(pp).multiplyScalar(BS).add(pp);m.userData.__bs=BS;if(i===12){const k=window.__EBin!=null?window.__EBin:.05;m.position.x-=k;m.position.z-=k}}g.add(m);try{G.tiles[i].__nbk=bt}catch(e){}return g}}
-  [0,12].forEach(i=>{const o=G.tiles[i];if(!o||o.t!=='base')return;let bt=null;try{bt=P[i?1:0].bt}catch(e){}if(bt&&window.__BG[bt]&&o.__nbk!==bt){o.t=null;G.setTile(i)}})};
+    g.traverse(c=>{if(c.isMesh)c.visible=false});const mat=B.v4?(B.mat||(B.mat=(()=>{const q=mkTex(B.map,0xffffff,-99);q.fragmentShader='uniform sampler2D mp;varying vec2 vU;void main(){gl_FragColor=vec4(texture2D(mp,vU).rgb,1.);}';q.userData.__pcel=1;return q})())):(nbM[bt]||(nbM[bt]=mkTex(B.map,0xffffff,Mt.ry)));mat.userData.__ct=1;mat.uniforms.ck.value=window.__baseCk||1.6;if(mat.uniforms.tb)mat.uniforms.tb.value=window.__baseTb||1.8;if(window.__TOY!==0&&mat.uniforms.ty){mat.uniforms.ty.value=1;mat.uniforms.yr.value.set(-.37,window.__baseCliffY||-.13)}mat.uniforms.cq.value=window.__baseCq||9;
+    const m=new V.Mesh(B.geo,mat),w0=G.W(i),wb=G.WB(i);alignM(m,i,Mt,2.15/Mt.ext,wb.x-w0.x,wb.z-w0.z);m.position.y-=.5;m.userData.__mine=1;m.userData.__nb=1;if(i===0||i===12){const BS=1.2;m.updateMatrix();const pp=new V.Vector3(Mt.px,Mt.plat,Mt.pz).applyMatrix4(m.matrix);m.scale.multiplyScalar(BS);m.position.sub(pp).multiplyScalar(BS).add(pp);m.userData.__bs=BS;if(i===12){const k=window.__EBin!=null?window.__EBin:.05;m.position.x-=k;m.position.z-=k}}g.add(m);try{G.tiles[i].__nbk=bt;G.tiles[i].__nbB=B}catch(e){}return g}}
+  [0,12].forEach(i=>{const o=G.tiles[i];if(!o||o.t!=='base')return;let bt=null;try{bt=P[i?1:0].bt}catch(e){}if(bt&&window.__BG[bt]&&(o.__nbk!==bt||o.__nbB!==window.__BG[bt])){o.t=null;G.setTile(i)}})};
  const sweep=o=>{if(!o.cBlk)return;if(!INV)INV=new G.V.MeshBasicMaterial({visible:false});const keep=new Set();[o.top,o.prop,o.gl].forEach(k=>{if(k)k.traverse(n=>keep.add(n))});o.g.children.forEach(c=>{if(c.userData.__mine)return;c.traverse(m=>{if(!m.isMesh||keep.has(m)||m.userData.__sw)return;const mt=m.material;if(mt&&!Array.isArray(mt)&&(mt.transparent||mt.blending===G.V.AdditiveBlending))return;m.userData.__sw=1;m.material=INV;try{Object.defineProperty(m,'material',{get:()=>INV,set(){},configurable:true})}catch(e){}})})};
  const reskinTile=(o,i)=>{const V=G.V;if(o.__cart)return;if((o.blkR||o.blkE)&&!window.__TG)return;o.__cart=1;
   if(o.blkR||o.blkE){[o.blkR,o.blkE].forEach(b=>{if(!b)return;try{Object.defineProperty(b,'visible',{get:()=>false,set(){},configurable:true})}catch(e){b.visible=false}});
@@ -6735,6 +6735,21 @@ function tick(){const g=G3();
 setInterval(()=>{try{tick()}catch(e){ERR='tick: '+(e&&e.message||e)}
  try{if(!warned&&Date.now()-t0>20000&&G3()&&G3().S&&typeof P!=='undefined'&&P&&P[0]&&!/^built 2/.test(ST)){warned=true;console.log('Portal4: '+window.__p4())}}catch(e){}},400);
 }catch(e){console.log('v4 portal',e)}})();
+</script><script id="v4_20b_nb4">/* ===== v4 (2 Dec): Pix's 7 new base models (both boards). One file per base (m/nb4_<base>.js), loaded only for the bases in play
+   (the two players' bases) plus your own base a few seconds after start. Shown with their painted texture as-is.
+   Replaces window.__BG[base] / __BGM[base]; the board rebuilds the base tile when the new model is in. ===== */
+(function(){try{
+const KEYS=['forest','mine','fire','ice','castle','electric','market'],ask={},done={};
+function want(k){if(!k||KEYS.indexOf(k)<0||ask[k])return;ask[k]=1;const s=document.createElement('script');s.src='m/nb4_'+k+'.js?v=1';s.onload=()=>parse(k);s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
+function parse(k){const L=window.THREE&&THREE.GLTFLoader,d=window.__NB4&&window.__NB4[k];if(!d||done[k])return;if(!L||!window.__BG){setTimeout(()=>parse(k),400);return}
+ try{const s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.b=null;
+  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=m.material.map;
+   if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}
+   window.__BGM=window.__BGM||{};window.__BGM[k]=d.m;window.__BG[k]={geo:m.geometry,map:mp,v4:1};done[k]=1},e=>console.warn('nb4',k,e))}catch(e){console.warn('nb4',k,e)}}
+window.__nb4=()=>Object.keys(done);
+setInterval(()=>{try{if(typeof P!=='undefined'&&P&&P[0])[0,1].forEach(i=>{try{want(P[i].bt)}catch(e){}})}catch(e){}},500);
+setTimeout(()=>{try{want(SV.base)}catch(e){}},5000);
+}catch(e){console.warn('v4 nb4',e)}})();
 </script><script id="v4_21_calm">/* V4: calmer board tiles (Pix 25 Nov): the coloured ring pattern under each item is smaller and fainter, and the pulsing tile glow is softer,
    so potions, monsters, chests etc. stand out. The marker no longer catches the item's shadow (the dark triangle). The marker sits just above the tile top: at the same height the two flickered and the tile's triangles showed through as dark patches. Pix 25 Nov (later): normal tiles show only the coloured ring + sprite: the inner marker disc and the sprite's blob shadow are hidden (set window.__calmKeepTop=1 to bring the disc back). The Meshy tile model has two triangle holes in its flat top (brown showed through): a flat cream patch is laid just under the top to cover them. Revert: drop this file. */
 (function(){const done=new WeakSet();let FILL=null;setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles)return;
