@@ -10,12 +10,13 @@ let sel=1;
 const wins=h=>{try{return ((SV.st&&SV.st.hw&&SV.st.hw[h])||0)+((SV.skp&&SV.skp[h])||0)}catch(e){return 0}};
 /* daily skin quests (25 Nov, trial): finishing one adds Champion progress to the hero you played */
 const QD=[{k:'play',n:3,r:3,t:'Play 3 games'},{k:'win',n:2,r:5,t:'Win 2 games'},{k:'mon',n:1,r:2,t:'Beat a monster'}];
-const qs=()=>{const d=Math.floor(Date.now()/864e5);if(!SV.skq||SV.skq.d!==d)SV.skq={d,c:{play:0,win:0,mon:0},ok:{}};return SV.skq};
-const qAdd=(k,h)=>{try{if(window.__skq===0)return;const q=qs();q.c[k]=(q.c[k]||0)+1;const Q=QD.find(x=>x.k===k);if(Q&&!q.ok[k]&&q.c[k]>=Q.n){q.ok[k]=1;SV.skp=SV.skp||{};SV.skp[h]=(SV.skp[h]||0)+Q.r;
+/* 2 Dec: each hero has its own daily quests — progress only counts for the hero you actually played */
+const qs=h=>{h=h||SV.mine;const d=Math.floor(Date.now()/864e5);if(!SV.skq||SV.skq.d!==d||!SV.skq.h)SV.skq={d,h:{}};const H=SV.skq.h;if(!H[h])H[h]={c:{play:0,win:0,mon:0},ok:{}};return H[h]};
+const qAdd=(k,h)=>{try{if(window.__skq===0||!h)return;const q=qs(h);q.c[k]=(q.c[k]||0)+1;const Q=QD.find(x=>x.k===k);if(Q&&!q.ok[k]&&q.c[k]>=Q.n){q.ok[k]=1;SV.skp=SV.skp||{};SV.skp[h]=(SV.skp[h]||0)+Q.r;
   const n=document.createElement('div');n.className='m3note';n.textContent='Quest done! +'+Q.r+' Champion progress for '+((HD[h]||{}).n||'your hero');document.body.appendChild(n);setTimeout(()=>n.remove(),2600)}try{sv()}catch(e){}}catch(e){}};
 try{const _f=fin;fin=function(win){try{if((mode==='casual'||mode==='rank')&&P&&P[0]){const h=P[0].h;qAdd('play',h);if(win)qAdd('win',h)}}catch(e){}return _f.apply(this,arguments)}}catch(e){}
 (function wm(){const o=window.__monFx;if(typeof o!=='function'||o.__q){setTimeout(wm,1000);return}const f=function(i,ML,ok){try{if(i===0&&ok&&P&&P[0])qAdd('mon',P[0].h)}catch(e){}return o.apply(this,arguments)};f.__q=1;window.__monFx=f;setTimeout(wm,3000)})();
-const qHtml=()=>{if(window.__skq===0)return '';const q=qs();return '<div class="skq3"><b>Daily quests · Champion progress</b>'+QD.map(Q=>{const c=Math.min(Q.n,q.c[Q.k]||0),ok=!!q.ok[Q.k];return '<div class="'+(ok?'ok':'')+'"><span>'+(ok?'✓ ':'')+Q.t+'</span><em>'+(ok?'done':c+'/'+Q.n)+' · +'+Q.r+'</em></div>'}).join('')+'</div>'};
+const esc4=t=>String(t).replace(/[<>&]/g,'');const qHtml=()=>{if(window.__skq===0)return '';const q=qs();return '<div class="skq3"><b>'+esc4((HD[SV.mine]||{}).n||'Hero')+' daily quests · Champion progress</b>'+QD.map(Q=>{const c=Math.min(Q.n,q.c[Q.k]||0),ok=!!q.ok[Q.k];return '<div class="'+(ok?'ok':'')+'"><span>'+(ok?'✓ ':'')+Q.t+'</span><em>'+(ok?'done':c+'/'+Q.n)+' · +'+Q.r+'</em></div>'}).join('')+'</div>'};
 const isOwn=()=>{try{if(window.__isStaff&&window.__isStaff())return true;if(window.__isVip&&window.__isVip())return true;const F=window.__FRON;return !!(F&&F.uid&&window.__isOwnerUid&&window.__isOwnerUid(F.uid))}catch(e){return false}};
 const owned=(h,i)=>i===0||isOwn()||(i===1&&wins(h)>=100)||(i===2&&!!(SV.skb&&SV.skb[h]))||!!(SV.skg&&SV.skg[h+i])/* skins given from the owner panel */;window.__skOwned=(h,i)=>owned(h,i);
 /* 2 Dec: red dot on the top-left profile picture when a new profile picture was received, until the picture picker is opened */
@@ -58,17 +59,22 @@ window.__skinPop=function(){const h=SV.mine,eq=eqOf(h),M=document.getElementById
  const st=sel===eq?'<span class="sko">✓ Equipped</span>':ow?'<span class="sko">✓ Unlocked</span>':sel===1?'<div class="skbar"><i style="width:'+Math.min(100,hw)+'%"></i><span>'+hw+' / 100 progress</span></div>':'<span class="skpr">$19.99</span>';
  /* 2 Dec (v2): built on Pix's mockup picture itself — a plate with the frame/hall/Sparky/ribbons/tiles/buttons, the game's text and pictures on top */
  const K=window.__SK5||{},MS=window.__MASC||{};
- const X=(x,y,w,h)=>'left:'+(x/7.8).toFixed(2)+'%;top:'+(y/12.36).toFixed(2)+'%;width:'+(w/7.8).toFixed(2)+'%;height:'+(h/12.36).toFixed(2)+'%';
+ /* Champion quests go between the status line and the skin tiles: the picture is split at y 846 and the gap is filled by stretching the row just above it */
+ const qq=sel===1&&!ow?qHtml():'',GAP=qq?150:0,HT=1236+GAP,CUT=858,yy=y=>y>=820&&y!==804?y+GAP:y;
+ const X=(x,y,w,h)=>'left:'+(x/7.8).toFixed(3)+'%;top:'+(yy(y)/HT*100).toFixed(3)+'%;width:'+(w/7.8).toFixed(3)+'%;height:'+(h/HT*100).toFixed(3)+'%';
+ const u='(100cqw/780)',bp=(x0,w,y0,h,sy,ss)=>'<div class="s5bp" style="left:'+(x0/7.8)+'%;width:'+(w/7.8+.12)+'%;top:'+(y0/HT*100)+'%;height:'+(h/HT*100+.12)+'%;background-image:url('+K.plate+');background-size:100cqw calc(1236*'+u+'*'+ss+');background-position:calc(-'+x0+'*'+u+') calc(-'+sy+'*'+u+'*'+ss+')"></div>',
+  /* each column is split at its own height: the torch sides higher up (so the whole torch moves down), the middle under the status line */
+  bg=GAP?[[0,100,788],[100,580,CUT],[680,100,788]].map(([x0,w,c])=>bp(x0,w,0,c,0,1)+bp(x0,w,c,GAP,c-8,GAP/8)+bp(x0,w,c+GAP,1236-c,c,1)).join(''):'<img class="s5bg" alt="" src="'+(K.plate||'')+'">';
  const stage=(x,cx,side)=>{const pw=x.id===2?380:294,ph=x.id===2?168:126,top=x.id===2?528:540,cy=x.id===2?575:567;
   return '<div class="s5g g'+x.id+'" style="'+X(cx-150,250,300,360)+'"></div>'+
-   '<img class="s5h '+side+' h'+x.id+'" alt="" src="'+img(h,x.id,1)+'" style="left:'+((cx-160)/7.8).toFixed(2)+'%;width:'+(320/7.8).toFixed(2)+'%;bottom:'+((1236-cy-8)/12.36).toFixed(2)+'%;height:'+((x.id?330:290)/12.36).toFixed(2)+'%">'+
+   '<img class="s5h '+side+' h'+x.id+'" alt="" src="'+img(h,x.id,1)+'" style="left:'+((cx-160)/7.8).toFixed(2)+'%;width:'+(320/7.8).toFixed(2)+'%;bottom:'+((HT-cy-8)/HT*100).toFixed(3)+'%;height:'+((x.id?330:290)/HT*100).toFixed(3)+'%">'+
    '<img class="s5p" alt="" src="'+(K['p'+x.id]||'')+'" style="'+X(cx-pw/2,top,pw,ph)+'">'+
    '<span class="s5n n'+x.id+'" style="'+X(cx-(x.id===2?90:70),x.id===2?621:598,x.id===2?180:140,x.id===2?42:46)+'">'+x.n+'</span>'+
    (x.id===2?'<i class="s5sp" style="'+X(cx-110,300,220,250)+'"><b>✦</b><b>✦</b><b>✦</b><b>✦</b></i>':'')};
  const gem=sel===2&&/gem/i.test(s.d);
  const stx=sel===eq?'✓ Equipped':ow?'✓ Unlocked':sel===1?'🔒 '+Math.min(hw,100)+' / 100 wins':'🔒 Locked';
  const dis=sel===eq||(sel===1&&!ow);
- const qq=sel===1&&!ow?qHtml():'';p=document.createElement('div');p.className='mpop spop sk5p'+(qq?' q':'');p.innerHTML='<div class="s5"><img class="s5bg" alt="" src="'+(K.plate||'')+'">'+
+ p=document.createElement('div');p.className='mpop spop sk5p'+(qq?' q':'');p.innerHTML='<div class="s5" style="aspect-ratio:780/'+HT+'">'+bg+(qq?'<div class="s5q" style="left:'+(110/7.8)+'%;width:'+(560/7.8)+'%;top:'+((CUT-6)/HT*100)+'%;height:'+((GAP-4)/HT*100)+'%">'+qq+'</div>':'')+
   '<span class="s5t" style="'+X(186,152,418,66)+'">'+(HD[h].nm||HD[h].n)+' Skins</span>'+
   stage(SK[eq],201,'l')+stage(s,550,'r')+
   '<svg class="s5c" viewBox="0 0 80 60" style="'+X(332,418,80,60)+'" aria-hidden="true"><defs><linearGradient id="s5cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".5" stop-color="#ffc531"/><stop offset="1" stop-color="#e8820e"/></linearGradient></defs><g stroke="#5a2a04" stroke-width="5" stroke-linejoin="round" fill="url(#s5cg)"><path d="M6 8h16l20 22-20 22H6l20-22z"/><path d="M36 8h16l20 22-20 22H36l20-22z"/></g></svg>'+
@@ -78,7 +84,7 @@ window.__skinPop=function(){const h=SV.mine,eq=eqOf(h),M=document.getElementById
   SK.map((x,k)=>{const x0=[106,301,496][k];return '<button class="s5k'+(x.id===sel?' on':'')+'" style="'+X(x0+4,864,174,160)+'" onclick="__skinSel('+x.id+')"><img alt="" src="'+img(h,x.id,0)+'"><span>'+x.n+'</span>'+(owned(h,x.id)?'':'<i>🔒</i>')+'</button>'+(x.id===sel&&x.id===2?'<img class="s5cr" alt="" src="'+(K.crown||'')+'" style="'+X(x0+57,826,68,42)+'">':'')}).join('')+
   '<button class="s5b cl" style="'+X(80,1050,290,96)+'" onclick="soClose()">Close</button>'+
   '<button class="s5b eq'+(dis?' off':'')+'" style="'+X(402,1050,306,96)+'" onclick="__skinEq()">'+(sel===2&&!ow?'Buy':sel===eq?'Equipped':'Equip')+'</button>'+
-  '</div>'+(qq?'<div class="s5q">'+qq+'</div>':'');
+  '</div>';
  p.onclick=e=>{if(e.target===p)p.remove()};M.appendChild(p)};
 window.__skinSel=i=>{sel=i;try{snd(600,.04,'triangle')}catch(e){}__skinPop()};
 const say=t=>{const n=document.createElement('div');n.className='m3note';n.textContent=t;document.body.appendChild(n);setTimeout(()=>n.remove(),1800)};
