@@ -33,18 +33,18 @@ function build(){const mb=document.getElementById('mb');if(!mb||tab!=='main'||!m
  const title=(n,t,arr)=>'<div class="b4t"><img alt="'+t+'" src="'+A['u_t'+n]+'">'+(arr?GARW:'')+'</div>';
  const html='<div class="b4"><div class="b4in"'+(window.__b4Z?' style="zoom:'+window.__b4Z+'"':'')+'>'+
   '<div class="b4p">'+title(1,'Choose Your Hero',!st.hero)+
-  '<div class="b4r">'+hk.map(k=>'<button class="b4c'+(st.hero&&k===h?' on':'')+'" onclick="m3h(\''+k+'\')"><span class="b4cc"><img alt="" src="'+heroLogo(k)+'"></span><em>'+esc(HD[k].n)+'</em></button>').join('')+'</div>'+
+  '<div class="b4r"><button class="b4a l" onclick="__b4h(-1)">'+CHV(-1)+'</button><button class="b4a r" onclick="__b4h(1)">'+CHV(1)+'</button>'+hk.map(k=>'<button class="b4c'+(st.hero&&k===h?' on':'')+'" onclick="m3h(\''+k+'\')"><span class="b4cc"><img alt="" src="'+heroLogo(k)+'"></span><em>'+esc(HD[k].n)+'</em></button>').join('')+'</div>'+
   '<div class="b4s"><div class="b4st">'+
    (st.hero?'<img class="b4ped" alt="" src="'+A.ped+'"><img class="b4hero" alt="" src="'+heroImg(h)+'" onload="__b4fit(this)" onclick="m3pop(\'h\')">':'<img class="b4emp" alt="" src="'+A.eh+'">')+
-   '<button class="b4a l" onclick="__b4h(-1)">'+CHV(-1)+'</button><button class="b4a r" onclick="__b4h(1)">'+CHV(1)+'</button></div>'+
+   '</div>'+
    '<div class="b4i">'+(st.hero?'<div class="b4n">'+SHLD(d.e||'⚜')+'<b>'+esc(d.nm||d.n)+'</b><em>⚔ '+esc(d.n)+'</em></div>':'<div class="b4n emp">'+SHLD('?')+'<b>Select a Hero</b></div>')+
    '<div class="b4k'+(st.hero?'':' dim')+'">'+(st.hero&&sk.length?sk:[{i:'⚔️',n:'Skill',d:'—'},{i:'🛡️',n:'Skill',d:'—'},{i:'✨',n:'Skill',d:'—'}]).map(x=>'<div><i>'+x.i+'</i><b>'+esc(x.n)+'</b><span>'+esc(x.d)+'</span></div>').join('')+'</div>'+
    (st.hero?'<button class="b4cu" onclick="__skinPop()"><img alt="Customize" src="'+A.u_cus+'"></button>':'<img class="b4wt" alt="Choose a hero first" src="'+A.u_w1+'">')+
   '</div></div></div>'+
   '<div class="b4p bs'+(st.hero?'':' b4lk')+'">'+title(2,'Choose Your Base',st.hero&&!st.base)+
-  '<div class="b4r">'+bk.map(k=>{const c=BIC[k]||['🏠','#888','#333'];return '<button class="b4c b'+(st.base&&k===b?' on':'')+'" onclick="m3b(\''+k+'\')"><span class="b4cc'+((window.__BEM||{})[k]?' bl':'')+'" style="background:radial-gradient(circle at 40% 32%,'+c[1]+','+c[2]+' 75%)">'+((window.__BEM||{})[k]?'<img alt="" src="'+__BEM[k]+'">':'<i>'+c[0]+'</i>')+'</span><em>'+esc(BASES[k].n)+'</em></button>'}).join('')+'</div>'+
+  '<div class="b4r"><button class="b4a l" onclick="__b4b(-1)">'+CHV(-1)+'</button><button class="b4a r" onclick="__b4b(1)">'+CHV(1)+'</button>'+bk.map(k=>{const c=BIC[k]||['🏠','#888','#333'];return '<button class="b4c b'+(st.base&&k===b?' on':'')+'" onclick="m3b(\''+k+'\')"><span class="b4cc'+((window.__BEM||{})[k]?' bl':'')+'" style="background:radial-gradient(circle at 40% 32%,'+c[1]+','+c[2]+' 75%)">'+((window.__BEM||{})[k]?'<img alt="" src="'+__BEM[k]+'">':'<i>'+c[0]+'</i>')+'</span><em>'+esc(BASES[k].n)+'</em></button>'}).join('')+'</div>'+
   '<div class="b4s"><div class="b4st bst">'+(st.base?'<img class="b4base" alt="" src="'+(A[b]||'')+'">':'<img class="b4emp b" alt="" src="'+A.eb+'">')+
-   '<button class="b4a l" onclick="__b4b(-1)">'+CHV(-1)+'</button><button class="b4a r" onclick="__b4b(1)">'+CHV(1)+'</button></div>'+
+   '</div>'+
    '<div class="b4i"><div class="b4bi">'+(st.base?'<div class="b4bn"><i>'+(BIC[b]||['🏠'])[0]+'</i><b>'+esc(BASES[b].n)+' Base</b><em>Lv '+L+'/5</em></div><div class="b4bl"><span><i>💚</i>'+esc(ds[0]||'')+'</span><span><i>💚</i>'+esc(ds[1]||'')+'</span></div>'
     :'<div class="b4bn"><i>🏝️</i><b>Select a Base</b></div><div class="b4bl dim"><span><i>🤍</i>Pass: —</span><span><i>🤍</i>Land: —</span></div>')+'</div>'+
    (st.base?'':'<img class="b4wt" alt="" src="'+(st.hero?A.u_w2:A.u_w1)+'">')+
@@ -56,7 +56,7 @@ function off(){const M=document.getElementById('menu');if(M)M.classList.remove('
 // scale the fixed-size design to the space between the top bar and the bottom menu
 function fit(){const mb=document.getElementById('mb'),b=mb&&mb.querySelector(':scope>.b4'),i=b&&b.querySelector('.b4in');if(!i)return;
  /* the page keeps its last zoom when rebuilt (picking a hero/base), so it no longer jumps in size for a moment */
- const W=b.clientWidth,H=b.clientHeight,s=Math.min(W/390,H/762,1.6).toFixed(3);if(i.style.zoom!==s)i.style.zoom=s;window.__b4Z=s}
+ const W=b.clientWidth,H=b.clientHeight,s=Math.min((W-50)/390,H/762,1.6).toFixed(3);if(i.style.zoom!==s)i.style.zoom=s;window.__b4Z=s}
 setInterval(()=>{try{fit()}catch(e){}},1000);
 window.addEventListener('resize',()=>{try{fit()}catch(e){}});
 window.__b4h=d=>{const k=HK();let i=k.indexOf(SV.mine);i=(i+d+k.length)%k.length;if(!document.querySelector('#mb .prow .pb.sel'))i=Math.max(0,d>0?0:k.length-1);m3h(k[i]);try{snd(600,.04,'triangle')}catch(e){}};
@@ -101,7 +101,9 @@ const css=document.createElement('style');css.textContent=`
 .b4 .b4base{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:94%;max-width:76%;object-fit:contain;filter:drop-shadow(0 6px 6px #000a)}
 .b4 .b4a{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:48px;border-radius:10px;border:2.5px solid #e8b84e;background:linear-gradient(#2c2a40,#0f0e18);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px #3a2208,0 3px 6px #000a}
 .b4 .b4a svg{width:14px;height:22px}
-.b4 .b4a.l{left:4px}.b4 .b4a.r{right:4px}
+.b4 .b4a.l{left:-45px}.b4 .b4a.r{right:-45px}
+#mb .b4r{position:relative;overflow:visible!important}
+#mb .b4r>.b4a{width:26px;height:46px}
 .b4 .b4a:active{transform:translateY(-50%) scale(.94)}
 .b4 .b4i{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;justify-content:center}
 .b4 .b4n{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
