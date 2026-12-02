@@ -13,10 +13,13 @@ function parse(k){const L=window.THREE&&THREE.GLTFLoader,d=window.__NB4&&window.
 window.__nb4=()=>Object.keys(done);
 /* 2 Dec: the player's own base (top-left corner, tile 0) is 20% bigger; its pad moves out a little so it still just meets the neighbour tiles */
 window.__WBk0=.277;
-setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles||!G.tiles[0])return;const o=G.tiles[0],V=G.V;let m=null;o.g.traverse(c=>{if(c.userData.__nb)m=c});
- if(!m||m.userData.__big4)return;const Mt=window.__BGM&&window.__BGM[o.__nbk];const B=window.__BG&&window.__BG[o.__nbk];if(!Mt||!B||!B.v4)return;m.userData.__big4=1;
- m.updateMatrix();const pl=new V.Vector3(Mt.px,Mt.plat,Mt.pz).applyMatrix4(m.matrix),w0=G.W(0),wb=G.WB(0),tl=new V.Vector3(wb.x-w0.x,pl.y,wb.z-w0.z);
- m.scale.multiplyScalar(1.2);m.position.sub(pl).multiplyScalar(1.2).add(pl);m.position.add(tl.sub(pl))}catch(e){}},300);
+/* 3 Dec: on Board 3 the enemy base (bottom-right corner, tile 12) is also 20% bigger */
+setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles)return;const V=G.V,b3=window.__boardStyleNow&&window.__boardStyleNow()==='3';window.__WBk12=b3?window.__WBk0:null;
+ [0,12].forEach(i=>{const o=G.tiles[i];if(!o||!o.g)return;let m=null;o.g.traverse(c=>{if(c.userData.__nb)m=c});if(!m)return;const Mt=window.__BGM&&window.__BGM[o.__nbk];const B=window.__BG&&window.__BG[o.__nbk];if(!Mt||!B||!B.v4)return;
+  const f=i===0||b3?1.2:1;if(m.userData.__big4===f)return;
+  if(m.userData.__p0){m.position.copy(m.userData.__p0);m.scale.copy(m.userData.__s0)}else{m.userData.__p0=m.position.clone();m.userData.__s0=m.scale.clone()}m.userData.__big4=f;if(f===1)return;
+  m.updateMatrix();const pl=new V.Vector3(Mt.px,Mt.plat,Mt.pz).applyMatrix4(m.matrix),w0=G.W(i),wb=G.WB(i),tl=new V.Vector3(wb.x-w0.x,pl.y,wb.z-w0.z);
+  m.scale.multiplyScalar(f);m.position.sub(pl).multiplyScalar(f).add(pl);m.position.add(tl.sub(pl))})}catch(e){}},300);
 setInterval(()=>{try{if(typeof P!=='undefined'&&P&&P[0])[0,1].forEach(i=>{try{want(P[i].bt)}catch(e){}})}catch(e){}},500);
 setTimeout(()=>{try{want(SV.base)}catch(e){}},5000);
 }catch(e){console.warn('v4 nb4',e)}})();

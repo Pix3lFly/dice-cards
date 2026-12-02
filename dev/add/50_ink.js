@@ -103,3 +103,7 @@ let T0=performance.now();
   const act=typeof cur!=='undefined'&&cur===i&&!(typeof over!=='undefined'&&over);const a=act?.30+.12*Math.sin(t*3.2):0;f.gl.material.opacity+= (a-f.gl.material.opacity)*.12;f.gl.scale.setScalar(1.7+.08*Math.sin(t*3.2))})}catch(e){}})();
 setInterval(()=>{try{if(window.__covered&&window.__covered())return;scanBoard();scanHeroes()}catch(e){console.warn('ink4',e)}},1200);
 }catch(e){console.warn('v4 ink',e)}})();
+/* 3 Dec: skins on the board — Champion heroes 10% bigger with 10% more glow, Legendary 20% bigger with 20% more glow (all boards) */
+window.__skF=i=>{try{const n=typeof P!=='undefined'&&P&&P[i]&&P[i].skn;return n===2?1.2:n===1?1.1:1}catch(e){return 1}};
+setInterval(()=>{try{const G=window.__3;if(!G||!G.H)return;G.H.forEach((h,i)=>{if(!h)return;const f=window.__skF(i);h.traverse(c=>{if(!c.userData.__gl4||!c.material||!c.material.uniforms)return;const u=c.material.uniforms,d=c.userData;
+ if(d.__gw0==null){d.__gw0=u.uW.value;d.__ga0=u.uA.value}u.uW.value=d.__gw0*f;u.uA.value=Math.min(1,d.__ga0*f)})})}catch(e){}},400);

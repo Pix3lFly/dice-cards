@@ -53,7 +53,7 @@ P = [
  # hero pictures in menus (Collection etc.) = the same 2D art as the Battle page
  ('heroShot 2D', "function heroShot(h){if(SNAP[h])return SNAP[h];", "function heroShot(h){try{const S=window.__SKI||{},k=(SV.skin&&SV.skin[h])||0,a=S['b'+k+h]||S['b0'+h];if(a)return a}catch(e){}if(SNAP[h])return SNAP[h];"),
  # new 3D bases: the hero's base spot is the corner tile itself (the base's round platform sits there)
- ('base spot on corner', "const d=(i?.38:-.38)*1.14;w.x+=d;w.z+=d", "const d=(i?.38:-.38)*1.14*(i===0&&window.__WBk0!=null?window.__WBk0:(window.__WBk!=null?window.__WBk:-.35));w.x+=d;w.z+=d"),
+ ('base spot on corner', "const d=(i?.38:-.38)*1.14;w.x+=d;w.z+=d", "const d=(i?.38:-.38)*1.14*(i===0&&window.__WBk0!=null?window.__WBk0:(i!==0&&window.__WBk12!=null?window.__WBk12:(window.__WBk!=null?window.__WBk:-.35)));w.x+=d;w.z+=d"),
  # enemy base (tile 12): 20% larger like yours, and a little further into the corner
  ('enemy base size', "if(i===0){const BS=1.2;m.updateMatrix();const pp=new V.Vector3(Mt.px,Mt.plat,Mt.pz).applyMatrix4(m.matrix);m.scale.multiplyScalar(BS);m.position.sub(pp).multiplyScalar(BS).add(pp);m.userData.__bs=BS}",
   "if(i===0||i===12){const BS=1.2;m.updateMatrix();const pp=new V.Vector3(Mt.px,Mt.plat,Mt.pz).applyMatrix4(m.matrix);m.scale.multiplyScalar(BS);m.position.sub(pp).multiplyScalar(BS).add(pp);m.userData.__bs=BS;if(i===12){const k=window.__EBin!=null?window.__EBin:.05;m.position.x-=k;m.position.z-=k}}"),
@@ -112,7 +112,7 @@ P = [
   ('toy s', "c=floor(c*cq+.5)/cq;gl_FragColor=vec4(c*s,1.);}'});\n    tgM=mkTex", "if(ty>.5){if(gr)c*=vec3(.88,.8,.86);if(!gr&&vY<yr.y-.03){float gl=dot(c,vec3(.299,.587,.114));c=vec3(.6,.62,.66)*(.6+.75*gl);}if(vN.y>.3&&vN.y<.93)s*=1.1;if(vN.y<=.3){float a=clamp((vY-yr.x)/(yr.y-yr.x),0.,1.);s*=mix(.68,1.03,a*a*(3.-2.*a));}}c=floor(c*cq+.5)/cq;gl_FragColor=vec4(c*s,1.);}'});\n    tgM=mkTex"),
   ('toy island merge', 'if(D&&window.__H4){Object.assign(D,window.__H4);window.__H4=null}', 'if(D&&window.__H4){Object.assign(D,window.__H4);window.__H4=null}if(D&&window.__TOYM){Object.assign(D,window.__TOYM);window.__TOYI=1;window.__TOYM=null}'),
   ('toy island place', "if(GM.cisland){const m=mk('cisland',5.51);if(m){m.rotation.y=-Math.PI/2;const k=5.51/.9541;m.position.y+=.13-.4618*k;", "if(GM.cisland){const m=mk('cisland',5.51);if(m){const TI=window.__TOYI;m.rotation.y=TI?-.04:-Math.PI/2;const k=5.51/(TI?.951:.9541);m.position.y+=.13-(TI?.377:.4618)*k;"),
-  ('cage fits hero', 'cg.position.set(h.position.x,cg.userData.y,h.position.z);cg.visible=cg.userData.y<4.8}}', 'cg.position.set(h.position.x,cg.userData.y,h.position.z);cg.visible=cg.userData.y<4.8;try{const mm=h.userData.m;if(mm&&cg.userData.fm!==mm){cg.userData.fm=mm;const b=new V.Box3().setFromObject(mm),hh=b.max.y-b.min.y;if(hh>0)cg.scale.setScalar(Math.max(1.3*(window.__cageS||.75),hh*1.1/1.55))}}catch(e){}}}'),
+  ('cage fits hero', 'cg.position.set(h.position.x,cg.userData.y,h.position.z);cg.visible=cg.userData.y<4.8}}', 'cg.position.set(h.position.x,cg.userData.y,h.position.z);cg.visible=cg.userData.y<4.8;try{const mm=h.userData.m;const sf=window.__skF?window.__skF(k):1;if(mm&&(cg.userData.fm!==mm||cg.userData.sf!==sf)){cg.userData.fm=mm;cg.userData.sf=sf;const b=new V.Box3().setFromObject(mm),hh=(b.max.y-b.min.y)/(h.scale.y||1)*.95*sf;if(hh>0)cg.scale.setScalar(Math.max(1.3*(window.__cageS||.75)*sf,hh*1.1/1.55))}}catch(e){}}}'),
   ('mm real a', 'later(wait,()=>{clr();const foe={n:NM[', 'const AI=()=>{clr();const foe={n:NM['),
   ('mm real b', "later(1600,()=>start(m,foe,rnk(rp),'Opponent found!'))})};\n window.__mmCancel=()=>close();", "later(1600,()=>start(m,foe,rnk(rp),'Opponent found!'))};if(window.__mmReal&&window.__mmReal(m,later,AI,close))return;later(wait,AI)};\n window.__mmCancel=()=>{try{window.__mmStop&&window.__mmStop()}catch(e){}close()};"),
   ('portal jump spots', 'TP[k]={ph:0,t:0,a:WB(vis[k]),b:WB(p.via2)}', 'TP[k]={ph:0,t:0,a:(window.__portSpotL&&window.__portSpotL(k,vis[k]))||WB(vis[k]),b:(window.__portSpotL&&window.__portSpotL(k,p.via2))||WB(p.via2)}'),
@@ -191,6 +191,9 @@ P = [
 ('no orbit crystals', "const ob=[0,1,2,3,4,5].map(()=>{const m=new V.Mesh(new V.OctahedronGeometry(.16),mt(0x7fd6ff,1.2));S.add(m);return m});",
  "const ob=[0,1,2,3,4,5].map(()=>{const m=new V.Mesh(new V.OctahedronGeometry(.16),mt(0x7fd6ff,1.2));m.visible=false;/* 2 Dec: removed */return m});"),
 ('shard costs lv7+', "const LV=[2,4,6,10,14,20,30,46,68,100],", "const LV=[2,4,8,15,30,60,120,200,300,400],/* 2 Dec: Pix's new shard costs (was 2,4,6,10,14,20,30,46,68,100) */"),
+('timer no rerender while card picked', "if(--tm<=0)tmo();else render()}",
+ "if(--tm<=0)tmo();else if(document.querySelector('#hand .c.csel')){/* 3 Dec: a card is picked: only the clock text updates, so the picked card and its target glow don't restart every second */try{upTb()}catch(e){}const st=$('st');if(st&&/\u23f1 \\d+s/.test(st.textContent))st.textContent=st.textContent.replace(/\u23f1 \\d+s/,'\u23f1 '+tm+'s')}else render()}"),
+('skin size on board', "h.userData.sw=Math.max(0,sw-dt);h.scale.setScalar(.95*(1+sw*.9));", "h.userData.sw=Math.max(0,sw-dt);h.scale.setScalar(.95*(1+sw*.9)*(window.__skF?window.__skF(k):1));"),
 ]
 import os
 def tile_model(s):
