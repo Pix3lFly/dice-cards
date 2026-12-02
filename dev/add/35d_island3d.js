@@ -33,7 +33,9 @@
   const sc=pre();sc.addEventListener('load',go);sc.addEventListener('error',()=>{failed=true;loading=false})}
  /* start downloading early, while the player is still in the menus */
  function pre(){let sc=document.getElementById('isl3js');if(!sc){sc=document.createElement('script');sc.id='isl3js';sc.src='m/island3.js?v=1';document.head.appendChild(sc)}return sc}
- setTimeout(()=>{if(BS()!=='2')pre()},300);/* 2 Dec: start downloading the chosen board right away */
+ /* 2 Dec: the board file (13-18 MB) only starts downloading once the start screen is done, so it never slows the start screen down */
+ const afterSplash=f=>{const t=setInterval(()=>{const sp=document.getElementById('splash');if(sp&&sp.offsetParent!==null&&getComputedStyle(sp).display!=='none')return;clearInterval(t);setTimeout(f,800)},500)};
+ afterSplash(()=>{if(BS()!=='2')pre()});
  /* ===== Board style. 1 = 3D island + 20 island tiles. 2 = Pix's whole-board model (m/board2.js): the 20 normal tiles and the pond are
     one model; the game's own tile meshes are hidden, everything on them (icons, markers, rings, heroes) and the bases / portals stay.
     The model was warped offline so each tile top sits exactly on the game's tile spot (1 grid step = 1 model unit). ===== */
@@ -58,7 +60,7 @@
     const h=new V.Mesh(o.geometry,om);h.userData.__olc=1;h.userData.__mine=1;h.renderOrder=-5;h.frustumCulled=false;h.raycast=()=>{};o.add(h)});
     B2=g.scene;B2.name='board2';B2.userData.__mine=1;b2load=false;ROOT().add(B2)},e=>{console.warn('board2 parse',e);b2fail=true;b2load=false})}catch(e){console.warn('board2',e);b2fail=true;b2load=false}};
   if(window.__B2B64){go();return}const sc=b2pre();sc.addEventListener('load',go);sc.addEventListener('error',()=>{b2fail=true;b2load=false})}
- setTimeout(()=>{if(BS()==='2')b2pre()},300);
+ afterSplash(()=>{if(BS()==='2')b2pre()});
  let lastHide=null;
  function tick(){try{if(window.__covered&&window.__covered())return;const G=window.__3;if(!G||!G.S||!G.V)return;
   window.__pondImg=1;const R=ROOT();if(R.parent!==G.S)G.S.add(R);
