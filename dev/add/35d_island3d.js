@@ -33,13 +33,15 @@
   const sc=pre();sc.addEventListener('load',go);sc.addEventListener('error',()=>{failed=true;loading=false})}
  /* start downloading early, while the player is still in the menus */
  function pre(){let sc=document.getElementById('isl3js');if(!sc){sc=document.createElement('script');sc.id='isl3js';sc.src='m/island3.js?v=1';document.head.appendChild(sc)}return sc}
- setTimeout(()=>{if(BS()!=='2')pre()},4000);
+ setTimeout(()=>{if(BS()!=='2')pre()},300);/* 2 Dec: start downloading the chosen board right away */
  /* ===== Board style. 1 = 3D island + 20 island tiles. 2 = Pix's whole-board model (m/board2.js): the 20 normal tiles and the pond are
     one model; the game's own tile meshes are hidden, everything on them (icons, markers, rings, heroes) and the bases / portals stay.
     The model was warped offline so each tile top sits exactly on the game's tile spot (1 grid step = 1 model unit). ===== */
  window.__board2=1;
  /* 2 Dec: only owner accounts can pick the board; everyone else always plays Board 1 (the whole-board model) */
- window.__ownAcct=()=>{try{const F=window.__FRON;return !!(F&&F.uid&&window.__isOwnerUid&&window.__isOwnerUid(F.uid))}catch(e){return false}};
+ /* 2 Dec fix: at start-up the login isn't known yet, so the last known answer (saved on this phone) is used — before, owners got
+    a broken mix of both boards until they picked a board again */
+ window.__ownAcct=()=>{try{const F=window.__FRON;if(F&&F.uid&&window.__isOwnerUid){const o=!!window.__isOwnerUid(F.uid);try{localStorage.setItem('dc_own',o?'1':'0')}catch(e){}return o}return localStorage.getItem('dc_own')==='1'}catch(e){return false}};
  const BS=()=>{try{return window.__ownAcct()&&localStorage.getItem('dc_board')==='1'?'1':'2'}catch(e){return '2'}};/* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
  const B=window.__b2p=Object.assign({s:1.38,y:.135,top:.311,mid:.4037,ow:.0045},window.__b2p||{});
  let R0=null;function ROOT(){if(!R0){const G=window.__3,V=G.V;R0=new V.Group();R0.name='board3d';R0.userData.__mine=1;window.__isl3=R0}return R0}
@@ -56,12 +58,12 @@
     const h=new V.Mesh(o.geometry,om);h.userData.__olc=1;h.userData.__mine=1;h.renderOrder=-5;h.frustumCulled=false;h.raycast=()=>{};o.add(h)});
     B2=g.scene;B2.name='board2';B2.userData.__mine=1;b2load=false;ROOT().add(B2)},e=>{console.warn('board2 parse',e);b2fail=true;b2load=false})}catch(e){console.warn('board2',e);b2fail=true;b2load=false}};
   if(window.__B2B64){go();return}const sc=b2pre();sc.addEventListener('load',go);sc.addEventListener('error',()=>{b2fail=true;b2load=false})}
- setTimeout(()=>{if(BS()==='2')b2pre()},4000);
+ setTimeout(()=>{if(BS()==='2')b2pre()},300);
  let lastHide=null;
  function tick(){try{if(window.__covered&&window.__covered())return;const G=window.__3;if(!G||!G.S||!G.V)return;
   window.__pondImg=1;const R=ROOT();if(R.parent!==G.S)G.S.add(R);
   const want2=BS()==='2';if(want2&&!B2)b2(G);const two=!!(want2&&B2);
-  if(!two&&!G3)load(G);window.__isl3on=!!(two||G3);
+  if(!G3&&(!want2||b2fail))load(G);/* 2 Dec: while Board 1 is still downloading, don't also download/show the island board */window.__isl3on=!!(two||G3);
   /* the game's own tile meshes: hidden on Board 2 (only the 20 normal tiles; bases and portals are separate) */
   if(lastHide!==two||(two&&(tick.n=(tick.n||0)+1)%60==0)){lastHide=two;(G.tiles||[]).forEach((o,i)=>{if(o&&o.cBlk&&i%6!==0)o.cBlk.visible=!two})}
   if(B2){B2.visible=two;B2.position.set(0,B.y,0);B2.scale.setScalar(B.s)}
