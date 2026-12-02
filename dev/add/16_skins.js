@@ -56,16 +56,29 @@ function card(h,s,big){return '<div class="skc'+(big?' big':'')+'"><div class="s
 window.__skinPop=function(){const h=SV.mine,eq=eqOf(h),M=document.getElementById('menu');let p=M.querySelector('.mpop');if(p)p.remove();
  const s=SK[sel],ow=owned(h,sel),hw=wins(h);
  const st=sel===eq?'<span class="sko">✓ Equipped</span>':ow?'<span class="sko">✓ Unlocked</span>':sel===1?'<div class="skbar"><i style="width:'+Math.min(100,hw)+'%"></i><span>'+hw+' / 100 progress</span></div>':'<span class="skpr">$19.99</span>';
- /* 2 Dec: Pix's mockup — ribbon title with Sparky on top, the two looks on pedestals in a castle hall, purple price ribbon */
- const MS=window.__MASC||{},PED=(window.__BT4||{}).ped||'';
- const A4=window.__SK4ART||{};
- const pc=(x,cls)=>'<div class="sk4c '+cls+'">'+(x.id?'<div class="sk4gl g'+x.id+'"></div>':'')+'<div class="sk4pd">'+(A4['ped'+x.id]||'')+'</div><div class="sk4h"><img alt="" src="'+img(h,x.id,1)+'"></div>'+(x.id===2?'<i class="sk4sp s1">✦</i><i class="sk4sp s2">✦</i><i class="sk4sp s3">✦</i>':'')+(x.id===2?'<b class="sk4lc">'+(A4.crown||'')+'</b>':'')+'<span class="sk4l l'+x.id+'">'+x.n+'</span></div>';
- p=document.createElement('div');p.className='mpop spop sk4p';p.innerHTML='<div class="uc skw sk4"><div class="sk4bg">'+(A4.hall||'')+'</div>'+['tl','tr','bl','br'].map(c=>'<i class="sk4k '+c+'">'+(A4.corner||'')+'</i>').join('')+'<i class="sk4bn l">'+(A4.banner||'')+'</i><i class="sk4bn r">'+(A4.banner||'')+'</i>'+
-  '<div class="sk4top">'+(MS.cheer?'<img class="sk4d" alt="" src="'+MS.cheer+'">':'')+'<i class="sk4lr l">'+(A4.laurel||'')+'</i><i class="sk4lr r">'+(A4.laurel||'')+'</i></div><div class="sk4t"><span>'+(HD[h].nm||HD[h].n)+' Skins</span></div>'+
-  '<div class="skcmp sk4s">'+pc(SK[eq],'a'+eq)+'<div class="skar sk4a">»</div>'+pc(s,'b a'+sel)+'</div>'+
-  '<div class="skd">'+(sel===2?'<img class="sk4gem" alt="" src="'+U.gem+'"><img class="sk4gem g2" alt="" src="'+U.gem+'">':'')+'<span>'+s.d+'</span></div>'+st+(sel===1&&!ow?qHtml():'')+
-  '<div class="sk4row"><i class="sk4tc l">'+(A4.torch||'')+'</i><div class="skl">'+SK.map(x=>'<button class="skt t'+x.id+(x.id===sel?' on':'')+'" onclick="__skinSel('+x.id+')"><img alt="" class="'+(x.id?'lg':'')+'" src="'+img(h,x.id,0)+'"><span>'+x.n+'</span>'+(owned(h,x.id)?'':'<i>🔒</i>')+(x.id===2?'<b class="sk4cr">'+(A4.crown||'')+'</b>':'')+'</button>').join('')+'</div><i class="sk4tc r">'+(A4.torch||'')+'</i></div>'+
-  '<div class="us2"><button class="opr rm" onclick="soClose()"><span>Close</span></button><button class="opr"'+(sel===eq||(sel===1&&!ow)?' disabled style="opacity:.5"':'')+' onclick="__skinEq()">'+(sel===eq?'':'<b class="sk4cr">'+(A4.crown||'')+'</b>')+'<span>'+(sel===2&&!ow?'Buy':sel===eq?'Equipped':'Equip')+'</span></button></div><div class="sk4sh">'+(A4.shield||'')+'</div></div>';
+ /* 2 Dec (v2): built on Pix's mockup picture itself — a plate with the frame/hall/Sparky/ribbons/tiles/buttons, the game's text and pictures on top */
+ const K=window.__SK5||{},MS=window.__MASC||{};
+ const X=(x,y,w,h)=>'left:'+(x/7.8).toFixed(2)+'%;top:'+(y/12.36).toFixed(2)+'%;width:'+(w/7.8).toFixed(2)+'%;height:'+(h/12.36).toFixed(2)+'%';
+ const stage=(x,cx,side)=>{const pw=x.id===2?380:294,ph=x.id===2?168:126,top=x.id===2?528:540,cy=x.id===2?575:567;
+  return '<div class="s5g g'+x.id+'" style="'+X(cx-150,250,300,360)+'"></div>'+
+   '<img class="s5h '+side+' h'+x.id+'" alt="" src="'+img(h,x.id,1)+'" style="left:'+((cx-160)/7.8).toFixed(2)+'%;width:'+(320/7.8).toFixed(2)+'%;bottom:'+((1236-cy-8)/12.36).toFixed(2)+'%;height:'+((x.id?330:290)/12.36).toFixed(2)+'%">'+
+   '<img class="s5p" alt="" src="'+(K['p'+x.id]||'')+'" style="'+X(cx-pw/2,top,pw,ph)+'">'+
+   '<span class="s5n n'+x.id+'" style="'+X(cx-(x.id===2?90:70),x.id===2?621:598,x.id===2?180:140,x.id===2?42:46)+'">'+x.n+'</span>'+
+   (x.id===2?'<i class="s5sp" style="'+X(cx-110,300,220,250)+'"><b>✦</b><b>✦</b><b>✦</b><b>✦</b></i>':'')};
+ const gem=sel===2&&/gem/i.test(s.d);
+ const stx=sel===eq?'✓ Equipped':ow?'✓ Unlocked':sel===1?'🔒 '+Math.min(hw,100)+' / 100 wins':'🔒 Locked';
+ const dis=sel===eq||(sel===1&&!ow);
+ p=document.createElement('div');p.className='mpop spop sk5p';p.innerHTML='<div class="s5"><img class="s5bg" alt="" src="'+(K.plate||'')+'">'+
+  '<span class="s5t" style="'+X(186,152,418,66)+'">'+(HD[h].nm||HD[h].n)+' Skins</span>'+
+  stage(SK[eq],201,'l')+stage(s,550,'r')+
+  '<img class="s5c" alt="" src="'+(K.chev||'')+'" style="'+X(330,412,82,76)+'">'+
+  (gem?'<img class="s5gm" alt="" src="'+(K.gems||'')+'" style="'+X(110,712,88,64)+'">':'')+
+  '<span class="s5d'+(s.d.length>26?' sm':'')+(gem?' gm':'')+'" style="'+X(gem?190:130,722,gem?470:520,46)+'">'+s.d.replace(/(\d[\d,]*\s*gems?)/i,'<em>$1</em>')+'</span>'+
+  '<span class="s5st'+(ow||sel===eq?'':' lk')+'" style="'+X(296,804,190,40)+'">'+stx+'</span>'+
+  SK.map((x,k)=>{const x0=[106,301,496][k];return '<button class="s5k'+(x.id===sel?' on':'')+'" style="'+X(x0+4,864,174,160)+'" onclick="__skinSel('+x.id+')"><img alt="" src="'+img(h,x.id,0)+'"><span>'+x.n+'</span>'+(owned(h,x.id)?'':'<i>🔒</i>')+'</button>'+(x.id===sel&&x.id===2?'<img class="s5cr" alt="" src="'+(K.crown||'')+'" style="'+X(x0+57,826,68,42)+'">':'')}).join('')+
+  '<button class="s5b cl" style="'+X(80,1050,290,96)+'" onclick="soClose()">Close</button>'+
+  '<button class="s5b eq'+(dis?' off':'')+'" style="'+X(402,1050,306,96)+'" onclick="__skinEq()">'+(sel===2&&!ow?'Buy':sel===eq?'Equipped':'Equip')+'</button>'+
+  '</div>';
  p.onclick=e=>{if(e.target===p)p.remove()};M.appendChild(p)};
 window.__skinSel=i=>{sel=i;try{snd(600,.04,'triangle')}catch(e){}__skinPop()};
 const say=t=>{const n=document.createElement('div');n.className='m3note';n.textContent=t;document.body.appendChild(n);setTimeout(()=>n.remove(),1800)};
