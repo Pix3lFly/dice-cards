@@ -6577,7 +6577,11 @@ function off(){const M=document.getElementById('menu');if(M)M.classList.remove('
 // scale the fixed-size design to the space between the top bar and the bottom menu
 function fit(){const mb=document.getElementById('mb'),b=mb&&mb.querySelector(':scope>.b4'),i=b&&b.querySelector('.b4in');if(!i)return;
  /* the page keeps its last zoom when rebuilt (picking a hero/base), so it no longer jumps in size for a moment */
- const W=b.clientWidth,H=b.clientHeight,s=Math.min((W-50)/390,H/762,1.6).toFixed(3);if(i.style.zoom!==s)i.style.zoom=s;window.__b4Z=s}
+ const W=b.clientWidth,H=b.clientHeight,c=Math.min((W-50)/390,H/762,1.6);
+ /* 3 Dec: the size is locked once worked out; a new size is only taken after it has stayed different for 3 checks in a row
+    (a picked hero/base rebuilds the page and the space measured for a moment was a little different → the window jumped each click) */
+ const k=innerWidth+'x'+innerHeight;if(fit.k!==k||!fit.s){fit.k=k;fit.s=c;fit.n=0}else if(Math.abs(c-fit.s)/fit.s>.02){fit.n=(fit.n||0)+1;if(fit.n>=3){fit.s=c;fit.n=0}}else fit.n=0;
+ const s=fit.s.toFixed(3);if(i.style.zoom!==s)i.style.zoom=s;window.__b4Z=s}
 setInterval(()=>{try{fit()}catch(e){}},1000);
 window.addEventListener('resize',()=>{try{fit()}catch(e){}});
 window.__b4h=d=>{const k=HK();let i=k.indexOf(SV.mine);i=(i+d+k.length)%k.length;if(!document.querySelector('#mb .prow .pb.sel'))i=Math.max(0,d>0?0:k.length-1);m3h(k[i]);try{snd(600,.04,'triangle')}catch(e){}};
