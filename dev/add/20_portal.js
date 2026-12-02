@@ -56,3 +56,6 @@ function tick(){const g=G3();
 setInterval(()=>{try{tick()}catch(e){ERR='tick: '+(e&&e.message||e)}
  try{if(!warned&&Date.now()-t0>20000&&G3()&&G3().S&&typeof P!=='undefined'&&P&&P[0]&&!/^built 2/.test(ST)){warned=true;console.log('Portal4: '+window.__p4())}}catch(e){}},400);
 }catch(e){console.log('v4 portal',e)}})();
+/* 2 Dec: Board 3 — the top-right portal (tile 6) sits a little higher, so its platform meets the board */
+setInterval(()=>{try{const g=window.__3;if(!g||!g.S)return;const up=window.__boardStyleNow&&window.__boardStyleNow()==='3'?(window.__p6up!=null?window.__p6up:.07):0;
+ g.S.traverse(o=>{if(o.isMesh&&o.userData.__np4===6){if(o.userData.__y0==null||o.userData.__yp!==o.position.y)o.userData.__y0=o.position.y-(o.userData.__yu||0);o.position.y=o.userData.__y0+up;o.userData.__yu=up;o.userData.__yp=o.position.y}})}catch(e){}},400);
