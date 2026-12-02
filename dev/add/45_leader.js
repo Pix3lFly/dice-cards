@@ -1,7 +1,7 @@
 /* ===== v4 (27 Nov): leaderboards — world and friends, by RP this season. Opened from the Rank road. ===== */
 (function w(){if(typeof SV==='undefined'||typeof RK==='undefined'){setTimeout(w,500);return}try{
 const pop=html=>{const M=document.getElementById('menu');let p=M.querySelector('.mpop');if(p)p.remove();p=document.createElement('div');p.className='mpop spop';p.innerHTML='<div class="uc">'+html+'</div>';p.onclick=e=>{if(e.target===p)p.remove()};M.appendChild(p);return p};
- const F=window.__FRON,SEA=14*864e5,sid=()=>Math.floor(Date.now()/SEA),U3=window.__U3||{};
+ const F=window.__FRON,SEA=14*864e5,sid=()=>{const o=window.__sidO&&window.__sidO();return o!=null?o:Math.floor(Date.now()/SEA)},U3=window.__U3||{};
  const rkI=rp=>{let r=0;RK.forEach((x,i)=>{if((rp||0)>=x[1])r=i});return r};
  const POR=()=>{try{return window.__POR||(typeof PORT!=='undefined'?PORT:{})}catch(e){return {}}};
  const pic=h=>{try{const P=POR();return P[h]||P.k||''}catch(e){return ''}};
@@ -63,7 +63,7 @@ const pop=html=>{const M=document.getElementById('menu');let p=M.querySelector('
   if(!document.querySelector('#menu .lb4'))return;p.innerHTML=top.map(row).join('');
   if(m)m.innerHTML=TAB==='w'&&mi>=100?row(L[mi],mi):'';
   const mine=p.querySelector('.lbr.me');if(mine&&mi>4)mine.scrollIntoView({block:'center'})}
- const left=()=>{const ms=(sid()+1)*SEA-Date.now();return Math.floor(ms/864e5)+'d '+Math.floor(ms%864e5/36e5)+'h'};
+ const left=()=>{const ms=((window.__seaEnd&&window.__seaEnd())||(sid()+1)*SEA)-Date.now();return Math.floor(ms/864e5)+'d '+Math.floor(ms%864e5/36e5)+'h'};
  window.__lbOpen=t=>{if(t)TAB=t;pop('<div class="lb4"><b class="st">Leaderboard</b><div class="lbs">This season · ends in '+left()+'</div><div class="lbt"><button class="'+(TAB==='w'?'on':'')+'" onclick="__lbOpen(\'w\')">World</button><button class="'+(TAB==='f'?'on':'')+'" onclick="__lbOpen(\'f\')">Friends</button></div><div class="lbl"></div><div class="lbme"></div><div class="us2"><button class="opr rm" onclick="soClose();__rankRoad&&__rankRoad()">Back</button></div></div>');draw()};
  /* button in the Rank road */
  setInterval(()=>{try{const b=document.querySelector('#menu .mpop .rr3 .rbt');if(!b||b.querySelector('.lbb')||!document.querySelector('#menu .mpop .rr3 .rrl'))return;b.insertAdjacentHTML('afterbegin','<button class="lbb" onclick="__lbOpen()">Leaderboard</button>')}catch(e){}},300);

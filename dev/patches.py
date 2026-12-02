@@ -174,6 +174,11 @@ P = [
  # 2 Dec: the winning hit always animates — the (still hidden) victory window no longer blocks the attack text, and the attack doesn't wait for it once the match is decided
  ('popOpen ignores hidden ov', "popOpen=()=>['upm','fgt','ov','help','xq'].some(id=>{const e=document.getElementById(id);return e&&e.style.display&&e.style.display!=='none'}", "popOpen=()=>['upm','fgt','ov','help','xq'].some(id=>{const e=document.getElementById(id);return e&&e.style.display&&e.style.display!=='none'&&!(id==='ov'&&e.classList.contains('v4wait'))}"),
  ('attack no wait when decided', "const tw=()=>{const ap=window.__atkPend;if(ap&&Date.now()-ap<7000)return false;", "const tw=()=>{try{if(over||P.some(p=>p&&p.hp<=0))return true}catch(e){}const ap=window.__atkPend;if(ap&&Date.now()-ap<7000)return false;"),
+
+ # 2 Dec: owner panel controls — quests table reachable, season length/reset from cfg, gem packs from cfg
+ ('quests global', "const QD={};QP.forEach(q=>QD[q[0]]=q);", "const QD={};QP.forEach(q=>QD[q[0]]=q);window.__QP=QP;window.__QD=QD;"),
+ ('season from cfg', "sid=()=>Math.floor(Date.now()/SEA);", "sid=()=>{const o=window.__sidO&&window.__sidO();return o!=null?o:Math.floor(Date.now()/SEA)};"),
+ ('gem packs from cfg', "const PK=[[100,'$0.99',''],[550,'$4.99','+10%'],[1200,'$9.99','+20%'],[2600,'$19.99','+30%'],[7000,'$49.99','+40%'],[15000,'$99.99','+50%']];", "const PK=(window.__cfgPK&&window.__cfgPK())||[[100,'$0.99',''],[550,'$4.99','+10%'],[1200,'$9.99','+20%'],[2600,'$19.99','+30%'],[7000,'$49.99','+40%'],[15000,'$99.99','+50%']];"),
 ]
 import os
 def tile_model(s):

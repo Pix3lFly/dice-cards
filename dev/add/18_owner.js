@@ -115,7 +115,7 @@ async function findP(q){q=String(q||'').trim().replace(/^#/,'');if(!q)return nul
 
 /* ---------- the panel ---------- */
 let PT='pl',P=null,PQ='',CU=null,RK2='gd',CACHE={};
-const TABS=()=>[['pl','👤 Players'],['rp','🚩 Reports'],['bw','⛔ Bans & warnings'],['gu','🛡 Guilds'],['ch','💬 Staff chat'],...(isOwner()?[['cd','🎟 Codes'],['rk','🏆 Rankings'],['al','🚨 Cheat alerts'],['md','🧑‍⚖️ Moderators'],['vp','⭐ VIPs'],['dbg','🐞 Debug'],['me','👑 My account']]:[])];
+const TABS=()=>[['pl','👤 Players'],['rp','🚩 Reports'],['bw','⛔ Bans & warnings'],['gu','🛡 Guilds'],['ch','💬 Staff chat'],...(isOwner()?[['cd','🎟 Codes'],['rk','🏆 Rankings'],['al','🚨 Cheat alerts'],['st','📊 Live stats'],['ml','📨 Mail'],['sh','🛒 Shop'],['bl','⚖️ Balance'],['ev','🎉 Events & season'],['mt','🛠 Maintenance'],['md','🧑‍⚖️ Moderators'],['vp','⭐ VIPs'],['dbg','🐞 Debug'],['me','👑 My account']]:[])];
 window.__opOpen=function(){if(!staff())return;if(isOwner()){askCode();return}openP()};
 function askCode(){const o=shell();o.innerHTML='<div class="uc opk"><b class="st">👑 Owner panel</b><p>Enter your owner code</p><input id="opc" class="sin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><div id="opm" class="smsg"></div><div class="us2"><button class="opr rm" onclick="__opClose()">Cancel</button><button class="opr" onclick="__opCode()">Open</button></div></div>';
  const i=document.getElementById('opc');i.focus();i.onkeydown=e=>{if(e.key==='Enter')window.__opCode()}}
@@ -129,7 +129,7 @@ function tabs(){const t=document.querySelector('#ownp .opt');if(!t)return;const 
 window.__opTab=k=>{BACK=null;PT=k;if(CU){CU();CU=null}tabs();show(k)};
 const body=h=>{const b=document.querySelector('#ownp .opb');if(b)b.innerHTML=h;return b};
 const busy=()=>body('<div class="dnt">Loading…</div>');
-async function show(k){try{({pl:pPlayers,rp:pReports,bw:pBW,gu:pGuilds,ch:pChat,cd:pCodes,rk:pRank,al:pAlerts,md:pMods,vp:pVips,me:pMe,dbg:pDbg}[k]||pPlayers)()}catch(e){console.log('panel',e);body('<div class="dnt">Something went wrong.</div>')}}
+async function show(k){try{({pl:pPlayers,rp:pReports,bw:pBW,gu:pGuilds,ch:pChat,cd:pCodes,rk:pRank,al:pAlerts,md:pMods,vp:pVips,st:pStats,ml:pMail,sh:pShop,bl:pBal,ev:pEv,mt:pMaint,me:pMe,dbg:pDbg}[k]||pPlayers)()}catch(e){console.log('panel',e);body('<div class="dnt">Something went wrong.</div>')}}
 
 /* players */
 function pPlayers(){body('<div class="opr2"><input id="opq" class="sin" placeholder="Name, player number or UID" value="'+esc(PQ)+'"><button class="opr" onclick="__opFind()">Find</button></div><div id="opres">'+(P?'':'<div class="dnt">Search for a player to warn, ban or make moderator.</div>')+'</div>');
@@ -147,7 +147,7 @@ async function card(p){const r=document.getElementById('opres');if(!r)return;r.i
   '<div class="gst">'+st('Rank',esc(p.rk||'—'))+st('Level',p.lv||1)+st('Wins',(p.w||0)+' W · '+(p.l||0)+' L')+st('Gold',p.gd!=null?p.gd:'—')+st('Gems',p.gm!=null?p.gm:'—')+st('Upgrades',p.up!=null?p.up:'—')+st('Play time',p.pt!=null?Math.round(p.pt/60*10)/10+' h':'—')+st('Guild',esc(p.g||'—'))+st('Warnings',warns.length)+'</div>'+
   (banned?'<div class="opban">⛔ Banned'+(ban.until?' until '+when(ban.until):' forever')+' — '+esc(ban.reason||'')+' <small>by '+esc(ban.byName||'?')+'</small></div>':'')+
   (warns.length?'<div class="opwl">'+warns.map(x=>'<div>⚠️ '+esc(x.reason)+' <small>'+when(x.t)+' · '+esc(x.byName||'')+(x.seen?' · seen':' · not seen yet')+'</small></div>').join('')+'</div>':'')+
-  (own||p.uid===UID()?'<div class="dnt">Owner account.</div>':'<div class="opa"><button class="opr" onclick="__opWarnAsk()">⚠️ Warn</button>'+(banned?'<button class="opr" onclick="__opUnban()">✅ Unban</button>':'<button class="opr rm" onclick="__opBanAsk()">⛔ Ban</button>')+(isOwner()?(mod?'<button class="opr rm" onclick="__opMod(0)">Remove moderator</button>':'<button class="opr" onclick="__opMod(1)">🛡 Make moderator</button>')+(vip?'<button class="opr rm" onclick="__opVip(0)">Remove VIP</button>':'<button class="opr" onclick="__opVip(1)">⭐ Make VIP</button>'):'')+'</div>')+'</div>';
+  (own||p.uid===UID()?'<div class="dnt">Owner account.</div>':'<div class="opa"><button class="opr" onclick="__opWarnAsk()">⚠️ Warn</button>'+(banned?'<button class="opr" onclick="__opUnban()">✅ Unban</button>':'<button class="opr rm" onclick="__opBanAsk()">⛔ Ban</button>')+(isOwner()?(mod?'<button class="opr rm" onclick="__opMod(0)">Remove moderator</button>':'<button class="opr" onclick="__opMod(1)">🛡 Make moderator</button>')+(vip?'<button class="opr rm" onclick="__opVip(0)">Remove VIP</button>':'<button class="opr" onclick="__opVip(1)">⭐ Make VIP</button>')+'<button class="opr" onclick="__opEdit()">✏️ Edit player</button><button class="opr" onclick="__opMail1()">✉️ Send mail</button>':'')+'</div>')+'</div>';
  P.__w=warns.length}
 const ask=(title,html,go)=>{const b=document.querySelector('#ownp .opb');if(!b)return;b.insertAdjacentHTML('beforeend','<div class="opdlg"><div class="uc"><b class="st">'+title+'</b>'+html+'<div id="opdm" class="smsg"></div><div class="us2"><button class="opr rm" onclick="this.closest(\'.opdlg\').remove()">Cancel</button><button class="opr" id="opgo">OK</button></div></div></div>');document.getElementById('opgo').onclick=go};
 window.__opWarnAsk=()=>ask('Warn '+esc(P.name),(P.__w?'<p class="bns">This player already has '+P.__w+' warning'+(P.__w>1?'s':'')+'. You may want to ban instead.</p>':'')+'<p>The player sees this once, with “Another warning and your account will be banned.”</p><textarea id="opr" class="sin" rows="3" maxlength="200" placeholder="Reason"></textarea>',async()=>{
@@ -157,6 +157,92 @@ window.__opBanAsk=()=>ask('Ban '+esc(P.name),'<label class="slb">How long<select
  const why=(document.getElementById('opr').value||'').trim(),d=+document.getElementById('opd').value;if(!why){document.getElementById('opdm').textContent='Write a reason.';return}
  try{await db().collection('bans').doc(P.uid).set({uid:P.uid,name:P.name||'',reason:why,by:UID(),byName:myName(),t:Date.now(),until:d?Date.now()+d*864e5:0});logA('ban'+(d?' '+d+'d':' forever'),P.uid,P.name,why);note(P.name+' is banned');card(P)}catch(e){console.log('ban',e&&e.code);document.getElementById('opdm').textContent='Could not ban ('+(e&&e.code)+')'}});
 window.__opUnban=async()=>{try{await db().collection('bans').doc(P.uid).delete();logA('unban',P.uid,P.name,'');note(P.name+' is unbanned');card(P)}catch(e){note('Could not unban')}};
+/* ===== 2 Dec: full control (owner) ===== */
+const cfgRef=()=>db().collection('cfg').doc('game');
+const getCfg=async()=>{try{const d=await cfgRef().get();return d.exists?d.data():{}}catch(e){return {}}};
+const setCfg=async(part,what)=>{await cfgRef().set(part,{merge:true});logA('game settings: '+what,'','','')};
+const HK='kvsfih',HN={k:'Knight',v:'Vampire',s:'Spectre',f:'Fire Mage',i:'Ice Mage',h:'Huntress'};
+const num=id=>{const e=document.getElementById(id);return e?Math.round(+e.value||0):0};
+const rewardHTML=pre=>'<div class="opg2"><label>Gold<input id="'+pre+'g" class="sin" type="number" value="0"></label><label>Gems<input id="'+pre+'m" class="sin" type="number" value="0"></label></div>'+
+ '<div class="opsub">Hero shards</div><div class="opg3">'+HK.split('').map(h=>'<label>'+HN[h]+'<input id="'+pre+'s'+h+'" class="sin" type="number" value="0"></label>').join('')+'</div>'+
+ '<div class="opsub">Base blueprints</div><div class="opg3">'+Object.keys(BASES).map(b=>'<label>'+esc(BASES[b].n)+'<input id="'+pre+'b'+b+'" class="sin" type="number" value="0"></label>').join('')+'</div>';
+const readReward=pre=>{const r={},sh={},bp={};const g=num(pre+'g'),m=num(pre+'m');if(g)r.gold=g;if(m)r.gems=m;HK.split('').forEach(h=>{const n=num(pre+'s'+h);if(n)sh[h]=n});Object.keys(BASES).forEach(b=>{const n=num(pre+'b'+b);if(n)bp[b]=n});if(Object.keys(sh).length)r.sh=sh;if(Object.keys(bp).length)r.bp=bp;return r};
+const sendOps=async(uid,ops,what)=>{await db().collection('adm').doc(rid()).set({uid,ops,by:UID(),t:Date.now()});logA(what,uid,P&&P.name,'')};
+/* edit one player: add/remove (negative numbers take away), set level, give/take skins */
+window.__opEdit=()=>{if(!isOwner()||!P)return;const sk=HK.split('').map(h=>'<label class="opsk">'+HN[h]+'<select id="opk'+h+'"><option value="">—</option><option value="+1">Give Champion</option><option value="+2">Give Legendary</option><option value="-1">Take Champion</option><option value="-2">Take Legendary</option></select></label>').join('');
+ ask('Edit '+esc(P.name),'<p class="dnt">Numbers are added (use minus to take away). Changes apply the next time the player is online.</p>'+rewardHTML('ope')+
+  '<div class="opg2"><label>Rank points<input id="operp" class="sin" type="number" value="0"></label><label>Set level (0 = keep)<input id="opelv" class="sin" type="number" value="0"></label></div><div class="opsub">Skins</div><div class="opg3">'+sk+'</div>',async()=>{
+  const r=readReward('ope'),ops={};if(r.gold)ops.gold=r.gold;if(r.gems)ops.gems=r.gems;if(r.sh)ops.sh=r.sh;if(r.bp)ops.bp=r.bp;const rp=num('operp'),lv=num('opelv');if(rp)ops.rp=rp;if(lv>0)ops.lv=lv;
+  const add=[],del=[];HK.split('').forEach(h=>{const v=(document.getElementById('opk'+h)||{}).value;if(!v)return;(v[0]==='+'?add:del).push(h+v[1])});if(add.length)ops.skinAdd=add;if(del.length)ops.skinDel=del;
+  if(!Object.keys(ops).length){document.getElementById('opdm').textContent='Nothing to change.';return}
+  try{await sendOps(P.uid,ops,'edit player '+JSON.stringify(ops).slice(0,120));note('Sent — '+P.name+' gets it next time they are online');document.querySelector('#ownp .opdlg').remove()}catch(e){document.getElementById('opdm').textContent='Could not send ('+(e&&e.code)+')'}})};
+window.__opMail1=()=>{if(!isOwner()||!P)return;ask('Mail to '+esc(P.name),'<input id="opmt" class="sin" maxlength="60" placeholder="Title"><textarea id="opmx" class="sin" rows="3" maxlength="400" placeholder="Message"></textarea><div class="opsub">Rewards (optional)</div>'+rewardHTML('opm'),async()=>{
+ const t=(document.getElementById('opmt').value||'').trim(),x=(document.getElementById('opmx').value||'').trim();if(!t&&!x){document.getElementById('opdm').textContent='Write a title or a message.';return}
+ const r=readReward('opm');try{await sendOps(P.uid,{mail:{f:'Dice Cards',t:(t?t+' — ':'')+x,r:Object.keys(r).length?r:null}},'mail: '+t);note('Mail sent to '+P.name);document.querySelector('#ownp .opdlg').remove()}catch(e){document.getElementById('opdm').textContent='Could not send ('+(e&&e.code)+')'}})};
+/* mail to everyone */
+async function pMail(){busy();let B=[];try{B=(await db().collection('bcast').get()).docs.map(d=>Object.assign({id:d.id},d.data()))}catch(e){}B.sort((a,b)=>b.t-a.t);
+ body('<div class="frh">Mail to everyone</div><input id="opbt" class="sin" maxlength="60" placeholder="Title (e.g. Update 4.6 is out!)"><textarea id="opbx" class="sin" rows="3" maxlength="500" placeholder="Message"></textarea>'+
+  '<div class="opsub">Rewards (optional)</div>'+rewardHTML('opb')+'<label class="slb">Can be claimed for<select id="opbd" class="sin"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="30">30 days</option></select></label><button class="opr" onclick="__opBc()">📨 Send to everyone</button>'+
+  '<div class="frh">Sent</div>'+(B.length?B.map(b=>'<div class="oprow"><b>'+esc(b.title||'(no title)')+'</b><span>'+esc(b.text||'')+'</span><small>'+when(b.t)+(b.until<Date.now()?' · ended':'')+'</small><button class="opr sm rm" onclick="__opBcDel(\''+b.id+'\')">Delete</button></div>').join(''):'<div class="dnt">None yet.</div>'))}
+window.__opBc=async()=>{const t=(document.getElementById('opbt').value||'').trim(),x=(document.getElementById('opbx').value||'').trim();if(!t&&!x){note('Write a title or a message');return}const r=readReward('opb'),d=+document.getElementById('opbd').value||7;
+ try{await db().collection('bcast').doc(rid()).set({t:Date.now(),until:Date.now()+d*864e5,f:'Dice Cards',title:t,text:x,r:Object.keys(r).length?r:null,by:UID()});logA('mail to everyone: '+t,'','','');note('Sent to everyone');pMail()}catch(e){note('Could not send ('+(e&&e.code)+')')}};
+window.__opBcDel=async id=>{try{await db().collection('bcast').doc(id).delete();pMail()}catch(e){note('Could not delete')}};
+/* live stats */
+async function pStats(){busy();const D=db(),now=Date.now(),day0=new Date();day0.setHours(0,0,0,0);let PR=[],M=[],ok=true;
+ try{PR=(await D.collection('profiles').get()).docs.map(d=>d.data())}catch(e){ok=false}try{M=(await D.collection('matches').where('t','>',new Date(day0.getTime())).get()).docs}catch(e){}
+ const sec=x=>x&&x.toMillis?x.toMillis():(+x||0);const on=PR.filter(p=>now-sec(p.seen)<3*60e3).length,today=PR.filter(p=>sec(p.seen)>=day0.getTime()).length,wk=PR.filter(p=>now-sec(p.seen)<7*864e5).length,nw=PR.filter(p=>(+p.jn||0)>=day0.getTime()).length;
+ const box=(l,v)=>'<div><small>'+l+'</small><b>'+v+'</b></div>';
+ body('<div class="frh">Live stats <button class="opr sm" onclick="__opTab(\'st\')">↻</button></div>'+(ok?'':'<div class="dnt">Could not read players.</div>')+'<div class="gst">'+box('Online now',on)+box('Played today',today)+box('This week',wk)+box('New today',nw)+box('All players',PR.length)+box('Online matches today',M.length)+'</div>'+
+  '<div class="dnt">Online = seen in the last 3 minutes. Matches counts friend battles and online matchmaking (games against the computer are not stored online).</div>')}
+/* shop: gem packs and a limited-time deal */
+async function pShop(){busy();const c=await getCfg(),sh=c.shop||{},pk=sh.pk&&sh.pk.length?sh.pk:[[100,'$0.99',''],[550,'$4.99','+10%'],[1200,'$9.99','+20%'],[2600,'$19.99','+30%'],[7000,'$49.99','+40%'],[15000,'$99.99','+50%']],d=sh.deal||{};
+ body('<div class="frh">Gem packs (real money)</div>'+pk.map((p,i)=>'<div class="opg3 pk"><label>Gems<input id="pkg'+i+'" class="sin" type="number" value="'+p[0]+'"></label><label>Price<input id="pkp'+i+'" class="sin" value="'+esc(p[1])+'"></label><label>Bonus tag<input id="pkb'+i+'" class="sin" value="'+esc(p[2]||'')+'"></label></div>').join('')+
+  '<button class="opr" onclick="__opPk('+pk.length+')">Save gem packs</button> <button class="opr rm" onclick="__opPkReset()">Back to default</button>'+
+  '<div class="frh">Limited-time deal</div><input id="dln" class="sin" maxlength="40" placeholder="Deal name (e.g. Weekend bundle)" value="'+esc(d.n||'')+'"><div class="opg2"><label>Costs gems<input id="dlcm" class="sin" type="number" value="'+((d.cost||{}).gems||0)+'"></label><label>or costs gold<input id="dlcg" class="sin" type="number" value="'+((d.cost||{}).gold||0)+'"></label></div>'+
+  '<div class="opsub">Player gets</div>'+rewardHTML('dl')+'<label class="slb">Runs for<select id="dld" class="sin"><option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days</option><option value="7">7 days</option></select></label>'+
+  (d.n?'<div class="dnt">Now: '+esc(d.n)+(d.until?' · ends '+when(d.until):'')+'</div>':'')+'<button class="opr" onclick="__opDeal()">Start deal</button> <button class="opr rm" onclick="__opDealOff()">Stop deal</button>');
+ const r=d.r||{};const sv2=(id,v)=>{const e=document.getElementById(id);if(e&&v)e.value=v};sv2('dlg',r.gold);sv2('dlm',r.gems);Object.entries(r.sh||{}).forEach(([h,n])=>sv2('dls'+h,n));Object.entries(r.bp||{}).forEach(([b,n])=>sv2('dlb'+b,n))}
+window.__opPk=async n=>{const pk=[];for(let i=0;i<n;i++){const g=num('pkg'+i),p=(document.getElementById('pkp'+i).value||'').trim();if(g>0&&p)pk.push([g,p,(document.getElementById('pkb'+i).value||'').trim()])}
+ try{await setCfg({shop:{pk}},'gem packs');note('Gem packs saved for everyone')}catch(e){note('Could not save ('+(e&&e.code)+')')}};
+window.__opPkReset=async()=>{try{await setCfg({shop:{pk:[]}},'gem packs reset');note('Gem packs back to default');pShop()}catch(e){note('Could not save')}};
+window.__opDeal=async()=>{const n=(document.getElementById('dln').value||'').trim();if(!n){note('Give the deal a name');return}const r=readReward('dl');if(!Object.keys(r).length){note('Add what the player gets');return}
+ const cost={};const cm=num('dlcm'),cg=num('dlcg');if(cm)cost.gems=cm;else if(cg)cost.gold=cg;else{note('Set a price');return}
+ try{await setCfg({shop:{deal:{id:rid(),n,cost,r,until:Date.now()+(+document.getElementById('dld').value||3)*864e5}}},'deal '+n);note('Deal started');pShop()}catch(e){note('Could not save ('+(e&&e.code)+')')}};
+window.__opDealOff=async()=>{try{await setCfg({shop:{deal:null}},'deal stopped');note('Deal stopped');pShop()}catch(e){note('Could not save')}};
+/* balance: edit the game's tables (JSON) */
+const BT={HD:'Heroes (hp, ap = attack, g = starting gold)',RK:'Ranks ([name, points needed])',RW:'Rank rewards (gold, gems per rank)',QP:'Daily quests ([id, icon, text, type, target, reward])',ACH:'Achievements ([id, icon, name, —, target, reward]; keep ids)',LV:'Level steps'};
+let BK='HD';
+async function pBal(){busy();const c=await getCfg(),T=window.__admTables?window.__admTables():{TB:{},DEF:{}},bal=c.bal||{};
+ const cur=bal[BK]!=null?bal[BK]:T.DEF[BK];
+ body('<div class="frh">Balance</div><div class="opsw2">'+Object.keys(BT).filter(k=>T.DEF[k]).map(k=>'<button class="opr sm'+(k===BK?'':' rm')+'" onclick="__opBK(\''+k+'\')">'+k+(bal[k]!=null?' ✱':'')+'</button>').join(' ')+'</div><div class="dnt">'+esc(BT[BK]||'')+'. Changes reach every player within seconds. ✱ = changed from default.</div>'+
+  '<textarea id="opjs" class="sin opjs" rows="14" spellcheck="false">'+esc(JSON.stringify(cur,(k,v)=>typeof v==='function'?null:v,1))+'</textarea><div id="opjm" class="smsg"></div><button class="opr" onclick="__opBSave()">Save for everyone</button> <button class="opr rm" onclick="__opBReset()">Back to default</button>'+
+  '<div class="dnt">Tile amounts, monster rewards and card effects are written into the game rules, so they can’t be changed here yet.</div>')}
+window.__opBK=k=>{BK=k;pBal()};
+window.__opBSave=async()=>{let v;try{v=JSON.parse(document.getElementById('opjs').value)}catch(e){document.getElementById('opjm').textContent='That isn’t valid JSON: '+e.message;return}
+ const T=window.__admTables().DEF[BK];if(Array.isArray(T)!==Array.isArray(v)){document.getElementById('opjm').textContent='This table must be '+(Array.isArray(T)?'a list [ … ]':'an object { … }');return}
+ try{await setCfg({bal:{[BK]:v}},'balance '+BK);note(BK+' saved for everyone');pBal()}catch(e){document.getElementById('opjm').textContent='Could not save ('+(e&&e.code)+')'}};
+window.__opBReset=async()=>{try{const c=await getCfg(),b=Object.assign({},c.bal||{});delete b[BK];await cfgRef().update({bal:b});logA('balance reset '+BK,'','','');note(BK+' back to default');pBal()}catch(e){note('Could not save ('+(e&&e.code)+')')}};
+/* events and season */
+async function pEv(){busy();const c=await getCfg(),e=c.ev||{},s=c.sea||{};const on=e.until&&e.until>Date.now();
+ body('<div class="frh">Event</div>'+(on?'<div class="dnt">Running: '+esc(e.banner||'')+' · gold ×'+(e.gold||1)+' · RP ×'+(e.rp||1)+' · ends '+when(e.until)+'</div>':'<div class="dnt">No event running.</div>')+
+  '<input id="evn" class="sin" maxlength="50" placeholder="Banner text (e.g. Double gold weekend!)" value="'+esc(e.banner||'')+'"><div class="opg3"><label>Gold ×<select id="evg" class="sin">'+[1,1.5,2,3].map(x=>'<option'+((e.gold||1)==x?' selected':'')+'>'+x+'</option>').join('')+'</select></label><label>RP ×<select id="evr" class="sin">'+[1,1.5,2,3].map(x=>'<option'+((e.rp||1)==x?' selected':'')+'>'+x+'</option>').join('')+'</select></label><label>Runs for<select id="evd" class="sin"><option value="1">1 day</option><option value="2" selected>2 days</option><option value="3">3 days</option><option value="7">7 days</option></select></label></div>'+
+  '<button class="opr" onclick="__opEvGo()">Start event</button> <button class="opr rm" onclick="__opEvOff()">Stop event</button>'+
+  '<div class="frh">Season</div><div class="dnt">'+(s.start?'Custom: '+s.days+' days per season, counting from '+when(s.start):'Default: 14 days per season.')+' At a new season everyone’s RP halves and the season reward is given.</div>'+
+  '<div class="opg2"><label>Days per season<input id="sed" class="sin" type="number" min="1" value="'+(s.days||14)+'"></label></div><button class="opr" onclick="__opSea(0)">Save length</button> <button class="opr rm" onclick="__opSea(1)">Start a new season now</button>')}
+window.__opEvGo=async()=>{const b=(document.getElementById('evn').value||'').trim();const g=+document.getElementById('evg').value,r=+document.getElementById('evr').value,d=+document.getElementById('evd').value;
+ if(g<=1&&r<=1&&!b){note('Pick a bonus or write a banner');return}try{await setCfg({ev:{banner:b,gold:g,rp:r,until:Date.now()+d*864e5}},'event '+b);note('Event started');pEv()}catch(e){note('Could not save ('+(e&&e.code)+')')}};
+window.__opEvOff=async()=>{try{await setCfg({ev:null},'event stopped');note('Event stopped');pEv()}catch(e){note('Could not save')}};
+window.__opSea=async now=>{const d=Math.max(1,num('sed'));const c=await getCfg(),s=c.sea||{};let start=s.start;
+ if(now)start=Date.now();else if(!start){const L=14*864e5;start=Math.floor(Date.now()/L)*L}
+ try{await setCfg({sea:{start,days:d}},now?'new season now':'season length '+d);note(now?'New season started':'Season length saved');pEv()}catch(e){note('Could not save ('+(e&&e.code)+')')}};
+/* maintenance and "please update" */
+async function pMaint(){busy();const c=await getCfg(),m=c.maint||{},u=c.upd||{};
+ body('<div class="frh">Maintenance mode</div><div class="dnt">'+(m.on?'🔴 ON — players can’t play. Staff can still get in.':'🟢 Off')+'</div><textarea id="mtx" class="sin" rows="2" maxlength="200" placeholder="Message for players">'+esc(m.msg||'')+'</textarea>'+
+  '<button class="opr rm" onclick="__opMt(1)">Turn ON</button> <button class="opr" onclick="__opMt(0)">Turn off</button>'+
+  '<div class="frh">Update message</div><div class="dnt">This app is version '+esc(window.__APPV||'?')+'. Players on an older version than the one you set see the message once each time they open the game.</div>'+
+  '<div class="opg2"><label>Newest version<input id="upv" class="sin" value="'+esc(u.ver||'')+'" placeholder="e.g. 4.7"></label></div><textarea id="upx" class="sin" rows="2" maxlength="200" placeholder="Message">'+esc(u.msg||'')+'</textarea><button class="opr" onclick="__opUpd()">Save</button>')}
+window.__opMt=async on=>{try{await setCfg({maint:{on:!!on,msg:(document.getElementById('mtx').value||'').trim()}},on?'maintenance ON':'maintenance off');note(on?'Maintenance ON':'Maintenance off');pMaint()}catch(e){note('Could not save ('+(e&&e.code)+')')}};
+window.__opUpd=async()=>{try{await setCfg({upd:{ver:(document.getElementById('upv').value||'').trim(),msg:(document.getElementById('upx').value||'').trim()}},'update message');note('Saved');pMaint()}catch(e){note('Could not save')}};
 window.__opVip=async on=>{if(!isOwner())return;try{const r=db().collection('vips').doc(P.uid);if(on)await r.set({uid:P.uid,name:P.name||'',by:UID(),t:Date.now()});else await r.delete();logA(on?'made VIP':'removed VIP',P.uid,P.name,'');note(P.name+(on?' is now a VIP ⭐':' is no longer a VIP'));card(P)}catch(e){note('Could not change ('+(e&&e.code)+')')}};
 async function pVips(){busy();let V=[];try{V=(await db().collection('vips').get()).docs.map(d=>d.data())}catch(e){}V.sort((a,b)=>b.t-a.t);
  body('<div class="frh">VIPs · '+V.length+'</div><div class="dnt">VIPs get every skin free and a one-time gift mail (1000 gold, 50 gems, 10 hero shards, 5 base blueprints). No other powers.</div>'+(V.length?V.map(v=>'<div class="oprow" onclick="__opPlayer(\''+v.uid+'\')"><b>⭐ '+esc(v.name)+'</b><span>since '+when(v.t)+'</span></div>').join(''):'<div class="dnt">No VIPs yet. Find a player in Players and press “Make VIP”.</div>'))}
@@ -326,6 +412,11 @@ const css=document.createElement('style');css.textContent=`
 #ownp .opdlg{position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#000a}
 #ownp .opdlg .uc{width:min(92vw,380px)}
 #ownp .opsw{display:flex;align-items:center;justify-content:space-between;color:#fff2d8}
+#ownp .opg2,#ownp .opg3{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0}#ownp .opg3{grid-template-columns:1fr 1fr 1fr}
+#ownp .opg2 label,#ownp .opg3 label{display:flex;flex-direction:column;gap:2px;font:700 11px system-ui;color:#f3e2bf}#ownp .opg2 .sin,#ownp .opg3 .sin{width:100%;min-width:0;margin:0}
+#ownp .opsub{font:800 12px system-ui;color:#ffe08a;margin:8px 0 2px}#ownp .opsk select{width:100%;font:700 11px system-ui}
+#ownp .opjs{font:12px/1.35 monospace!important;width:100%;min-height:220px;white-space:pre}#ownp .opsw2{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+#ownp .opdlg .uc{max-height:88vh;overflow-y:auto}
 #menu .opent{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:0 0 6px;border-radius:12px;border:2px solid #6b3f0a;background:linear-gradient(#ffe38e,#e9ac2e 60%,#d08f1c);box-shadow:inset 0 2px 0 #fff3c4,0 3px 0 #5a3608;cursor:pointer}
 #menu .opent span{font-size:20px}#menu .opent b{font:400 17px 'Lilita One',system-ui,sans-serif;color:#3a2006}
 #menu .pnm .own{font-style:normal;font:800 11px system-ui;color:#3a2006;background:#ffd166;border-radius:8px;padding:1px 6px;vertical-align:middle}

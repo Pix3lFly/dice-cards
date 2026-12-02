@@ -62,7 +62,7 @@ service cloud.firestore {
       allow delete: if signedIn() && (resource.data.from == me() || resource.data.to == me());
     }
     match /matches/{mid} {
-      allow read: if signedIn() && (resource.data.a == me() || resource.data.b == me());
+      allow read: if signedIn() && (resource.data.a == me() || resource.data.b == me() || isOwner());
       allow create: if signedIn() && request.resource.data.a == me() && request.resource.data.b != me()
         && (exists(/databases/$(database)/documents/friends/$(me())/list/$(request.resource.data.b))
             || (get(/databases/$(database)/documents/mm/$(me())).data.mid == mid
@@ -126,6 +126,19 @@ service cloud.firestore {
             && getAfter(/databases/$(database)/documents/gnames/$(request.resource.data.nl)).data.gid == g));
       allow update: if signedIn() && (gLead() || gCo() || gSelf() || isStaff());
       allow delete: if signedIn() && (resource.data.lead == me() || isStaff());
+    }
+    // 2 Dec: owner controls — game settings (everyone reads), mail to everyone, changes for one player
+    match /cfg/{d} {
+      allow read: if signedIn();
+      allow write: if isOwner();
+    }
+    match /bcast/{d} {
+      allow read: if signedIn();
+      allow write: if isOwner();
+    }
+    match /adm/{d} {
+      allow read, delete: if signedIn() && (resource.data.uid == me() || isOwner());
+      allow create: if isOwner();
     }
     // 2 Dec: VIPs (owner adds / removes; a player can read their own)
     match /vips/{u} {

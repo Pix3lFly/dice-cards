@@ -17,7 +17,7 @@ try{const _f=fin;fin=function(win){try{if((mode==='casual'||mode==='rank')&&P&&P
 (function wm(){const o=window.__monFx;if(typeof o!=='function'||o.__q){setTimeout(wm,1000);return}const f=function(i,ML,ok){try{if(i===0&&ok&&P&&P[0])qAdd('mon',P[0].h)}catch(e){}return o.apply(this,arguments)};f.__q=1;window.__monFx=f;setTimeout(wm,3000)})();
 const qHtml=()=>{if(window.__skq===0)return '';const q=qs();return '<div class="skq3"><b>Daily quests · Champion progress</b>'+QD.map(Q=>{const c=Math.min(Q.n,q.c[Q.k]||0),ok=!!q.ok[Q.k];return '<div class="'+(ok?'ok':'')+'"><span>'+(ok?'✓ ':'')+Q.t+'</span><em>'+(ok?'done':c+'/'+Q.n)+' · +'+Q.r+'</em></div>'}).join('')+'</div>'};
 const isOwn=()=>{try{if(window.__isStaff&&window.__isStaff())return true;if(window.__isVip&&window.__isVip())return true;const F=window.__FRON;return !!(F&&F.uid&&window.__isOwnerUid&&window.__isOwnerUid(F.uid))}catch(e){return false}};
-const owned=(h,i)=>i===0||isOwn()||(i===1&&wins(h)>=100)||(i===2&&!!(SV.skb&&SV.skb[h]));window.__skOwned=(h,i)=>owned(h,i);
+const owned=(h,i)=>i===0||isOwn()||(i===1&&wins(h)>=100)||(i===2&&!!(SV.skb&&SV.skb[h]))||!!(SV.skg&&SV.skg[h+i])/* skins given from the owner panel */;window.__skOwned=(h,i)=>owned(h,i);
 /* 2 Dec: red dot on the top-left profile picture when a new profile picture was received, until the picture picker is opened */
 const picKeys=()=>{const L=[];'kvsfih'.split('').forEach(h=>[1,2].forEach(n=>{try{if(owned(h,n))L.push(h+n)}catch(e){}}));return L};
 setInterval(()=>{try{if(typeof SV==='undefined')return;if(!Array.isArray(SV.pseen)){SV.pseen=picKeys();try{sv()}catch(e){}}
@@ -58,12 +58,14 @@ window.__skinPop=function(){const h=SV.mine,eq=eqOf(h),M=document.getElementById
  const st=sel===eq?'<span class="sko">✓ Equipped</span>':ow?'<span class="sko">✓ Unlocked</span>':sel===1?'<div class="skbar"><i style="width:'+Math.min(100,hw)+'%"></i><span>'+hw+' / 100 progress</span></div>':'<span class="skpr">$19.99</span>';
  /* 2 Dec: Pix's mockup — ribbon title with Sparky on top, the two looks on pedestals in a castle hall, purple price ribbon */
  const MS=window.__MASC||{},PED=(window.__BT4||{}).ped||'';
- const pc=(x,cls)=>'<div class="sk4c '+cls+'"><div class="sk4h"><img alt="" src="'+img(h,x.id,1)+'"></div>'+(PED?'<img class="sk4ped" alt="" src="'+PED+'">':'')+'<span class="sk4l">'+(x.id===2?'<i>👑</i>':'')+x.n+'</span></div>';
- p=document.createElement('div');p.className='mpop spop sk4p';p.innerHTML='<div class="uc skw sk4">'+(MS.cheer?'<img class="sk4d" alt="" src="'+MS.cheer+'">':'')+'<div class="sk4t"><span>'+(HD[h].nm||HD[h].n)+' Skins</span></div>'+
+ const A4=window.__SK4ART||{};
+ const pc=(x,cls)=>'<div class="sk4c '+cls+'">'+(x.id?'<div class="sk4gl g'+x.id+'"></div>':'')+'<div class="sk4pd">'+(A4['ped'+x.id]||'')+'</div><div class="sk4h"><img alt="" src="'+img(h,x.id,1)+'"></div>'+(x.id===2?'<i class="sk4sp s1">✦</i><i class="sk4sp s2">✦</i><i class="sk4sp s3">✦</i>':'')+(x.id===2?'<b class="sk4lc">'+(A4.crown||'')+'</b>':'')+'<span class="sk4l l'+x.id+'">'+x.n+'</span></div>';
+ p=document.createElement('div');p.className='mpop spop sk4p';p.innerHTML='<div class="uc skw sk4"><div class="sk4bg">'+(A4.hall||'')+'</div>'+['tl','tr','bl','br'].map(c=>'<i class="sk4k '+c+'">'+(A4.corner||'')+'</i>').join('')+'<i class="sk4bn l">'+(A4.banner||'')+'</i><i class="sk4bn r">'+(A4.banner||'')+'</i>'+
+  '<div class="sk4top">'+(MS.cheer?'<img class="sk4d" alt="" src="'+MS.cheer+'">':'')+'<i class="sk4lr l">'+(A4.laurel||'')+'</i><i class="sk4lr r">'+(A4.laurel||'')+'</i></div><div class="sk4t"><span>'+(HD[h].nm||HD[h].n)+' Skins</span></div>'+
   '<div class="skcmp sk4s">'+pc(SK[eq],'a'+eq)+'<div class="skar sk4a">»</div>'+pc(s,'b a'+sel)+'</div>'+
-  '<div class="skd">'+s.d+'</div>'+st+(sel===1&&!ow?qHtml():'')+
-  '<div class="skl">'+SK.map(x=>'<button class="skt'+(x.id===sel?' on':'')+'" onclick="__skinSel('+x.id+')"><img alt="" class="'+(x.id?'lg':'')+'" src="'+img(h,x.id,0)+'"><span>'+x.n+'</span>'+(owned(h,x.id)?'':'<i>🔒</i>')+'</button>').join('')+'</div>'+
-  '<div class="us2"><button class="opr rm" onclick="soClose()">Close</button><button class="opr"'+(sel===eq||(sel===1&&!ow)?' disabled style="opacity:.5"':'')+' onclick="__skinEq()">'+(sel===2&&!ow?'Buy':sel===eq?'Equipped':'Equip')+'</button></div></div>';
+  '<div class="skd">'+(sel===2?'<img class="sk4gem" alt="" src="'+U.gem+'"><img class="sk4gem g2" alt="" src="'+U.gem+'">':'')+'<span>'+s.d+'</span></div>'+st+(sel===1&&!ow?qHtml():'')+
+  '<div class="sk4row"><i class="sk4tc l">'+(A4.torch||'')+'</i><div class="skl">'+SK.map(x=>'<button class="skt t'+x.id+(x.id===sel?' on':'')+'" onclick="__skinSel('+x.id+')"><img alt="" class="'+(x.id?'lg':'')+'" src="'+img(h,x.id,0)+'"><span>'+x.n+'</span>'+(owned(h,x.id)?'':'<i>🔒</i>')+(x.id===2?'<b class="sk4cr">'+(A4.crown||'')+'</b>':'')+'</button>').join('')+'</div><i class="sk4tc r">'+(A4.torch||'')+'</i></div>'+
+  '<div class="us2"><button class="opr rm" onclick="soClose()"><span>Close</span></button><button class="opr"'+(sel===eq||(sel===1&&!ow)?' disabled style="opacity:.5"':'')+' onclick="__skinEq()">'+(sel===eq?'':'<b class="sk4cr">'+(A4.crown||'')+'</b>')+'<span>'+(sel===2&&!ow?'Buy':sel===eq?'Equipped':'Equip')+'</span></button></div><div class="sk4sh">'+(A4.shield||'')+'</div></div>';
  p.onclick=e=>{if(e.target===p)p.remove()};M.appendChild(p)};
 window.__skinSel=i=>{sel=i;try{snd(600,.04,'triangle')}catch(e){}__skinPop()};
 const say=t=>{const n=document.createElement('div');n.className='m3note';n.textContent=t;document.body.appendChild(n);setTimeout(()=>n.remove(),1800)};
