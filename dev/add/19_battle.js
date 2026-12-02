@@ -52,6 +52,14 @@ function build(){const mb=document.getElementById('mb');if(!mb||tab!=='main'||!m
   '<div class="b4g'+(lk?' b4lk':'')+'">'+'<button class="b4m" onclick="__b4go(0)"><img alt="Casual match" src="'+A.u_cas+'"></button><button class="b4q" title="How to play" onclick="__b4tut()">?</button><button class="b4m" onclick="__b4go(1)"><img alt="Ranked match" src="'+A.u_rnk+'"></button></div>'+
   '</div></div>';
  let el=mb.querySelector(':scope>.b4');if(el)el.outerHTML=html;else mb.insertAdjacentHTML('beforeend',html);fit()}
+/* 2 Dec: picking a hero/base rebuilds the page; on a phone its pictures take a moment to decode and the page jumped while they did.
+   The previous page stays on top until every picture of the new one is ready (at most 0.6 s). */
+function hold(prev){try{const mb=document.getElementById('mb'),nb=mb&&mb.querySelector(':scope>.b4');if(!prev||!nb||prev===nb)return;
+ const ims=[...nb.querySelectorAll('img')];if(ims.every(i=>i.complete&&i.naturalWidth))return;
+ nb.style.visibility='hidden';Object.assign(prev.style,{position:'absolute',left:nb.offsetLeft+'px',top:nb.offsetTop+'px',width:nb.offsetWidth+'px',height:nb.offsetHeight+'px',zIndex:5,pointerEvents:'none'});
+ if(getComputedStyle(mb).position==='static')mb.style.position='relative';mb.appendChild(prev);
+ let done=false;const fin=()=>{if(done)return;done=true;try{prev.remove()}catch(e){}nb.style.visibility=''};
+ Promise.all(ims.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())).then(fin);setTimeout(fin,600)}catch(e){}}
 function off(){const M=document.getElementById('menu');if(M)M.classList.remove('bt4');const q=document.getElementById('b4q');if(q)q.remove();const mb=document.getElementById('mb');if(mb){mb.classList.remove('b4on');const e=mb.querySelector(':scope>.b4');if(e)e.remove()}}
 // scale the fixed-size design to the space between the top bar and the bottom menu
 function fit(){const mb=document.getElementById('mb'),b=mb&&mb.querySelector(':scope>.b4'),i=b&&b.querySelector('.b4in');if(!i)return;
@@ -63,7 +71,7 @@ window.__b4h=d=>{const k=HK();let i=k.indexOf(SV.mine);i=(i+d+k.length)%k.length
 window.__b4b=d=>{if(!document.querySelector('#mb .prow .pb.sel'))return;const k=BK();let i=k.indexOf(SV.base);if(!document.querySelector('#mb .brow .pb.sel'))i=d>0?-1:k.length;i=(i+d+k.length)%k.length;m3b(k[i])};
 window.__b4tut=()=>{const t=document.getElementById('v3tq');if(t)t.click()};
 window.__b4go=r=>{if(document.querySelector('#mb .b4g.b4lk')){try{const w=document.querySelector('#mb .b4wt');if(w){w.style.animation='none';void w.offsetWidth;w.style.animation='b4shk .4s'}if(typeof toast==='function')toast('Pick a hero and a base first')}catch(e){}return}const g=document.querySelectorAll('#mb .gbs .gbt');const btn=g[r];if(btn)btn.click()};
-const _m=menu;menu=function(){const x=_m.apply(this,arguments);try{if(typeof tab!=='undefined'&&tab==='main')build();else off()}catch(e){console.log('battle page',e)}return x};
+const _m=menu;menu=function(){const prev=document.querySelector('#mb>.b4');const x=_m.apply(this,arguments);try{if(typeof tab!=='undefined'&&tab==='main'){build();hold(prev)}else off()}catch(e){console.log('battle page',e)}return x};
 setTimeout(()=>{try{if(tab==='main')build()}catch(e){}},300);
 
 const css=document.createElement('style');css.textContent=`

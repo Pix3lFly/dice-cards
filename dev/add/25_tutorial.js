@@ -27,7 +27,11 @@ function rect(sel){const e=typeof sel==='string'?document.querySelector(sel):sel
 function tip(key,pose,html,sel){if(seen[key]||open)return;seen[key]=1;open=true;const r=sel?rect(sel):null,pad=6;
  TP.innerHTML=(r?'<div class="sp" style="left:'+(r.left-pad)+'px;top:'+(r.top-pad)+'px;width:'+(r.width+pad*2)+'px;height:'+(r.height+pad*2)+'px"></div>':'<div class="sp none"></div>')+
   '<div class="bx" style="top:'+(r&&r.top>innerHeight*.5?Math.max(10,r.top-pad-200):(r?r.bottom+pad+12:innerHeight*.3))+'px"><div class="uc mscb"><div class="msh"><img class="msc" alt="" src="'+M[pose]+'"><div class="mst"><div class="mscn">'+NAME+'</div></div></div><p>'+html+'</p><div class="tnv"><button class="bt tok">Got it!</button></div></div></div>';
- TP.style.display='block';try{snd(784,.06,'triangle',.08);setTimeout(()=>snd(1047,.08,'triangle',.08),90)}catch(e){}
+ TP.style.display='block';
+ /* 2 Dec: keep the bubble fully on screen (a tall target like the shop window left no room below it) */
+ try{const bx=TP.querySelector('.bx'),h=bx.offsetHeight,H=innerHeight;let t=parseFloat(bx.style.top)||0;
+  if(r&&t+h>H-10){const above=r.top-pad-12-h;t=above>=10?above:H-h-12}t=Math.max(10,Math.min(t,H-h-10));bx.style.top=t+'px'}catch(e){}
+ try{snd(784,.06,'triangle',.08);setTimeout(()=>snd(1047,.08,'triangle',.08),90)}catch(e){}
  const close=()=>{TP.style.display='none';TP.innerHTML='';open=false};
  TP.querySelector('.tok').onclick=e=>{e.stopPropagation();close()};
 }

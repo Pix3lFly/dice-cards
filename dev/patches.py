@@ -179,6 +179,10 @@ P = [
  ('quests global', "const QD={};QP.forEach(q=>QD[q[0]]=q);", "const QD={};QP.forEach(q=>QD[q[0]]=q);window.__QP=QP;window.__QD=QD;"),
  ('season from cfg', "sid=()=>Math.floor(Date.now()/SEA);", "sid=()=>{const o=window.__sidO&&window.__sidO();return o!=null?o:Math.floor(Date.now()/SEA)};"),
  ('gem packs from cfg', "const PK=[[100,'$0.99',''],[550,'$4.99','+10%'],[1200,'$9.99','+20%'],[2600,'$19.99','+30%'],[7000,'$49.99','+40%'],[15000,'$99.99','+50%']];", "const PK=(window.__cfgPK&&window.__cfgPK())||[[100,'$0.99',''],[550,'$4.99','+10%'],[1200,'$9.99','+20%'],[2600,'$19.99','+30%'],[7000,'$49.99','+40%'],[15000,'$99.99','+50%']];"),
+
+ # 2 Dec: picking a hero/base made the page jump — the sparkle burst was aimed at the hidden old layout (x ≈ -9860), which widened the page for a moment. Only burst on-screen, on the new logos.
+ ('burst on screen only', "const burst=(el,n)=>{if(!el)return;const r=el.getBoundingClientRect();if(!r.width)return;", "const burst=(el,n)=>{if(!el)return;const r=el.getBoundingClientRect();if(!r.width||r.right<0||r.left>innerWidth||r.bottom<0||r.top>innerHeight)return;"),
+ ('burst new logos', "burst(document.getElementById('hroi')||document.querySelector('#mb .stb3 .hro'),16);burst(document.querySelector('#mb .pb.sel'),8)", "burst(document.querySelector('#mb .b4c.on')||document.getElementById('hroi'),12)"),
 ]
 import os
 def tile_model(s):

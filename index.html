@@ -4103,11 +4103,11 @@ html body #menu .stb3 .hro img,html body #menu .stb3 .hro .ph{animation:m2breath
 .rng3{position:fixed;z-index:59;pointer-events:none;border-radius:50%;border:3px solid #ffe08a;box-shadow:0 0 12px #ffd05a;transform:translate(-50%,-50%) scale(.3);opacity:.9;animation:rng3 .6s ease-out forwards}
 @keyframes rng3{to{transform:translate(-50%,-50%) scale(1.2);opacity:0}}
 `;document.head.appendChild(st);
- const burst=(el,n)=>{if(!el)return;const r=el.getBoundingClientRect();if(!r.width)return;const cx=r.left+r.width/2,cy=r.top+r.height*.55;
+ const burst=(el,n)=>{if(!el)return;const r=el.getBoundingClientRect();if(!r.width||r.right<0||r.left>innerWidth||r.bottom<0||r.top>innerHeight)return;const cx=r.left+r.width/2,cy=r.top+r.height*.55;
   const g=document.createElement('div');g.className='rng3';const s=Math.min(r.width,r.height)*1.1;Object.assign(g.style,{left:cx+'px',top:cy+'px',width:s+'px',height:s+'px'});document.body.appendChild(g);setTimeout(()=>g.remove(),700);
   for(let i=0;i<n;i++){const p=document.createElement('i');p.className='sp3'+(i%3===0?' st':'');const a=Math.random()*Math.PI*2,d=r.width*.45+Math.random()*r.width*.35;p.style.left=cx+'px';p.style.top=cy+'px';p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d-20+'px');p.style.animationDelay=(Math.random()*.12)+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),1200)}};
  const after=(f,sel,n)=>function(){const r=f.apply(this,arguments);setTimeout(()=>{burst(document.querySelector(sel),n)},60);return r};
- const _h=m3h;window.m3h=m3h=function(k){const was=SV.mine;const r=_h.apply(this,arguments);if(SV.mine!==was||true)setTimeout(()=>{burst(document.getElementById('hroi')||document.querySelector('#mb .stb3 .hro'),16);burst(document.querySelector('#mb .pb.sel'),8)},60);return r};
+ const _h=m3h;window.m3h=m3h=function(k){const was=SV.mine;const r=_h.apply(this,arguments);if(SV.mine!==was||true)setTimeout(()=>{burst(document.querySelector('#mb .b4c.on')||document.getElementById('hroi'),12)},60);return r};
  const _b=m3b;window.m3b=m3b=function(k){const r=_b.apply(this,arguments);setTimeout(()=>{burst(document.querySelector('#mb .stb3 .isl'),12);burst(document.querySelectorAll('#mb .pb.sel')[1]||document.querySelector('#mb .bb.sel,#mb .pb.sel'),8)},60);return r};
 }catch(e){console.warn('v3 lobby',e)}})();
 
@@ -6551,6 +6551,14 @@ function build(){const mb=document.getElementById('mb');if(!mb||tab!=='main'||!m
   '<div class="b4g'+(lk?' b4lk':'')+'">'+'<button class="b4m" onclick="__b4go(0)"><img alt="Casual match" src="'+A.u_cas+'"></button><button class="b4q" title="How to play" onclick="__b4tut()">?</button><button class="b4m" onclick="__b4go(1)"><img alt="Ranked match" src="'+A.u_rnk+'"></button></div>'+
   '</div></div>';
  let el=mb.querySelector(':scope>.b4');if(el)el.outerHTML=html;else mb.insertAdjacentHTML('beforeend',html);fit()}
+/* 2 Dec: picking a hero/base rebuilds the page; on a phone its pictures take a moment to decode and the page jumped while they did.
+   The previous page stays on top until every picture of the new one is ready (at most 0.6 s). */
+function hold(prev){try{const mb=document.getElementById('mb'),nb=mb&&mb.querySelector(':scope>.b4');if(!prev||!nb||prev===nb)return;
+ const ims=[...nb.querySelectorAll('img')];if(ims.every(i=>i.complete&&i.naturalWidth))return;
+ nb.style.visibility='hidden';Object.assign(prev.style,{position:'absolute',left:nb.offsetLeft+'px',top:nb.offsetTop+'px',width:nb.offsetWidth+'px',height:nb.offsetHeight+'px',zIndex:5,pointerEvents:'none'});
+ if(getComputedStyle(mb).position==='static')mb.style.position='relative';mb.appendChild(prev);
+ let done=false;const fin=()=>{if(done)return;done=true;try{prev.remove()}catch(e){}nb.style.visibility=''};
+ Promise.all(ims.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())).then(fin);setTimeout(fin,600)}catch(e){}}
 function off(){const M=document.getElementById('menu');if(M)M.classList.remove('bt4');const q=document.getElementById('b4q');if(q)q.remove();const mb=document.getElementById('mb');if(mb){mb.classList.remove('b4on');const e=mb.querySelector(':scope>.b4');if(e)e.remove()}}
 // scale the fixed-size design to the space between the top bar and the bottom menu
 function fit(){const mb=document.getElementById('mb'),b=mb&&mb.querySelector(':scope>.b4'),i=b&&b.querySelector('.b4in');if(!i)return;
@@ -6562,7 +6570,7 @@ window.__b4h=d=>{const k=HK();let i=k.indexOf(SV.mine);i=(i+d+k.length)%k.length
 window.__b4b=d=>{if(!document.querySelector('#mb .prow .pb.sel'))return;const k=BK();let i=k.indexOf(SV.base);if(!document.querySelector('#mb .brow .pb.sel'))i=d>0?-1:k.length;i=(i+d+k.length)%k.length;m3b(k[i])};
 window.__b4tut=()=>{const t=document.getElementById('v3tq');if(t)t.click()};
 window.__b4go=r=>{if(document.querySelector('#mb .b4g.b4lk')){try{const w=document.querySelector('#mb .b4wt');if(w){w.style.animation='none';void w.offsetWidth;w.style.animation='b4shk .4s'}if(typeof toast==='function')toast('Pick a hero and a base first')}catch(e){}return}const g=document.querySelectorAll('#mb .gbs .gbt');const btn=g[r];if(btn)btn.click()};
-const _m=menu;menu=function(){const x=_m.apply(this,arguments);try{if(typeof tab!=='undefined'&&tab==='main')build();else off()}catch(e){console.log('battle page',e)}return x};
+const _m=menu;menu=function(){const prev=document.querySelector('#mb>.b4');const x=_m.apply(this,arguments);try{if(typeof tab!=='undefined'&&tab==='main'){build();hold(prev)}else off()}catch(e){console.log('battle page',e)}return x};
 setTimeout(()=>{try{if(tab==='main')build()}catch(e){}},300);
 
 const css=document.createElement('style');css.textContent=`
@@ -7000,7 +7008,11 @@ function rect(sel){const e=typeof sel==='string'?document.querySelector(sel):sel
 function tip(key,pose,html,sel){if(seen[key]||open)return;seen[key]=1;open=true;const r=sel?rect(sel):null,pad=6;
  TP.innerHTML=(r?'<div class="sp" style="left:'+(r.left-pad)+'px;top:'+(r.top-pad)+'px;width:'+(r.width+pad*2)+'px;height:'+(r.height+pad*2)+'px"></div>':'<div class="sp none"></div>')+
   '<div class="bx" style="top:'+(r&&r.top>innerHeight*.5?Math.max(10,r.top-pad-200):(r?r.bottom+pad+12:innerHeight*.3))+'px"><div class="uc mscb"><div class="msh"><img class="msc" alt="" src="'+M[pose]+'"><div class="mst"><div class="mscn">'+NAME+'</div></div></div><p>'+html+'</p><div class="tnv"><button class="bt tok">Got it!</button></div></div></div>';
- TP.style.display='block';try{snd(784,.06,'triangle',.08);setTimeout(()=>snd(1047,.08,'triangle',.08),90)}catch(e){}
+ TP.style.display='block';
+ /* 2 Dec: keep the bubble fully on screen (a tall target like the shop window left no room below it) */
+ try{const bx=TP.querySelector('.bx'),h=bx.offsetHeight,H=innerHeight;let t=parseFloat(bx.style.top)||0;
+  if(r&&t+h>H-10){const above=r.top-pad-12-h;t=above>=10?above:H-h-12}t=Math.max(10,Math.min(t,H-h-10));bx.style.top=t+'px'}catch(e){}
+ try{snd(784,.06,'triangle',.08);setTimeout(()=>snd(1047,.08,'triangle',.08),90)}catch(e){}
  const close=()=>{TP.style.display='none';TP.innerHTML='';open=false};
  TP.querySelector('.tok').onclick=e=>{e.stopPropagation();close()};
 }
