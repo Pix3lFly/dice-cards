@@ -27,5 +27,5 @@ setTimeout(()=>{try{want(SV.base)}catch(e){}},5000);
 /* 2 Dec: whole-board models (Board 1 / Board 3) — the board wins where it overlaps a base: the bases are drawn just before the board
    (the board then clears depth like before), so the board's own depth hides the parts of the base that are behind it */
 (function(){setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles)return;const on=window.__boardStyleNow&&window.__boardStyleNow()!=='1';
- [0,12].forEach(i=>{const o=G.tiles[i];if(!o)return;o.traverse(m=>{if(!m.isMesh)return;const u=m.userData;if(u.__ro0==null)u.__ro0=m.renderOrder;
+ [0,12].forEach(i=>{const o=G.tiles[i]&&G.tiles[i].g;if(!o||!o.traverse)return;o.traverse(m=>{if(!m.isMesh)return;const u=m.userData;if(u.__ro0==null)u.__ro0=m.renderOrder;
   const isBase=u.__ed4||(m.parent&&m.parent.userData&&m.parent.userData.__ed4);if(!isBase)return;m.renderOrder=on?-4.6+(u.__ro0-(m.parent&&m.parent.userData.__ed4?(m.parent.userData.__ro0||0):u.__ro0))*.5:u.__ro0})})}catch(e){}},500)})();
