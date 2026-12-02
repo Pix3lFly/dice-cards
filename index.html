@@ -8399,7 +8399,10 @@ function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let b
   '<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['1','Board 1',bs==='1'],['2','Board 2',bs==='2']])+'</label>'+
   '<label class="fr3 st"><b>Language</b>'+sel("window.__setLang&&__setLang(this.value)",[['en','English',SV.lang!=='ar'],['ar','العربية',SV.lang==='ar']])+'</label>'+
   '</div>'}
-window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='2'?'2':'1')}catch(e){}window.__boardStyle=v};
+window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='2'?'2':'1')}catch(e){}window.__boardStyle=v;
+ /* the first switch to Board 2 has to download the model: say so until it shows */
+ if(v==='2'&&!(window.__isl3&&window.__isl3.getObjectByName('board2'))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading Board 2…';document.body.appendChild(n);
+  const t=setInterval(()=>{if((window.__isl3&&window.__isl3.getObjectByName('board2'))||localStorage.getItem('dc_board')!=='2'){clearInterval(t);n.remove()}},300)}};
 window.__gsetOpen=()=>{let g=document.getElementById('gset');if(g){g.remove();return}SV.set=SV.set||{};const h=gsetHTML();
  g=document.createElement('div');g.id='gset';g.innerHTML='<div class="gsb"><div class="gsh"><b>Settings</b><button class="gsx" aria-label="Close" onclick="__gsetOpen()">✕</button></div><div class="gsl sset">'+h+'</div></div>';
  g.onclick=e=>{if(e.target===g)g.remove()};document.body.appendChild(g);};
@@ -8446,7 +8449,7 @@ setInterval(()=>{try{dz();gbtn()}catch(e){}},600);
      - a bit brighter and more saturated; a darker soft shadow under the feet; a gentle pulsing glow under the hero whose turn it is. ===== */
 (function w(){const G=window.__3;if(!G||!G.S||!G.V||!G.tiles||!G.tiles.length){setTimeout(w,700);return}try{
 const V=G.V;
-const K=window.__ink4=Object.assign({ink:0x2e170b,tileInk:0x4a2a15,base:.0052,portal:.0058,tile:.0046,board:.0054,edge:.0021,edgeTile:.0019,heroOut:.0028,heroIn:.0014,rim:.032,glowW:.017,glowA:.5,heroNavy:0x0b1024},window.__ink4||{});
+const K=window.__ink4=Object.assign({ink:0x2e170b,tileInk:0x4a2a15,base:.0052,portal:.0058,tile:.0046,board:.0054,edge:.0021,edgeTile:.0019,heroOut:.0028,heroIn:.0014,rim:.032,glowW:.013,glowA:.3,heroNavy:0x0b1024},window.__ink4||{});
 const VS='uniform float uW;varying vec2 vU;void main(){vU=uv;vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;gl_Position=c;}';
 const inkMat=(w,col)=>{const m=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:w},uC:{value:new V.Color(col)}},vertexShader:VS,fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});m.userData.__ct=1;return m};
 const EC={};const edgeMat=(map,w)=>{const k=(map&&map.uuid)+'_'+w;if(EC[k])return EC[k];

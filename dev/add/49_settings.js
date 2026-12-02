@@ -39,7 +39,10 @@ function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let b
   '<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['1','Board 1',bs==='1'],['2','Board 2',bs==='2']])+'</label>'+
   '<label class="fr3 st"><b>Language</b>'+sel("window.__setLang&&__setLang(this.value)",[['en','English',SV.lang!=='ar'],['ar','العربية',SV.lang==='ar']])+'</label>'+
   '</div>'}
-window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='2'?'2':'1')}catch(e){}window.__boardStyle=v};
+window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='2'?'2':'1')}catch(e){}window.__boardStyle=v;
+ /* the first switch to Board 2 has to download the model: say so until it shows */
+ if(v==='2'&&!(window.__isl3&&window.__isl3.getObjectByName('board2'))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading Board 2…';document.body.appendChild(n);
+  const t=setInterval(()=>{if((window.__isl3&&window.__isl3.getObjectByName('board2'))||localStorage.getItem('dc_board')!=='2'){clearInterval(t);n.remove()}},300)}};
 window.__gsetOpen=()=>{let g=document.getElementById('gset');if(g){g.remove();return}SV.set=SV.set||{};const h=gsetHTML();
  g=document.createElement('div');g.id='gset';g.innerHTML='<div class="gsb"><div class="gsh"><b>Settings</b><button class="gsx" aria-label="Close" onclick="__gsetOpen()">✕</button></div><div class="gsl sset">'+h+'</div></div>';
  g.onclick=e=>{if(e.target===g)g.remove()};document.body.appendChild(g);};
