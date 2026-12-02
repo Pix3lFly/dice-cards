@@ -35,7 +35,7 @@ function build(){const mb=document.getElementById('mb');if(!mb||tab!=='main'||!m
   '<div class="b4p">'+title(1,'Choose Your Hero',!st.hero)+
   '<div class="b4r"><button class="b4a l" onclick="__b4h(-1)">'+CHV(-1)+'</button><button class="b4a r" onclick="__b4h(1)">'+CHV(1)+'</button>'+hk.map(k=>'<button class="b4c'+(st.hero&&k===h?' on':'')+'" onclick="m3h(\''+k+'\')"><span class="b4cc"><img alt="" src="'+heroLogo(k)+'"></span><em>'+esc(HD[k].n)+'</em></button>').join('')+'</div>'+
   '<div class="b4s"><div class="b4st">'+
-   (st.hero?'<img class="b4ped" alt="" src="'+A.ped+'"><img class="b4hero" alt="" src="'+heroImg(h)+'" onload="__b4fit(this)" onclick="m3pop(\'h\')">':'<img class="b4emp" alt="" src="'+A.eh+'">')+
+   (st.hero?'<img class="pla bl" alt="" src="'+(window.__PLA||{}).banL+'"><img class="pla br" alt="" src="'+(window.__PLA||{}).banR+'"><img class="pla cl" alt="" src="'+(window.__PLA||{}).canL+'"><img class="pla cr" alt="" src="'+(window.__PLA||{}).canR+'"><i class="plsp" style="left:22%;top:20%">✦</i><i class="plsp" style="right:24%;top:36%;animation-delay:.7s">✦</i><i class="plsp" style="left:30%;top:62%;animation-delay:1.3s">✦</i><img class="b4ped pl2" alt="" src="'+((window.__PLA||{}).ped||A.ped)+'"><img class="b4hero" alt="" src="'+heroImg(h)+'" onload="__b4fit(this)" onclick="m3pop(\'h\')">':'<img class="b4emp" alt="" src="'+A.eh+'">')+
    '</div>'+
    '<div class="b4i">'+(st.hero?'<div class="b4n">'+SHLD(d.e||'⚜')+'<b>'+esc(d.nm||d.n)+'</b><em>⚔ '+esc(d.n)+'</em></div>':'<div class="b4n emp">'+SHLD('?')+'<b>Select a Hero</b></div>')+
    '<div class="b4k'+(st.hero?'':' dim')+'">'+(st.hero&&sk.length?sk:[{i:'⚔️',n:'Skill',d:'—'},{i:'🛡️',n:'Skill',d:'—'},{i:'✨',n:'Skill',d:'—'}]).map(x=>'<div><i>'+x.i+'</i><b>'+esc(x.n)+'</b><span>'+esc(x.d)+'</span></div>').join('')+'</div>'+
@@ -43,7 +43,7 @@ function build(){const mb=document.getElementById('mb');if(!mb||tab!=='main'||!m
   '</div></div></div>'+
   '<div class="b4p bs'+(st.hero?'':' b4lk')+'">'+title(2,'Choose Your Base',st.hero&&!st.base)+
   '<div class="b4r"><button class="b4a l" onclick="__b4b(-1)">'+CHV(-1)+'</button><button class="b4a r" onclick="__b4b(1)">'+CHV(1)+'</button>'+bk.map(k=>{const c=BIC[k]||['🏠','#888','#333'];return '<button class="b4c b'+(st.base&&k===b?' on':'')+'" onclick="m3b(\''+k+'\')"><span class="b4cc'+((window.__BEM||{})[k]?' bl':'')+'" style="background:radial-gradient(circle at 40% 32%,'+c[1]+','+c[2]+' 75%)">'+((window.__BEM||{})[k]?'<img alt="" src="'+__BEM[k]+'">':'<i>'+c[0]+'</i>')+'</span><em>'+esc(BASES[k].n)+'</em></button>'}).join('')+'</div>'+
-  '<div class="b4s"><div class="b4st bst">'+(st.base?'<img class="b4base" alt="" src="'+(A[b]||'')+'">':'<img class="b4emp b" alt="" src="'+A.eb+'">')+
+  '<div class="b4s"><div class="b4st bst">'+(st.base?'<img class="pla lt" alt="" src="'+(window.__PLA||{}).leafTL+'"><img class="pla lb" alt="" src="'+(window.__PLA||{}).leafBR+'"><img class="pla rk" alt="" src="'+(window.__PLA||{}).rocks+'"><img class="b4base" alt="" src="'+(A[b]||'')+'">':'<img class="b4emp b" alt="" src="'+A.eb+'">')+
    '</div>'+
    '<div class="b4i"><div class="b4bi">'+(st.base?'<div class="b4bn"><i>'+(BIC[b]||['🏠'])[0]+'</i><b>'+esc(BASES[b].n)+' Base</b><em>Lv '+L+'/5</em></div><div class="b4bl"><span><i>💚</i>'+esc(ds[0]||'')+'</span><span><i>💚</i>'+esc(ds[1]||'')+'</span></div>'
     :'<div class="b4bn"><i>🏝️</i><b>Select a Base</b></div><div class="b4bl dim"><span><i>🤍</i>Pass: —</span><span><i>🤍</i>Land: —</span></div>')+'</div>'+
