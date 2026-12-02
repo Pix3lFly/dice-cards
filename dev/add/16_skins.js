@@ -71,7 +71,7 @@ window.__skinPop=function(){const h=SV.mine,eq=eqOf(h),M=document.getElementById
  const qq=sel===1&&!ow?qHtml():'';p=document.createElement('div');p.className='mpop spop sk5p'+(qq?' q':'');p.innerHTML='<div class="s5"><img class="s5bg" alt="" src="'+(K.plate||'')+'">'+
   '<span class="s5t" style="'+X(186,152,418,66)+'">'+(HD[h].nm||HD[h].n)+' Skins</span>'+
   stage(SK[eq],201,'l')+stage(s,550,'r')+
-  '<img class="s5c" alt="" src="'+(K.chev||'')+'" style="'+X(330,412,82,76)+'">'+
+  '<svg class="s5c" viewBox="0 0 80 60" style="'+X(332,418,80,60)+'" aria-hidden="true"><defs><linearGradient id="s5cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".5" stop-color="#ffc531"/><stop offset="1" stop-color="#e8820e"/></linearGradient></defs><g stroke="#5a2a04" stroke-width="5" stroke-linejoin="round" fill="url(#s5cg)"><path d="M6 8h16l20 22-20 22H6l20-22z"/><path d="M36 8h16l20 22-20 22H36l20-22z"/></g></svg>'+
   (gem?'<img class="s5gm" alt="" src="'+(K.gems||'')+'" style="'+X(110,712,88,64)+'">':'')+
   '<span class="s5d'+(s.d.length>26?' sm':'')+(gem?' gm':'')+'" style="'+X(gem?190:130,722,gem?470:520,46)+'">'+s.d.replace(/(\d[\d,]*\s*gems?)/i,'<em>$1</em>')+'</span>'+
   '<span class="s5st'+(ow||sel===eq?'':' lk')+'" style="'+X(296,804,190,40)+'">'+stx+'</span>'+

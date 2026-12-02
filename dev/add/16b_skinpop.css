@@ -24,7 +24,7 @@ html body #menu .mpop.sk5p{padding:4px;align-items:center;justify-content:center
 #menu .s5 .s5sp b:nth-child(1){left:6%;top:12%}#menu .s5 .s5sp b:nth-child(2){right:4%;top:30%;animation-delay:.5s;font-size:2.6cqw}
 #menu .s5 .s5sp b:nth-child(3){left:12%;top:58%;animation-delay:1s;font-size:2.2cqw}#menu .s5 .s5sp b:nth-child(4){right:14%;top:4%;animation-delay:1.3s;font-size:2.4cqw}
 @keyframes s5tw{50%{opacity:.2;transform:scale(.5)}}
-#menu .s5 .s5c{z-index:3;pointer-events:none;animation:s5ch 1.2s ease-in-out infinite}
+#menu .s5 .s5c{z-index:3;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 1.4cqw #ffb020aa) drop-shadow(0 .4cqw .3cqw #0009);animation:s5ch 1.2s ease-in-out infinite}
 @keyframes s5ch{50%{transform:translateX(1cqw)}}
 /* ribbon, status pill */
 #menu .s5 .s5gm{z-index:2;object-fit:contain;filter:drop-shadow(0 .4cqw .3cqw #0008)}
