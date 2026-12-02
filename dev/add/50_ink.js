@@ -48,12 +48,12 @@ function deco(mesh,kind){if(!mesh||!mesh.isMesh||mesh.userData.__ed4||!mesh.geom
  else ink=hull(mesh,kind==='isl1'?inkMatY(W,col,K.rock1):inkMat(W,col),ro-.2);
  if(ink.renderOrder>=ro)ink.renderOrder=ro-.2;const lg=lightGeo(mesh);ink.geometry=lg;
  const eh=hull(mesh,edgeMat(map,kind==='tile'||kind==='board'||kind==='isl1'?K.edgeTile:K.edge),ink.renderOrder+.1);eh.geometry=lg}
-function scanBoard(){const B2=(window.__boardStyleNow?window.__boardStyleNow()==='2':false)||!!(window.__isl3&&window.__isl3.getObjectByName('board2')),PK=B2?'portal':'portal1';/* 2 Dec: board 1 portals thinner */
+function scanBoard(){const B2=(window.__boardStyleNow?window.__boardStyleNow()!=='1':false)||!!(window.__isl3&&(window.__isl3.getObjectByName('board2')||window.__isl3.getObjectByName('board3'))),PK=B2?'portal':'portal1';/* 2 Dec: board 1 portals thinner */
  /* bases (corner tiles 0 / 12) and the board-1 portals (6 / 18) */
  [0,6,12,18].forEach(i=>{const t=G.tiles[i];if(!t||!t.g)return;t.g.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>3000)deco(c,i%12===0?'base':PK)})});
  /* the new portal models + board 2 + the island */
  G.S.children.forEach(c=>{if(c.userData&&c.userData.__np4!=null&&c.isMesh)deco(c,PK)});
- const R=window.__isl3;if(R){const b1=!R.getObjectByName('board2');/* 2 Dec: board 1 middle island + floating rocks get a thicker line */R.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>20000)deco(c,b1?'isl1':'board')})}
+ const R=window.__isl3;if(R){const b1=!R.getObjectByName('board2')&&!R.getObjectByName('board3');/* 2 Dec: board 1 middle island + floating rocks get a thicker line */R.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>20000)deco(c,b1?'isl1':'board')})}
  /* the 20 island tiles (board 1) */
  G.tiles.forEach((t,i)=>{if(i%6&&t&&t.cBlk){deco(t.cBlk,'tile');rim(t.cBlk)}})}
 /* 2 Dec: a dark line along the top edge of each normal tile (follows the tile's real rim) */

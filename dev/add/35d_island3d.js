@@ -44,13 +44,15 @@
  /* 2 Dec fix: at start-up the login isn't known yet, so the last known answer (saved on this phone) is used — before, owners got
     a broken mix of both boards until they picked a board again */
  window.__ownAcct=()=>{try{const F=window.__FRON;if(F&&F.uid&&window.__isOwnerUid){const o=!!window.__isOwnerUid(F.uid);try{localStorage.setItem('dc_own',o?'1':'0')}catch(e){}return o}return localStorage.getItem('dc_own')==='1'}catch(e){return false}};
- const BS=()=>{try{return window.__ownAcct()&&localStorage.getItem('dc_board')==='1'?'1':'2'}catch(e){return '2'}};/* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
+ const BS=()=>{try{const v=localStorage.getItem('dc_board');return window.__ownAcct()&&(v==='1'||v==='3')?v:'2'}catch(e){return '2'}};/* '3' = Board 3 (owner only, test) *//* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
  const B=window.__b2p=Object.assign({s:1.38,y:.135,top:.311,mid:.4037,ow:.0045},window.__b2p||{});
  let R0=null;function ROOT(){if(!R0){const G=window.__3,V=G.V;R0=new V.Group();R0.name='board3d';R0.userData.__mine=1;window.__isl3=R0}return R0}
- let B2=null,b2load=false,b2fail=false;
- function b2pre(){let sc=document.getElementById('b2js');if(!sc){sc=document.createElement('script');sc.id='b2js';sc.src='m/board2.js?v=1';document.head.appendChild(sc)}return sc}
- function b2(G){if(b2load||B2||b2fail)return;const L=G.V.GLTFLoader||window.THREE&&THREE.GLTFLoader;if(!L)return;b2load=true;
-  const go=()=>{try{const s=atob(window.__B2B64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);window.__B2B64=null;
+ /* 2 Dec: Board 3 (Pix's FloatingIslandDiorama) works exactly like the whole-board model: same loader, its own file and object */
+ const WB={'2':{f:'m/board2.js?v=1',v:'__B2B64',id:'b2js',o:null,ld:false,fl:false},'3':{f:'m/board3.js?v=1',v:'__B3B64',id:'b3js',o:null,ld:false,fl:false,mid:.6489}};
+ let B2=null,b2load=false,b2fail=false,CUR='2';
+ function b2pre(k){const w=WB[k||CUR];let sc=document.getElementById(w.id);if(!sc){sc=document.createElement('script');sc.id=w.id;sc.src=w.f;document.head.appendChild(sc)}return sc}
+ function b2(G){const W_=WB[CUR];B2=W_.o;b2load=W_.ld;b2fail=W_.fl;if(b2load||B2||b2fail)return;const K_=CUR;const L=G.V.GLTFLoader||window.THREE&&THREE.GLTFLoader;if(!L)return;b2load=true;
+  W_.ld=true;const go=()=>{try{const s=atob(window[W_.v]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);window[W_.v]=null;
    new L().parse(u.buffer,'',g=>{const V=G.V,ms=[];g.scene.traverse(o=>{if(o.isMesh)ms.push(o)});ms.forEach(o=>{const map=o.material&&o.material.map;
     if(map){map.encoding=V.LinearEncoding;map.anisotropy=8;map.needsUpdate=true}o.material=new V.MeshBasicMaterial({map,fog:false,toneMapped:false});{const C=o.material.color;['set','setRGB','setHex','setHSL','copy','multiplyScalar','lerp','offsetHSL','multiply','lerpColors'].forEach(f=>{C[f]=function(){return C}})}
     o.material.userData.__ct=1;o.material.userData.__pcel=1;o.userData.__nt=1;o.userData.__mine=1;o.frustumCulled=false;o.renderOrder=-4;o.onAfterRender=r=>{try{r.clearDepth()}catch(e){}};
@@ -58,19 +60,19 @@
      vertexShader:'uniform float uW;void main(){vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 q=(projectionMatrix*vec4(n,0.0)).xy;float l=length(q);if(l>1e-5)c.xy+=q/l*uW*c.w;gl_Position=c;}',
      fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});om.userData.__ct=1;
     const h=new V.Mesh(o.geometry,om);h.userData.__olc=1;h.userData.__mine=1;h.renderOrder=-5;h.frustumCulled=false;h.raycast=()=>{};o.add(h)});
-    B2=g.scene;B2.name='board2';B2.userData.__mine=1;b2load=false;ROOT().add(B2)},e=>{console.warn('board2 parse',e);b2fail=true;b2load=false})}catch(e){console.warn('board2',e);b2fail=true;b2load=false}};
-  if(window.__B2B64){go();return}const sc=b2pre();sc.addEventListener('load',go);sc.addEventListener('error',()=>{b2fail=true;b2load=false})}
- afterSplash(()=>{if(BS()==='2')b2pre()});
+    const sc_=g.scene;sc_.name=K_==='2'?'board2':'board3';sc_.userData.__mine=1;W_.o=sc_;W_.ld=false;if(CUR===K_){B2=sc_;b2load=false}ROOT().add(sc_)},e=>{console.warn('board parse',e);W_.fl=true;W_.ld=false})}catch(e){console.warn('board',e);W_.fl=true;W_.ld=false}};
+  if(window[W_.v]){go();return}const sc=b2pre(K_);sc.addEventListener('load',go);sc.addEventListener('error',()=>{W_.fl=true;W_.ld=false})}
+ afterSplash(()=>{const k=BS();if(k!=='1')b2pre(k)});
  let lastHide=null;
  function tick(){try{if(window.__covered&&window.__covered())return;const G=window.__3;if(!G||!G.S||!G.V)return;
   window.__pondImg=1;const R=ROOT();if(R.parent!==G.S)G.S.add(R);
-  const want2=BS()==='2';if(want2&&!B2)b2(G);const two=!!(want2&&B2);
+  const bs=BS(),want2=bs!=='1';if(want2){CUR=bs;B2=WB[CUR].o;b2fail=WB[CUR].fl;if(!B2)b2(G)}const two=!!(want2&&B2);
   if(!G3&&(!want2||b2fail))load(G);/* 2 Dec: while Board 1 is still downloading, don't also download/show the island board */window.__isl3on=!!(two||G3);
   /* the game's own tile meshes: hidden on Board 2 (only the 20 normal tiles; bases and portals are separate) */
   if(lastHide!==two||(two&&(tick.n=(tick.n||0)+1)%60==0)){lastHide=two;(G.tiles||[]).forEach((o,i)=>{if(o&&o.cBlk&&i%6!==0)o.cBlk.visible=!two})}
-  if(B2){B2.visible=two;B2.position.set(0,B.y,0);B2.scale.setScalar(B.s)}
+  ['2','3'].forEach(k=>{const o=WB[k].o;if(o){o.visible=two&&k===CUR;o.position.set(0,B.y,0);o.scale.setScalar(B.s)}});
   if(G3){G3.visible=!two;G3.position.set(0,P.y,0);G3.scale.set(P.sx,P.sy,P.sz);G3.rotation.y=P.ry}
   /* the dice never sinks into the middle (top of the dais + half the dice) */
-  window.__dieFloor=two?B.y+B.mid*B.s+.52:P.y+.671*P.sy+.52}catch(e){if(!tick.e){tick.e=1;console.warn("b2tick",e&&e.stack)}}}
+  window.__dieFloor=two?B.y+(CUR==='3'?WB['3'].mid:B.mid)*B.s+.52:P.y+.671*P.sy+.52}catch(e){if(!tick.e){tick.e=1;console.warn("b2tick",e&&e.stack)}}}
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop);
 })();

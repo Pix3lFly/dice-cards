@@ -28,7 +28,7 @@ window.__stDelGo=async()=>{const v=((document.getElementById('dzin')||{}).value|
  try{localStorage.removeItem('dc7');localStorage.removeItem('dc7_sync')}catch(e){}location.reload()};
 
 /* ---------- 3) settings on the game board ---------- */
-function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let bs='2';try{bs=localStorage.getItem('dc_board')==='1'?'1':'2'}catch(e){}
+function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let bs='2';try{bs=localStorage.getItem('dc_board');bs=bs==='1'||bs==='3'?bs:'2'}catch(e){}
  const sel=(on,opts)=>'<select onchange="'+on+'">'+opts.map(o=>'<option value="'+o[0]+'"'+(o[2]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
  const gx=st.gfx||'high';
  return '<div class="sbub">'+
@@ -36,13 +36,13 @@ function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let b
   '<label class="fr3 st"><b>Sound effects</b><input type="range" min="0" max="100" value="'+v(st.sfx)+'" oninput="SV.set.sfx=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Music</b><input type="range" min="0" max="100" value="'+v(st.music==null?.5:st.music)+'" oninput="SV.set.music=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Graphics quality</b>'+sel("SV.set.gfx=this.value;applySet();sv()",[['low','Low',gx==='low'],['med','Medium',gx==='med'],['high','High',gx==='high']])+'</label>'+
-  (window.__ownAcct&&window.__ownAcct()?'<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['2','Board 1',bs==='2'],['1','Board 2',bs==='1']])+'</label>':'')+
+  (window.__ownAcct&&window.__ownAcct()?'<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['2','Board 1',bs==='2'],['1','Board 2',bs==='1'],['3','Board 3',bs==='3']])+'</label>':'')+
   '<label class="fr3 st"><b>Language</b>'+sel("window.__setLang&&__setLang(this.value)",[['en','English',SV.lang!=='ar'],['ar','العربية',SV.lang==='ar']])+'</label>'+
   '</div>'}
-window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='2'?'2':'1')}catch(e){}window.__boardStyle=v;
+window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='1'||v==='3'?v:'2')}catch(e){}window.__boardStyle=v;
  /* the first switch to Board 2 has to download the model: say so until it shows */
- if(v==='2'&&!(window.__isl3&&window.__isl3.getObjectByName('board2'))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading Board 1…';document.body.appendChild(n);
-  const t=setInterval(()=>{if((window.__isl3&&window.__isl3.getObjectByName('board2'))||localStorage.getItem('dc_board')==='1'){clearInterval(t);n.remove()}},300)}};
+ const nm=v==='3'?'board3':'board2';if(v!=='1'&&!(window.__isl3&&window.__isl3.getObjectByName(nm))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading Board '+(v==='3'?3:1)+'…';document.body.appendChild(n);
+  const t=setInterval(()=>{if((window.__isl3&&window.__isl3.getObjectByName(nm))||localStorage.getItem('dc_board')!==v){clearInterval(t);n.remove()}},300)}};
 window.__gsetOpen=()=>{let g=document.getElementById('gset');if(g){g.remove();return}SV.set=SV.set||{};const h=gsetHTML();
  g=document.createElement('div');g.id='gset';g.innerHTML='<div class="gsb"><div class="gsh"><b>Settings</b><button class="gsx" aria-label="Close" onclick="__gsetOpen()">✕</button></div><div class="gsl sset">'+h+'</div></div>';
  g.onclick=e=>{if(e.target===g)g.remove()};document.body.appendChild(g);};

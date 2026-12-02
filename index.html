@@ -6700,7 +6700,7 @@ window.__PLA={"banL": "data:image/webp;base64,UklGRhILAABXRUJQVlA4WAoAAAAQAAAAVw
 const PI=[6,18];let BUILT={portal2:{},portal3:{}},built=BUILT.portal2,spotFn=null;
 /* Board 2 portal (27 Nov): Pix's "Portal Tile Diorama". Same rules, same spots; only the model changes with Settings → Board style.
    Model data: platform top -.183 at (.01,.56), diamond tip facing +z like the old one; swirl painted on the arch at z -.73 (x .065, y .06). */
-const KEY=()=>{try{return window.__boardStyleNow&&window.__boardStyleNow()==='2'&&window.__BG&&window.__BG.portal3?'portal3':'portal2'}catch(e){return 'portal2'}};
+const KEY=()=>{try{return window.__boardStyleNow&&window.__boardStyleNow()!=='1'&&window.__BG&&window.__BG.portal3?'portal3':'portal2'}catch(e){return 'portal2'}};
 let p3load=false;function p3(){if(p3load||!window.__BG||window.__BG.portal3)return;const L=window.THREE&&THREE.GLTFLoader;if(!L)return;p3load=true;
  const go=()=>{try{const s=atob(window.__PB2B64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);window.__PB2B64=null;
   new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeBoundingBox();const mp=m.material.map;if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=4;mp.needsUpdate=true}
@@ -6741,7 +6741,7 @@ function tick(){const g=G3();
  if(window.__loadF&&window.__loadF()<1){ST='board loading';return}
  if(!g.tiles[6]||!g.tiles[6].g||!g.tiles[18]||!g.tiles[18].g){ST='portal tiles not built';return}
  const R=ref();if(!R){ST='no base model found';return}
- try{if(window.__boardStyleNow&&window.__boardStyleNow()==='2')p3()}catch(e){}
+ try{if(window.__boardStyleNow&&window.__boardStyleNow()!=='1')p3()}catch(e){}
  const K=KEY();built=BUILT[K];Object.keys(BUILT).forEach(k=>{const on=k===K;PI.forEach(i=>{const b=BUILT[k][i];if(b&&b.m.visible!==on)b.m.visible=on})});
  let ok=0;PI.forEach(i=>{const b=built[i];if(b&&b.m.parent===g.S){ok++;return}try{built[i]=make(i,R,K);ok++}catch(e){ERR='make '+i+': '+(e&&e.message||e)}});
  try{hideOld()}catch(e){ERR='hide: '+(e&&e.message||e)}
@@ -6773,7 +6773,7 @@ setInterval(()=>{try{if(typeof P!=='undefined'&&P&&P[0])[0,1].forEach(i=>{try{wa
 setTimeout(()=>{try{want(SV.base)}catch(e){}},5000);
 }catch(e){console.warn('v4 nb4',e)}})();
 /* 2 Dec: Board 2 (the whole-board model) — the bases never draw over the normal tiles next to them: inside those tiles' circles the base is left out */
-(function(){setInterval(()=>{try{const G=window.__3;if(!G||!G.W||!window.__BG)return;const on=window.__boardStyleNow&&window.__boardStyleNow()==='2'?1:0;
+(function(){setInterval(()=>{try{const G=window.__3;if(!G||!G.W||!window.__BG)return;const on=window.__boardStyleNow&&window.__boardStyleNow()!=='1'?1:0;
  const ids=[1,23,11,13],a=G.W(1),b=G.W(2),r=Math.hypot(a.x-b.x,a.z-b.z)*.48;
  Object.values(window.__BG).forEach(B=>{const m=B&&B.mat;if(!m||!m.uniforms||!m.uniforms.uT)return;m.uniforms.uOn.value=on;ids.forEach((i,k)=>{const w=G.W(i);m.uniforms.uT.value[k].set(w.x,w.z,r)})})}catch(e){}},300)})();
 </script><script id="v4_21_calm">/* V4: calmer board tiles (Pix 25 Nov): the coloured ring pattern under each item is smaller and fainter, and the pulsing tile glow is softer,
@@ -7749,7 +7749,7 @@ window.__PONDIMG='data:image/webp;base64,UklGRnQjAwBXRUJQVlA4WAoAAAAQAAAA/wMA6AM
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 /* Settings: Board style. Board 1 = the 3D island + island tiles (now); Board 2 = Pix's whole-board model (coming) */
 setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.querySelector('.pondset')||!(window.__ownAcct&&window.__ownAcct()))return;const r=document.createElement('label');r.className='fr3 st pondset';
- const has2=!!window.__board2;r.innerHTML='<b>Board style</b><select><option value="2"'+(has2?'':' disabled')+'>Board 1'+(has2?'':' (coming soon)')+'</option><option value="1">Board 2</option></select>'/* 2 Dec: names swapped — the whole-board model (value 2) is now called Board 1 and is the default */;const sel=r.querySelector('select');
+ const has2=!!window.__board2;r.innerHTML='<b>Board style</b><select><option value="2"'+(has2?'':' disabled')+'>Board 1'+(has2?'':' (coming soon)')+'</option><option value="1">Board 2</option><option value="3">Board 3</option></select>'/* 2 Dec: names swapped — the whole-board model (value 2) is now called Board 1 and is the default */;const sel=r.querySelector('select');
  let v='2';try{v=localStorage.getItem('dc_board')||'2'}catch(e){}sel.value=has2?v:'1';
  sel.onchange=()=>{try{localStorage.setItem('dc_board',sel.value)}catch(e){}window.__boardStyle=sel.value};
  const g=[...b.children].find(x=>/Graphics|الرسومات/.test(x.textContent));g?g.after(r):b.appendChild(r)}catch(e){}},500);
@@ -7799,13 +7799,15 @@ setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.
  /* 2 Dec fix: at start-up the login isn't known yet, so the last known answer (saved on this phone) is used — before, owners got
     a broken mix of both boards until they picked a board again */
  window.__ownAcct=()=>{try{const F=window.__FRON;if(F&&F.uid&&window.__isOwnerUid){const o=!!window.__isOwnerUid(F.uid);try{localStorage.setItem('dc_own',o?'1':'0')}catch(e){}return o}return localStorage.getItem('dc_own')==='1'}catch(e){return false}};
- const BS=()=>{try{return window.__ownAcct()&&localStorage.getItem('dc_board')==='1'?'1':'2'}catch(e){return '2'}};/* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
+ const BS=()=>{try{const v=localStorage.getItem('dc_board');return window.__ownAcct()&&(v==='1'||v==='3')?v:'2'}catch(e){return '2'}};/* '3' = Board 3 (owner only, test) *//* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
  const B=window.__b2p=Object.assign({s:1.38,y:.135,top:.311,mid:.4037,ow:.0045},window.__b2p||{});
  let R0=null;function ROOT(){if(!R0){const G=window.__3,V=G.V;R0=new V.Group();R0.name='board3d';R0.userData.__mine=1;window.__isl3=R0}return R0}
- let B2=null,b2load=false,b2fail=false;
- function b2pre(){let sc=document.getElementById('b2js');if(!sc){sc=document.createElement('script');sc.id='b2js';sc.src='m/board2.js?v=1';document.head.appendChild(sc)}return sc}
- function b2(G){if(b2load||B2||b2fail)return;const L=G.V.GLTFLoader||window.THREE&&THREE.GLTFLoader;if(!L)return;b2load=true;
-  const go=()=>{try{const s=atob(window.__B2B64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);window.__B2B64=null;
+ /* 2 Dec: Board 3 (Pix's FloatingIslandDiorama) works exactly like the whole-board model: same loader, its own file and object */
+ const WB={'2':{f:'m/board2.js?v=1',v:'__B2B64',id:'b2js',o:null,ld:false,fl:false},'3':{f:'m/board3.js?v=1',v:'__B3B64',id:'b3js',o:null,ld:false,fl:false,mid:.6489}};
+ let B2=null,b2load=false,b2fail=false,CUR='2';
+ function b2pre(k){const w=WB[k||CUR];let sc=document.getElementById(w.id);if(!sc){sc=document.createElement('script');sc.id=w.id;sc.src=w.f;document.head.appendChild(sc)}return sc}
+ function b2(G){const W_=WB[CUR];B2=W_.o;b2load=W_.ld;b2fail=W_.fl;if(b2load||B2||b2fail)return;const K_=CUR;const L=G.V.GLTFLoader||window.THREE&&THREE.GLTFLoader;if(!L)return;b2load=true;
+  W_.ld=true;const go=()=>{try{const s=atob(window[W_.v]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);window[W_.v]=null;
    new L().parse(u.buffer,'',g=>{const V=G.V,ms=[];g.scene.traverse(o=>{if(o.isMesh)ms.push(o)});ms.forEach(o=>{const map=o.material&&o.material.map;
     if(map){map.encoding=V.LinearEncoding;map.anisotropy=8;map.needsUpdate=true}o.material=new V.MeshBasicMaterial({map,fog:false,toneMapped:false});{const C=o.material.color;['set','setRGB','setHex','setHSL','copy','multiplyScalar','lerp','offsetHSL','multiply','lerpColors'].forEach(f=>{C[f]=function(){return C}})}
     o.material.userData.__ct=1;o.material.userData.__pcel=1;o.userData.__nt=1;o.userData.__mine=1;o.frustumCulled=false;o.renderOrder=-4;o.onAfterRender=r=>{try{r.clearDepth()}catch(e){}};
@@ -7813,20 +7815,20 @@ setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.
      vertexShader:'uniform float uW;void main(){vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 q=(projectionMatrix*vec4(n,0.0)).xy;float l=length(q);if(l>1e-5)c.xy+=q/l*uW*c.w;gl_Position=c;}',
      fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});om.userData.__ct=1;
     const h=new V.Mesh(o.geometry,om);h.userData.__olc=1;h.userData.__mine=1;h.renderOrder=-5;h.frustumCulled=false;h.raycast=()=>{};o.add(h)});
-    B2=g.scene;B2.name='board2';B2.userData.__mine=1;b2load=false;ROOT().add(B2)},e=>{console.warn('board2 parse',e);b2fail=true;b2load=false})}catch(e){console.warn('board2',e);b2fail=true;b2load=false}};
-  if(window.__B2B64){go();return}const sc=b2pre();sc.addEventListener('load',go);sc.addEventListener('error',()=>{b2fail=true;b2load=false})}
- afterSplash(()=>{if(BS()==='2')b2pre()});
+    const sc_=g.scene;sc_.name=K_==='2'?'board2':'board3';sc_.userData.__mine=1;W_.o=sc_;W_.ld=false;if(CUR===K_){B2=sc_;b2load=false}ROOT().add(sc_)},e=>{console.warn('board parse',e);W_.fl=true;W_.ld=false})}catch(e){console.warn('board',e);W_.fl=true;W_.ld=false}};
+  if(window[W_.v]){go();return}const sc=b2pre(K_);sc.addEventListener('load',go);sc.addEventListener('error',()=>{W_.fl=true;W_.ld=false})}
+ afterSplash(()=>{const k=BS();if(k!=='1')b2pre(k)});
  let lastHide=null;
  function tick(){try{if(window.__covered&&window.__covered())return;const G=window.__3;if(!G||!G.S||!G.V)return;
   window.__pondImg=1;const R=ROOT();if(R.parent!==G.S)G.S.add(R);
-  const want2=BS()==='2';if(want2&&!B2)b2(G);const two=!!(want2&&B2);
+  const bs=BS(),want2=bs!=='1';if(want2){CUR=bs;B2=WB[CUR].o;b2fail=WB[CUR].fl;if(!B2)b2(G)}const two=!!(want2&&B2);
   if(!G3&&(!want2||b2fail))load(G);/* 2 Dec: while Board 1 is still downloading, don't also download/show the island board */window.__isl3on=!!(two||G3);
   /* the game's own tile meshes: hidden on Board 2 (only the 20 normal tiles; bases and portals are separate) */
   if(lastHide!==two||(two&&(tick.n=(tick.n||0)+1)%60==0)){lastHide=two;(G.tiles||[]).forEach((o,i)=>{if(o&&o.cBlk&&i%6!==0)o.cBlk.visible=!two})}
-  if(B2){B2.visible=two;B2.position.set(0,B.y,0);B2.scale.setScalar(B.s)}
+  ['2','3'].forEach(k=>{const o=WB[k].o;if(o){o.visible=two&&k===CUR;o.position.set(0,B.y,0);o.scale.setScalar(B.s)}});
   if(G3){G3.visible=!two;G3.position.set(0,P.y,0);G3.scale.set(P.sx,P.sy,P.sz);G3.rotation.y=P.ry}
   /* the dice never sinks into the middle (top of the dais + half the dice) */
-  window.__dieFloor=two?B.y+B.mid*B.s+.52:P.y+.671*P.sy+.52}catch(e){if(!tick.e){tick.e=1;console.warn("b2tick",e&&e.stack)}}}
+  window.__dieFloor=two?B.y+(CUR==='3'?WB['3'].mid:B.mid)*B.s+.52:P.y+.671*P.sy+.52}catch(e){if(!tick.e){tick.e=1;console.warn("b2tick",e&&e.stack)}}}
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop);
 })();
 </script><script id="v4_35e_tileisl">/* ===== v4 (27 Nov): Pix's floating-island tile (patches "island tile…", assets/tile_new.b64).
@@ -8479,7 +8481,7 @@ window.__stDelGo=async()=>{const v=((document.getElementById('dzin')||{}).value|
  try{localStorage.removeItem('dc7');localStorage.removeItem('dc7_sync')}catch(e){}location.reload()};
 
 /* ---------- 3) settings on the game board ---------- */
-function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let bs='2';try{bs=localStorage.getItem('dc_board')==='1'?'1':'2'}catch(e){}
+function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let bs='2';try{bs=localStorage.getItem('dc_board');bs=bs==='1'||bs==='3'?bs:'2'}catch(e){}
  const sel=(on,opts)=>'<select onchange="'+on+'">'+opts.map(o=>'<option value="'+o[0]+'"'+(o[2]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
  const gx=st.gfx||'high';
  return '<div class="sbub">'+
@@ -8487,13 +8489,13 @@ function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let b
   '<label class="fr3 st"><b>Sound effects</b><input type="range" min="0" max="100" value="'+v(st.sfx)+'" oninput="SV.set.sfx=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Music</b><input type="range" min="0" max="100" value="'+v(st.music==null?.5:st.music)+'" oninput="SV.set.music=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Graphics quality</b>'+sel("SV.set.gfx=this.value;applySet();sv()",[['low','Low',gx==='low'],['med','Medium',gx==='med'],['high','High',gx==='high']])+'</label>'+
-  (window.__ownAcct&&window.__ownAcct()?'<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['2','Board 1',bs==='2'],['1','Board 2',bs==='1']])+'</label>':'')+
+  (window.__ownAcct&&window.__ownAcct()?'<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['2','Board 1',bs==='2'],['1','Board 2',bs==='1'],['3','Board 3',bs==='3']])+'</label>':'')+
   '<label class="fr3 st"><b>Language</b>'+sel("window.__setLang&&__setLang(this.value)",[['en','English',SV.lang!=='ar'],['ar','العربية',SV.lang==='ar']])+'</label>'+
   '</div>'}
-window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='2'?'2':'1')}catch(e){}window.__boardStyle=v;
+window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='1'||v==='3'?v:'2')}catch(e){}window.__boardStyle=v;
  /* the first switch to Board 2 has to download the model: say so until it shows */
- if(v==='2'&&!(window.__isl3&&window.__isl3.getObjectByName('board2'))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading Board 1…';document.body.appendChild(n);
-  const t=setInterval(()=>{if((window.__isl3&&window.__isl3.getObjectByName('board2'))||localStorage.getItem('dc_board')==='1'){clearInterval(t);n.remove()}},300)}};
+ const nm=v==='3'?'board3':'board2';if(v!=='1'&&!(window.__isl3&&window.__isl3.getObjectByName(nm))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading Board '+(v==='3'?3:1)+'…';document.body.appendChild(n);
+  const t=setInterval(()=>{if((window.__isl3&&window.__isl3.getObjectByName(nm))||localStorage.getItem('dc_board')!==v){clearInterval(t);n.remove()}},300)}};
 window.__gsetOpen=()=>{let g=document.getElementById('gset');if(g){g.remove();return}SV.set=SV.set||{};const h=gsetHTML();
  g=document.createElement('div');g.id='gset';g.innerHTML='<div class="gsb"><div class="gsh"><b>Settings</b><button class="gsx" aria-label="Close" onclick="__gsetOpen()">✕</button></div><div class="gsl sset">'+h+'</div></div>';
  g.onclick=e=>{if(e.target===g)g.remove()};document.body.appendChild(g);};
@@ -8581,12 +8583,12 @@ function deco(mesh,kind){if(!mesh||!mesh.isMesh||mesh.userData.__ed4||!mesh.geom
  else ink=hull(mesh,kind==='isl1'?inkMatY(W,col,K.rock1):inkMat(W,col),ro-.2);
  if(ink.renderOrder>=ro)ink.renderOrder=ro-.2;const lg=lightGeo(mesh);ink.geometry=lg;
  const eh=hull(mesh,edgeMat(map,kind==='tile'||kind==='board'||kind==='isl1'?K.edgeTile:K.edge),ink.renderOrder+.1);eh.geometry=lg}
-function scanBoard(){const B2=(window.__boardStyleNow?window.__boardStyleNow()==='2':false)||!!(window.__isl3&&window.__isl3.getObjectByName('board2')),PK=B2?'portal':'portal1';/* 2 Dec: board 1 portals thinner */
+function scanBoard(){const B2=(window.__boardStyleNow?window.__boardStyleNow()!=='1':false)||!!(window.__isl3&&(window.__isl3.getObjectByName('board2')||window.__isl3.getObjectByName('board3'))),PK=B2?'portal':'portal1';/* 2 Dec: board 1 portals thinner */
  /* bases (corner tiles 0 / 12) and the board-1 portals (6 / 18) */
  [0,6,12,18].forEach(i=>{const t=G.tiles[i];if(!t||!t.g)return;t.g.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>3000)deco(c,i%12===0?'base':PK)})});
  /* the new portal models + board 2 + the island */
  G.S.children.forEach(c=>{if(c.userData&&c.userData.__np4!=null&&c.isMesh)deco(c,PK)});
- const R=window.__isl3;if(R){const b1=!R.getObjectByName('board2');/* 2 Dec: board 1 middle island + floating rocks get a thicker line */R.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>20000)deco(c,b1?'isl1':'board')})}
+ const R=window.__isl3;if(R){const b1=!R.getObjectByName('board2')&&!R.getObjectByName('board3');/* 2 Dec: board 1 middle island + floating rocks get a thicker line */R.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>20000)deco(c,b1?'isl1':'board')})}
  /* the 20 island tiles (board 1) */
  G.tiles.forEach((t,i)=>{if(i%6&&t&&t.cBlk){deco(t.cBlk,'tile');rim(t.cBlk)}})}
 /* 2 Dec: a dark line along the top edge of each normal tile (follows the tile's real rim) */

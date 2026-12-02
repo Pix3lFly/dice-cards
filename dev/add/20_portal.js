@@ -6,7 +6,7 @@
 const PI=[6,18];let BUILT={portal2:{},portal3:{}},built=BUILT.portal2,spotFn=null;
 /* Board 2 portal (27 Nov): Pix's "Portal Tile Diorama". Same rules, same spots; only the model changes with Settings → Board style.
    Model data: platform top -.183 at (.01,.56), diamond tip facing +z like the old one; swirl painted on the arch at z -.73 (x .065, y .06). */
-const KEY=()=>{try{return window.__boardStyleNow&&window.__boardStyleNow()==='2'&&window.__BG&&window.__BG.portal3?'portal3':'portal2'}catch(e){return 'portal2'}};
+const KEY=()=>{try{return window.__boardStyleNow&&window.__boardStyleNow()!=='1'&&window.__BG&&window.__BG.portal3?'portal3':'portal2'}catch(e){return 'portal2'}};
 let p3load=false;function p3(){if(p3load||!window.__BG||window.__BG.portal3)return;const L=window.THREE&&THREE.GLTFLoader;if(!L)return;p3load=true;
  const go=()=>{try{const s=atob(window.__PB2B64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);window.__PB2B64=null;
   new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeBoundingBox();const mp=m.material.map;if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=4;mp.needsUpdate=true}
@@ -47,7 +47,7 @@ function tick(){const g=G3();
  if(window.__loadF&&window.__loadF()<1){ST='board loading';return}
  if(!g.tiles[6]||!g.tiles[6].g||!g.tiles[18]||!g.tiles[18].g){ST='portal tiles not built';return}
  const R=ref();if(!R){ST='no base model found';return}
- try{if(window.__boardStyleNow&&window.__boardStyleNow()==='2')p3()}catch(e){}
+ try{if(window.__boardStyleNow&&window.__boardStyleNow()!=='1')p3()}catch(e){}
  const K=KEY();built=BUILT[K];Object.keys(BUILT).forEach(k=>{const on=k===K;PI.forEach(i=>{const b=BUILT[k][i];if(b&&b.m.visible!==on)b.m.visible=on})});
  let ok=0;PI.forEach(i=>{const b=built[i];if(b&&b.m.parent===g.S){ok++;return}try{built[i]=make(i,R,K);ok++}catch(e){ERR='make '+i+': '+(e&&e.message||e)}});
  try{hideOld()}catch(e){ERR='hide: '+(e&&e.message||e)}
