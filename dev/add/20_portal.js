@@ -3,12 +3,21 @@
    its round platform sits on the corner tile, facing the middle island, at the same height and size as the base platforms.
    The hero's portal landing spot (window.__portSpot) is moved onto the round platform. */
 (function(){try{
-const PI=[6,18];let built={},spotFn=null;
+const PI=[6,18];let BUILT={portal2:{},portal3:{}},built=BUILT.portal2,spotFn=null;
+/* Board 2 portal (27 Nov): Pix's "Portal Tile Diorama". Same rules, same spots; only the model changes with Settings → Board style.
+   Model data: platform top -.183 at (.01,.56), diamond tip facing +z like the old one; swirl painted on the arch at z -.73 (x .065, y .06). */
+const KEY=()=>{try{return window.__boardStyleNow&&window.__boardStyleNow()==='2'&&window.__BG&&window.__BG.portal3?'portal3':'portal2'}catch(e){return 'portal2'}};
+let p3load=false;function p3(){if(p3load||!window.__BG||window.__BG.portal3)return;const L=window.THREE&&THREE.GLTFLoader;if(!L)return;p3load=true;
+ const go=()=>{try{const s=atob(window.__PB2B64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);window.__PB2B64=null;
+  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeBoundingBox();const mp=m.material.map;if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=4;mp.needsUpdate=true}
+   window.__BGM.portal3={plat:-.183,px:.01,pz:.56,ext:1.424,ry:-99,p1:[-.707,.707],p2:[.707,.707],sw:[.05,.075,-.68,.32,.43],front:1};window.__BG.portal3={geo:m.geometry,map:mp}},e=>console.warn('portal b2',e))}catch(e){console.warn('portal b2',e)}};
+ if(window.__PB2B64){go();return}let sc=document.getElementById('pb2js');if(!sc){sc=document.createElement('script');sc.id='pb2js';sc.src='m/portalb2.js?v=2';document.head.appendChild(sc)}sc.addEventListener('load',go)}
 const G3=()=>window.__3;
 function ref(){const g=G3();let r=null;[0,12].forEach(i=>{const o=g.tiles&&g.tiles[i];if(!o||!o.g||r)return;o.g.traverse(m=>{if(!r&&m.isMesh&&m.userData.__nb)r={m,bt:o.__nbk}})});return r}
 function TP(i){const g=G3(),V=g.V,t=g.tiles[i],v=new V.Vector3();t.g.updateMatrixWorld(true);t.g.getWorldPosition(v);return v}
-function make(i,R){const g=G3(),V=g.V,S=g.S,B=window.__BG.portal2,Mt=window.__BGM.portal2;
- const mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99;mat.userData.__ct=1;
+function make(i,R,K){K=K||'portal2';const g=G3(),V=g.V,S=g.S,B=window.__BG[K],Mt=window.__BGM[K];
+ let mat;if(K==='portal3'){/* Board 2: painted colours as-is, like the board model (the base shader washed it out) */mat=new V.MeshBasicMaterial({map:B.map,toneMapped:false});mat.userData.__pcel=1}
+ else{mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99}mat.userData.__ct=1;
  const m=new V.Mesh(B.geo,mat);m.castShadow=m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;
  // same size as the bases (they get ×1.2 on the board)
  const bs=R.m.userData.__bs||1.2,s=2.15/Mt.ext*bs*(window.__p4k||1.1);
@@ -23,8 +32,10 @@ function make(i,R){const g=G3(),V=g.V,S=g.S,B=window.__BG.portal2,Mt=window.__BG
  // cartoon outline like the bases
  R.m.children.forEach(c=>{if(c.isMesh&&c.userData.__olc&&!m.userData.__ol){const ol=new V.Mesh(B.geo,c.material);ol.userData.__olc=1;ol.raycast=()=>{};m.add(ol);m.userData.__ol=1}});
  // spinning swirl inside the arch, seen from the front AND from the back
- try{if(window.__mkSwirl){const W=Mt.sw||[0,.06,-.32,.34,.37],cy=.12,w=W[3]*.92,h=.34;
-  [[-.225,0],[-.385,Math.PI]].forEach(([z,ry])=>{const sw=window.__mkSwirl();if(!sw)return;sw.position.set(W[0],cy,z);sw.rotation.y=ry;sw.scale.set(w,h,1);sw.traverse(o=>{if(o.material){o.material.side=V.DoubleSide;o.material.depthWrite=false}});m.add(sw)})}}catch(e){ERR='swirl: '+(e&&e.message||e)}
+ try{if(window.__mkSwirl){const W=Mt.sw||[0,.06,-.32,.34,.37],cy=Mt.front?W[1]:.12,w=W[3]*.92,h=Mt.front?W[4]:.34;
+  (Mt.front?[[W[2],0]]:[[-.225,0],[-.385,Math.PI]]).forEach(([z,ry])=>{const sw=window.__mkSwirl();if(!sw)return;sw.position.set(W[0],cy,z);sw.rotation.y=ry;sw.scale.set(w,h,1);sw.traverse(o=>{if(o.material){o.material.side=V.DoubleSide;o.material.depthWrite=false}});m.add(sw)})}}catch(e){ERR='swirl: '+(e&&e.message||e)}
+ /* Board 2: drawn just before the board model, so the board's tiles stay on top where the portal's hedge reaches them */
+ if(K==='portal3'){m.renderOrder=-5.5;m.children.forEach(c=>{c.renderOrder=c.userData.__olc?-6:-5.4;c.traverse(o=>{if(o!==c)o.renderOrder=c.renderOrder})})}
  S.add(m);return {m,spot:new V.Vector3(w0.x,py,w0.z)}}
 function hideOld(){const S=G3().S;S.children.forEach(c=>{if(c.userData&&c.userData.__port!=null&&c.visible)c.visible=false})}
 let ST='start',ERR='',t0=Date.now(),warned=false,oldSpot=null;window.__p4=()=>ST+(ERR?' | '+ERR:'');
@@ -36,10 +47,12 @@ function tick(){const g=G3();
  if(window.__loadF&&window.__loadF()<1){ST='board loading';return}
  if(!g.tiles[6]||!g.tiles[6].g||!g.tiles[18]||!g.tiles[18].g){ST='portal tiles not built';return}
  const R=ref();if(!R){ST='no base model found';return}
- let ok=0;PI.forEach(i=>{const b=built[i];if(b&&b.m.parent===g.S){ok++;return}try{built[i]=make(i,R);ok++}catch(e){ERR='make '+i+': '+(e&&e.message||e)}});
+ try{if(window.__boardStyleNow&&window.__boardStyleNow()==='2')p3()}catch(e){}
+ const K=KEY();built=BUILT[K];Object.keys(BUILT).forEach(k=>{const on=k===K;PI.forEach(i=>{const b=BUILT[k][i];if(b&&b.m.visible!==on)b.m.visible=on})});
+ let ok=0;PI.forEach(i=>{const b=built[i];if(b&&b.m.parent===g.S){ok++;return}try{built[i]=make(i,R,K);ok++}catch(e){ERR='make '+i+': '+(e&&e.message||e)}});
  try{hideOld()}catch(e){ERR='hide: '+(e&&e.message||e)}
  ST='built '+ok+'/2';
- if(ok===2){if(!spotFn){oldSpot=window.__portSpot;spotFn=v=>{const b=built[v];return b?b.spot.clone():(oldSpot?oldSpot(v):null)}}if(window.__portSpot!==spotFn){if(window.__portSpot!==spotFn&&!oldSpot)oldSpot=window.__portSpot;window.__portSpot=spotFn}}}
+ if(ok===2){if(!spotFn){oldSpot=window.__portSpot;spotFn=v=>{const b=BUILT[KEY()][v]||built[v];return b?b.spot.clone():(oldSpot?oldSpot(v):null)}}if(window.__portSpot!==spotFn){if(window.__portSpot!==spotFn&&!oldSpot)oldSpot=window.__portSpot;window.__portSpot=spotFn}}}
 setInterval(()=>{try{tick()}catch(e){ERR='tick: '+(e&&e.message||e)}
  try{if(!warned&&Date.now()-t0>20000&&G3()&&G3().S&&typeof P!=='undefined'&&P&&P[0]&&!/^built 2/.test(ST)){warned=true;console.log('Portal4: '+window.__p4())}}catch(e){}},400);
 }catch(e){console.log('v4 portal',e)}})();
