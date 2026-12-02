@@ -81,6 +81,11 @@
      'float rim=smoothstep(.3,.5,n.y)*(1.-smoothstep(.6,.8,n.y));sh*=1.-.42*rim;'+
      'gl_FragColor=vec4(c*sh,1.);}'});
   m1.userData.__ct=1;m1.userData.__pcel=1;o.userData.__b3m=[m0,m1];o.material=window.__b3fx===0?m0:m1})}
+ /* 3 Dec: only the board in use stays in graphics memory; the other whole-board model is freed (owners switching boards had both
+    loaded, ~200 MB, and phones then drop the whole 3D view when the game is in the background) */
+ setInterval(()=>{try{const bs=BS();['2','3'].forEach(k=>{const w=WB[k];if(!w.o||k===bs)return;const o=w.o;w.o=null;w.ld=false;w.fl=false;if(B2===o)B2=null;
+  if(o.parent)o.parent.remove(o);o.traverse(m=>{if(m.isMesh){try{m.geometry&&m.geometry.dispose()}catch(e){}[].concat(m.material||[]).forEach(t=>{try{t.map&&t.map.dispose();t.uniforms&&t.uniforms.mp&&t.uniforms.mp.value&&t.uniforms.mp.value.dispose();t.dispose()}catch(e){}});const L=m.userData.__b3m;if(L)L.forEach(t=>{try{t.dispose()}catch(e){}})}});
+  const sc=document.getElementById(w.id);if(sc)sc.remove()})}catch(e){}},2000);
  setInterval(()=>{try{const o=WB['3'].o;if(!o)return;const on=window.__b3fx!==0;o.traverse(m=>{const L=m.userData.__b3m;if(L)m.material=on?L[1]:L[0]})}catch(e){}},500);
  let lastHide=null;
  function tick(){try{if(window.__covered&&window.__covered())return;const G=window.__3;if(!G||!G.S||!G.V)return;

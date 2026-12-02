@@ -7852,6 +7852,11 @@ setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.
      'float rim=smoothstep(.3,.5,n.y)*(1.-smoothstep(.6,.8,n.y));sh*=1.-.42*rim;'+
      'gl_FragColor=vec4(c*sh,1.);}'});
   m1.userData.__ct=1;m1.userData.__pcel=1;o.userData.__b3m=[m0,m1];o.material=window.__b3fx===0?m0:m1})}
+ /* 3 Dec: only the board in use stays in graphics memory; the other whole-board model is freed (owners switching boards had both
+    loaded, ~200 MB, and phones then drop the whole 3D view when the game is in the background) */
+ setInterval(()=>{try{const bs=BS();['2','3'].forEach(k=>{const w=WB[k];if(!w.o||k===bs)return;const o=w.o;w.o=null;w.ld=false;w.fl=false;if(B2===o)B2=null;
+  if(o.parent)o.parent.remove(o);o.traverse(m=>{if(m.isMesh){try{m.geometry&&m.geometry.dispose()}catch(e){}[].concat(m.material||[]).forEach(t=>{try{t.map&&t.map.dispose();t.uniforms&&t.uniforms.mp&&t.uniforms.mp.value&&t.uniforms.mp.value.dispose();t.dispose()}catch(e){}});const L=m.userData.__b3m;if(L)L.forEach(t=>{try{t.dispose()}catch(e){}})}});
+  const sc=document.getElementById(w.id);if(sc)sc.remove()})}catch(e){}},2000);
  setInterval(()=>{try{const o=WB['3'].o;if(!o)return;const on=window.__b3fx!==0;o.traverse(m=>{const L=m.userData.__b3m;if(L)m.material=on?L[1]:L[0]})}catch(e){}},500);
  let lastHide=null;
  function tick(){try{if(window.__covered&&window.__covered())return;const G=window.__3;if(!G||!G.S||!G.V)return;
@@ -8808,4 +8813,13 @@ setInterval(()=>{try{if(window.__pr4off)return;const G=window.__3;if(!G||!G.tile
  if(MD.mon1&&MD.mon2&&MD.mon3&&window.__rigMon!==rig)window.__rigMon=rig}catch(e){}},300);
 function rig(L){const k='mon'+L;if(!MD[k])return null;const G=window.__3,V=G.V,g=new V.Group(),m=make(k);m.scale.setScalar(1.18);g.add(m);return g}
 }catch(e){console.warn('v4 props3d',e)}})();
+</script><script id="v4_53_ctxlost">/* 3 Dec: if the phone drops the 3D view while the game is in the background (WebGL context lost) and it doesn't come back
+   by itself a few seconds after returning, offer a one-tap reload instead of a white board */
+(function(){let lost=false;const bar=on=>{let b=document.getElementById('ctx4');if(!on){if(b)b.remove();return}if(b)return;b=document.createElement('div');b.id='ctx4';
+ b.style.cssText='position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);z-index:99999;background:#2a1a0e;border:2px solid #e9ac2e;border-radius:14px;padding:14px 18px;color:#ffe9b0;font:600 15px system-ui,sans-serif;text-align:center;max-width:80vw;box-shadow:0 6px 24px rgba(0,0,0,.5)';
+ b.innerHTML='Your phone cleared the game graphics while it was in the background.<br><button style="margin-top:10px;padding:8px 18px;border-radius:10px;border:0;background:linear-gradient(#ffe38e,#e9ac2e);color:#3a2508;font:700 15px system-ui">Reload game</button>';
+ b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b)};
+ const chk=()=>{if(!lost||document.hidden)return;setTimeout(()=>{try{const c=document.getElementById('cv');const gl=window.__3&&window.__3.R&&window.__3.R.getContext();if(lost&&!document.hidden&&(!gl||gl.isContextLost()))bar(1)}catch(e){}},4000)};
+ const hook=()=>{const c=document.getElementById('cv');if(!c){setTimeout(hook,500);return}c.addEventListener('webglcontextlost',()=>{lost=true;chk()});c.addEventListener('webglcontextrestored',()=>{lost=false;bar(0)})};hook();
+ document.addEventListener('visibilitychange',chk)})();
 </script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}</script></body></html>
