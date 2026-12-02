@@ -4,7 +4,7 @@
    profile pictures (window.__POR keys like 'k1', 'v2'). Owners and moderators own every skin. */
 (function w(){if(typeof menu!=='function'||typeof SV==='undefined'||typeof HD==='undefined'){setTimeout(w,400);return}try{
 const POR=()=>window.__POR||{};
-const SK=[{id:0,n:'Basic',d:'The classic look.'},{id:1,n:'Champion',d:'Win 100 games with this hero (daily quests help).'},{id:2,n:'Legendary',d:'Premium skin · $19.99'}];
+const SK=[{id:0,n:'Basic',d:'The classic look.'},{id:1,n:'Champion',d:'Win 100 games with this hero.'},{id:2,n:'Legendary',d:'Premium skin · $19.99'}];
 const img=(h,i,b)=>{const S=window.__SKI||{};return i||b?(S[(b?'b':'l')+i+h]||POR()[h]||''):(POR()[h]||'')};
 let sel=1;
 const wins=h=>{try{return ((SV.st&&SV.st.hw&&SV.st.hw[h])||0)+((SV.skp&&SV.skp[h])||0)}catch(e){return 0}};
@@ -68,7 +68,7 @@ window.__skinPop=function(){const h=SV.mine,eq=eqOf(h),M=document.getElementById
  const gem=sel===2&&/gem/i.test(s.d);
  const stx=sel===eq?'✓ Equipped':ow?'✓ Unlocked':sel===1?'🔒 '+Math.min(hw,100)+' / 100 wins':'🔒 Locked';
  const dis=sel===eq||(sel===1&&!ow);
- p=document.createElement('div');p.className='mpop spop sk5p';p.innerHTML='<div class="s5"><img class="s5bg" alt="" src="'+(K.plate||'')+'">'+
+ const qq=sel===1&&!ow?qHtml():'';p=document.createElement('div');p.className='mpop spop sk5p'+(qq?' q':'');p.innerHTML='<div class="s5"><img class="s5bg" alt="" src="'+(K.plate||'')+'">'+
   '<span class="s5t" style="'+X(186,152,418,66)+'">'+(HD[h].nm||HD[h].n)+' Skins</span>'+
   stage(SK[eq],201,'l')+stage(s,550,'r')+
   '<img class="s5c" alt="" src="'+(K.chev||'')+'" style="'+X(330,412,82,76)+'">'+
@@ -78,7 +78,7 @@ window.__skinPop=function(){const h=SV.mine,eq=eqOf(h),M=document.getElementById
   SK.map((x,k)=>{const x0=[106,301,496][k];return '<button class="s5k'+(x.id===sel?' on':'')+'" style="'+X(x0+4,864,174,160)+'" onclick="__skinSel('+x.id+')"><img alt="" src="'+img(h,x.id,0)+'"><span>'+x.n+'</span>'+(owned(h,x.id)?'':'<i>🔒</i>')+'</button>'+(x.id===sel&&x.id===2?'<img class="s5cr" alt="" src="'+(K.crown||'')+'" style="'+X(x0+57,826,68,42)+'">':'')}).join('')+
   '<button class="s5b cl" style="'+X(80,1050,290,96)+'" onclick="soClose()">Close</button>'+
   '<button class="s5b eq'+(dis?' off':'')+'" style="'+X(402,1050,306,96)+'" onclick="__skinEq()">'+(sel===2&&!ow?'Buy':sel===eq?'Equipped':'Equip')+'</button>'+
-  '</div>';
+  '</div>'+(qq?'<div class="s5q">'+qq+'</div>':'');
  p.onclick=e=>{if(e.target===p)p.remove()};M.appendChild(p)};
 window.__skinSel=i=>{sel=i;try{snd(600,.04,'triangle')}catch(e){}__skinPop()};
 const say=t=>{const n=document.createElement('div');n.className='m3note';n.textContent=t;document.body.appendChild(n);setTimeout(()=>n.remove(),1800)};

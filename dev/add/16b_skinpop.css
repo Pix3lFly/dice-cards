@@ -48,3 +48,11 @@ html body #menu .mpop.sk5p{padding:4px;align-items:center;justify-content:center
 #menu .s5 .s5b.eq{color:#4a1e04;text-shadow:0 .3cqw 0 #ffe9a0,0 0 .2cqw #fff3c0}
 #menu .s5 .s5b:active{transform:scale(.97)}
 #menu .s5 .s5b.off{-webkit-backdrop-filter:grayscale(1) brightness(.62);backdrop-filter:grayscale(1) brightness(.62);color:#e9dcc4;text-shadow:0 .3cqw 0 #000a;cursor:default}
+
+/* 2 Dec: Champion — today's quests (they count toward the 100 wins) shown under the window */
+html body #menu .mpop.sk5p.q{flex-direction:column;gap:8px}
+#menu .sk5p.q .s5{width:min(380px,92vw,calc((100vh - 170px)*0.631))}
+#menu .sk5p .s5q{width:min(360px,90vw);flex:none}
+#menu .sk5p .s5q .skq3{margin:0;padding:8px 12px;border-radius:12px;background:linear-gradient(#2a1c48,#160e2a);border:2px solid #e8b84e;box-shadow:0 4px 10px #000a}
+#menu .sk5p .s5q .skq3 b{font:400 15px 'Lilita One',system-ui,sans-serif;color:#ffe08a;margin-bottom:4px}
+#menu .sk5p .s5q .skq3 div{font:600 13px system-ui}
