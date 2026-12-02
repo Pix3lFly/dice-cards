@@ -7,9 +7,12 @@
      - a bit brighter and more saturated; a darker soft shadow under the feet; a gentle pulsing glow under the hero whose turn it is. ===== */
 (function w(){const G=window.__3;if(!G||!G.S||!G.V||!G.tiles||!G.tiles.length){setTimeout(w,700);return}try{
 const V=G.V;
-const K=window.__ink4=Object.assign({ink:0x2e170b,tileInk:0x4a2a15,base:.0052,portal:.0058,tile:.0046,board:.006,isl1:.0076,portal1:.0044,edge:.0021,edgeTile:.0019,heroOut:.0031,heroIn:.0015,rim:.024,glowW:.011,glowA:.21,heroNavy:0x0b1024},window.__ink4||{});
+const K=window.__ink4=Object.assign({ink:0x2e170b,tileInk:0x4a2a15,base:.0052,portal:.0058,tile:.0046,board:.006,isl1:.0076,rock1:1.5,portal1:.0044,edge:.0021,edgeTile:.0019,heroOut:.0031,heroIn:.0015,rim:.024,glowW:.011,glowA:.21,heroNavy:0x0b1024},window.__ink4||{});
 const VS='uniform float uW;varying vec2 vU;void main(){vU=uv;vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;gl_Position=c;}';
 const inkMat=(w,col)=>{const m=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:w},uC:{value:new V.Color(col)}},vertexShader:VS,fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});m.userData.__ct=1;return m};
+/* 2 Dec: board 1 — thicker line on the rock underneath the board (below the water level of the island model) */
+const VSY='uniform float uW;uniform float uK;varying vec2 vU;void main(){vU=uv;vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);float w=uW*mix(uK,1.0,smoothstep(0.0,0.18,position.y));if(l>1e-5)c.xy+=o/l*w*c.w;gl_Position=c;}';
+const inkMatY=(w,col,k)=>{const m=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:w},uK:{value:k},uC:{value:new V.Color(col)}},vertexShader:VSY,fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});m.userData.__ct=1;return m};
 const EC={};const edgeMat=(map,w)=>{const k=(map&&map.uuid)+'_'+w;if(EC[k])return EC[k];
  const m=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:w},mp:{value:map},uT:{value:new V.Color(1.0,.80,.42)}},vertexShader:VS,
   fragmentShader:'uniform sampler2D mp;uniform vec3 uT;varying vec2 vU;void main(){vec3 c=texture2D(mp,vU).rgb;float L=dot(c,vec3(.3,.59,.11));vec3 s=mix(vec3(L),c,1.45);vec3 b=s*1.75+vec3(.05,.035,0.0);b=mix(b,uT,.28);gl_FragColor=vec4(min(b,vec3(1.0)),1.0);}'});
@@ -20,8 +23,8 @@ function hull(mesh,mat,ro,hero){const h=new V.Mesh(mesh.geometry,mat);if(!hero)h
 function deco(mesh,kind){if(!mesh||!mesh.isMesh||mesh.userData.__ed4||!mesh.geometry||!mesh.geometry.attributes.normal||!mesh.geometry.attributes.uv)return;const map=mapOf(mesh.material);if(!map)return;mesh.userData.__ed4=1;
  const ro=mesh.renderOrder||0,W={base:K.base,portal:K.portal,tile:K.tile,board:K.board,isl1:K.isl1,portal1:K.portal1}[kind]||K.base,col=kind==='tile'||kind==='board'||kind==='isl1'?K.tileInk:K.ink;
  let ink=mesh.children.find(c=>c.userData.__olc&&!c.userData.__ink4);
- if(ink&&ink.material){if(ink.material.uniforms&&ink.material.uniforms.uC){/* shared outline materials: own copy so only this kind changes */ink.material=inkMat(W,col)}}
- else ink=hull(mesh,inkMat(W,col),ro-.2);
+ if(ink&&ink.material){if(ink.material.uniforms&&ink.material.uniforms.uC){/* shared outline materials: own copy so only this kind changes */ink.material=kind==='isl1'?inkMatY(W,col,K.rock1):inkMat(W,col)}}
+ else ink=hull(mesh,kind==='isl1'?inkMatY(W,col,K.rock1):inkMat(W,col),ro-.2);
  if(ink.renderOrder>=ro)ink.renderOrder=ro-.2;
  hull(mesh,edgeMat(map,kind==='tile'||kind==='board'||kind==='isl1'?K.edgeTile:K.edge),ink.renderOrder+.1)}
 function scanBoard(){const B2=(window.__boardStyleNow?window.__boardStyleNow()==='2':false)||!!(window.__isl3&&window.__isl3.getObjectByName('board2')),PK=B2?'portal':'portal1';/* 2 Dec: board 1 portals thinner */
