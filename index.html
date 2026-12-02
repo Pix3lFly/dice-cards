@@ -5643,16 +5643,20 @@ const st=document.createElement('style');st.textContent=`
 #mb .bv3 .bsh .blv{position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:12px!important;transform:translateX(-50%);z-index:3}
 #mb .bv3 .bsh .bbp3{transform:scale(.86);transform-origin:100% 0}
 #mb .bv3 .bsh .stg3a{transform:translateY(22px)}
-</style><script id="v4_15_coll">/* V4 Collection on PC (landscape): the Heroes page is laid out as if the browser were zoomed to 80% (bigger hero, smaller upgrade boxes) */
-(function w(){if(typeof menu!=='function'){setTimeout(w,300);return}
- const fix=()=>{try{const mb=document.getElementById('mb');if(!mb)return;const land=matchMedia('(orientation:landscape)').matches;
-  const on=land&&mb.classList.contains('c3')&&!!mb.querySelector('.hv3,.dgd');
-  if(!on){if(mb.dataset.z0){mb.style.zoom=mb.dataset.z0;mb.style.height=mb.dataset.h0;delete mb.dataset.z0;delete mb.dataset.h0}return}
-  const z=parseFloat(mb.style.zoom||getComputedStyle(mb).zoom)||1,h=parseFloat(mb.style.height)||mb.getBoundingClientRect().height/z;
-  if(mb.dataset.zv&&Math.abs(z-parseFloat(mb.dataset.zv))<.001)return;
-  mb.dataset.z0=mb.style.zoom;mb.dataset.h0=mb.style.height;const nz=z*.8;mb.style.zoom=nz;mb.style.height=(h*z/nz)+'px';mb.dataset.zv=nz}catch(e){}};
- const _m=menu;menu=function(){const r=_m.apply(this,arguments);setTimeout(fix,0);setTimeout(fix,120);return r};
- addEventListener('resize',()=>setTimeout(fix,150));setInterval(fix,250)})();
+</style><script id="v4_15_coll">/* V4 Collection on PC (landscape): the Heroes page is laid out as if the browser were zoomed to 80% (bigger hero, smaller upgrade boxes).
+   3 Dec: done with CSS on the page content (was a script that changed the page zoom a moment after every rebuild → the page
+   jumped in size on every hero / base click) */
+(function(){const st=document.createElement('style');st.textContent='@media (orientation:landscape){#mb.c3:has(.hv3)>*,#mb.c3:has(.dgd)>*{zoom:.8;width:80%;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}}';document.head.appendChild(st);
+ /* Arsenal pages: (1) fit again in the same step as a rebuild, before the screen is drawn; (2) the shrink-to-fit size only ever
+    gets smaller while you stay on the same page, so picking another hero/base with a longer text doesn't make it grow/shrink back */
+ let lk={k:'',z:1};window.__lk=()=>lk;const keyOf=mb=>(mb.querySelector('.bv3')?'b':mb.querySelector('.hv3')?'h':mb.querySelector('.dgd')?'d':'x')+innerWidth+'x'+innerHeight;
+ const lock=()=>{try{const mb=document.getElementById('mb');if(mb&&mb.classList.contains('c3')&&matchMedia('(orientation:landscape)').matches){const k=keyOf(mb),z=parseFloat(mb.style.zoom)||1;if(k[0]==='x')return;
+   if(lk.k===k&&lk.z<z-.001){mb.style.zoom=lk.z.toFixed(3)}else lk={k,z}}}catch(e){}};
+ const wrap=()=>{try{if(typeof window.fit3==='function'&&!window.fit3.__c4){const g=window.fit3;window.fit3=function(){const r=g.apply(this,arguments);lock();return r};window.fit3.__c4=1}
+  if(typeof fitMenu==='function'&&!fitMenu.__c4){const f=fitMenu;fitMenu=function(){const r=f.apply(this,arguments);lock();return r};fitMenu.__c4=1}}catch(e){}};wrap();setInterval(wrap,1000);
+ let q=false;const mo=new MutationObserver(ms=>{if(q)return;if(ms.some(m=>m.target.id==='mb'||(m.target.closest&&m.target.closest('#mb')))){q=true;queueMicrotask(()=>{q=false;try{const mb=document.getElementById('mb');if(mb&&mb.classList.contains('c3')&&typeof fitMenu==='function')fitMenu()}catch(e){}})}});
+ (function hook(){const M=document.getElementById('menu');if(!M){setTimeout(hook,500);return}mo.observe(M,{childList:true,subtree:true})})();
+ setInterval(()=>{try{const mb=document.getElementById('mb');if(mb&&mb.dataset.z0!=null){mb.style.zoom=mb.dataset.z0;mb.style.height=mb.dataset.h0;delete mb.dataset.z0;delete mb.dataset.h0;delete mb.dataset.zv}}catch(e){}},1000)})();
 
 /* V4 Collection → Bases: the real 3D base model turns slowly in the window (instead of the emoji badge) */
 (function w(){if(typeof menu!=='function'||typeof BASES==='undefined'){setTimeout(w,400);return}
