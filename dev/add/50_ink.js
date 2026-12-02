@@ -9,6 +9,10 @@
 const V=G.V;
 const K=window.__ink4=Object.assign({ink:0x2e170b,tileInk:0x4a2a15,base:.0052,portal:.0058,tile:.0046,board:.006,isl1:.0076,rock1:1.5,portal1:.0044,edge:.0021,edgeTile:.0019,heroOut:.0031,heroIn:.0015,rim:.024,glowW:.011,glowA:.21,heroNavy:0x0b1024},window.__ink4||{});
 const VS='uniform float uW;varying vec2 vU;void main(){vU=uv;vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;gl_Position=c;}';
+/* 2 Dec: hero outline + glow shells are pushed a little further from the camera, so on phones (less depth precision) they never show through
+   thin parts of a hero (the huntress's cloak turned into a see-through green ghost) */
+const VSH=VS.replace('gl_Position=c;','c.z+=0.00025*c.w;gl_Position=c;');
+const heroSh=m=>{m.vertexShader=VSH;m.needsUpdate=true;return m};
 const inkMat=(w,col)=>{const m=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:w},uC:{value:new V.Color(col)}},vertexShader:VS,fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});m.userData.__ct=1;return m};
 /* 2 Dec: board 1 — thicker line on the rock underneath the board (below the water level of the island model) */
 const VSY='uniform float uW;uniform float uK;varying vec2 vU;void main(){vU=uv;vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);float w=uW*mix(uK,1.0,smoothstep(0.0,0.18,position.y));if(l>1e-5)c.xy+=o/l*w*c.w;gl_Position=c;}';
@@ -64,9 +68,9 @@ function scanHeroes(){(G.H||[]).forEach((h,i)=>{if(!h)return;const k=heroKind(i)
   if(!mt.userData.__hb4)c.material=boost(mt);
   /* outer navy: reuse the old outline mesh (switch it to the screen-space ink), inner hero colour on top of it */
   c.children.filter(x=>x.userData.ol||x.userData.__ink4).forEach(x=>{if(x.userData.__ink4){c.remove(x)}else x.visible=false});
-  hull(c,inkMat(K.heroOut,K.heroNavy),-1.2,1);const inn=hull(c,inkMat(K.heroIn,HC[k]||0xffd060),-1.1,1);inn.userData.__in4=1;
+  hull(c,heroSh(inkMat(K.heroOut,K.heroNavy)),-1.2,1);const inn=hull(c,heroSh(inkMat(K.heroIn,HC[k]||0xffd060)),-1.1,1);inn.userData.__in4=1;
   /* soft glow around the hero (2 Dec): two see-through bands in the hero's colour outside the outline */
-  [[K.glowW,K.glowA*.45],[K.glowW*.62,K.glowA*.7]].forEach(([gw,ga],n)=>{const gm=new V.ShaderMaterial({side:V.BackSide,transparent:true,depthWrite:false,uniforms:{uW:{value:gw},uC:{value:new V.Color(HC[k]||0xffd060)},uA:{value:ga}},vertexShader:VS,fragmentShader:'uniform vec3 uC;uniform float uA;void main(){gl_FragColor=vec4(mix(uC,vec3(1.0),.25),uA);}'});gm.userData.__ct=1;
+  [[K.glowW,K.glowA*.45],[K.glowW*.62,K.glowA*.7]].forEach(([gw,ga],n)=>{const gm=new V.ShaderMaterial({side:V.BackSide,transparent:true,depthWrite:false,uniforms:{uW:{value:gw},uC:{value:new V.Color(HC[k]||0xffd060)},uA:{value:ga}},vertexShader:VSH,fragmentShader:'uniform vec3 uC;uniform float uA;void main(){gl_FragColor=vec4(mix(uC,vec3(1.0),.25),uA);}'});gm.userData.__ct=1;
    const gl=hull(c,gm,-1.4+n*.05,1);gl.userData.__gl4=1})});
  /* soft dark shadow + turn glow on the ground */
  const f=FX[i];if(!f.sh){const sm=new V.MeshBasicMaterial({map:radT,color:0x000000,transparent:true,opacity:.5,depthWrite:false,fog:false});sm.userData.__ct=1;
@@ -76,7 +80,7 @@ function scanHeroes(){(G.H||[]).forEach((h,i)=>{if(!h)return;const k=heroKind(i)
  f.gl.material.color.setHex(HC[k]||0xffd060)})}
 function feet(i){const h=G.H&&G.H[i];if(!h)return null;const p=new V.Vector3();h.getWorldPosition(p);return p}
 let T0=performance.now();
-(function loop(){requestAnimationFrame(loop);try{if(window.__covered&&window.__covered())return;const t=(performance.now()-T0)/1000;
+(function loop(){requestAnimationFrame(loop);try{/* 2 Dec: near plane .1 -> .6 = 6x finer depth on phones (thin parts of models were showing their outline shells through) */if(G.cam&&G.cam.near<.6){G.cam.near=.6;G.cam.updateProjectionMatrix()}}catch(e){}try{if(window.__covered&&window.__covered())return;const t=(performance.now()-T0)/1000;
  [0,1].forEach(i=>{const f=FX[i];if(!f.sh)return;const h=G.H&&G.H[i],p=feet(i),on=!!(h&&p&&h.visible!==false&&typeof P!=='undefined'&&P&&P[i]&&!P[i].dead);
   f.sh.visible=on;f.gl.visible=on;if(!on)return;const y=p.y+.035;f.sh.position.set(p.x,y,p.z);f.sh.scale.setScalar(1.25);f.gl.position.set(p.x,y+.004,p.z);
   const act=typeof cur!=='undefined'&&cur===i&&!(typeof over!=='undefined'&&over);const a=act?.30+.12*Math.sin(t*3.2):0;f.gl.material.opacity+= (a-f.gl.material.opacity)*.12;f.gl.scale.setScalar(1.7+.08*Math.sin(t*3.2))})}catch(e){}})();

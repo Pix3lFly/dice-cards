@@ -1,0 +1,7 @@
+/* 2 Dec: hand cards 20% bigger on both boards; when they don't fit on one row they overlap (34b_cardbig.js sets the overlap) */
+html body #bot #hand{flex-wrap:nowrap!important;gap:4px!important;justify-content:center!important;max-width:none!important}
+html body #bot #hand .c{zoom:1.2;flex:none!important}
+html body #bot #hand:has(.c:nth-child(5)) .c{width:70px!important;height:96px!important;aspect-ratio:auto!important;margin-left:0!important;position:relative}
+html body #bot #hand.ovl{gap:0!important}
+html body #bot #hand.ovl:has(.c:nth-child(2)) .c:not(:first-child):not(.zz){margin-left:var(--ovl)!important}
+html body #bot #hand .c.csel{z-index:3}

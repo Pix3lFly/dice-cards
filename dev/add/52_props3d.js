@@ -5,7 +5,7 @@
    Shops turn to face the middle island; everything else faces the camera. The monster duel on the island uses the same model. ===== */
 (function(){try{
 const KEYS=['atk','shop'],/* 2 Dec: potion, trap, chest, gold, monsters, spell book reverted to sprites */ask={},MD={};
-const H={atk:1.15,heal:.78,gold:.78,free:.8,trap:.5,shop:1.09,book:.66,mon1:.82,mon2:1.0,mon3:1.18},WMAX={atk:1.04,heal:.95,gold:1.0,free:1.0,trap:1.05,shop:1.44,book:1.05,mon1:1.0,mon2:1.15,mon3:1.3};
+const H={atk:1.38,heal:.78,gold:.78,free:.8,trap:.5,shop:1.09,book:.66,mon1:.82,mon2:1.0,mon3:1.18},WMAX={atk:1.25,heal:.95,gold:1.0,free:1.0,trap:1.05,shop:1.44,book:1.05,mon1:1.0,mon2:1.15,mon3:1.3};
 function want(k){if(ask[k])return;ask[k]=1;const s=document.createElement('script');s.src='m/pr4_'+k+'.js?v=1';s.onload=()=>parse(k);s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
 function parse(k){const L=window.THREE&&THREE.GLTFLoader,G=window.__3,d=window.__PR4&&window.__PR4[k];if(!d)return;if(!L||!G||!G.V){setTimeout(()=>parse(k),500);return}
  try{const s=atob(d),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);window.__PR4[k]=null;
@@ -14,7 +14,7 @@ function parse(k){const L=window.THREE&&THREE.GLTFLoader,G=window.__3,d=window._
    const mp=m.material.map;if(mp){mp.encoding=V.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}
    const mat=new V.MeshBasicMaterial({map:mp,toneMapped:false});mat.userData.__ct=1;mat.userData.__pcel=1;
    const ink=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:.0034},uC:{value:new V.Color(window.__inkC||0x2e170b)}},
-    vertexShader:'uniform float uW;void main(){vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;gl_Position=c;}',
+    vertexShader:'uniform float uW;void main(){vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;c.z+=0.00025*c.w;gl_Position=c;}',
     fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});ink.userData.__ct=1;
    const s=Math.min(H[k]/sz.y,WMAX[k]/Math.max(sz.x,sz.z));MD[k]={geo,mat,ink,s}},e=>console.warn('pr4',k,e))}catch(e){console.warn('pr4',k,e)}}
 function make(k){const G=window.__3,V=G.V,D=MD[k];const g=new V.Group(),m=new V.Mesh(D.geo,D.mat);m.scale.setScalar(D.s);m.userData.__mine=1;m.userData.__wd=1;m.userData.__pr4=1;

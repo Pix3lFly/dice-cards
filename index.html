@@ -418,7 +418,7 @@ window.setModel=(k,h)=>{const g=H[k];g.remove(g.userData.m||g.children[0]);const
 const moon=at(sp(3,0xfff3c8,.9),-22,14,-30);moon.material.fog=false;S.add(moon);
 const sa=new Float32Array(600);for(let i=0;i<600;i+=3){const a=Math.random()*6.28,b=Math.random()*1.2+.1;sa[i]=45*Math.cos(a)*Math.sin(b);sa[i+1]=45*Math.cos(b);sa[i+2]=45*Math.sin(a)*Math.sin(b)-10}const sg=new V.BufferGeometry();sg.setAttribute('position',new V.BufferAttribute(sa,3));S.add(new V.Points(sg,new V.PointsMaterial({color:0xffffff,size:.25,fog:false})));
 const cl=[];for(let i=0;i<9;i++){const g=G(...[0,1,2,3].map(j=>at(sp(.7+Math.random()*.6,0xe8f0ff,.15),j*.9,Math.random()*.3,Math.random()*.5)));g.children.forEach(m=>{m.material.transparent=true;m.material.opacity=.8});g.position.set((Math.random()-.5)*34,-2-Math.random()*5,(Math.random()-.5)*30-4);S.add(g);cl.push(g)}
-const ob=[0,1,2,3,4,5].map(()=>{const m=new V.Mesh(new V.OctahedronGeometry(.16),mt(0x7fd6ff,1.2));S.add(m);return m});
+const ob=[0,1,2,3,4,5].map(()=>{const m=new V.Mesh(new V.OctahedronGeometry(.16),mt(0x7fd6ff,1.2));m.visible=false;/* 2 Dec: removed */return m});
 let t2=0;(function ul(){t2+=.016;cl.forEach((g,i)=>{g.position.x+=.01*(1+i%3);if(g.position.x>18)g.position.x=-18});ob.forEach((m,i)=>{const a=t2*.8+i*1.047;m.position.set(Math.cos(a)*2,1.3+Math.sin(t2*2+i)*.15,Math.sin(a)*2);m.rotation.y+=.05});requestAnimationFrame(ul)})();
 const gh=m=>(m.material.transparent=true,m.material.opacity=.72,m);
 const spm=()=>G(gh(at(cn(.34,.9,0x9fd8ff,8,.6),0,.45,0)),gh(at(sp(.2,0xcfeaff,.7),0,.95,0)),at(sp(.04,0x113355),-.07,.97,.17),at(sp(.04,0x113355),.07,.97,.17),gh(at(sp(.08,0xcfeaff,.6),-.3,.6,.1)),gh(at(sp(.08,0xcfeaff,.6),.3,.6,.1)),at(cn(.05,.14,0xf1c40f,4,.5),-.1,1.2,0),at(cn(.05,.14,0xf1c40f,4,.5),.1,1.2,0),at(cn(.06,.18,0xf1c40f,4,.5),0,1.22,0));
@@ -3174,7 +3174,7 @@ setInterval(()=>{try{const M=$('menu'),b=document.getElementById('v3tq');if(tab=
   m.scale.set(s*best.sx,s,s);m.rotation.y=best.r;const l=rot([Mt.px*best.sx*s,Mt.pz*s],best.r);m.position.set(cx-l[0],.56-Mt.plat*s,cz-l[1])};
  const newBases=()=>{const PR=G.PR,V=G.V;if(!PR||!PR.base||!window.__BG||!mkTex)return;
   if(!PR.__nb){PR.__nb=1;const ob=PR.base;PR.base=i=>{const g=ob(i);let bt=null;try{bt=P[i?1:0].bt}catch(e){}const B=window.__BG[bt],Mt=window.__BGM&&window.__BGM[bt];if(!B||!Mt)return g;
-    g.traverse(c=>{if(c.isMesh)c.visible=false});const mat=B.v4?(B.mat||(B.mat=(()=>{const q=mkTex(B.map,0xffffff,-99);q.fragmentShader='uniform sampler2D mp;varying vec2 vU;void main(){gl_FragColor=vec4(texture2D(mp,vU).rgb,1.);}';q.userData.__pcel=1;return q})())):(nbM[bt]||(nbM[bt]=mkTex(B.map,0xffffff,Mt.ry)));mat.userData.__ct=1;mat.uniforms.ck.value=window.__baseCk||1.6;if(mat.uniforms.tb)mat.uniforms.tb.value=window.__baseTb||1.8;if(window.__TOY!==0&&mat.uniforms.ty){mat.uniforms.ty.value=1;mat.uniforms.yr.value.set(-.37,window.__baseCliffY||-.13)}mat.uniforms.cq.value=window.__baseCq||9;
+    g.traverse(c=>{if(c.isMesh)c.visible=false});const mat=B.v4?(B.mat||(B.mat=(()=>{const q=mkTex(B.map,0xffffff,-99);q.uniforms.uT={value:[new V.Vector3(),new V.Vector3(),new V.Vector3(),new V.Vector3()]};q.uniforms.uOn={value:0};q.fragmentShader='uniform sampler2D mp;uniform vec3 uT[4];uniform float uOn;varying vec2 vU;varying vec3 vW;void main(){if(uOn>.5){for(int i=0;i<4;i++){if(distance(vW.xz,uT[i].xy)<uT[i].z)discard;}}gl_FragColor=vec4(texture2D(mp,vU).rgb,1.);}';q.userData.__pcel=1;return q})())):(nbM[bt]||(nbM[bt]=mkTex(B.map,0xffffff,Mt.ry)));mat.userData.__ct=1;mat.uniforms.ck.value=window.__baseCk||1.6;if(mat.uniforms.tb)mat.uniforms.tb.value=window.__baseTb||1.8;if(window.__TOY!==0&&mat.uniforms.ty){mat.uniforms.ty.value=1;mat.uniforms.yr.value.set(-.37,window.__baseCliffY||-.13)}mat.uniforms.cq.value=window.__baseCq||9;
     const m=new V.Mesh(B.geo,mat),w0=G.W(i),wb=G.WB(i);alignM(m,i,Mt,2.15/Mt.ext,wb.x-w0.x,wb.z-w0.z);m.position.y-=.5;m.userData.__mine=1;m.userData.__nb=1;if(i===0||i===12){const BS=1.2;m.updateMatrix();const pp=new V.Vector3(Mt.px,Mt.plat,Mt.pz).applyMatrix4(m.matrix);m.scale.multiplyScalar(BS);m.position.sub(pp).multiplyScalar(BS).add(pp);m.userData.__bs=BS;if(i===12){const k=window.__EBin!=null?window.__EBin:.05;m.position.x-=k;m.position.z-=k}}g.add(m);try{G.tiles[i].__nbk=bt;G.tiles[i].__nbB=B}catch(e){}return g}}
   [0,12].forEach(i=>{const o=G.tiles[i];if(!o||o.t!=='base')return;let bt=null;try{bt=P[i?1:0].bt}catch(e){}if(bt&&window.__BG[bt]&&(o.__nbk!==bt||o.__nbB!==window.__BG[bt])){o.t=null;G.setTile(i)}})};
  const sweep=o=>{if(!o.cBlk)return;if(!INV)INV=new G.V.MeshBasicMaterial({visible:false});const keep=new Set();[o.top,o.prop,o.gl].forEach(k=>{if(k)k.traverse(n=>keep.add(n))});o.g.children.forEach(c=>{if(c.userData.__mine)return;c.traverse(m=>{if(!m.isMesh||keep.has(m)||m.userData.__sw)return;const mt=m.material;if(mt&&!Array.isArray(mt)&&(mt.transparent||mt.blending===G.V.AdditiveBlending))return;m.userData.__sw=1;m.material=INV;try{Object.defineProperty(m,'material',{get:()=>INV,set(){},configurable:true})}catch(e){}})})};
@@ -6772,6 +6772,10 @@ setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles||!G.tiles[0])return;cons
 setInterval(()=>{try{if(typeof P!=='undefined'&&P&&P[0])[0,1].forEach(i=>{try{want(P[i].bt)}catch(e){}})}catch(e){}},500);
 setTimeout(()=>{try{want(SV.base)}catch(e){}},5000);
 }catch(e){console.warn('v4 nb4',e)}})();
+/* 2 Dec: Board 2 (the whole-board model) — the bases never draw over the normal tiles next to them: inside those tiles' circles the base is left out */
+(function(){setInterval(()=>{try{const G=window.__3;if(!G||!G.W||!window.__BG)return;const on=window.__boardStyleNow&&window.__boardStyleNow()==='2'?1:0;
+ const ids=[1,23,11,13],a=G.W(1),b=G.W(2),r=Math.hypot(a.x-b.x,a.z-b.z)*.48;
+ Object.values(window.__BG).forEach(B=>{const m=B&&B.mat;if(!m||!m.uniforms||!m.uniforms.uT)return;m.uniforms.uOn.value=on;ids.forEach((i,k)=>{const w=G.W(i);m.uniforms.uT.value[k].set(w.x,w.z,r)})})}catch(e){}},300)})();
 </script><script id="v4_21_calm">/* V4: calmer board tiles (Pix 25 Nov): the coloured ring pattern under each item is smaller and fainter, and the pulsing tile glow is softer,
    so potions, monsters, chests etc. stand out. The marker no longer catches the item's shadow (the dark triangle). The marker sits just above the tile top: at the same height the two flickered and the tile's triangles showed through as dark patches. Pix 25 Nov (later): normal tiles show only the coloured ring + sprite: the inner marker disc and the sprite's blob shadow are hidden (set window.__calmKeepTop=1 to bring the disc back). The Meshy tile model has two triangle holes in its flat top (brown showed through): a flat cream patch is laid just under the top to cover them. Revert: drop this file. */
 (function(){const done=new WeakSet();let FILL=null;setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles)return;
@@ -7566,6 +7570,19 @@ html body #fgt.f3 .uc.fg3 .us button b{white-space:nowrap;overflow:hidden;text-o
  let s=b.querySelector(':scope>.cft');if(!s){s=document.createElement('span');s.className='cft';s.textContent=b.textContent;b.textContent='';b.appendChild(s)}
  s.style.transform='';const nw=s.scrollWidth||s.getBoundingClientRect().width;const k=nw>w-2?(w-2)/nw:1;s.style.transform=k<1?'scaleX('+k.toFixed(3)+')':'';b.dataset.fit=key})}catch(e){}};
  setInterval(fit,250)})();
+</script><style id="v4_34b_cardbig">/* 2 Dec: hand cards 20% bigger on both boards; when they don't fit on one row they overlap (34b_cardbig.js sets the overlap) */
+html body #bot #hand{flex-wrap:nowrap!important;gap:4px!important;justify-content:center!important;max-width:none!important}
+html body #bot #hand .c{zoom:1.2;flex:none!important}
+html body #bot #hand:has(.c:nth-child(5)) .c{width:70px!important;height:96px!important;aspect-ratio:auto!important;margin-left:0!important;position:relative}
+html body #bot #hand.ovl{gap:0!important}
+html body #bot #hand.ovl:has(.c:nth-child(2)) .c:not(:first-child):not(.zz){margin-left:var(--ovl)!important}
+html body #bot #hand .c.csel{z-index:3}
+</style><script id="v4_34b_cardbig">/* 2 Dec: overlap hand cards only when the row is wider than the screen */
+(function(){const fit=()=>{try{const h=document.getElementById('hand');if(!h)return;const cs=[...h.children].filter(c=>c.classList&&c.classList.contains('c'));const n=cs.length;
+ const box=h.parentElement||h,av=Math.min(box.clientWidth||innerWidth,innerWidth)-12;if(n<2||!cs[0].offsetWidth){h.classList.remove('ovl');return}
+ const z=parseFloat(getComputedStyle(cs[0]).zoom)||1,w=cs[0].getBoundingClientRect().width||70*z,g=4,need=n*w+(n-1)*g;
+ if(need>av){const m=(av-n*w)/(n-1);h.style.setProperty('--ovl',(m/z).toFixed(1)+'px');h.classList.add('ovl')}else h.classList.remove('ovl')}catch(e){}};
+ setInterval(fit,200);addEventListener('resize',fit)})();
 </script><script id="v4_35_pond">/* ===== v4 (26 Nov): Pix's pond centre island (his picture): turquoise water with ripples, grassy lumpy rim,
    orange ridged cliffs with a pointed underside, round brick platform with the glowing gold ring, lily pads + lotus.
    Built in code (no Meshy). It replaces the toy centre-island model through window.__POND(V,S,m). ===== */
@@ -7732,8 +7749,8 @@ window.__PONDIMG='data:image/webp;base64,UklGRnQjAwBXRUJQVlA4WAoAAAAQAAAA/wMA6AM
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 /* Settings: Board style. Board 1 = the 3D island + island tiles (now); Board 2 = Pix's whole-board model (coming) */
 setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.querySelector('.pondset'))return;const r=document.createElement('label');r.className='fr3 st pondset';
- const has2=!!window.__board2;r.innerHTML='<b>Board style</b><select><option value="1">Board 1</option><option value="2"'+(has2?'':' disabled')+'>Board 2'+(has2?'':' (coming soon)')+'</option></select>';const sel=r.querySelector('select');
- let v='1';try{v=localStorage.getItem('dc_board')||'1'}catch(e){}sel.value=has2?v:'1';
+ const has2=!!window.__board2;r.innerHTML='<b>Board style</b><select><option value="2"'+(has2?'':' disabled')+'>Board 1'+(has2?'':' (coming soon)')+'</option><option value="1">Board 2</option></select>'/* 2 Dec: names swapped — the whole-board model (value 2) is now called Board 1 and is the default */;const sel=r.querySelector('select');
+ let v='2';try{v=localStorage.getItem('dc_board')||'2'}catch(e){}sel.value=has2?v:'1';
  sel.onchange=()=>{try{localStorage.setItem('dc_board',sel.value)}catch(e){}window.__boardStyle=sel.value};
  const g=[...b.children].find(x=>/Graphics|الرسومات/.test(x.textContent));g?g.after(r):b.appendChild(r)}catch(e){}},500);
 </script><script id="v4_35d_island3d">/* ===== v4 (27 Nov): Pix's 3D floating island (Meshy "Floating Island Diorama") as the centre island under the board.
@@ -7776,7 +7793,7 @@ setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.
     one model; the game's own tile meshes are hidden, everything on them (icons, markers, rings, heroes) and the bases / portals stay.
     The model was warped offline so each tile top sits exactly on the game's tile spot (1 grid step = 1 model unit). ===== */
  window.__board2=1;
- const BS=()=>{try{return localStorage.getItem('dc_board')==='2'?'2':'1'}catch(e){return '1'}};window.__boardStyleNow=BS;
+ const BS=()=>{try{return localStorage.getItem('dc_board')==='1'?'1':'2'}catch(e){return '2'}};/* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
  const B=window.__b2p=Object.assign({s:1.38,y:.135,top:.311,mid:.4037,ow:.0045},window.__b2p||{});
  let R0=null;function ROOT(){if(!R0){const G=window.__3,V=G.V;R0=new V.Group();R0.name='board3d';R0.userData.__mine=1;window.__isl3=R0}return R0}
  let B2=null,b2load=false,b2fail=false;
@@ -8456,7 +8473,7 @@ window.__stDelGo=async()=>{const v=((document.getElementById('dzin')||{}).value|
  try{localStorage.removeItem('dc7');localStorage.removeItem('dc7_sync')}catch(e){}location.reload()};
 
 /* ---------- 3) settings on the game board ---------- */
-function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let bs='1';try{bs=localStorage.getItem('dc_board')==='2'?'2':'1'}catch(e){}
+function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let bs='2';try{bs=localStorage.getItem('dc_board')==='1'?'1':'2'}catch(e){}
  const sel=(on,opts)=>'<select onchange="'+on+'">'+opts.map(o=>'<option value="'+o[0]+'"'+(o[2]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
  const gx=st.gfx||'high';
  return '<div class="sbub">'+
@@ -8464,13 +8481,13 @@ function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let b
   '<label class="fr3 st"><b>Sound effects</b><input type="range" min="0" max="100" value="'+v(st.sfx)+'" oninput="SV.set.sfx=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Music</b><input type="range" min="0" max="100" value="'+v(st.music==null?.5:st.music)+'" oninput="SV.set.music=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Graphics quality</b>'+sel("SV.set.gfx=this.value;applySet();sv()",[['low','Low',gx==='low'],['med','Medium',gx==='med'],['high','High',gx==='high']])+'</label>'+
-  '<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['1','Board 1',bs==='1'],['2','Board 2',bs==='2']])+'</label>'+
+  '<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['2','Board 1',bs==='2'],['1','Board 2',bs==='1']])+'</label>'+
   '<label class="fr3 st"><b>Language</b>'+sel("window.__setLang&&__setLang(this.value)",[['en','English',SV.lang!=='ar'],['ar','العربية',SV.lang==='ar']])+'</label>'+
   '</div>'}
 window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='2'?'2':'1')}catch(e){}window.__boardStyle=v;
  /* the first switch to Board 2 has to download the model: say so until it shows */
- if(v==='2'&&!(window.__isl3&&window.__isl3.getObjectByName('board2'))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading Board 2…';document.body.appendChild(n);
-  const t=setInterval(()=>{if((window.__isl3&&window.__isl3.getObjectByName('board2'))||localStorage.getItem('dc_board')!=='2'){clearInterval(t);n.remove()}},300)}};
+ if(v==='2'&&!(window.__isl3&&window.__isl3.getObjectByName('board2'))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading Board 1…';document.body.appendChild(n);
+  const t=setInterval(()=>{if((window.__isl3&&window.__isl3.getObjectByName('board2'))||localStorage.getItem('dc_board')==='1'){clearInterval(t);n.remove()}},300)}};
 window.__gsetOpen=()=>{let g=document.getElementById('gset');if(g){g.remove();return}SV.set=SV.set||{};const h=gsetHTML();
  g=document.createElement('div');g.id='gset';g.innerHTML='<div class="gsb"><div class="gsh"><b>Settings</b><button class="gsx" aria-label="Close" onclick="__gsetOpen()">✕</button></div><div class="gsl sset">'+h+'</div></div>';
  g.onclick=e=>{if(e.target===g)g.remove()};document.body.appendChild(g);};
@@ -8519,6 +8536,10 @@ setInterval(()=>{try{dz();gbtn()}catch(e){}},600);
 const V=G.V;
 const K=window.__ink4=Object.assign({ink:0x2e170b,tileInk:0x4a2a15,base:.0052,portal:.0058,tile:.0046,board:.006,isl1:.0076,rock1:1.5,portal1:.0044,edge:.0021,edgeTile:.0019,heroOut:.0031,heroIn:.0015,rim:.024,glowW:.011,glowA:.21,heroNavy:0x0b1024},window.__ink4||{});
 const VS='uniform float uW;varying vec2 vU;void main(){vU=uv;vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;gl_Position=c;}';
+/* 2 Dec: hero outline + glow shells are pushed a little further from the camera, so on phones (less depth precision) they never show through
+   thin parts of a hero (the huntress's cloak turned into a see-through green ghost) */
+const VSH=VS.replace('gl_Position=c;','c.z+=0.00025*c.w;gl_Position=c;');
+const heroSh=m=>{m.vertexShader=VSH;m.needsUpdate=true;return m};
 const inkMat=(w,col)=>{const m=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:w},uC:{value:new V.Color(col)}},vertexShader:VS,fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});m.userData.__ct=1;return m};
 /* 2 Dec: board 1 — thicker line on the rock underneath the board (below the water level of the island model) */
 const VSY='uniform float uW;uniform float uK;varying vec2 vU;void main(){vU=uv;vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);float w=uW*mix(uK,1.0,smoothstep(0.0,0.18,position.y));if(l>1e-5)c.xy+=o/l*w*c.w;gl_Position=c;}';
@@ -8574,9 +8595,9 @@ function scanHeroes(){(G.H||[]).forEach((h,i)=>{if(!h)return;const k=heroKind(i)
   if(!mt.userData.__hb4)c.material=boost(mt);
   /* outer navy: reuse the old outline mesh (switch it to the screen-space ink), inner hero colour on top of it */
   c.children.filter(x=>x.userData.ol||x.userData.__ink4).forEach(x=>{if(x.userData.__ink4){c.remove(x)}else x.visible=false});
-  hull(c,inkMat(K.heroOut,K.heroNavy),-1.2,1);const inn=hull(c,inkMat(K.heroIn,HC[k]||0xffd060),-1.1,1);inn.userData.__in4=1;
+  hull(c,heroSh(inkMat(K.heroOut,K.heroNavy)),-1.2,1);const inn=hull(c,heroSh(inkMat(K.heroIn,HC[k]||0xffd060)),-1.1,1);inn.userData.__in4=1;
   /* soft glow around the hero (2 Dec): two see-through bands in the hero's colour outside the outline */
-  [[K.glowW,K.glowA*.45],[K.glowW*.62,K.glowA*.7]].forEach(([gw,ga],n)=>{const gm=new V.ShaderMaterial({side:V.BackSide,transparent:true,depthWrite:false,uniforms:{uW:{value:gw},uC:{value:new V.Color(HC[k]||0xffd060)},uA:{value:ga}},vertexShader:VS,fragmentShader:'uniform vec3 uC;uniform float uA;void main(){gl_FragColor=vec4(mix(uC,vec3(1.0),.25),uA);}'});gm.userData.__ct=1;
+  [[K.glowW,K.glowA*.45],[K.glowW*.62,K.glowA*.7]].forEach(([gw,ga],n)=>{const gm=new V.ShaderMaterial({side:V.BackSide,transparent:true,depthWrite:false,uniforms:{uW:{value:gw},uC:{value:new V.Color(HC[k]||0xffd060)},uA:{value:ga}},vertexShader:VSH,fragmentShader:'uniform vec3 uC;uniform float uA;void main(){gl_FragColor=vec4(mix(uC,vec3(1.0),.25),uA);}'});gm.userData.__ct=1;
    const gl=hull(c,gm,-1.4+n*.05,1);gl.userData.__gl4=1})});
  /* soft dark shadow + turn glow on the ground */
  const f=FX[i];if(!f.sh){const sm=new V.MeshBasicMaterial({map:radT,color:0x000000,transparent:true,opacity:.5,depthWrite:false,fog:false});sm.userData.__ct=1;
@@ -8586,7 +8607,7 @@ function scanHeroes(){(G.H||[]).forEach((h,i)=>{if(!h)return;const k=heroKind(i)
  f.gl.material.color.setHex(HC[k]||0xffd060)})}
 function feet(i){const h=G.H&&G.H[i];if(!h)return null;const p=new V.Vector3();h.getWorldPosition(p);return p}
 let T0=performance.now();
-(function loop(){requestAnimationFrame(loop);try{if(window.__covered&&window.__covered())return;const t=(performance.now()-T0)/1000;
+(function loop(){requestAnimationFrame(loop);try{/* 2 Dec: near plane .1 -> .6 = 6x finer depth on phones (thin parts of models were showing their outline shells through) */if(G.cam&&G.cam.near<.6){G.cam.near=.6;G.cam.updateProjectionMatrix()}}catch(e){}try{if(window.__covered&&window.__covered())return;const t=(performance.now()-T0)/1000;
  [0,1].forEach(i=>{const f=FX[i];if(!f.sh)return;const h=G.H&&G.H[i],p=feet(i),on=!!(h&&p&&h.visible!==false&&typeof P!=='undefined'&&P&&P[i]&&!P[i].dead);
   f.sh.visible=on;f.gl.visible=on;if(!on)return;const y=p.y+.035;f.sh.position.set(p.x,y,p.z);f.sh.scale.setScalar(1.25);f.gl.position.set(p.x,y+.004,p.z);
   const act=typeof cur!=='undefined'&&cur===i&&!(typeof over!=='undefined'&&over);const a=act?.30+.12*Math.sin(t*3.2):0;f.gl.material.opacity+= (a-f.gl.material.opacity)*.12;f.gl.scale.setScalar(1.7+.08*Math.sin(t*3.2))})}catch(e){}})();
@@ -8693,7 +8714,7 @@ const css=document.createElement('style');css.textContent=`
    Shops turn to face the middle island; everything else faces the camera. The monster duel on the island uses the same model. ===== */
 (function(){try{
 const KEYS=['atk','shop'],/* 2 Dec: potion, trap, chest, gold, monsters, spell book reverted to sprites */ask={},MD={};
-const H={atk:1.15,heal:.78,gold:.78,free:.8,trap:.5,shop:1.09,book:.66,mon1:.82,mon2:1.0,mon3:1.18},WMAX={atk:1.04,heal:.95,gold:1.0,free:1.0,trap:1.05,shop:1.44,book:1.05,mon1:1.0,mon2:1.15,mon3:1.3};
+const H={atk:1.38,heal:.78,gold:.78,free:.8,trap:.5,shop:1.09,book:.66,mon1:.82,mon2:1.0,mon3:1.18},WMAX={atk:1.25,heal:.95,gold:1.0,free:1.0,trap:1.05,shop:1.44,book:1.05,mon1:1.0,mon2:1.15,mon3:1.3};
 function want(k){if(ask[k])return;ask[k]=1;const s=document.createElement('script');s.src='m/pr4_'+k+'.js?v=1';s.onload=()=>parse(k);s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
 function parse(k){const L=window.THREE&&THREE.GLTFLoader,G=window.__3,d=window.__PR4&&window.__PR4[k];if(!d)return;if(!L||!G||!G.V){setTimeout(()=>parse(k),500);return}
  try{const s=atob(d),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);window.__PR4[k]=null;
@@ -8702,7 +8723,7 @@ function parse(k){const L=window.THREE&&THREE.GLTFLoader,G=window.__3,d=window._
    const mp=m.material.map;if(mp){mp.encoding=V.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}
    const mat=new V.MeshBasicMaterial({map:mp,toneMapped:false});mat.userData.__ct=1;mat.userData.__pcel=1;
    const ink=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:.0034},uC:{value:new V.Color(window.__inkC||0x2e170b)}},
-    vertexShader:'uniform float uW;void main(){vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;gl_Position=c;}',
+    vertexShader:'uniform float uW;void main(){vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;c.z+=0.00025*c.w;gl_Position=c;}',
     fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});ink.userData.__ct=1;
    const s=Math.min(H[k]/sz.y,WMAX[k]/Math.max(sz.x,sz.z));MD[k]={geo,mat,ink,s}},e=>console.warn('pr4',k,e))}catch(e){console.warn('pr4',k,e)}}
 function make(k){const G=window.__3,V=G.V,D=MD[k];const g=new V.Group(),m=new V.Mesh(D.geo,D.mat);m.scale.setScalar(D.s);m.userData.__mine=1;m.userData.__wd=1;m.userData.__pr4=1;

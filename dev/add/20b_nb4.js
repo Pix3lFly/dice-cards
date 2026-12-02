@@ -20,3 +20,7 @@ setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles||!G.tiles[0])return;cons
 setInterval(()=>{try{if(typeof P!=='undefined'&&P&&P[0])[0,1].forEach(i=>{try{want(P[i].bt)}catch(e){}})}catch(e){}},500);
 setTimeout(()=>{try{want(SV.base)}catch(e){}},5000);
 }catch(e){console.warn('v4 nb4',e)}})();
+/* 2 Dec: Board 2 (the whole-board model) — the bases never draw over the normal tiles next to them: inside those tiles' circles the base is left out */
+(function(){setInterval(()=>{try{const G=window.__3;if(!G||!G.W||!window.__BG)return;const on=window.__boardStyleNow&&window.__boardStyleNow()==='2'?1:0;
+ const ids=[1,23,11,13],a=G.W(1),b=G.W(2),r=Math.hypot(a.x-b.x,a.z-b.z)*.48;
+ Object.values(window.__BG).forEach(B=>{const m=B&&B.mat;if(!m||!m.uniforms||!m.uniforms.uT)return;m.uniforms.uOn.value=on;ids.forEach((i,k)=>{const w=G.W(i);m.uniforms.uT.value[k].set(w.x,w.z,r)})})}catch(e){}},300)})();

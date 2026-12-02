@@ -185,9 +185,11 @@ P = [
  ('burst new logos', "burst(document.getElementById('hroi')||document.querySelector('#mb .stb3 .hro'),16);burst(document.querySelector('#mb .pb.sel'),8)", "burst(document.querySelector('#mb .b4c.on')||document.getElementById('hroi'),12)"),
 
  # 2 Dec: new base models (20b_nb4.js) — painted texture as-is, and the base tile is rebuilt when a newer model arrives
- ('nb4 material', "const mat=nbM[bt]||(nbM[bt]=mkTex(B.map,0xffffff,Mt.ry));", "const mat=B.v4?(B.mat||(B.mat=(()=>{const q=mkTex(B.map,0xffffff,-99);q.fragmentShader='uniform sampler2D mp;varying vec2 vU;void main(){gl_FragColor=vec4(texture2D(mp,vU).rgb,1.);}';q.userData.__pcel=1;return q})())):(nbM[bt]||(nbM[bt]=mkTex(B.map,0xffffff,Mt.ry)));"),
+ ('nb4 material', "const mat=nbM[bt]||(nbM[bt]=mkTex(B.map,0xffffff,Mt.ry));", "const mat=B.v4?(B.mat||(B.mat=(()=>{const q=mkTex(B.map,0xffffff,-99);q.uniforms.uT={value:[new V.Vector3(),new V.Vector3(),new V.Vector3(),new V.Vector3()]};q.uniforms.uOn={value:0};q.fragmentShader='uniform sampler2D mp;uniform vec3 uT[4];uniform float uOn;varying vec2 vU;varying vec3 vW;void main(){if(uOn>.5){for(int i=0;i<4;i++){if(distance(vW.xz,uT[i].xy)<uT[i].z)discard;}}gl_FragColor=vec4(texture2D(mp,vU).rgb,1.);}';q.userData.__pcel=1;return q})())):(nbM[bt]||(nbM[bt]=mkTex(B.map,0xffffff,Mt.ry)));"),
  ('nb4 rebuild', "if(bt&&window.__BG[bt]&&o.__nbk!==bt){o.t=null;G.setTile(i)}", "if(bt&&window.__BG[bt]&&(o.__nbk!==bt||o.__nbB!==window.__BG[bt])){o.t=null;G.setTile(i)}"),
  ('nb4 mark', "g.add(m);try{G.tiles[i].__nbk=bt}catch(e){}return g}", "g.add(m);try{G.tiles[i].__nbk=bt;G.tiles[i].__nbB=B}catch(e){}return g}"),
+('no orbit crystals', "const ob=[0,1,2,3,4,5].map(()=>{const m=new V.Mesh(new V.OctahedronGeometry(.16),mt(0x7fd6ff,1.2));S.add(m);return m});",
+ "const ob=[0,1,2,3,4,5].map(()=>{const m=new V.Mesh(new V.OctahedronGeometry(.16),mt(0x7fd6ff,1.2));m.visible=false;/* 2 Dec: removed */return m});"),
 ]
 import os
 def tile_model(s):
