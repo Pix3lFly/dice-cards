@@ -2,8 +2,9 @@
    (the two players' bases) plus your own base a few seconds after start. Shown with their painted texture as-is.
    Replaces window.__BG[base] / __BGM[base]; the board rebuilds the base tile when the new model is in. ===== */
 (function(){try{
+window.__WBk=.115;/* 2 Dec: base pad sits just outside the two neighbour tiles (pad edge meets the tile edge) */
 const KEYS=['forest','mine','fire','ice','castle','electric','market'],ask={},done={};
-function want(k){if(!k||KEYS.indexOf(k)<0||ask[k])return;ask[k]=1;const s=document.createElement('script');s.src='m/nb4_'+k+'.js?v=1';s.onload=()=>parse(k);s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
+function want(k){if(!k||KEYS.indexOf(k)<0||ask[k])return;ask[k]=1;const s=document.createElement('script');s.src='m/nb4_'+k+'.js?v=2';s.onload=()=>parse(k);s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
 function parse(k){const L=window.THREE&&THREE.GLTFLoader,d=window.__NB4&&window.__NB4[k];if(!d||done[k])return;if(!L||!window.__BG){setTimeout(()=>parse(k),400);return}
  try{const s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.b=null;
   new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=m.material.map;

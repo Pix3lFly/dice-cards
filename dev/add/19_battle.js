@@ -35,7 +35,7 @@ function build(){const mb=document.getElementById('mb');if(!mb||tab!=='main'||!m
   '<div class="b4p">'+title(1,'Choose Your Hero',!st.hero)+
   '<div class="b4r"><button class="b4a l" onclick="__b4h(-1)">'+CHV(-1)+'</button><button class="b4a r" onclick="__b4h(1)">'+CHV(1)+'</button>'+hk.map(k=>'<button class="b4c'+(st.hero&&k===h?' on':'')+'" onclick="m3h(\''+k+'\')"><span class="b4cc"><img alt="" src="'+heroLogo(k)+'"></span><em>'+esc(HD[k].n)+'</em></button>').join('')+'</div>'+
   '<div class="b4s"><div class="b4st">'+
-   (st.hero?'<img class="pla bl" alt="" src="'+(window.__PLA||{}).banL+'"><img class="pla br" alt="" src="'+(window.__PLA||{}).banR+'"><img class="pla cl" alt="" src="'+(window.__PLA||{}).canL+'"><img class="pla cr" alt="" src="'+(window.__PLA||{}).canR+'"><i class="plsp" style="left:22%;top:20%">✦</i><i class="plsp" style="right:24%;top:36%;animation-delay:.7s">✦</i><i class="plsp" style="left:30%;top:62%;animation-delay:1.3s">✦</i><img class="b4ped pl2" alt="" src="'+((window.__PLA||{}).ped||A.ped)+'"><img class="b4hero" alt="" src="'+heroImg(h)+'" onload="__b4fit(this)" onclick="m3pop(\'h\')">':'<img class="b4emp" alt="" src="'+A.eh+'">')+
+   (st.hero?'<img class="pla bl" alt="" src="'+(window.__PLA||{}).banL+'"><img class="pla br" alt="" src="'+(window.__PLA||{}).banR+'"><img class="pla cl" alt="" src="'+(window.__PLA||{}).canL+'"><img class="pla cr" alt="" src="'+(window.__PLA||{}).canR+'"><i class="plsp" style="left:22%;top:20%">✦</i><i class="plsp" style="right:24%;top:36%;animation-delay:.7s">✦</i><i class="plsp" style="left:30%;top:62%;animation-delay:1.3s">✦</i><img class="b4ped pl2" alt="" src="'+((window.__PLA||{}).ped||A.ped)+'"><img class="b4hero sk'+(((SV.skin||{})[h])||0)+'" alt="" src="'+heroImg(h)+'" onload="__b4fit(this)" onclick="m3pop(\'h\')">':'<img class="b4emp" alt="" src="'+A.eh+'">')+
    '</div>'+
    '<div class="b4i">'+(st.hero?'<div class="b4n">'+SHLD(d.e||'⚜')+'<b>'+esc(d.nm||d.n)+'</b><em>⚔ '+esc(d.n)+'</em></div>':'<div class="b4n emp">'+SHLD('?')+'<b>Select a Hero</b></div>')+
    '<div class="b4k'+(st.hero?'':' dim')+'">'+(st.hero&&sk.length?sk:[{i:'⚔️',n:'Skill',d:'—'},{i:'🛡️',n:'Skill',d:'—'},{i:'✨',n:'Skill',d:'—'}]).map(x=>'<div><i>'+x.i+'</i><b>'+esc(x.n)+'</b><span>'+esc(x.d)+'</span></div>').join('')+'</div>'+
@@ -104,7 +104,8 @@ const css=document.createElement('style');css.textContent=`
 .b4 .b4emp{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;max-width:100%;object-fit:contain}
 .b4 .b4emp.b{height:96%;bottom:2%}
 .b4 .b4ped{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:98%;height:auto}
-.b4 .b4hero{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);height:88%;max-width:80%;object-fit:contain;filter:drop-shadow(0 5px 4px #000a);cursor:pointer;animation:b4f 3s ease-in-out infinite}
+.b4 .b4hero.sk0{height:74%!important}.b4hero.sk1{height:83%!important;max-width:86%!important}.b4hero.sk2{height:92%!important;max-width:92%!important}
+.b4hero{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);height:88%;max-width:80%;object-fit:contain;filter:drop-shadow(0 5px 4px #000a);cursor:pointer;animation:b4f 3s ease-in-out infinite}
 @keyframes b4f{50%{transform:translateX(-50%) translateY(-3px)}}
 .b4 .b4base{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:94%;max-width:76%;object-fit:contain;filter:drop-shadow(0 6px 6px #000a)}
 .b4 .b4a{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:48px;border-radius:10px;border:2.5px solid #e8b84e;background:linear-gradient(#2c2a40,#0f0e18);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px #3a2208,0 3px 6px #000a}
