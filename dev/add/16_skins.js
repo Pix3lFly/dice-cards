@@ -16,8 +16,16 @@ const qAdd=(k,h)=>{try{if(window.__skq===0)return;const q=qs();q.c[k]=(q.c[k]||0
 try{const _f=fin;fin=function(win){try{if((mode==='casual'||mode==='rank')&&P&&P[0]){const h=P[0].h;qAdd('play',h);if(win)qAdd('win',h)}}catch(e){}return _f.apply(this,arguments)}}catch(e){}
 (function wm(){const o=window.__monFx;if(typeof o!=='function'||o.__q){setTimeout(wm,1000);return}const f=function(i,ML,ok){try{if(i===0&&ok&&P&&P[0])qAdd('mon',P[0].h)}catch(e){}return o.apply(this,arguments)};f.__q=1;window.__monFx=f;setTimeout(wm,3000)})();
 const qHtml=()=>{if(window.__skq===0)return '';const q=qs();return '<div class="skq3"><b>Daily quests · Champion progress</b>'+QD.map(Q=>{const c=Math.min(Q.n,q.c[Q.k]||0),ok=!!q.ok[Q.k];return '<div class="'+(ok?'ok':'')+'"><span>'+(ok?'✓ ':'')+Q.t+'</span><em>'+(ok?'done':c+'/'+Q.n)+' · +'+Q.r+'</em></div>'}).join('')+'</div>'};
-const isOwn=()=>{try{if(window.__isStaff&&window.__isStaff())return true;const F=window.__FRON;return !!(F&&F.uid&&window.__isOwnerUid&&window.__isOwnerUid(F.uid))}catch(e){return false}};
-const owned=(h,i)=>i===0||isOwn()||(i===1&&wins(h)>=100)||(i===2&&!!(SV.skb&&SV.skb[h]));
+const isOwn=()=>{try{if(window.__isStaff&&window.__isStaff())return true;if(window.__isVip&&window.__isVip())return true;const F=window.__FRON;return !!(F&&F.uid&&window.__isOwnerUid&&window.__isOwnerUid(F.uid))}catch(e){return false}};
+const owned=(h,i)=>i===0||isOwn()||(i===1&&wins(h)>=100)||(i===2&&!!(SV.skb&&SV.skb[h]));window.__skOwned=(h,i)=>owned(h,i);
+/* 2 Dec: red dot on the top-left profile picture when a new profile picture was received, until the picture picker is opened */
+const picKeys=()=>{const L=[];'kvsfih'.split('').forEach(h=>[1,2].forEach(n=>{try{if(owned(h,n))L.push(h+n)}catch(e){}}));return L};
+setInterval(()=>{try{if(typeof SV==='undefined')return;if(!Array.isArray(SV.pseen)){SV.pseen=picKeys();try{sv()}catch(e){}}
+ const ep=window.__pfEditPic;if(ep&&!ep.__seen){const f=function(){try{SV.pseen=picKeys();sv()}catch(e){}return ep.apply(this,arguments)};f.__seen=1;window.__pfEditPic=f}
+ const nw=picKeys().some(k=>!SV.pseen.includes(k)),pf=document.querySelector('#mt .pf3');if(!pf)return;let d=pf.querySelector('.pdot4');
+ if(!pf.__pd){pf.__pd=1;pf.addEventListener('click',()=>{try{SV.pseen=picKeys();sv();const x=pf.querySelector('.pdot4');if(x)x.remove()}catch(e){}},true)}
+ if(nw&&!d){if(getComputedStyle(pf).position==='static')pf.style.position='relative';pf.insertAdjacentHTML('beforeend','<i class="pdot4" style="position:absolute;left:1px;top:1px;width:14px;height:14px;border-radius:50%;background:#e8302a;border:2px solid #fff;box-shadow:0 1px 3px #0009;z-index:5;pointer-events:none"></i>')}
+ else if(!nw&&d)d.remove()}catch(e){}},800);
 const eqOf=h=>{try{const n=(SV.skin&&SV.skin[h])||0;return owned(h,n)?n:0}catch(e){return 0}};
 window.__skinOwned=owned;window.__skinOf=eqOf;
 /* profile pictures: skin logos join the picture list once owned */
@@ -47,9 +55,12 @@ setTimeout(function pre(){try{if(!window.__addGM)return setTimeout(pre,2000);con
 function card(h,s,big){return '<div class="skc'+(big?' big':'')+'"><div class="skp bd"><img alt="" src="'+img(h,s.id,1)+'">'+(s.id?'<i class="skq">'+(s.id===1?'🏆':'💎')+'</i>':'')+'</div><b>'+s.n+'</b></div>'}
 window.__skinPop=function(){const h=SV.mine,eq=eqOf(h),M=document.getElementById('menu');let p=M.querySelector('.mpop');if(p)p.remove();
  const s=SK[sel],ow=owned(h,sel),hw=wins(h);
- const st=sel===eq?'<span class="sko">✓ Equipped</span>':ow?'<span class="sko">✓ Unlocked'+(sel?' · logo is a profile picture':'')+'</span>':sel===1?'<div class="skbar"><i style="width:'+Math.min(100,hw)+'%"></i><span>'+hw+' / 100 progress</span></div>':'<span class="skpr">$19.99</span>';
- p=document.createElement('div');p.className='mpop spop';p.innerHTML='<div class="uc skw"><b class="st">'+(HD[h].nm||HD[h].n)+' skins</b>'+
-  '<div class="skcmp">'+card(h,SK[eq],1)+'<div class="skar">➜</div>'+card(h,s,1)+'</div>'+
+ const st=sel===eq?'<span class="sko">✓ Equipped</span>':ow?'<span class="sko">✓ Unlocked</span>':sel===1?'<div class="skbar"><i style="width:'+Math.min(100,hw)+'%"></i><span>'+hw+' / 100 progress</span></div>':'<span class="skpr">$19.99</span>';
+ /* 2 Dec: Pix's mockup — ribbon title with Sparky on top, the two looks on pedestals in a castle hall, purple price ribbon */
+ const MS=window.__MASC||{},PED=(window.__BT4||{}).ped||'';
+ const pc=(x,cls)=>'<div class="sk4c '+cls+'"><div class="sk4h"><img alt="" src="'+img(h,x.id,1)+'"></div>'+(PED?'<img class="sk4ped" alt="" src="'+PED+'">':'')+'<span class="sk4l">'+(x.id===2?'<i>👑</i>':'')+x.n+'</span></div>';
+ p=document.createElement('div');p.className='mpop spop sk4p';p.innerHTML='<div class="uc skw sk4">'+(MS.cheer?'<img class="sk4d" alt="" src="'+MS.cheer+'">':'')+'<div class="sk4t"><span>'+(HD[h].nm||HD[h].n)+' Skins</span></div>'+
+  '<div class="skcmp sk4s">'+pc(SK[eq],'a'+eq)+'<div class="skar sk4a">»</div>'+pc(s,'b a'+sel)+'</div>'+
   '<div class="skd">'+s.d+'</div>'+st+(sel===1&&!ow?qHtml():'')+
   '<div class="skl">'+SK.map(x=>'<button class="skt'+(x.id===sel?' on':'')+'" onclick="__skinSel('+x.id+')"><img alt="" class="'+(x.id?'lg':'')+'" src="'+img(h,x.id,0)+'"><span>'+x.n+'</span>'+(owned(h,x.id)?'':'<i>🔒</i>')+'</button>').join('')+'</div>'+
   '<div class="us2"><button class="opr rm" onclick="soClose()">Close</button><button class="opr"'+(sel===eq||(sel===1&&!ow)?' disabled style="opacity:.5"':'')+' onclick="__skinEq()">'+(sel===2&&!ow?'Buy':sel===eq?'Equipped':'Equip')+'</button></div></div>';

@@ -26,13 +26,19 @@ setInterval(listen,1000);window.addEventListener('dc-auth',()=>setTimeout(listen
 const sysMail=()=>{try{mailInit()}catch(e){}return SV.mail||[]};
 const all=()=>RM.concat(sysMail());
 const find=id=>all().find(m=>m.id===id);
-const hasR=m=>!!(m.r&&((m.r.gold||0)+(m.r.gems||0)));
+/* 2 Dec: mail rewards can also hold hero shards (r.sh {hero:n}) and base blueprints (r.bp {base:n}) */
+const sum=o=>o&&typeof o==='object'?Object.values(o).reduce((a,b)=>a+(+b||0),0):0;
+const hasR=m=>!!(m.r&&((m.r.gold||0)+(m.r.gems||0)+sum(m.r.sh)+sum(m.r.bp)));
+const xr=r=>(sum(r.sh)?' <img alt="" src="'+U.s_shard+'">'+sum(r.sh):'')+(sum(r.bp)?' <img alt="" src="'+U.s_bp+'">'+sum(r.bp):'');
+window.__mailExtra=function(id){(SV.mail||[]).forEach(m=>{if(!m.c&&(!id||m.id===id)&&m.r&&!m.__x){m.__x=1;SV.sh=SV.sh||{};SV.bs=SV.bs||{};
+ Object.entries(m.r.sh||{}).forEach(([h,n])=>{SV.sh[h]=(SV.sh[h]||0)+(+n||0)});Object.entries(m.r.bp||{}).forEach(([b,n])=>{SV.bs[b]=(SV.bs[b]||0)+(+n||0)})}})};
+(function wm(){if(typeof window.mclaim!=='function'){setTimeout(wm,600);return}const o=window.mclaim;if(o.__x)return;const f=function(id){try{window.__mailExtra(id)}catch(e){}return o.apply(this,arguments)};Object.assign(f,{__x:1,__g:o.__g,__s:o.__s});window.mclaim=f;try{mclaim=f}catch(e){}})();
 const isNew=m=>m.real?!m.read:(hasR(m)&&!m.c);
 window.__mailNew=()=>all().filter(isNew).length;
 
 /* ---------- the Mail page ---------- */
 const mailUI=function(PC4){const L=all().map((m,i)=>[m,i]).sort((a,b)=>((!hasR(b[0])&&isNew(b[0]))-(!hasR(a[0])&&isNew(a[0])))||a[1]-b[1]).map(x=>x[0]),un=L.filter(isNew).length,uc=sysMail().filter(m=>hasR(m)&&!m.c).length;
- const row=m=>{const rw=hasR(m)?'<span class="rwd">'+(m.r.gold?'<img alt="" src="'+U.coin+'">'+m.r.gold:'')+(m.r.gems?' <img alt="" src="'+U.gem+'">'+m.r.gems:'')+'</span>':'';
+ const row=m=>{const rw=hasR(m)?'<span class="rwd">'+(m.r.gold?'<img alt="" src="'+U.coin+'">'+m.r.gold:'')+(m.r.gems?' <img alt="" src="'+U.gem+'">'+m.r.gems:'')+xr(m.r)+'</span>':'';
   const pic=m.real&&POR()[m.h]?'<div class="fp mlp"><img alt="" src="'+POR()[m.h]+'"></div>':'<img class="mic" alt="" src="'+U.m_mail+'">';
   const right=hasR(m)?(m.c?'<em class="cl">✓ Claimed</em>':'<button class="opr jn" onclick="event.stopPropagation();mlClaim(\''+m.id+'\')">Claim</button>'):(isNew(m)?'<em class="mnew">New</em>':'<em class="cl mopn">Open</em>');
   return '<div class="fr3 mrow '+(isNew(m)?'':'lk')+'" onclick="mlOpen(\''+m.id+'\')">'+pic+'<div class="ff"><b>'+esc(m.f)+'</b><span class="wr">'+esc(m.t.length>60?m.t.slice(0,58)+'…':m.t)+'</span>'+rw+'</div>'+right+'</div>'};
@@ -45,7 +51,7 @@ window.mlOpen=function(id){const m=find(id);if(!m)return;
  if(m.real&&!m.read){m.read=true;try{D().collection('mail').doc(UID()).collection('in').doc(m.doc).update({read:true}).catch(e=>console.log('mail read',e&&e.code))}catch(e){}}
  const fr=m.real&&ON()&&(F().ids?F().ids():[]).includes(m.from),sys=!m.real;
  const pic=m.real&&POR()[m.h]?'<img alt="" src="'+POR()[m.h]+'">':'<img alt="" src="'+U.m_mail+'" style="border-radius:0;background:none;border:0">';
- const rw=hasR(m)?'<div class="mlr"><span class="rwd">'+(m.r.gold?'<img alt="" src="'+U.coin+'">'+m.r.gold:'')+(m.r.gems?' <img alt="" src="'+U.gem+'">'+m.r.gems:'')+'</span>'+(m.c?'<em class="cl">✓ Claimed</em>':'<button class="opr jn" onclick="mlClaim(\''+m.id+'\',1)">Claim</button>')+'</div>':'';
+ const rw=hasR(m)?'<div class="mlr"><span class="rwd">'+(m.r.gold?'<img alt="" src="'+U.coin+'">'+m.r.gold:'')+(m.r.gems?' <img alt="" src="'+U.gem+'">'+m.r.gems:'')+xr(m.r)+'</span>'+(m.c?'<em class="cl">✓ Claimed</em>':'<button class="opr jn" onclick="mlClaim(\''+m.id+'\',1)">Claim</button>')+'</div>':'';
  const why=sys?'<div class="mlw">This is a game message — you can’t reply.</div>':(!fr?'<div class="mlw">You can only reply to friends.</div>':'');
  pop('<div class="mlv"><b class="st">Mail</b><div class="mlh'+(m.real?' tp':'')+'"'+(m.real?' onclick="mlWho(\''+m.id+'\')"':'')+'><span class="mla">'+pic+'</span><span class="mln"><b>'+esc(m.f)+'</b><small>'+(sys?'Game message':ago(m.ts))+'</small></span></div>'+
   '<div class="mlt">'+esc(m.t)+'</div>'+rw+why+((m.real||!hasR(m)||m.c)?'<button class="mldl" onclick="mlDel(\''+m.id+'\')">🗑 Delete mail</button>':'')+

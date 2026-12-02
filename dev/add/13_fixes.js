@@ -21,7 +21,7 @@
 /* 2 */
 window.__sdPop=function(){try{
  let d=document.getElementById('v4sd');if(d)d.remove();d=document.createElement('div');d.id='v4sd';
- d.innerHTML='<b>SUDDEN DEATH!</b><span>The board has changed — only Attack, Trap and level-3 Magic Book tiles from now on!</span>';
+ d.innerHTML='<b>SUDDEN DEATH!</b><span>BOARD TRANSFORMED.</span>';
  document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),3200);setTimeout(()=>d.remove(),3800)}catch(e){}};
 (function(){const st=document.createElement('style');st.textContent=`
 #v4sd{position:fixed;left:0;right:0;top:34%;z-index:40;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;animation:v4sdIn .5s cubic-bezier(.2,1.5,.4,1) both;transition:opacity .5s}

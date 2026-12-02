@@ -6,7 +6,7 @@
    Recent opponents: last 6 opponents (SV.recent), real ones carry their uid. */
 (function w(){if(typeof menu!=='function'||typeof SV==='undefined'||!window.__FRON||!window.__ON){setTimeout(w,400);return}try{
 const O=window.__ON,F=window.__FRON,ON=()=>F.on,db=()=>O.db,FV=()=>firebase.firestore.FieldValue;
-const GOLD=25,MAXS=5,MAXC=5;
+const GOLD=25,MAXS=10,MAXC=10;/* 2 Dec: send 10 a day, receive (claim) 10 a day */
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=()=>Math.floor(Date.now()/864e5);
 const okH=h=>{try{return HD[h]||(/^[kvsfih][12]$/.test(h)&&(window.__POR||{})[h])?h:'k'}catch(e){return 'k'}};
@@ -29,7 +29,11 @@ const isAI=id=>/^ai_/.test(String(id||''));
 const aiAdd=a=>{const L=aiList();if(L.some(x=>x.id===a.id))return;L.push({id:a.id,n:a.n,h:a.h,rk:a.rk,lv:a.lv,w:a.w,l:a.l,t:Date.now()});save();toast(a.n+' is now your friend');ding(660)};
 /* AI friends appear in the friends list (online) */
 const _fr=window.__friends;
-window.__friends=function(){const L=_fr?_fr():[];if(!ON())return L;return L.concat(aiList().map(aiObj))};
+window.__friends=function(){const L=_fr?_fr():[];const all=ON()?L.concat(aiList().map(aiObj)):L;
+ /* 2 Dec: never the same friend twice (by id, or an AI copy with a real friend's name) */
+ const seen=new Set(),nm=new Set();return all.filter(f=>{if(!f||!f.id||seen.has(f.id))return false;const k=String(f.n||'').toLowerCase();if(f.ai&&nm.has(k))return false;seen.add(f.id);nm.add(k);return true})};
+/* dedupe stored AI friends once */
+try{if(Array.isArray(SV.aiFr)){const s2=new Set();SV.aiFr=SV.aiFr.filter(a=>{const k=a&&(a.id+'|'+String(a.n).toLowerCase());if(!a||s2.has(a.id)||s2.has(k))return false;s2.add(a.id);s2.add(k);return true})}}catch(e){}
 /* removing / battling an AI friend */
 const _del=window.frDel;window.frDel=function(id){if(isAI(id)){SV.aiFr=aiList().filter(x=>x.id!==id);save();const p=document.querySelector('#menu .mpop');if(p)p.remove();redraw();return}return _del&&_del.apply(this,arguments)};
 const _fb=window.fbat;window.fbat=function(id){if(isAI(id)){const a=aiList().find(x=>x.id===id);if(!a)return;window.__foe={n:a.n,h:okH(a.h)};window.__frM=1;window.__mmOK=1;try{go('casual')}finally{window.__mmOK=0}return}return _fb&&_fb.apply(this,arguments)};
@@ -43,7 +47,7 @@ setInterval(listen,1500);
 /* gifts arrive as Mail (like the AI mails): moved into SV.mail with a 25-gold reward, claimed there */
 const pull=()=>{try{if(typeof mailInit==='function')mailInit()}catch(e){}SV.mail=SV.mail||[];let n=0;const d=day();
  inbox.forEach(x=>{const id='gf_'+x.id;if(!SV.mail.some(m=>m.id===id)){SV.mail.unshift({id,f:String(x.fromName||'Player').slice(0,16),t:'sent you a gift! 🎁',r:{gold:GOLD},g:1});n++}try{x.ref.delete()}catch(e){}});
- SV.aiGd=SV.aiGd||{};aiList().forEach(a=>{if(SV.aiGd[a.id]===d)return;SV.aiGd[a.id]=d;SV.mail.unshift({id:'ga_'+a.id+'_'+d,f:a.n,t:'sent you a gift! 🎁',r:{gold:GOLD},g:1});n++});
+ SV.aiGd=SV.aiGd||{};let aiN=0;aiList().forEach(a=>{if(SV.aiGd[a.id]===d)return;SV.aiGd[a.id]=d;/* 2 Dec: AI friends gift only now and then */if(aiN>=2||(hsh(a.id+'_'+d)%4)!==0)return;aiN++;SV.mail.unshift({id:'ga_'+a.id+'_'+d,f:a.n,t:'sent you a gift! 🎁',r:{gold:GOLD},g:1});n++});
  if(n){save();try{if(typeof tab!=='undefined'&&tab==='comm'&&!document.querySelector('#menu .mpop'))menu()}catch(e){}}};
 window.__giftPull=pull;
 setInterval(()=>{if(ON()&&(inbox.length||aiList().some(a=>(SV.aiGd||{})[a.id]!==day())))pull()},2000);
@@ -76,7 +80,7 @@ window.__sgAdd=function(key){const x=SG[key];if(!x)return;if(x.uid){if(F.reqTo)F
 const row=(key,x,sub,btn)=>'<div class="fr3 sg3"><div class="fp" onclick="__sgPf(\''+key+'\')">'+pic(x.h)+'</div><div class="ff" onclick="__sgPf(\''+key+'\')"><b>'+esc(x.n)+'</b> <small>'+esc(x.rk||'')+'</small><span>'+sub+'</span></div>'+btn+'</div>';
 function deco(){if(!ON()||typeof tab==='undefined'||tab!=='comm'||typeof CMT==='undefined'||CMT!=='fr')return;const mb=document.getElementById('mb');if(!mb)return;const lst=mb.querySelector('.flst');if(!lst||lst.querySelector('.gf3'))return;
  const g=gs();
- lst.insertAdjacentHTML('afterbegin','<div class="gf3"><span>🎁 Gifts sent <b>'+g.to.length+'/'+MAXS+'</b> · claimed <b>'+g.got+'/'+MAXC+'</b> · gifts arrive in Mail</span></div>');
+ lst.insertAdjacentHTML('afterbegin','<div class="gf3"><span>🎁 Gifts today: sent <b>'+g.to.length+'/'+MAXS+'</b> · received <b>'+g.got+'/'+MAXC+'</b></span></div>');
  /* gift button on every friend row (real + AI) */
  lst.querySelectorAll('.fr3:not(.rq):not(.sg3)').forEach(r=>{const st=r.querySelector('.fst'),m=st&&(st.getAttribute('onclick')||'').match(/fav\('([^']+)'\)/);if(!m||r.querySelector('.fgx'))return;const id=m[1],sent=g.to.includes(id),full=g.to.length>=MAXS;
   const b=document.createElement('button');b.className='fgf fgx';b.disabled=sent||(full&&!sent);b.innerHTML='<img alt="" src="'+((typeof U!=='undefined'&&U.coin)||'')+'"><small>'+(sent?'Sent':'Gift')+'</small>';b.onclick=e=>{e.stopPropagation();window.__giftTo(id)};
@@ -92,10 +96,21 @@ function deco(){if(!ON()||typeof tab==='undefined'||tab!=='comm'||typeof CMT==='
  if(nf<=2){loadSug();const fids=F.ids?F.ids():[];const S2=sug.filter(x=>!fids.includes(x.uid)).slice(0,3).map(x=>({k:'u'+x.uid,x})).concat(aiSug().map(a=>({k:'a'+a.id,x:a,a}))).slice(0,3);
   if(S2.length){h+='<div class="frh lst sgh">Suggested players</div>'+S2.map(o=>{SG[o.k]=o.a?{a:o.a}:{uid:o.x.uid};const pend=o.x.uid&&F.sentTo&&F.sentTo(o.x.uid);
    return row(o.k,o.x,o.a?'Lv '+o.x.lv+' · W-L '+o.x.w+'-'+o.x.l:'Played recently',pend?'<button class="opr jn" disabled>Sent</button>':'<button class="opr jn" onclick="__sgAdd(\''+o.k+'\')">＋ Add</button>')}).join('')}}
- if(h){const f0=lst.querySelector('.fr0');lst.insertAdjacentHTML('beforeend',h)}}
-const _m=menu;menu=function(){const r=_m.apply(this,arguments);try{deco()}catch(e){console.log('social deco',e)}return r};
+ if(h){const f0=lst.querySelector('.fr0');lst.insertAdjacentHTML('beforeend',h)}
+ /* 2 Dec: friend requests go to the bottom (under friends and recent/suggested), blocked players under everything */
+ const sec=lst.querySelector('.frsec');if(sec)lst.appendChild(sec);
+ try{const B=SV.blk&&typeof SV.blk==='object'?Object.entries(SV.blk).sort((a,b)=>b[1].t-a[1].t):[];
+  if(B.length)lst.insertAdjacentHTML('beforeend','<div class="frsec bk3"><div class="frh lst sgh">Blocked players</div>'+B.map(([u,x])=>'<div class="fr3 rq bk3r"><div class="ff"><b>'+esc(x.n||'Player')+'</b><span>Blocked</span></div><button class="opr jn" onclick="__unblk(\''+esc(u)+'\');setTimeout(window.__soRedraw,60)">Unblock</button></div>').join('')+'</div>')}catch(e){}}
+window.__soRedraw=()=>{try{redraw()}catch(e){}};
+/* 2 Dec: while the account is still connecting, show that, not the offline practice list (it once showed odd copies) */
+function conn(){try{if(ON()||typeof tab==='undefined'||tab!=='comm'||typeof CMT==='undefined'||CMT!=='fr')return;const O=window.__ON;if(!O||!(O.state==='loading'||O.user))return;
+ const mb=document.getElementById('mb'),lst=mb&&mb.querySelector('.flst');if(!lst||lst.querySelector('.fcn'))return;lst.innerHTML='<div class="fcn" style="text-align:center;padding:40px 10px;font:700 14px system-ui;color:#f3e2bf">Connecting to your friends…</div>';
+ const dn=lst.parentElement&&lst.parentElement.querySelector('.dnt');if(dn)dn.remove();
+ const t=setInterval(()=>{if(ON()){clearInterval(t);redraw()}else if(!document.querySelector('#mb .fcn'))clearInterval(t)},700)}catch(e){}}
+function noFoot(){try{if(!ON())return;const d=document.querySelector('#mb .spn2 .dnt');if(d&&/Gold gifts sent today/.test(d.textContent))d.remove()}catch(e){}}
+const _m=menu;menu=function(){const r=_m.apply(this,arguments);try{deco();noFoot();conn()}catch(e){console.log('social deco',e)}return r};
 const css=document.createElement('style');css.textContent=`
-#menu .gf3{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 6px;padding:7px 10px;border-radius:12px;background:#2a1a0bcc;border:1.5px solid #8a6326;font:700 12.5px system-ui;color:#f3e2bf}
+#menu .gf3{white-space:nowrap;font-size:12px!important;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 6px;padding:7px 10px;border-radius:12px;background:#2a1a0bcc;border:1.5px solid #8a6326;font:700 12.5px system-ui;color:#f3e2bf}
 #menu .gf3 b{color:#ffe08a}
 #menu .gf3 .gcl{height:30px;padding:0 12px;font-size:13px;animation:gcP 1.4s ease-in-out infinite}
 @keyframes gcP{50%{transform:scale(1.06)}}

@@ -54,3 +54,8 @@ html body #mb.sh4 .shd{position:relative;display:flex!important;align-items:cent
 html body #mb.sh4 .shd .spl{flex:0 1 auto;min-width:0;margin-left:0!important;margin-right:0!important}
 html body #mb.sh4 .shd .rft{position:static!important;flex:none;margin:0 0 0 auto!important;padding:3px 9px!important;font-size:10px!important;line-height:1.2;transform:none;white-space:normal!important;max-width:92px;text-align:center}
 html body #mb.sh4 .ogr{margin-top:16px!important}
+/* 2 Dec: Gold & Gems page — 9 offers; slightly smaller cards and the list scrolls inside the frame (nothing sticks out under the border) */
+html body #mb .spn2:has(.gpk3){overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none;padding-bottom:14px!important}
+html body #mb .spn2:has(.gpk3)::-webkit-scrollbar{display:none}
+html body #mb .spn2:has(.gpk3) .ocd .omed{transform:scale(.86);margin:-6px 0 -8px}
+html body #mb .spn2:has(.gpk3) .ogr{row-gap:10px!important}

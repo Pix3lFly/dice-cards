@@ -50,7 +50,8 @@ const pop=html=>{const M=document.getElementById('menu');let p=M.querySelector('
 #menu .lb4 .lbme{margin-top:6px}
 #menu .rr3 .rbt .lbb{margin-right:8px}`;document.head.appendChild(st);
  let TAB='w',CACHE=null;
- const row=(p,i)=>{const r=rkI(p.rp);return '<div class="lbr'+(p.me?' me':'')+(i<3?' t'+(i+1):'')+'"><em>'+(i+1)+'</em><div class="av"><img alt="" src="'+pic(p.h)+'"></div><b>'+esc(p.n)+(p.me?' (you)':'')+'</b><img class="rb" alt="" src="'+(U3['rk'+r]||'')+'"><span>'+(p.rp||0)+' RP</span></div>'};
+ const LBM=[];window.__lbPf=k=>{const p=LBM[k];if(!p||p.me)return;try{if(p.ai||String(p.id).startsWith('ai_')){const r=RK[rkI(p.rp)]||RK[0],hh=hp(p.n+'w',90);window.__pfShow&&__pfShow({id:p.id,n:p.n,h:p.h,rk:r[0],w:20+hh,l:10+hp(p.n+'l',60),lv:Math.min(99,3+Math.round((p.rp||0)/30)+hp(p.n+'v',6)),rp:p.rp})}else if(window.__pfUid)__pfUid(p.id)}catch(e){console.log('lb profile',e)}};
+ const row=(p,i)=>{const r=rkI(p.rp);const k=LBM.push(p)-1;return '<div class="lbr'+(p.me?' me':'')+(i<3?' t'+(i+1):'')+'"'+(p.me?'':' onclick="__lbPf('+k+')" style="cursor:pointer"')+'><em>'+(i+1)+'</em><div class="av"><img alt="" src="'+pic(p.h)+'"></div><b>'+esc(p.n)+(p.me?' (you)':'')+'</b><img class="rb" alt="" src="'+(U3['rk'+r]||'')+'"><span>'+(p.rp||0)+' RP</span></div>'};
  async function world(){const s=sid();let real=[];
   if(F&&F.on&&window.__ON&&__ON.db){if(CACHE&&Date.now()-CACHE.t<60e3)real=CACHE.L;else{try{const q=await __ON.db.collection('profiles').orderBy('rp','desc').limit(100).get();
    real=q.docs.map(d=>Object.assign({id:d.id},d.data())).filter(p=>p.name&&+p.ss===s&&d0(p)).map(p=>({id:p.id,n:p.name,h:p.h||'k',rp:+p.rp||0}));CACHE={t:Date.now(),L:real}}catch(e){console.log('leaderboard',e&&e.code)}}}

@@ -36,7 +36,13 @@ async function ownerNum(){const u=UID(),want=OWN[u];if(!want||numBusy||!FR.prof|
 
 /* ---------- moderator status ---------- */
 let mU=null,mUid=null;function checkMod(){const u=ON()?UID():null;if(u===mUid)return;if(mU)mU();mU=null;mUid=u;MOD=false;if(!u)return;
- mU=db().collection('mods').doc(u).onSnapshot(s=>{const was=MOD;MOD=s.exists;if(was!==MOD){redraw();if(!MOD)__opClose()}},e=>console.log('mod watch',e&&e.code))}
+ mU=db().collection('mods').doc(u).onSnapshot(s=>{const was=MOD;MOD=s.exists;if(was!==MOD){redraw();if(!MOD)__opClose()}},e=>console.log('mod watch',e&&e.code));
+ /* 2 Dec: VIP = vips/{uid} — no powers, just every skin free + a one-time gift mail */
+ if(vU)vU();vU=db().collection('vips').doc(u).onSnapshot(s=>{VIP=s.exists;if(VIP)vipGift()},e=>console.log('vip watch',e&&e.code))}
+let vU=null,VIP=false;window.__isVip=()=>!!VIP&&ON();
+function vipGift(){try{if(SV.vipGift)return;SV.vipGift=1;SV.mail=SV.mail||[];const HK='kvsfih',BK=Object.keys(BASES),sh={},bp={};for(let i=0;i<10;i++){const h=HK[Math.floor(Math.random()*HK.length)];sh[h]=(sh[h]||0)+1}
+ for(let i=0;i<5;i++){const b=BK[Math.floor(Math.random()*BK.length)];bp[b]=(bp[b]||0)+1}
+ SV.mail.unshift({id:'vipgift',f:'Dice Cards',t:'⭐ You are a VIP! Every skin is yours — and here’s a gift.',r:{gold:1000,gems:50,sh,bp}});try{sv()}catch(e){}redraw()}catch(e){console.log('vip gift',e)}}
 const redraw=()=>{try{if(tab==='comm'&&CMT==='st'&&!document.querySelector('#menu .mpop'))menu()}catch(e){}};
 
 /* ---------- bans: banned players see a full-screen notice ---------- */
@@ -109,7 +115,7 @@ async function findP(q){q=String(q||'').trim().replace(/^#/,'');if(!q)return nul
 
 /* ---------- the panel ---------- */
 let PT='pl',P=null,PQ='',CU=null,RK2='gd',CACHE={};
-const TABS=()=>[['pl','👤 Players'],['rp','🚩 Reports'],['bw','⛔ Bans & warnings'],['gu','🛡 Guilds'],['ch','💬 Staff chat'],...(isOwner()?[['cd','🎟 Codes'],['rk','🏆 Rankings'],['al','🚨 Cheat alerts'],['md','🧑‍⚖️ Moderators'],['dbg','🐞 Debug'],['me','👑 My account']]:[])];
+const TABS=()=>[['pl','👤 Players'],['rp','🚩 Reports'],['bw','⛔ Bans & warnings'],['gu','🛡 Guilds'],['ch','💬 Staff chat'],...(isOwner()?[['cd','🎟 Codes'],['rk','🏆 Rankings'],['al','🚨 Cheat alerts'],['md','🧑‍⚖️ Moderators'],['vp','⭐ VIPs'],['dbg','🐞 Debug'],['me','👑 My account']]:[])];
 window.__opOpen=function(){if(!staff())return;if(isOwner()){askCode();return}openP()};
 function askCode(){const o=shell();o.innerHTML='<div class="uc opk"><b class="st">👑 Owner panel</b><p>Enter your owner code</p><input id="opc" class="sin" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><div id="opm" class="smsg"></div><div class="us2"><button class="opr rm" onclick="__opClose()">Cancel</button><button class="opr" onclick="__opCode()">Open</button></div></div>';
  const i=document.getElementById('opc');i.focus();i.onkeydown=e=>{if(e.key==='Enter')window.__opCode()}}
@@ -123,7 +129,7 @@ function tabs(){const t=document.querySelector('#ownp .opt');if(!t)return;const 
 window.__opTab=k=>{BACK=null;PT=k;if(CU){CU();CU=null}tabs();show(k)};
 const body=h=>{const b=document.querySelector('#ownp .opb');if(b)b.innerHTML=h;return b};
 const busy=()=>body('<div class="dnt">Loading…</div>');
-async function show(k){try{({pl:pPlayers,rp:pReports,bw:pBW,gu:pGuilds,ch:pChat,cd:pCodes,rk:pRank,al:pAlerts,md:pMods,me:pMe,dbg:pDbg}[k]||pPlayers)()}catch(e){console.log('panel',e);body('<div class="dnt">Something went wrong.</div>')}}
+async function show(k){try{({pl:pPlayers,rp:pReports,bw:pBW,gu:pGuilds,ch:pChat,cd:pCodes,rk:pRank,al:pAlerts,md:pMods,vp:pVips,me:pMe,dbg:pDbg}[k]||pPlayers)()}catch(e){console.log('panel',e);body('<div class="dnt">Something went wrong.</div>')}}
 
 /* players */
 function pPlayers(){body('<div class="opr2"><input id="opq" class="sin" placeholder="Name, player number or UID" value="'+esc(PQ)+'"><button class="opr" onclick="__opFind()">Find</button></div><div id="opres">'+(P?'':'<div class="dnt">Search for a player to warn, ban or make moderator.</div>')+'</div>');
@@ -134,14 +140,14 @@ window.__opPlayer=async u=>{if(document.querySelector('#ownp .opw')&&PT!=='pl')B
 async function card(p){const r=document.getElementById('opres');if(!r)return;r.innerHTML='<div class="dnt">Loading…</div>';const D=db();let ban=null,warns=[],mod=false;
  try{const b=await D.collection('bans').doc(p.uid).get();ban=b.exists?b.data():null}catch(e){}
  try{const q=await D.collection('warns').where('uid','==',p.uid).get();warns=q.docs.map(d=>d.data()).sort((a,b)=>b.t-a.t)}catch(e){}
- try{const m=await D.collection('mods').doc(p.uid).get();mod=m.exists}catch(e){}
+ try{const m=await D.collection('mods').doc(p.uid).get();mod=m.exists}catch(e){}let vip=false;try{const v=await D.collection('vips').doc(p.uid).get();vip=v.exists}catch(e){}
  const own=isOwner(p.uid),banned=ban&&(!ban.until||ban.until>Date.now()),seen=ms(p.seen);
  const st=(l,v)=>'<div><small>'+l+'</small><b>'+v+'</b></div>';
- r.innerHTML=(BACK?'<button class="opr sm" onclick="__opX()">◀ Back</button>':'')+'<div class="opc"><div class="opn"><b>'+esc(p.name||'Player')+(own?' 👑':mod?' 🛡':'')+'</b><span>#'+esc(p.num||'—')+' · '+(seen&&Date.now()-seen<3*60e3?'<i class="on">● online</i>':'last seen '+when(seen))+'</span><small class="uid">'+esc(p.uid)+'</small></div>'+
+ r.innerHTML=(BACK?'<button class="opr sm" onclick="__opX()">◀ Back</button>':'')+'<div class="opc"><div class="opn"><b>'+esc(p.name||'Player')+(own?' 👑':mod?' 🛡':'')+(vip?' ⭐':'')+'</b><span>#'+esc(p.num||'—')+' · '+(seen&&Date.now()-seen<3*60e3?'<i class="on">● online</i>':'last seen '+when(seen))+'</span><small class="uid">'+esc(p.uid)+'</small></div>'+
   '<div class="gst">'+st('Rank',esc(p.rk||'—'))+st('Level',p.lv||1)+st('Wins',(p.w||0)+' W · '+(p.l||0)+' L')+st('Gold',p.gd!=null?p.gd:'—')+st('Gems',p.gm!=null?p.gm:'—')+st('Upgrades',p.up!=null?p.up:'—')+st('Play time',p.pt!=null?Math.round(p.pt/60*10)/10+' h':'—')+st('Guild',esc(p.g||'—'))+st('Warnings',warns.length)+'</div>'+
   (banned?'<div class="opban">⛔ Banned'+(ban.until?' until '+when(ban.until):' forever')+' — '+esc(ban.reason||'')+' <small>by '+esc(ban.byName||'?')+'</small></div>':'')+
   (warns.length?'<div class="opwl">'+warns.map(x=>'<div>⚠️ '+esc(x.reason)+' <small>'+when(x.t)+' · '+esc(x.byName||'')+(x.seen?' · seen':' · not seen yet')+'</small></div>').join('')+'</div>':'')+
-  (own||p.uid===UID()?'<div class="dnt">Owner account.</div>':'<div class="opa"><button class="opr" onclick="__opWarnAsk()">⚠️ Warn</button>'+(banned?'<button class="opr" onclick="__opUnban()">✅ Unban</button>':'<button class="opr rm" onclick="__opBanAsk()">⛔ Ban</button>')+(isOwner()?(mod?'<button class="opr rm" onclick="__opMod(0)">Remove moderator</button>':'<button class="opr" onclick="__opMod(1)">🛡 Make moderator</button>'):'')+'</div>')+'</div>';
+  (own||p.uid===UID()?'<div class="dnt">Owner account.</div>':'<div class="opa"><button class="opr" onclick="__opWarnAsk()">⚠️ Warn</button>'+(banned?'<button class="opr" onclick="__opUnban()">✅ Unban</button>':'<button class="opr rm" onclick="__opBanAsk()">⛔ Ban</button>')+(isOwner()?(mod?'<button class="opr rm" onclick="__opMod(0)">Remove moderator</button>':'<button class="opr" onclick="__opMod(1)">🛡 Make moderator</button>')+(vip?'<button class="opr rm" onclick="__opVip(0)">Remove VIP</button>':'<button class="opr" onclick="__opVip(1)">⭐ Make VIP</button>'):'')+'</div>')+'</div>';
  P.__w=warns.length}
 const ask=(title,html,go)=>{const b=document.querySelector('#ownp .opb');if(!b)return;b.insertAdjacentHTML('beforeend','<div class="opdlg"><div class="uc"><b class="st">'+title+'</b>'+html+'<div id="opdm" class="smsg"></div><div class="us2"><button class="opr rm" onclick="this.closest(\'.opdlg\').remove()">Cancel</button><button class="opr" id="opgo">OK</button></div></div></div>');document.getElementById('opgo').onclick=go};
 window.__opWarnAsk=()=>ask('Warn '+esc(P.name),(P.__w?'<p class="bns">This player already has '+P.__w+' warning'+(P.__w>1?'s':'')+'. You may want to ban instead.</p>':'')+'<p>The player sees this once, with “Another warning and your account will be banned.”</p><textarea id="opr" class="sin" rows="3" maxlength="200" placeholder="Reason"></textarea>',async()=>{
@@ -151,6 +157,9 @@ window.__opBanAsk=()=>ask('Ban '+esc(P.name),'<label class="slb">How long<select
  const why=(document.getElementById('opr').value||'').trim(),d=+document.getElementById('opd').value;if(!why){document.getElementById('opdm').textContent='Write a reason.';return}
  try{await db().collection('bans').doc(P.uid).set({uid:P.uid,name:P.name||'',reason:why,by:UID(),byName:myName(),t:Date.now(),until:d?Date.now()+d*864e5:0});logA('ban'+(d?' '+d+'d':' forever'),P.uid,P.name,why);note(P.name+' is banned');card(P)}catch(e){console.log('ban',e&&e.code);document.getElementById('opdm').textContent='Could not ban ('+(e&&e.code)+')'}});
 window.__opUnban=async()=>{try{await db().collection('bans').doc(P.uid).delete();logA('unban',P.uid,P.name,'');note(P.name+' is unbanned');card(P)}catch(e){note('Could not unban')}};
+window.__opVip=async on=>{if(!isOwner())return;try{const r=db().collection('vips').doc(P.uid);if(on)await r.set({uid:P.uid,name:P.name||'',by:UID(),t:Date.now()});else await r.delete();logA(on?'made VIP':'removed VIP',P.uid,P.name,'');note(P.name+(on?' is now a VIP ⭐':' is no longer a VIP'));card(P)}catch(e){note('Could not change ('+(e&&e.code)+')')}};
+async function pVips(){busy();let V=[];try{V=(await db().collection('vips').get()).docs.map(d=>d.data())}catch(e){}V.sort((a,b)=>b.t-a.t);
+ body('<div class="frh">VIPs · '+V.length+'</div><div class="dnt">VIPs get every skin free and a one-time gift mail (1000 gold, 50 gems, 10 hero shards, 5 base blueprints). No other powers.</div>'+(V.length?V.map(v=>'<div class="oprow" onclick="__opPlayer(\''+v.uid+'\')"><b>⭐ '+esc(v.name)+'</b><span>since '+when(v.t)+'</span></div>').join(''):'<div class="dnt">No VIPs yet. Find a player in Players and press “Make VIP”.</div>'))}
 window.__opMod=async on=>{if(!isOwner())return;try{const r=db().collection('mods').doc(P.uid);if(on)await r.set({uid:P.uid,name:P.name||'',by:UID(),t:Date.now()});else await r.delete();logA(on?'made moderator':'removed moderator',P.uid,P.name,'');note(P.name+(on?' is now a moderator':' is no longer a moderator'));card(P)}catch(e){note('Could not change ('+(e&&e.code)+')')}};
 
 /* bans & warnings lists */

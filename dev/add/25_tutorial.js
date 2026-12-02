@@ -22,7 +22,7 @@ setInterval(()=>{const w=$('v3wel');if(!w||w.style.display==='none')return;const
 
 /* ---------- 2) tips during the tutorial match ---------- */
 const TP=document.createElement('div');TP.id='tut4';document.body.appendChild(TP);
-let seen={},open=false,lastGid=null,startPos=null,ehp=null;
+let seen={},open=false,lastGid=null,startPos=null,ehp=null,endT=0,pBase=null;
 function rect(sel){const e=typeof sel==='string'?document.querySelector(sel):sel;if(!e)return null;const r=e.getBoundingClientRect();return r.width&&r.height?r:null}
 function tip(key,pose,html,sel){if(seen[key]||open)return;seen[key]=1;open=true;const r=sel?rect(sel):null,pad=6;
  TP.innerHTML=(r?'<div class="sp" style="left:'+(r.left-pad)+'px;top:'+(r.top-pad)+'px;width:'+(r.width+pad*2)+'px;height:'+(r.height+pad*2)+'px"></div>':'<div class="sp none"></div>')+
@@ -33,9 +33,16 @@ function tip(key,pose,html,sel){if(seen[key]||open)return;seen[key]=1;open=true;
 }
 const vis=id=>{const e=$(id);return !!e&&getComputedStyle(e).display!=='none'};
 setInterval(()=>{try{
+ /* 2 Dec: end of the tutorial match — well done + the gift in Mail */
+ if(window.__tutM&&typeof over!=='undefined'&&over&&vis('ov')){if(!seen.end&&!open){if(!endT)endT=Date.now();if(Date.now()-endT>1200){endT=0;tip('end','cheer','<b>You did great!</b> Now that you know how the game works, it’s time to <b>experiment</b> with different <b>heroes</b> and <b>bases</b>. We’ve sent a <b>gift</b> to your Mail. Good luck out there!')}}return}
  if(!window.__tutM||typeof P==='undefined'||!P||!P[0]||over){if(open&&!window.__tutM){TP.style.display='none';TP.innerHTML='';open=false}return}
  if(gid!==lastGid){lastGid=gid;seen={};startPos=P[0].pos;ehp=P[1].hp}
  if(open||vis('tut3')||vis('v3wel')||vis('intro')||vis('menu'))return;
+ /* 2 Dec: first level up — the 3 hero skills */
+ if(vis('upm')){tip('lvl','star','<b>Level up!</b> These are your hero’s <b>3 skills</b>. Every hero has <b>3 different ones</b> — pick one to upgrade it.','#upm .uc');return}
+ /* 2 Dec: first time passing or landing on your base */
+ if(pBase&&!busy){const b=pBase;pBase=null;let d='';try{d=bdesc(b.b,BL(b.b)).replace(/ · /,'<br>')}catch(e){}
+  tip('base','hold','<b>'+((BASES[b.b]||{}).n||'Your')+' base!</b> You '+(b.land?'landed on':'passed')+' your base. Here’s what it does:<br><span style="color:#ffe08a">'+d+'</span><br>Every base does something <b>different</b> for passing and landing.');return}
  const me=cur===0;
  if(typeof FT!=='undefined'&&FT&&vis('fgt')){
   if(FT.shop){tip('shop','think','<b>The shop!</b> Spend your gold on a new card — or close it and keep your gold.','#fgt .uc');return}
@@ -47,6 +54,11 @@ setInterval(()=>{try{
  if(P[1].hp<ehp&&!busy){tip('hit','star','<b>Great hit!</b> Bring the enemy’s HP down to <b>0</b> to win the match!','#hud .hc.e .bar');return}
 }catch(e){}},400);
 
+try{const _bfx=bfx;bfx=function(i,land){const r=_bfx.apply(this,arguments);try{if(i===0&&window.__tutM&&!seen.base&&P[0].bt)pBase={b:P[0].bt,land:!!land}}catch(e){}return r}}catch(e){}
+/* the first match is always the tutorial until it is finished (quitting restarts it next time); finishing it mails a gift */
+try{const _fin=fin;fin=function(win){const first=!SV.m1&&typeof mode!=='undefined'&&mode!=='train';const r=_fin.apply(this,arguments);
+ try{if(first&&!SV.tutGift){SV.tutGift=1;SV.mail=SV.mail||[];const HK='kvsfih',BK=Object.keys(BASES),sh={},bp={};for(let i=0;i<5;i++){const h=HK[Math.floor(Math.random()*HK.length)];sh[h]=(sh[h]||0)+1}
+  bp[BK[Math.floor(Math.random()*BK.length)]]=2;SV.mail.unshift({id:'tutgift',f:'Sparky',t:'You finished the tutorial! Here’s a gift to start your adventure 🎁',r:{gold:100,gems:20,sh,bp}});try{sv()}catch(e){}}}catch(e){console.warn('tut gift',e)}return r}}catch(e){}
 /* ---------- 3) replay from the ? help screen ---------- */
 window.__tutReplay=function(){window.__tutNext=1;try{SV.tutAsked=1;sv()}catch(e){}const h=$('help');if(h)h.style.display='none';
  const n=document.createElement('div');n.className='m3note';n.textContent=NAME+' will guide you in your next match!';document.body.appendChild(n);setTimeout(()=>n.remove(),2200)};

@@ -159,6 +159,21 @@ P = [
 ('arabic: language picker',"row('Language','<select><option>English</option><option disabled>More coming soon</option></select>')","row('Language','<select onchange=\"window.__setLang&&__setLang(this.value)\"><option value=\"en\">English</option><option value=\"ar\" '+(SV.lang==='ar'?'selected':'')+'>العربية</option></select>')"),
 ('island tile: spin each tile so the rocks differ, sand at the tile top',"top.rotation.y=(i%4)*Math.PI/2;o.g.add(top);","top.rotation.y=window.__TISL?((i*2.39996+.7)%6.2832):(i%4)*Math.PI/2;if(window.__TISL)top.position.y+=(bb.max.y-(window.__tSand||.742))*sx*(window.__tileH||1);o.g.add(top);"),
 ('island tile: no cream wash on the sand when flat-lit',"if(vN.y>.8&&c.r>c.g&&c.g>c.b&&c.g>.35)c=mix(","if(ck>.01&&vN.y>.8&&c.r>c.g&&c.g>c.b&&c.g>.35)c=mix("),
+
+ # 2 Dec: friends list deco survives a half-loaded save; offline gift line without the "simulated" note
+ ('friends deco req safe', "const req=SV.frReq.map(", "const req=(SV.frReq=SV.frReq||[]).map("),
+ ('friends deco out safe', "const out=SV.frOut.map(", "const out=(SV.frOut=SV.frOut||[]).map("),
+ ('friends footer', " · friends are simulated in this prototype</div>", "</div>"),
+
+ # 2 Dec: 3 more real-money gem packs
+ ('gem packs +3', "const PK=[[100,'$0.99',''],[550,'$4.99','+10%'],[1200,'$9.99','+20%']];", "const PK=[[100,'$0.99',''],[550,'$4.99','+10%'],[1200,'$9.99','+20%'],[2600,'$19.99','+30%'],[7000,'$49.99','+40%'],[15000,'$99.99','+50%']];"),
+
+ # 2 Dec: until the first match is finished, every match is the guided tutorial (no "want a guide?" question)
+ ('first match always tutorial', "if(!SV.m1){const M=$('menu');let p=M.querySelector('.mpop');if(p)p.remove();p=document.createElement('div');p.className='mpop';", "if(!SV.m1&&m!=='train'){SV.tutAsked=1;window.__tut=1;window.__tutM=1;return _go4(m)}if(!SV.m1){const M=$('menu');let p=M.querySelector('.mpop');if(p)p.remove();p=document.createElement('div');p.className='mpop';"),
+
+ # 2 Dec: the winning hit always animates — the (still hidden) victory window no longer blocks the attack text, and the attack doesn't wait for it once the match is decided
+ ('popOpen ignores hidden ov', "popOpen=()=>['upm','fgt','ov','help','xq'].some(id=>{const e=document.getElementById(id);return e&&e.style.display&&e.style.display!=='none'}", "popOpen=()=>['upm','fgt','ov','help','xq'].some(id=>{const e=document.getElementById(id);return e&&e.style.display&&e.style.display!=='none'&&!(id==='ov'&&e.classList.contains('v4wait'))}"),
+ ('attack no wait when decided', "const tw=()=>{const ap=window.__atkPend;if(ap&&Date.now()-ap<7000)return false;", "const tw=()=>{try{if(over||P.some(p=>p&&p.hp<=0))return true}catch(e){}const ap=window.__atkPend;if(ap&&Date.now()-ap<7000)return false;"),
 ]
 import os
 def tile_model(s):

@@ -83,3 +83,7 @@ html body #mb.cb4 .bv3 .bupb .u2{font-size:13px!important}
 html body #mb.cb4 .bv3 .bmax{background:linear-gradient(#1e2036,#12131f)!important;border-color:#e8b84e!important}
 /* Deck: all-cards grid fits, no sideways scroll */
 html body #mb.c3 .dgd{overflow-x:hidden!important;padding-right:6px!important;box-sizing:border-box}
+/* disabled upgrade buttons (not enough shards / blueprints, or fully upgraded): dark plate, readable light text */
+html body #mb.ch4 .hv3 .g3 .gup:disabled,html body #mb .gup:disabled,html body #mb .gup[disabled]{background:linear-gradient(#4b4137,#2c241d)!important;border-color:#1c150f!important;opacity:1!important;filter:none!important;color:#f1e4c8!important;text-shadow:0 1px 1px #000a!important}
+html body #mb.ch4 .hv3 .g3 .gup:disabled *,html body #mb .gup:disabled *,html body #mb .gup[disabled] *{color:#f1e4c8!important;opacity:1!important;filter:none!important}
+html body #mb.cb4 .bv3 .bupb:disabled,html body #mb.cb4 .bv3 .bupb:disabled *,html body #mb .bmax,html body #mb .bmax *{color:#f1e4c8!important;opacity:1!important;filter:none!important;text-shadow:0 1px 1px #000a!important}

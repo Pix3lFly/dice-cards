@@ -31,7 +31,7 @@ function build(){const mb=document.getElementById('mb');if(!mb||tab!=='main'||!m
  const g=mb.querySelector('.gbs'),lk=g?g.classList.contains('lk'):!st.base;
  const ds=bdesc(b,L).split(' · ');
  const title=(n,t,arr)=>'<div class="b4t"><img alt="'+t+'" src="'+A['u_t'+n]+'">'+(arr?GARW:'')+'</div>';
- const html='<div class="b4"><div class="b4in">'+
+ const html='<div class="b4"><div class="b4in"'+(window.__b4Z?' style="zoom:'+window.__b4Z+'"':'')+'>'+
   '<div class="b4p">'+title(1,'Choose Your Hero',!st.hero)+
   '<div class="b4r">'+hk.map(k=>'<button class="b4c'+(st.hero&&k===h?' on':'')+'" onclick="m3h(\''+k+'\')"><span class="b4cc"><img alt="" src="'+heroLogo(k)+'"></span><em>'+esc(HD[k].n)+'</em></button>').join('')+'</div>'+
   '<div class="b4s"><div class="b4st">'+
@@ -55,7 +55,8 @@ function build(){const mb=document.getElementById('mb');if(!mb||tab!=='main'||!m
 function off(){const M=document.getElementById('menu');if(M)M.classList.remove('bt4');const q=document.getElementById('b4q');if(q)q.remove();const mb=document.getElementById('mb');if(mb){mb.classList.remove('b4on');const e=mb.querySelector(':scope>.b4');if(e)e.remove()}}
 // scale the fixed-size design to the space between the top bar and the bottom menu
 function fit(){const mb=document.getElementById('mb'),b=mb&&mb.querySelector(':scope>.b4'),i=b&&b.querySelector('.b4in');if(!i)return;
- const W=b.clientWidth,H=b.clientHeight,s=Math.min(W/390,H/762,1.6);i.style.zoom=s.toFixed(3)}
+ /* the page keeps its last zoom when rebuilt (picking a hero/base), so it no longer jumps in size for a moment */
+ const W=b.clientWidth,H=b.clientHeight,s=Math.min(W/390,H/762,1.6).toFixed(3);if(i.style.zoom!==s)i.style.zoom=s;window.__b4Z=s}
 setInterval(()=>{try{fit()}catch(e){}},1000);
 window.addEventListener('resize',()=>{try{fit()}catch(e){}});
 window.__b4h=d=>{const k=HK();let i=k.indexOf(SV.mine);i=(i+d+k.length)%k.length;if(!document.querySelector('#mb .prow .pb.sel'))i=Math.max(0,d>0?0:k.length-1);m3h(k[i]);try{snd(600,.04,'triangle')}catch(e){}};
@@ -138,6 +139,9 @@ const css=document.createElement('style');css.textContent=`
 .b4 .b4g.b4lk .b4m{filter:grayscale(.8) brightness(.7) drop-shadow(0 4px 5px #000b)}
 #menu.bt4 #v3tq{visibility:hidden!important;pointer-events:none!important}
 #mb .b4in{position:relative}
+/* fixed panel heights: picking a hero/base (longer names, 2-line skill text) never pushes the panels around */
+#mb .b4in>.b4p:not(.bs){height:327px;flex:none}
+#mb .b4in>.b4p.bs{height:262px;flex:none}
 .b4 .b4q{flex:none;align-self:center;width:38px;height:38px;margin:0 -6px;position:relative;z-index:2;border-radius:50%;padding:0;border:2.5px solid #6b3f0a;background:radial-gradient(circle at 40% 32%,#fff3b0,#f2c24a 55%,#c07a14);box-shadow:inset 0 -2px 0 #9a5a10,0 0 0 1.5px #ffd76a,0 3px 5px #000a;font:400 23px/1 'Lilita One',system-ui,sans-serif;color:#3a2006;cursor:pointer}
 .b4 .b4q:active{transform:translateY(1px)}
 .b4 .b4g.b4lk .b4q{filter:grayscale(.8) brightness(.7)}

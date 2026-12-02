@@ -89,12 +89,12 @@
  const INL=/^(B|I|EM|STRONG|U|BR)$/,SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|CANVAS|svg|path)$/i;
  const skipEl=e=>e.closest&&e.closest('#ownp,.notr,[contenteditable]');
  function el(e){if(!e||e.nodeType!==1||SKIP.test(e.tagName)||skipEl(e))return;
-  if(e.placeholder&&!e.__arp){const r=trText(e.placeholder);if(r){e.placeholder=r;e.__arp=1}}
+  if(e.placeholder&&!e.__arp){const r=trText(e.placeholder);if(r){e.__enP=e.placeholder;e.placeholder=r;e.__arp=1}}
   const ch=e.childNodes;let hasT=false,allInl=true,hasEl=false;
   for(const n of ch){if(n.nodeType===3){if(n.textContent.trim())hasT=true}else if(n.nodeType===1){if(!INL.test(n.tagName)||[...n.childNodes].some(m=>m.nodeType!==3)){allInl=false}else if(n.tagName!=='BR')hasEl=true}}
   if(hasT&&allInl&&hasEl){const h=e.innerHTML.replace(/<(\/?)(b|i|em|strong|u|br)\b[^>]*>/gi,(m,a,t)=>'<'+a+t.toLowerCase()+'>');const k=norm(h);
-   if(D[k]){e.innerHTML=fill(D[k],h);return}}
-  for(const n of [...ch]){if(n.nodeType===3){const t=n.textContent;if(!t.trim())continue;const r=trText(t);if(r!=null&&r!==t.trim()){const a=t.match(/^\s*/)[0],b=t.match(/\s*$/)[0];n.textContent=a+r+b}}
+   if(D[k]){e.__enH=e.innerHTML;e.innerHTML=fill(D[k],h);e.__arH=e.innerHTML;return}}
+  for(const n of [...ch]){if(n.nodeType===3){const t=n.textContent;if(!t.trim())continue;const r=trText(t);if(r!=null&&r!==t.trim()){const a=t.match(/^\s*/)[0],b=t.match(/\s*$/)[0];n.__en=t;n.textContent=a+r+b;n.__arT=n.textContent}}
    else if(n.nodeType===1)el(n)}}
  const on=()=>SV.lang==='ar';
  let obs=null;
@@ -104,11 +104,17 @@ html.ar4 #log::before{content:'\\1F4DC  سجل الأدوار \\00B7  اضغط �
 html.ar4 #hand .c.csel::after{content:'اضغط مرة أخرى للعب'!important}html.ar4 #v3tq::after{content:'الدرس التعليمي؟'!important}
 html.ar4 .dt.claim::after{content:'اضغط للاستلام'!important}html.ar4 .s3 .arow .opr::before{content:'استلام'!important}`;document.head.appendChild(st)}
   el(document.body);if(obs)return;
-  obs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){const p=m.target.parentElement;if(p){const t=m.target.textContent;if(t.trim()){const r=trText(t);if(r!=null&&r!==t.trim())m.target.textContent=r}}}
+  obs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){const p=m.target.parentElement;if(p){const t=m.target.textContent;if(t.trim()){const r=trText(t);if(r!=null&&r!==t.trim()){m.target.__en=t;m.target.textContent=r;m.target.__arT=r}}}}
    else m.addedNodes.forEach(n=>{if(n.nodeType===1)el(n);else if(n.nodeType===3&&n.parentElement)el(n.parentElement)})}});
   obs.observe(document.body,{childList:true,subtree:true,characterData:true})}
  window.__setLang=v=>{SV.lang=v==='ar'?'ar':'en';try{sv()}catch(e){try{localStorage.setItem('dc7',JSON.stringify(SV))}catch(x){}}
-  if(SV.lang==='ar')start();else setTimeout(()=>location.reload(),150)};
+  if(SV.lang==='ar')start();else stop()};
+ /* 2 Dec: back to English in place (no reload → no trip back to the title screen) */
+ function stop(){try{if(obs){obs.disconnect();obs=null}document.documentElement.classList.remove('ar4');document.documentElement.lang='en';const c=document.getElementById('ar4css');if(c)c.remove();
+  document.querySelectorAll('*').forEach(e=>{if(e.__enH!=null&&e.innerHTML===e.__arH)e.innerHTML=e.__enH;delete e.__enH;delete e.__arH;if(e.__enP!=null){e.placeholder=e.__enP;delete e.__enP;e.__arp=0}});
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.__en!=null){if(n.textContent===n.__arT)n.textContent=n.__en;delete n.__en;delete n.__arT}}
+  document.querySelectorAll('.arc4').forEach(e=>e.remove());document.querySelectorAll('[data-arc]').forEach(e=>{delete e.dataset.arc});MISS.clear();
+  try{if(typeof menu==='function'&&document.getElementById('menu').style.display==='flex')menu()}catch(e){}try{if(typeof render==='function'&&typeof P!=='undefined'&&P&&P[0])render()}catch(e){}}catch(e){console.warn('ar stop',e);setTimeout(()=>location.reload(),150)}}
  window.__trAR=trText;
  if(on())start();
 }catch(e){console.warn('v4 arabic',e)}})();

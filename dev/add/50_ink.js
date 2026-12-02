@@ -1,0 +1,65 @@
+/* ===== v4 (2 Dec): "Bold fantasy cartoon ink + warm cel edge" look (both boards)
+   Bases / portals / tiles / board models:
+     - dark chocolate-brown outer outline (not black); bases and portals bolder, normal tiles softer and thinner;
+     - a thin bright edge just inside the outline, coloured from the model's own paint (grass → lime, rock/wood → warm gold, portal → bright purple).
+   Heroes only:
+     - 2-layer outline: dark navy outer + the hero's own colour inside (gold knight, icy blue ice mage, …);
+     - a bit brighter and more saturated; a darker soft shadow under the feet; a gentle pulsing glow under the hero whose turn it is. ===== */
+(function w(){const G=window.__3;if(!G||!G.S||!G.V||!G.tiles||!G.tiles.length){setTimeout(w,700);return}try{
+const V=G.V;
+const K=window.__ink4=Object.assign({ink:0x2e170b,tileInk:0x4a2a15,base:.0052,portal:.0058,tile:.0030,board:.0036,edge:.0021,edgeTile:.0015,heroOut:.0058,heroIn:.0030,heroNavy:0x0b1024},window.__ink4||{});
+const VS='uniform float uW;varying vec2 vU;void main(){vU=uv;vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;gl_Position=c;}';
+const inkMat=(w,col)=>{const m=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:w},uC:{value:new V.Color(col)}},vertexShader:VS,fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});m.userData.__ct=1;return m};
+const EC={};const edgeMat=(map,w)=>{const k=(map&&map.uuid)+'_'+w;if(EC[k])return EC[k];
+ const m=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:w},mp:{value:map},uT:{value:new V.Color(1.0,.80,.42)}},vertexShader:VS,
+  fragmentShader:'uniform sampler2D mp;uniform vec3 uT;varying vec2 vU;void main(){vec3 c=texture2D(mp,vU).rgb;float L=dot(c,vec3(.3,.59,.11));vec3 s=mix(vec3(L),c,1.45);vec3 b=s*1.75+vec3(.05,.035,0.0);b=mix(b,uT,.28);gl_FragColor=vec4(min(b,vec3(1.0)),1.0);}'});
+ m.userData.__ct=1;EC[k]=m;return m};
+const mapOf=m=>m&&(m.map||(m.uniforms&&m.uniforms.mp&&m.uniforms.mp.value))||null;
+function hull(mesh,mat,ro){const h=new V.Mesh(mesh.geometry,mat);h.userData.__olc=1;h.userData.__ink4=1;h.userData.__mine=1;h.raycast=()=>{};h.castShadow=h.receiveShadow=false;h.frustumCulled=mesh.frustumCulled;h.renderOrder=ro;mesh.add(h);return h}
+/* one model: outline colour/width + inner bright edge */
+function deco(mesh,kind){if(!mesh||!mesh.isMesh||mesh.userData.__ed4||!mesh.geometry||!mesh.geometry.attributes.normal||!mesh.geometry.attributes.uv)return;const map=mapOf(mesh.material);if(!map)return;mesh.userData.__ed4=1;
+ const ro=mesh.renderOrder||0,W={base:K.base,portal:K.portal,tile:K.tile,board:K.board}[kind]||K.base,col=kind==='tile'||kind==='board'?K.tileInk:K.ink;
+ let ink=mesh.children.find(c=>c.userData.__olc&&!c.userData.__ink4);
+ if(ink&&ink.material){if(ink.material.uniforms&&ink.material.uniforms.uC){/* shared outline materials: own copy so only this kind changes */ink.material=inkMat(W,col)}}
+ else ink=hull(mesh,inkMat(W,col),ro-.2);
+ if(ink.renderOrder>=ro)ink.renderOrder=ro-.2;
+ hull(mesh,edgeMat(map,kind==='tile'||kind==='board'?K.edgeTile:K.edge),ink.renderOrder+.1)}
+function scanBoard(){
+ /* bases (corner tiles 0 / 12) and the board-1 portals (6 / 18) */
+ [0,6,12,18].forEach(i=>{const t=G.tiles[i];if(!t||!t.g)return;t.g.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>3000)deco(c,i%12===0?'base':'portal')})});
+ /* the new portal models + board 2 + the island */
+ G.S.children.forEach(c=>{if(c.userData&&c.userData.__np4!=null&&c.isMesh)deco(c,'portal')});
+ const R=window.__isl3;if(R)R.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>20000)deco(c,'board')});
+ /* the 20 island tiles (board 1) */
+ G.tiles.forEach((t,i)=>{if(i%6&&t&&t.cBlk)deco(t.cBlk,'tile')})}
+
+/* ---------- heroes ---------- */
+const HC={k:0xffc93a,v:0xff3d52,s:0x55f2ff,f:0xff8a26,i:0x9fdcff,h:0x8ff060};
+const radT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);const t=new V.CanvasTexture(c);return t})();
+const ringT=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,22,64,64,64);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.45,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new V.CanvasTexture(c)})();
+const FX=[{},{}];
+function heroKind(i){try{return String(P[i].h||'k')[0]}catch(e){return 'k'}}
+function boost(mat){if(!mat||mat.userData.__hb4)return mat;const m=mat.clone();m.userData=Object.assign({},mat.userData,{__hb4:1});const ob=mat.onBeforeCompile;
+ m.onBeforeCompile=function(s,r){if(ob)ob.call(this,s,r);s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n{float L4=dot(gl_FragColor.rgb,vec3(.299,.587,.114));gl_FragColor.rgb=min(mix(vec3(L4),gl_FragColor.rgb,1.2)*1.08,vec3(1.0));}')};
+ const ck=mat.customProgramCacheKey?mat.customProgramCacheKey.bind(mat):null;m.customProgramCacheKey=()=>(ck?ck():'')+'hb4';return m}
+function scanHeroes(){(G.H||[]).forEach((h,i)=>{if(!h)return;const k=heroKind(i);
+ h.traverse(c=>{if(!c.isMesh||c.userData.__olc||c.userData.ol||c.userData.__ink4)return;const mt=c.material;if(!mt||Array.isArray(mt)||!mt.map||mt.transparent)return;if(!c.geometry.attributes.normal)return;
+  if(c.userData.__hk4===k)return;c.userData.__hk4=k;
+  if(!mt.userData.__hb4)c.material=boost(mt);
+  /* outer navy: reuse the old outline mesh (switch it to the screen-space ink), inner hero colour on top of it */
+  c.children.filter(x=>x.userData.ol||x.userData.__ink4).forEach(x=>{if(x.userData.__ink4){c.remove(x)}else x.visible=false});
+  hull(c,inkMat(K.heroOut,K.heroNavy),-1.2);const inn=hull(c,inkMat(K.heroIn,HC[k]||0xffd060),-1.1);inn.userData.__in4=1});
+ /* soft dark shadow + turn glow on the ground */
+ const f=FX[i];if(!f.sh){const sm=new V.MeshBasicMaterial({map:radT,color:0x000000,transparent:true,opacity:.5,depthWrite:false,fog:false});sm.userData.__ct=1;
+  const geo=new V.PlaneGeometry(1,1);geo.rotateX(-Math.PI/2);f.sh=new V.Mesh(geo,sm);f.sh.renderOrder=3;f.sh.userData.__mine=1;f.sh.raycast=()=>{};G.S.add(f.sh);
+  const gm=new V.MeshBasicMaterial({map:ringT,color:HC[k]||0xffd060,transparent:true,opacity:0,blending:V.AdditiveBlending,depthWrite:false,fog:false});gm.userData.__ct=1;
+  f.gl=new V.Mesh(geo,gm);f.gl.renderOrder=4;f.gl.userData.__mine=1;f.gl.raycast=()=>{};G.S.add(f.gl)}
+ f.gl.material.color.setHex(HC[k]||0xffd060)})}
+function feet(i){const h=G.H&&G.H[i];if(!h)return null;const p=new V.Vector3();h.getWorldPosition(p);return p}
+let T0=performance.now();
+(function loop(){requestAnimationFrame(loop);try{if(window.__covered&&window.__covered())return;const t=(performance.now()-T0)/1000;
+ [0,1].forEach(i=>{const f=FX[i];if(!f.sh)return;const h=G.H&&G.H[i],p=feet(i),on=!!(h&&p&&h.visible!==false&&typeof P!=='undefined'&&P&&P[i]&&!P[i].dead);
+  f.sh.visible=on;f.gl.visible=on;if(!on)return;const y=p.y+.035;f.sh.position.set(p.x,y,p.z);f.sh.scale.setScalar(1.25);f.gl.position.set(p.x,y+.004,p.z);
+  const act=typeof cur!=='undefined'&&cur===i&&!(typeof over!=='undefined'&&over);const a=act?.30+.12*Math.sin(t*3.2):0;f.gl.material.opacity+= (a-f.gl.material.opacity)*.12;f.gl.scale.setScalar(1.7+.08*Math.sin(t*3.2))})}catch(e){}})();
+setInterval(()=>{try{if(window.__covered&&window.__covered())return;scanBoard();scanHeroes()}catch(e){console.warn('ink4',e)}},1200);
+}catch(e){console.warn('v4 ink',e)}})();
