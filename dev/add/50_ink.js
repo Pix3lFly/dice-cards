@@ -7,7 +7,7 @@
      - a bit brighter and more saturated; a darker soft shadow under the feet; a gentle pulsing glow under the hero whose turn it is. ===== */
 (function w(){const G=window.__3;if(!G||!G.S||!G.V||!G.tiles||!G.tiles.length){setTimeout(w,700);return}try{
 const V=G.V;
-const K=window.__ink4=Object.assign({ink:0x2e170b,tileInk:0x4a2a15,base:.0052,portal:.0058,tile:.0030,board:.0036,edge:.0021,edgeTile:.0015,heroOut:.0058,heroIn:.0030,heroNavy:0x0b1024},window.__ink4||{});
+const K=window.__ink4=Object.assign({ink:0x2e170b,tileInk:0x4a2a15,base:.0052,portal:.0058,tile:.0046,board:.0054,edge:.0021,edgeTile:.0019,heroOut:.0036,heroIn:.0018,heroNavy:0x0b1024},window.__ink4||{});
 const VS='uniform float uW;varying vec2 vU;void main(){vU=uv;vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;gl_Position=c;}';
 const inkMat=(w,col)=>{const m=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:w},uC:{value:new V.Color(col)}},vertexShader:VS,fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});m.userData.__ct=1;return m};
 const EC={};const edgeMat=(map,w)=>{const k=(map&&map.uuid)+'_'+w;if(EC[k])return EC[k];
@@ -48,7 +48,10 @@ function scanHeroes(){(G.H||[]).forEach((h,i)=>{if(!h)return;const k=heroKind(i)
   if(!mt.userData.__hb4)c.material=boost(mt);
   /* outer navy: reuse the old outline mesh (switch it to the screen-space ink), inner hero colour on top of it */
   c.children.filter(x=>x.userData.ol||x.userData.__ink4).forEach(x=>{if(x.userData.__ink4){c.remove(x)}else x.visible=false});
-  hull(c,inkMat(K.heroOut,K.heroNavy),-1.2);const inn=hull(c,inkMat(K.heroIn,HC[k]||0xffd060),-1.1);inn.userData.__in4=1});
+  hull(c,inkMat(K.heroOut,K.heroNavy),-1.2);const inn=hull(c,inkMat(K.heroIn,HC[k]||0xffd060),-1.1);inn.userData.__in4=1;
+  /* soft glow around the hero (2 Dec) */
+  const gm=new V.ShaderMaterial({side:V.BackSide,transparent:true,depthWrite:false,blending:V.AdditiveBlending,uniforms:{uW:{value:.011},uC:{value:new V.Color(HC[k]||0xffd060)}},vertexShader:VS,fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC*.32,1.0);}'});gm.userData.__ct=1;
+  const gl=hull(c,gm,-1.3);gl.userData.__gl4=1});
  /* soft dark shadow + turn glow on the ground */
  const f=FX[i];if(!f.sh){const sm=new V.MeshBasicMaterial({map:radT,color:0x000000,transparent:true,opacity:.5,depthWrite:false,fog:false});sm.userData.__ct=1;
   const geo=new V.PlaneGeometry(1,1);geo.rotateX(-Math.PI/2);f.sh=new V.Mesh(geo,sm);f.sh.renderOrder=3;f.sh.userData.__mine=1;f.sh.raycast=()=>{};G.S.add(f.sh);

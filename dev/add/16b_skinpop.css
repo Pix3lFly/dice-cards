@@ -37,14 +37,14 @@ html body #menu .mpop.sk5p{padding:4px;align-items:center;justify-content:center
 /* skin tiles (the dark boxes are in the plate) */
 #menu .s5 .s5k{z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2%;padding:0;margin:0;background:none!important;border:0!important;border-radius:3.4cqw;box-shadow:none;cursor:pointer}
 #menu .s5 .s5k img{width:50%;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 .6cqw #e8a830,0 0 0 1cqw #5a2f06,0 .6cqw .8cqw #0009}
-#menu .s5 .s5k span{font-size:3.9cqw;color:#fff3d6;text-shadow:0 .3cqw 0 #120802;margin-top:5%}
+#menu .s5 .s5k span{font:400 4cqw/1 'Lilita One',system-ui,sans-serif!important;color:#fff3d6;text-shadow:0 .3cqw 0 #120802;margin-top:5%}
 #menu .s5 .s5k>i{position:absolute;right:9%;top:7%;font-style:normal;font-size:3cqw}
 #menu .s5 .s5k.on{box-shadow:0 0 0 .7cqw #ffd65a,0 0 0 1.2cqw #b86a10,0 0 3cqw #ffb320cc,inset 0 0 3cqw #ffb32055;background:radial-gradient(#ffcf5a22,transparent 70%)!important}
 #menu .s5 .s5cr{z-index:3;object-fit:contain;pointer-events:none;filter:drop-shadow(0 .3cqw .3cqw #0009)}
 /* buttons (shapes are in the plate) */
-#menu .s5 .s5b{z-index:2;display:flex;align-items:center;justify-content:center;padding:0;margin:0;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer;font-size:7.4cqw;font-style:italic;line-height:1;
+#menu .s5 .s5b{z-index:2;display:flex;align-items:center;justify-content:center;padding:0;margin:0;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer;font:400 6.6cqw/1 'Lilita One',system-ui,sans-serif!important;letter-spacing:.2px;
  clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%)}
-#menu .s5 .s5b.cl{color:#fff3c8;text-shadow:0 .45cqw 0 #4a0604,.25cqw 0 0 #4a0604,-.25cqw 0 0 #4a0604,0 -.25cqw 0 #4a0604}
-#menu .s5 .s5b.eq{color:#4a1e04;text-shadow:0 .25cqw 0 #ffe9a0}
+#menu .s5 .s5b.cl{color:#fff6d8;text-shadow:0 .45cqw 0 #4a0604,.25cqw 0 0 #4a0604,-.25cqw 0 0 #4a0604,0 -.25cqw 0 #4a0604}
+#menu .s5 .s5b.eq{color:#4a1e04;text-shadow:0 .3cqw 0 #ffe9a0,0 0 .2cqw #fff3c0}
 #menu .s5 .s5b:active{transform:scale(.97)}
 #menu .s5 .s5b.off{-webkit-backdrop-filter:grayscale(1) brightness(.62);backdrop-filter:grayscale(1) brightness(.62);color:#e9dcc4;text-shadow:0 .3cqw 0 #000a;cursor:default}
