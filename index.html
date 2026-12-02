@@ -8517,7 +8517,7 @@ setInterval(()=>{try{dz();gbtn()}catch(e){}},600);
      - a bit brighter and more saturated; a darker soft shadow under the feet; a gentle pulsing glow under the hero whose turn it is. ===== */
 (function w(){const G=window.__3;if(!G||!G.S||!G.V||!G.tiles||!G.tiles.length){setTimeout(w,700);return}try{
 const V=G.V;
-const K=window.__ink4=Object.assign({ink:0x2e170b,tileInk:0x4a2a15,base:.0052,portal:.0058,tile:.0046,board:.0054,edge:.0021,edgeTile:.0019,heroOut:.0028,heroIn:.0014,rim:.032,glowW:.011,glowA:.21,heroNavy:0x0b1024},window.__ink4||{});
+const K=window.__ink4=Object.assign({ink:0x2e170b,tileInk:0x4a2a15,base:.0052,portal:.0058,tile:.0046,board:.0054,isl1:.0076,edge:.0021,edgeTile:.0019,heroOut:.0031,heroIn:.0015,rim:.032,glowW:.011,glowA:.21,heroNavy:0x0b1024},window.__ink4||{});
 const VS='uniform float uW;varying vec2 vU;void main(){vU=uv;vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;gl_Position=c;}';
 const inkMat=(w,col)=>{const m=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:w},uC:{value:new V.Color(col)}},vertexShader:VS,fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});m.userData.__ct=1;return m};
 const EC={};const edgeMat=(map,w)=>{const k=(map&&map.uuid)+'_'+w;if(EC[k])return EC[k];
@@ -8528,18 +8528,18 @@ const mapOf=m=>m&&(m.map||(m.uniforms&&m.uniforms.mp&&m.uniforms.mp.value))||nul
 function hull(mesh,mat,ro,hero){const h=new V.Mesh(mesh.geometry,mat);if(!hero)h.userData.__olc=1;/* hero hulls: no __olc flag — the old cel pass swaps every __olc material for its own ink */h.userData.__ink4=1;h.userData.__mine=1;h.raycast=()=>{};h.castShadow=h.receiveShadow=false;h.frustumCulled=mesh.frustumCulled;h.renderOrder=ro;mesh.add(h);return h}
 /* one model: outline colour/width + inner bright edge */
 function deco(mesh,kind){if(!mesh||!mesh.isMesh||mesh.userData.__ed4||!mesh.geometry||!mesh.geometry.attributes.normal||!mesh.geometry.attributes.uv)return;const map=mapOf(mesh.material);if(!map)return;mesh.userData.__ed4=1;
- const ro=mesh.renderOrder||0,W={base:K.base,portal:K.portal,tile:K.tile,board:K.board}[kind]||K.base,col=kind==='tile'||kind==='board'?K.tileInk:K.ink;
+ const ro=mesh.renderOrder||0,W={base:K.base,portal:K.portal,tile:K.tile,board:K.board,isl1:K.isl1}[kind]||K.base,col=kind==='tile'||kind==='board'||kind==='isl1'?K.tileInk:K.ink;
  let ink=mesh.children.find(c=>c.userData.__olc&&!c.userData.__ink4);
  if(ink&&ink.material){if(ink.material.uniforms&&ink.material.uniforms.uC){/* shared outline materials: own copy so only this kind changes */ink.material=inkMat(W,col)}}
  else ink=hull(mesh,inkMat(W,col),ro-.2);
  if(ink.renderOrder>=ro)ink.renderOrder=ro-.2;
- hull(mesh,edgeMat(map,kind==='tile'||kind==='board'?K.edgeTile:K.edge),ink.renderOrder+.1)}
+ hull(mesh,edgeMat(map,kind==='tile'||kind==='board'||kind==='isl1'?K.edgeTile:K.edge),ink.renderOrder+.1)}
 function scanBoard(){
  /* bases (corner tiles 0 / 12) and the board-1 portals (6 / 18) */
  [0,6,12,18].forEach(i=>{const t=G.tiles[i];if(!t||!t.g)return;t.g.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>3000)deco(c,i%12===0?'base':'portal')})});
  /* the new portal models + board 2 + the island */
  G.S.children.forEach(c=>{if(c.userData&&c.userData.__np4!=null&&c.isMesh)deco(c,'portal')});
- const R=window.__isl3;if(R)R.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>20000)deco(c,'board')});
+ const R=window.__isl3;if(R){const b1=!R.getObjectByName('board2');/* 2 Dec: board 1 middle island + floating rocks get a thicker line */R.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>20000)deco(c,b1?'isl1':'board')})}
  /* the 20 island tiles (board 1) */
  G.tiles.forEach((t,i)=>{if(i%6&&t&&t.cBlk){deco(t.cBlk,'tile');rim(t.cBlk)}})}
 /* 2 Dec: a dark line along the top edge of each normal tile (follows the tile's real rim) */
