@@ -36,7 +36,7 @@ function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let b
   '<label class="fr3 st"><b>Sound effects</b><input type="range" min="0" max="100" value="'+v(st.sfx)+'" oninput="SV.set.sfx=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Music</b><input type="range" min="0" max="100" value="'+v(st.music==null?.5:st.music)+'" oninput="SV.set.music=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Graphics quality</b>'+sel("SV.set.gfx=this.value;applySet();sv()",[['low','Low',gx==='low'],['med','Medium',gx==='med'],['high','High',gx==='high']])+'</label>'+
-  '<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['2','Board 1',bs==='2'],['1','Board 2',bs==='1']])+'</label>'+
+  (window.__ownAcct&&window.__ownAcct()?'<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['2','Board 1',bs==='2'],['1','Board 2',bs==='1']])+'</label>':'')+
   '<label class="fr3 st"><b>Language</b>'+sel("window.__setLang&&__setLang(this.value)",[['en','English',SV.lang!=='ar'],['ar','العربية',SV.lang==='ar']])+'</label>'+
   '</div>'}
 window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='2'?'2':'1')}catch(e){}window.__boardStyle=v;

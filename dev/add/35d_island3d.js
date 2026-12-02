@@ -38,7 +38,9 @@
     one model; the game's own tile meshes are hidden, everything on them (icons, markers, rings, heroes) and the bases / portals stay.
     The model was warped offline so each tile top sits exactly on the game's tile spot (1 grid step = 1 model unit). ===== */
  window.__board2=1;
- const BS=()=>{try{return localStorage.getItem('dc_board')==='1'?'1':'2'}catch(e){return '2'}};/* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
+ /* 2 Dec: only owner accounts can pick the board; everyone else always plays Board 1 (the whole-board model) */
+ window.__ownAcct=()=>{try{const F=window.__FRON;return !!(F&&F.uid&&window.__isOwnerUid&&window.__isOwnerUid(F.uid))}catch(e){return false}};
+ const BS=()=>{try{return window.__ownAcct()&&localStorage.getItem('dc_board')==='1'?'1':'2'}catch(e){return '2'}};/* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
  const B=window.__b2p=Object.assign({s:1.38,y:.135,top:.311,mid:.4037,ow:.0045},window.__b2p||{});
  let R0=null;function ROOT(){if(!R0){const G=window.__3,V=G.V;R0=new V.Group();R0.name='board3d';R0.userData.__mine=1;window.__isl3=R0}return R0}
  let B2=null,b2load=false,b2fail=false;
