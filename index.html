@@ -7826,9 +7826,28 @@ setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.
      vertexShader:'uniform float uW;void main(){vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 q=(projectionMatrix*vec4(n,0.0)).xy;float l=length(q);if(l>1e-5)c.xy+=q/l*uW*c.w;gl_Position=c;}',
      fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});om.userData.__ct=1;
     const h=new V.Mesh(o.geometry,om);h.userData.__olc=1;h.userData.__mine=1;h.renderOrder=-5;h.frustumCulled=false;h.raycast=()=>{};o.add(h)});
-    const sc_=g.scene;sc_.name=K_==='2'?'board2':'board3';sc_.userData.__mine=1;W_.o=sc_;W_.ld=false;if(CUR===K_){B2=sc_;b2load=false}ROOT().add(sc_)},e=>{console.warn('board parse',e);W_.fl=true;W_.ld=false})}catch(e){console.warn('board',e);W_.fl=true;W_.ld=false}};
+    const sc_=g.scene;if(K_==='3')b3fx(sc_,V);sc_.name=K_==='2'?'board2':'board3';sc_.userData.__mine=1;W_.o=sc_;W_.ld=false;if(CUR===K_){B2=sc_;b2load=false}ROOT().add(sc_)},e=>{console.warn('board parse',e);W_.fl=true;W_.ld=false})}catch(e){console.warn('board',e);W_.fl=true;W_.ld=false}};
   if(window[W_.v]){go();return}const sc=b2pre(K_);sc.addEventListener('load',go);sc.addEventListener('error',()=>{W_.fl=true;W_.ld=false})}
  afterSplash(()=>{const k=BS();if(k!=='1')b2pre(k)});
+ /* 3 Dec: Board 3 look (can be switched off with window.__b3fx=0 to see the model as painted):
+    - colours pulled apart: a bit more saturation + contrast, greens greener, water bluer, rock/earth warmer
+    - one shared light for the whole board, so every tile is shaded the same way (tops lit, cliff sides darker)
+    - a dark band where each tile top turns into its cliff, so all tile rims get the same outline */
+ function b3fx(scn,V){scn.traverse(o=>{if(!o.isMesh||o.userData.__olc||!o.material||!o.material.map)return;const m0=o.material;
+  const m1=new V.ShaderMaterial({uniforms:{mp:{value:m0.map},uL:{value:new V.Vector3(-.45,1,.55).normalize()}},
+   vertexShader:'varying vec2 vU;varying vec3 vN;void main(){vU=uv;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+   fragmentShader:'uniform sampler2D mp;uniform vec3 uL;varying vec2 vU;varying vec3 vN;'+
+    'vec3 hsv(vec3 c){vec4 K=vec4(0.,-1./3.,2./3.,-1.);vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g));vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r));float d=q.x-min(q.w,q.y);return vec3(abs(q.z+(q.w-q.y)/(6.*d+1e-10)),d/(q.x+1e-10),q.x);}'+
+    'vec3 rgb(vec3 c){vec3 p=abs(fract(c.xxx+vec3(1.,2./3.,1./3.))*6.-3.);return c.z*mix(vec3(1.),clamp(p-1.,0.,1.),c.y);}'+
+    'void main(){vec3 c=texture2D(mp,vU).rgb;vec3 h=hsv(c);float H=h.x*360.;'+
+     'float gr=smoothstep(60.,80.,H)*(1.-smoothstep(150.,170.,H));float wa=smoothstep(165.,185.,H)*(1.-smoothstep(225.,245.,H));float ea=smoothstep(8.,18.,H)*(1.-smoothstep(42.,55.,H));'+
+     'h.y=clamp(h.y*mix(1.,1.2+.15*gr+.2*wa+.04*ea,smoothstep(.3,.55,h.y)),0.,1.);h.z=h.z*(1.+.03*gr-.08*wa);'+
+     'c=rgb(h);c=clamp((c-.45)*1.2+.45,0.,1.);'+
+     'vec3 n=normalize(vN);float up=smoothstep(.25,.8,n.y);float nl=dot(n,uL);float sh=mix(.72,1.0,up)*(.9+.1*smoothstep(0.,.45,nl));'+
+     'float rim=smoothstep(.3,.5,n.y)*(1.-smoothstep(.6,.8,n.y));sh*=1.-.42*rim;'+
+     'gl_FragColor=vec4(c*sh,1.);}'});
+  m1.userData.__ct=1;m1.userData.__pcel=1;o.userData.__b3m=[m0,m1];o.material=window.__b3fx===0?m0:m1})}
+ setInterval(()=>{try{const o=WB['3'].o;if(!o)return;const on=window.__b3fx!==0;o.traverse(m=>{const L=m.userData.__b3m;if(L)m.material=on?L[1]:L[0]})}catch(e){}},500);
  let lastHide=null;
  function tick(){try{if(window.__covered&&window.__covered())return;const G=window.__3;if(!G||!G.S||!G.V)return;
   window.__pondImg=1;const R=ROOT();if(R.parent!==G.S)G.S.add(R);
