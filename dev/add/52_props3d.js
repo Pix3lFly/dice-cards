@@ -13,7 +13,7 @@ function parse(k){const L=window.THREE&&THREE.GLTFLoader,G=window.__3,d=window._
    const bb=geo.boundingBox,sz=new V.Vector3();bb.getSize(sz);const cx=(bb.min.x+bb.max.x)/2,cz=(bb.min.z+bb.max.z)/2;geo.translate(-cx,-bb.min.y,-cz);
    const mp=m.material.map;if(mp){mp.encoding=V.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}
    const mat=new V.MeshBasicMaterial({map:mp,toneMapped:false});mat.userData.__ct=1;mat.userData.__pcel=1;
-   const ink=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:.0034},uC:{value:new V.Color(window.__inkC||0x2e170b)}},
+   const ink=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:window.__pr4W||.0052}/* 3 Dec: thicker outline (was .0034) */,uC:{value:new V.Color(window.__inkC||0x2e170b)}},
     vertexShader:'uniform float uW;void main(){vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;c.z+=0.00025*c.w;gl_Position=c;}',
     fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});ink.userData.__ct=1;
    const s=Math.min(H[k]/sz.y,WMAX[k]/Math.max(sz.x,sz.z));MD[k]={geo,mat,ink,s}},e=>console.warn('pr4',k,e))}catch(e){console.warn('pr4',k,e)}}
