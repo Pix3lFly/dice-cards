@@ -190,6 +190,7 @@ P = [
  ('nb4 mark', "g.add(m);try{G.tiles[i].__nbk=bt}catch(e){}return g}", "g.add(m);try{G.tiles[i].__nbk=bt;G.tiles[i].__nbB=B}catch(e){}return g}"),
 ('no orbit crystals', "const ob=[0,1,2,3,4,5].map(()=>{const m=new V.Mesh(new V.OctahedronGeometry(.16),mt(0x7fd6ff,1.2));S.add(m);return m});",
  "const ob=[0,1,2,3,4,5].map(()=>{const m=new V.Mesh(new V.OctahedronGeometry(.16),mt(0x7fd6ff,1.2));m.visible=false;/* 2 Dec: removed */return m});"),
+('shard costs lv7+', "const LV=[2,4,6,10,14,20,30,46,68,100],", "const LV=[2,4,6,10,14,20,60,110,200,400],/* 2 Dec: levels 7-10 cost much more (was 30,46,68,100) */"),
 ]
 import os
 def tile_model(s):
