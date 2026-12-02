@@ -23,14 +23,31 @@ const EC={};const edgeMat=(map,w)=>{const k=(map&&map.uuid)+'_'+w;if(EC[k])retur
  m.userData.__ct=1;EC[k]=m;return m};
 const mapOf=m=>m&&(m.map||(m.uniforms&&m.uniforms.mp&&m.uniforms.mp.value))||null;
 function hull(mesh,mat,ro,hero){const h=new V.Mesh(mesh.geometry,mat);if(!hero)h.userData.__olc=1;/* hero hulls: no __olc flag — the old cel pass swaps every __olc material for its own ink */h.userData.__ink4=1;h.userData.__mine=1;h.raycast=()=>{};h.castShadow=h.receiveShadow=false;h.frustumCulled=mesh.frustumCulled;h.renderOrder=ro;mesh.add(h);return h}
+/* 2 Dec (smoothness): the two outline shells are drawn from a lighter copy of the model (vertex clustering on a fine grid, ~8 cm cells
+   in world size) — the model itself stays full detail; the shells only show as a thin line around it */
+const LGC=new Map();
+function lightGeo(mesh){const geo=mesh.geometry;if(window.__inkFull)return geo;const cell=window.__inkCell||.08;const key=geo.uuid+'|'+cell;if(LGC.has(key))return LGC.get(key);let out=geo;
+ try{mesh.updateWorldMatrix(true,false);const sc=new V.Vector3();mesh.matrixWorld.decompose(new V.Vector3(),new V.Quaternion(),sc);
+  const cx=cell/Math.abs(sc.x||1),cy=cell/Math.abs(sc.y||1),cz=cell/Math.abs(sc.z||1);
+  const P=geo.attributes.position,N=geo.attributes.normal,U=geo.attributes.uv,n=P.count,ix=geo.index?geo.index.array:null,tc=ix?ix.length:n;
+  const map=new Map(),rep=new Int32Array(n),acc=[];
+  for(let i=0;i<n;i++){const k=Math.floor(P.getX(i)/cx)+','+Math.floor(P.getY(i)/cy)+','+Math.floor(P.getZ(i)/cz);let j=map.get(k);if(j===undefined){j=acc.length/9;map.set(k,j);acc.push(0,0,0,0,0,0,0,0,0)}rep[i]=j;const o=j*9;
+   acc[o]+=P.getX(i);acc[o+1]+=P.getY(i);acc[o+2]+=P.getZ(i);acc[o+3]+=N.getX(i);acc[o+4]+=N.getY(i);acc[o+5]+=N.getZ(i);if(U){acc[o+6]+=U.getX(i);acc[o+7]+=U.getY(i)}acc[o+8]++}
+  const m=acc.length/9;if(m<n*.85){const pos=new Float32Array(m*3),nor=new Float32Array(m*3),uv=new Float32Array(m*2);
+   for(let j=0;j<m;j++){const o=j*9,c=acc[o+8];pos[j*3]=acc[o]/c;pos[j*3+1]=acc[o+1]/c;pos[j*3+2]=acc[o+2]/c;let x=acc[o+3],y=acc[o+4],z=acc[o+5];const l=Math.hypot(x,y,z)||1;nor[j*3]=x/l;nor[j*3+1]=y/l;nor[j*3+2]=z/l;uv[j*2]=acc[o+6]/c;uv[j*2+1]=acc[o+7]/c}
+   const tri=[];for(let t=0;t<tc;t+=3){const a=rep[ix?ix[t]:t],b=rep[ix?ix[t+1]:t+1],c=rep[ix?ix[t+2]:t+2];if(a!==b&&b!==c&&a!==c)tri.push(a,b,c)}
+   const g=new V.BufferGeometry();g.setAttribute('position',new V.BufferAttribute(pos,3));g.setAttribute('normal',new V.BufferAttribute(nor,3));if(U)g.setAttribute('uv',new V.BufferAttribute(uv,2));
+   g.setIndex(m>65535?new V.BufferAttribute(new Uint32Array(tri),1):new V.BufferAttribute(new Uint16Array(tri),1));g.boundingBox=geo.boundingBox;g.boundingSphere=geo.boundingSphere;if(!g.boundingSphere)g.computeBoundingSphere();out=g}}catch(e){out=geo}
+ LGC.set(key,out);return out}
+window.__lightGeo=lightGeo;
 /* one model: outline colour/width + inner bright edge */
 function deco(mesh,kind){if(!mesh||!mesh.isMesh||mesh.userData.__ed4||!mesh.geometry||!mesh.geometry.attributes.normal||!mesh.geometry.attributes.uv)return;const map=mapOf(mesh.material);if(!map)return;mesh.userData.__ed4=1;
  const ro=mesh.renderOrder||0,W={base:K.base,portal:K.portal,tile:K.tile,board:K.board,isl1:K.isl1,portal1:K.portal1}[kind]||K.base,col=kind==='tile'||kind==='board'||kind==='isl1'?K.tileInk:K.ink;
  let ink=mesh.children.find(c=>c.userData.__olc&&!c.userData.__ink4);
  if(ink&&ink.material){if(ink.material.uniforms&&ink.material.uniforms.uC){/* shared outline materials: own copy so only this kind changes */ink.material=kind==='isl1'?inkMatY(W,col,K.rock1):inkMat(W,col)}}
  else ink=hull(mesh,kind==='isl1'?inkMatY(W,col,K.rock1):inkMat(W,col),ro-.2);
- if(ink.renderOrder>=ro)ink.renderOrder=ro-.2;
- hull(mesh,edgeMat(map,kind==='tile'||kind==='board'||kind==='isl1'?K.edgeTile:K.edge),ink.renderOrder+.1)}
+ if(ink.renderOrder>=ro)ink.renderOrder=ro-.2;const lg=lightGeo(mesh);ink.geometry=lg;
+ const eh=hull(mesh,edgeMat(map,kind==='tile'||kind==='board'||kind==='isl1'?K.edgeTile:K.edge),ink.renderOrder+.1);eh.geometry=lg}
 function scanBoard(){const B2=(window.__boardStyleNow?window.__boardStyleNow()==='2':false)||!!(window.__isl3&&window.__isl3.getObjectByName('board2')),PK=B2?'portal':'portal1';/* 2 Dec: board 1 portals thinner */
  /* bases (corner tiles 0 / 12) and the board-1 portals (6 / 18) */
  [0,6,12,18].forEach(i=>{const t=G.tiles[i];if(!t||!t.g)return;t.g.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>3000)deco(c,i%12===0?'base':PK)})});

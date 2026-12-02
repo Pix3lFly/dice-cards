@@ -18,7 +18,7 @@ function parse(k){const L=window.THREE&&THREE.GLTFLoader,G=window.__3,d=window._
     fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});ink.userData.__ct=1;
    const s=Math.min(H[k]/sz.y,WMAX[k]/Math.max(sz.x,sz.z));MD[k]={geo,mat,ink,s}},e=>console.warn('pr4',k,e))}catch(e){console.warn('pr4',k,e)}}
 function make(k){const G=window.__3,V=G.V,D=MD[k];const g=new V.Group(),m=new V.Mesh(D.geo,D.mat);m.scale.setScalar(D.s);m.userData.__mine=1;m.userData.__wd=1;m.userData.__pr4=1;
- const h=new V.Mesh(D.geo,D.ink);h.userData.__mine=1;h.userData.__olc4=1;h.raycast=()=>{};m.add(h);g.add(m);g.userData.__mine=1;g.userData.__wd=1;g.userData.__pr4=1;return g}
+ const h=new V.Mesh((()=>{if(!D.lg){try{const f={geometry:D.geo,updateWorldMatrix(){},matrixWorld:new V.Matrix4().makeScale(D.s,D.s,D.s)};D.lg=window.__lightGeo?window.__lightGeo(f):D.geo}catch(e){D.lg=D.geo}}return D.lg})(),D.ink);/* 2 Dec: lighter outline shell */h.userData.__mine=1;h.userData.__olc4=1;h.raycast=()=>{};m.add(h);g.add(m);g.userData.__mine=1;g.userData.__wd=1;g.userData.__pr4=1;return g}
 window.__pr4=()=>Object.keys(MD);
 setInterval(()=>{try{if(window.__pr4off)return;const G=window.__3;if(!G||!G.tiles||!G.V)return;if(window.__covered&&window.__covered())return;const V=G.V;
  KEYS.forEach(want);
