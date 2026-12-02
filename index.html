@@ -1036,7 +1036,7 @@ collUI=function(){const tb=[['hero','<span class="ti">🦸</span>Hero'],['base',
  return '<div class="hr one ctabs" style="margin-bottom:8px">'+tb+'</div>'+body};
 function mainUI2(mg){const rk=rank(),nx=RK[rk+1],b=SV.base;return '<div class="lg" style="font-size:24px;margin:2px 0 6px">💀🎩 DICE CARDS 🎲</div>'+(mg?'<div class="pn">🎁 '+mg+'</div>':'')+'<div class="pn"><b>⭐ Select your hero</b><div class="hr one">'+Object.keys(HD).map(k=>`<button class="bt ch hb ${SV.mine===k?'sel':''}" onclick="mh('${k}')"><span>${HD[k].e}</span><br>${HD[k].n}</button>`).join('')+'</div></div>'+(MH?heroWin(SV.mine,0):'')+'<div class="pn"><b>🏰 Select your base</b><div class="hr one">'+Object.keys(BASES).map(k=>`<button class="bt ch hb ${b===k?'sel':''}" onclick="SV.base='${k}';sv();menu()"><span>${BASES[k].e}</span><br>${BASES[k].n}</button>`).join('')+'</div><div style="margin-top:4px;font-size:11px"><b>'+BASES[b].e+' '+BASES[b].n+' (Lv '+BL(b)+')</b>: '+bdesc(b,BL(b))+'</div></div>'+`<div class="sgt">Start game</div><button class="bt big" onclick="go('casual')">⚔️ Casual battle — gold + shard on a win</button><button class="bt big" onclick="go('rank')">🏆 Ranked battle — ${nx?'next rank at '+nx[1]+' RP':'top rank'}</button>`}
 const strk=()=>'<div class="pn">🔥 Login streak: '+SV.streak+' day(s)<br>'+[1,2,3,4,5,6,7].map(d=>d<=(SV.streak-1)%7+1?'✅':'⬜').join(' ')+'</div>';
-function fitMenu(){const mb=$('mb');if(!mb||!mb.style)return;mb.style.zoom='';mb.style.overflowY='hidden';const ch=mb.clientHeight,sh=mb.scrollHeight;if(ch&&sh>ch+2)mb.style.zoom=Math.max(.5,ch/sh-.01)}
+function fitMenu(){const mb=$('mb');if(!mb||!mb.style)return;if(mb.classList.contains('b4on')){mb.style.zoom='';return}/* 3 Dec: the Play page scales itself; this shrink made it jump on every hero/base pick */mb.style.zoom='';mb.style.overflowY='hidden';const ch=mb.clientHeight,sh=mb.scrollHeight;if(ch&&sh>ch+2)mb.style.zoom=Math.max(.5,ch/sh-.01)}
 const _m4=menu;menu=function(t){const pv=tab,mg=SV.msg;if(t==='coll'&&pv!=='coll')CT=null;_m4(t);
  if(tab==='main')$('mb').innerHTML=mainUI2(mg);
  else if(tab==='jour'){$('mb').innerHTML=(SV.msg?'<div class="pn">🎁 '+SV.msg+'</div>':'')+strk()+bxs()+$('mb').innerHTML;SV.msg=''}
@@ -6667,6 +6667,7 @@ const css=document.createElement('style');css.textContent=`
 .b4 .b4g.b4lk .b4m{filter:grayscale(.8) brightness(.7) drop-shadow(0 4px 5px #000b)}
 #menu.bt4 #v3tq{visibility:hidden!important;pointer-events:none!important}
 #mb .b4in{position:relative}
+#menu.bt4 #mb,#mb.b4on{zoom:1!important}
 /* fixed panel heights: picking a hero/base (longer names, 2-line skill text) never pushes the panels around */
 #mb .b4in>.b4p:not(.bs){height:327px;flex:none}
 #mb .b4in>.b4p.bs{height:262px;flex:none}

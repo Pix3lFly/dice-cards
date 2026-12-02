@@ -154,6 +154,7 @@ const css=document.createElement('style');css.textContent=`
 .b4 .b4g.b4lk .b4m{filter:grayscale(.8) brightness(.7) drop-shadow(0 4px 5px #000b)}
 #menu.bt4 #v3tq{visibility:hidden!important;pointer-events:none!important}
 #mb .b4in{position:relative}
+#menu.bt4 #mb,#mb.b4on{zoom:1!important}
 /* fixed panel heights: picking a hero/base (longer names, 2-line skill text) never pushes the panels around */
 #mb .b4in>.b4p:not(.bs){height:327px;flex:none}
 #mb .b4in>.b4p.bs{height:262px;flex:none}
