@@ -14,7 +14,7 @@ window.__nb4=()=>Object.keys(done);
 /* 2 Dec: the player's own base (top-left corner, tile 0) is 20% bigger; its pad moves out a little so it still just meets the neighbour tiles */
 window.__WBk0=.277;
 /* 3 Dec: on Board 3 the enemy base (bottom-right corner, tile 12) is also 20% bigger */
-setInterval(()=>{try{if(window.__sqOn&&window.__sqOn())return;/* v5: Board 1 square bases place themselves (20c) */const G=window.__3;if(!G||!G.tiles)return;const V=G.V,b3=window.__boardStyleNow&&window.__boardStyleNow()==='3';
+setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles)return;const V=G.V,b3=window.__boardStyleNow&&window.__boardStyleNow()==='3';
  /* 3 Dec: the castle model is bigger than the other bases: as the enemy base (tile 12) it is 20% smaller */
  const t12=G.tiles[12],f12=(b3?1.2:1)*(t12&&t12.__nbk==='castle'?.8:1);window.__WBk12=f12===1?null:.115+(f12-1)*(.277-.115)/.2;
  [0,12].forEach(i=>{const o=G.tiles[i];if(!o||!o.g)return;let m=null;o.g.traverse(c=>{if(c.userData.__nb)m=c});if(!m)return;const Mt=window.__BGM&&window.__BGM[o.__nbk];const B=window.__BG&&window.__BG[o.__nbk];if(!Mt||!B||!B.v4)return;
