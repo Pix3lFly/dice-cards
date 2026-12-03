@@ -1,6 +1,8 @@
 # V4 build-time patches to the V3 code inside base.html (base.html itself and the locked V3 artifact stay untouched).
 # Each patch: (name, old, new) - old must appear exactly once.
 P = [
+ # V5: base upgrade blueprint costs (Pix, 3 Dec)
+ ('base blueprint costs', 'const BPN=[0,2,4,7,12];', 'const BPN=[0,2,6,15,40];'),
  # V5: chest shards each go to a random hero (was: all shards to one hero)
  ('chest shards spread', "h=pick(Object.keys(HD));SV.sh[h]=(SV.sh[h]||0)+q;SV.boxes.splice(i,1);SV.msg='Chest opened: +'+q+' '+HD[h].n+' shards'", "HK=Object.keys(HD);for(let j=0;j<q;j++){const h=pick(HK);SV.sh[h]=(SV.sh[h]||0)+1}SV.boxes.splice(i,1);SV.msg='Chest opened: +'+q+' shards'"),
  ('chest info text', "Shards go to a random hero.", "Each shard goes to a random hero."),
