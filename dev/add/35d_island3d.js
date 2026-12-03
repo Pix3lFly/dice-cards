@@ -44,7 +44,7 @@
  /* 2 Dec fix: at start-up the login isn't known yet, so the last known answer (saved on this phone) is used — before, owners got
     a broken mix of both boards until they picked a board again */
  window.__ownAcct=()=>{try{const F=window.__FRON;if(F&&F.uid&&window.__isOwnerUid){const o=!!window.__isOwnerUid(F.uid);try{localStorage.setItem('dc_own',o?'1':'0')}catch(e){}return o}return localStorage.getItem('dc_own')==='1'}catch(e){return false}};
- const BS=()=>{try{const v=localStorage.getItem('dc_board');return window.__ownAcct()&&(v==='1'||v==='2'||v==='4')?v:'3'}catch(e){return '3'}};/* 3 Dec: Board 3 is now the default board for everyone (called "Default" in Settings) *//* '3' = Board 3 (owner only, test) *//* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
+ const BS=()=>{try{const v=localStorage.getItem('dc_board');return window.__ownAcct()&&(v==='1'||v==='2'||v==='3')?v:'4'}catch(e){return '4'}};/* 3 Dec: the Floating Island Board ('4') is now the Default for everyone; the previous default ('3') is "Board 3" (owner only) *//* 3 Dec: Board 3 is now the default board for everyone (called "Default" in Settings) *//* '3' = Board 3 (owner only, test) *//* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
  const B=window.__b2p=Object.assign({s:1.38,y:.135,top:.311,mid:.4037,ow:.0045},window.__b2p||{});
  let R0=null;function ROOT(){if(!R0){const G=window.__3,V=G.V;R0=new V.Group();R0.name='board3d';R0.userData.__mine=1;window.__isl3=R0}return R0}
  /* 2 Dec: Board 3 (Pix's FloatingIslandDiorama) works exactly like the whole-board model: same loader, its own file and object */
@@ -97,6 +97,7 @@
   ['2','3','4'].forEach(k=>{const o=WB[k].o;if(o){o.visible=two&&k===CUR;o.position.set(0,B.y,0);o.scale.setScalar(B.s)}});
   if(G3){G3.visible=!two;G3.position.set(0,P.y,0);G3.scale.set(P.sx,P.sy,P.sz);G3.rotation.y=P.ry}
   /* the dice never sinks into the middle (top of the dais + half the dice) */
+  /* 3 Dec: bigger dice on the Floating Island Board */if(window.__dB0==null)window.__dB0=window.__dB||1;window.__dB=window.__dB0*(two&&CUR==='4'?(window.__dK4||1.4):1);
   window.__dieFloor=two?B.y+(WB[CUR]&&WB[CUR].mid?WB[CUR].mid:B.mid)*B.s+.52:P.y+.671*P.sy+.52}catch(e){if(!tick.e){tick.e=1;console.warn("b2tick",e&&e.stack)}}}
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop);
 })();

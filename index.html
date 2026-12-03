@@ -7777,8 +7777,8 @@ window.__PONDIMG='data:image/webp;base64,UklGRnQjAwBXRUJQVlA4WAoAAAAQAAAA/wMA6AM
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 /* Settings: Board style. Board 1 = the 3D island + island tiles (now); Board 2 = Pix's whole-board model (coming) */
 setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.querySelector('.pondset')||!(window.__ownAcct&&window.__ownAcct()))return;const r=document.createElement('label');r.className='fr3 st pondset';
- const has2=!!window.__board2;r.innerHTML='<b>Board style</b><select><option value="3">Default</option><option value="2"'+(has2?'':' disabled')+'>Board 1'+(has2?'':' (coming soon)')+'</option><option value="1">Board 2</option><option value="4">Board 3</option></select>'/* 2 Dec: names swapped — the whole-board model (value 2) is now called Board 1 and is the default */;const sel=r.querySelector('select');
- let v='3';try{v=localStorage.getItem('dc_board')||'3'}catch(e){}sel.value=has2?v:'1';
+ const has2=!!window.__board2;r.innerHTML='<b>Board style</b><select><option value="4">Default</option><option value="2"'+(has2?'':' disabled')+'>Board 1'+(has2?'':' (coming soon)')+'</option><option value="1">Board 2</option><option value="3">Board 3</option></select>'/* 2 Dec: names swapped — the whole-board model (value 2) is now called Board 1 and is the default */;const sel=r.querySelector('select');
+ let v='4';try{v=localStorage.getItem('dc_board')||'4'}catch(e){}sel.value=has2?v:'1';
  sel.onchange=()=>{try{localStorage.setItem('dc_board',sel.value)}catch(e){}window.__boardStyle=sel.value};
  const g=[...b.children].find(x=>/Graphics|الرسومات/.test(x.textContent));g?g.after(r):b.appendChild(r)}catch(e){}},500);
 </script><script id="v4_35d_island3d">/* ===== v4 (27 Nov): Pix's 3D floating island (Meshy "Floating Island Diorama") as the centre island under the board.
@@ -7827,7 +7827,7 @@ setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.
  /* 2 Dec fix: at start-up the login isn't known yet, so the last known answer (saved on this phone) is used — before, owners got
     a broken mix of both boards until they picked a board again */
  window.__ownAcct=()=>{try{const F=window.__FRON;if(F&&F.uid&&window.__isOwnerUid){const o=!!window.__isOwnerUid(F.uid);try{localStorage.setItem('dc_own',o?'1':'0')}catch(e){}return o}return localStorage.getItem('dc_own')==='1'}catch(e){return false}};
- const BS=()=>{try{const v=localStorage.getItem('dc_board');return window.__ownAcct()&&(v==='1'||v==='2'||v==='4')?v:'3'}catch(e){return '3'}};/* 3 Dec: Board 3 is now the default board for everyone (called "Default" in Settings) *//* '3' = Board 3 (owner only, test) *//* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
+ const BS=()=>{try{const v=localStorage.getItem('dc_board');return window.__ownAcct()&&(v==='1'||v==='2'||v==='3')?v:'4'}catch(e){return '4'}};/* 3 Dec: the Floating Island Board ('4') is now the Default for everyone; the previous default ('3') is "Board 3" (owner only) *//* 3 Dec: Board 3 is now the default board for everyone (called "Default" in Settings) *//* '3' = Board 3 (owner only, test) *//* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
  const B=window.__b2p=Object.assign({s:1.38,y:.135,top:.311,mid:.4037,ow:.0045},window.__b2p||{});
  let R0=null;function ROOT(){if(!R0){const G=window.__3,V=G.V;R0=new V.Group();R0.name='board3d';R0.userData.__mine=1;window.__isl3=R0}return R0}
  /* 2 Dec: Board 3 (Pix's FloatingIslandDiorama) works exactly like the whole-board model: same loader, its own file and object */
@@ -7880,6 +7880,7 @@ setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.
   ['2','3','4'].forEach(k=>{const o=WB[k].o;if(o){o.visible=two&&k===CUR;o.position.set(0,B.y,0);o.scale.setScalar(B.s)}});
   if(G3){G3.visible=!two;G3.position.set(0,P.y,0);G3.scale.set(P.sx,P.sy,P.sz);G3.rotation.y=P.ry}
   /* the dice never sinks into the middle (top of the dais + half the dice) */
+  /* 3 Dec: bigger dice on the Floating Island Board */if(window.__dB0==null)window.__dB0=window.__dB||1;window.__dB=window.__dB0*(two&&CUR==='4'?(window.__dK4||1.4):1);
   window.__dieFloor=two?B.y+(WB[CUR]&&WB[CUR].mid?WB[CUR].mid:B.mid)*B.s+.52:P.y+.671*P.sy+.52}catch(e){if(!tick.e){tick.e=1;console.warn("b2tick",e&&e.stack)}}}
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop);
 })();
@@ -8546,7 +8547,7 @@ window.__stDelGo=async()=>{const v=((document.getElementById('dzin')||{}).value|
  try{localStorage.removeItem('dc7');localStorage.removeItem('dc7_sync')}catch(e){}location.reload()};
 
 /* ---------- 3) settings on the game board ---------- */
-function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let bs='3';try{bs=localStorage.getItem('dc_board');bs=bs==='1'||bs==='2'||bs==='4'?bs:'3'}catch(e){}
+function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let bs='3';try{bs=localStorage.getItem('dc_board');bs=bs==='1'||bs==='2'||bs==='3'?bs:'4'}catch(e){}
  const sel=(on,opts)=>'<select onchange="'+on+'">'+opts.map(o=>'<option value="'+o[0]+'"'+(o[2]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
  const gx=st.gfx||'high';
  return '<div class="sbub">'+
@@ -8554,12 +8555,12 @@ function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let b
   '<label class="fr3 st"><b>Sound effects</b><input type="range" min="0" max="100" value="'+v(st.sfx)+'" oninput="SV.set.sfx=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Music</b><input type="range" min="0" max="100" value="'+v(st.music==null?.5:st.music)+'" oninput="SV.set.music=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Graphics quality</b>'+sel("SV.set.gfx=this.value;applySet();sv()",[['low','Low',gx==='low'],['med','Medium',gx==='med'],['high','High',gx==='high']])+'</label>'+
-  (window.__ownAcct&&window.__ownAcct()?'<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['3','Default',bs==='3'],['2','Board 1',bs==='2'],['1','Board 2',bs==='1'],['4','Board 3',bs==='4']])+'</label>':'')+
+  (window.__ownAcct&&window.__ownAcct()?'<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['4','Default',bs==='4'],['2','Board 1',bs==='2'],['1','Board 2',bs==='1'],['3','Board 3',bs==='3']])+'</label>':'')+
   '<label class="fr3 st"><b>Language</b>'+sel("window.__setLang&&__setLang(this.value)",[['en','English',SV.lang!=='ar'],['ar','العربية',SV.lang==='ar']])+'</label>'+
   '</div>'}
-window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='1'||v==='2'||v==='4'?v:'3')}catch(e){}window.__boardStyle=v;
+window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='1'||v==='2'||v==='3'?v:'4')}catch(e){}window.__boardStyle=v;
  /* the first switch to Board 2 has to download the model: say so until it shows */
- const nm='board'+v;if(v!=='1'&&!(window.__isl3&&window.__isl3.getObjectByName(nm))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading '+(v==='3'?'Default board':v==='4'?'Board 3':'Board 1')+'…';document.body.appendChild(n);
+ const nm='board'+v;if(v!=='1'&&!(window.__isl3&&window.__isl3.getObjectByName(nm))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading '+(v==='4'?'Default board':v==='3'?'Board 3':'Board 1')+'…';document.body.appendChild(n);
   const t=setInterval(()=>{if((window.__isl3&&window.__isl3.getObjectByName(nm))||localStorage.getItem('dc_board')!==v){clearInterval(t);n.remove()}},300)}};
 window.__gsetOpen=()=>{let g=document.getElementById('gset');if(g){g.remove();return}SV.set=SV.set||{};const h=gsetHTML();
  g=document.createElement('div');g.id='gset';g.innerHTML='<div class="gsb"><div class="gsh"><b>Settings</b><button class="gsx" aria-label="Close" onclick="__gsetOpen()">✕</button></div><div class="gsl sset">'+h+'</div></div>';
