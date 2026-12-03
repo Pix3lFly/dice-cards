@@ -7774,7 +7774,7 @@ window.__PONDIMG='data:image/webp;base64,UklGRnQjAwBXRUJQVlA4WAoAAAAQAAAA/wMA6AM
   const right=new V.Vector3(1,0,0).applyQuaternion(cam.quaternion),up=new V.Vector3(0,1,0).applyQuaternion(cam.quaternion);
   pos.addScaledVector(right,(.5-P.ax)*w).addScaledVector(up,(P.ay-.5)*h);M.position.copy(pos);
   /* the dice lands just above the picture's gold ring: slide it (x/z only, the game only moves y) */
-  if(window.__isl3on){try{const d=G.die;if(d){d.position.x=0;d.position.z=0;if(window.__dieFloor&&d.position.y<__dieFloor)d.position.y=__dieFloor}}catch(e){}return}
+  if(window.__isl3on){try{const d=G.die;if(d){d.position.x=0;d.position.z=window.__dieZ||0;if(window.__dieFloor&&d.position.y<__dieFloor)d.position.y=__dieFloor}}catch(e){}return}
   try{const d=G.die;if(d){if(window.__dieOff){const og=window.__dieOff;if(d.parent===og){S.add(d)}og.position.set(0,0,0)}
    const ring=new V.Vector3(P.ax-.5,.5-(P.ry||.468),0);M.updateMatrixWorld(true);ring.applyMatrix4(M.matrixWorld).project(cam);const ty=ring.y+(P.dUp==null?.07:P.dUp);
    const yy=d.position.y;if(window.__dieMin==null||yy<window.__dieMin)window.__dieMin=yy;const f=new V.Vector3(cam.position.x,0,cam.position.z).normalize(),Y=P.dY||(window.__dieMin+.06),v=new V.Vector3();let lo=-3,hi=3;
@@ -7885,7 +7885,8 @@ setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.
   ['2','3','4'].forEach(k=>{const o=WB[k].o;if(o){o.visible=two&&k===CUR;o.position.set(0,B.y,0);o.scale.setScalar(B.s)}});
   if(G3){G3.visible=!two;G3.position.set(0,P.y,0);G3.scale.set(P.sx,P.sy,P.sz);G3.rotation.y=P.ry}
   /* the dice never sinks into the middle (top of the dais + half the dice) */
-  /* 3 Dec: bigger dice on the Floating Island Board */if(window.__dB0==null)window.__dB0=window.__dB||1;window.__dB=window.__dB0*(two&&CUR==='4'?(window.__dK4||1.4):1);
+  /* 3 Dec: bigger dice on the Floating Island Board */if(window.__dB0==null)window.__dB0=window.__dB||1;window.__dB=window.__dB0*(two&&CUR==='4'?(window.__dK4||1.12):1);/* 3 Dec: 20% smaller than the first 1.4 */
+  /* the Floating Island Board's middle platform is a little behind the board centre: the dice lands on its middle */window.__dieZ=two&&CUR==='4'?(window.__dZ4!=null?window.__dZ4:-.108)*B.s:0;
   window.__dieFloor=two?B.y+(WB[CUR]&&WB[CUR].mid?WB[CUR].mid:B.mid)*B.s+.52:P.y+.671*P.sy+.52}catch(e){if(!tick.e){tick.e=1;console.warn("b2tick",e&&e.stack)}}}
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop);
 })();
