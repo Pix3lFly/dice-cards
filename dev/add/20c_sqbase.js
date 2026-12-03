@@ -12,6 +12,9 @@ function parse(k){const L=window.THREE&&THREE.GLTFLoader,d=window.__NB4SQ&&windo
   new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=m.material.map;
    if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}SQ[k]={B:{geo:m.geometry,map:mp,v4:1,sq:1},M:d.m}},e=>console.warn('sqb',k,e))}catch(e){console.warn('sqb',k,e)}}
 let was=null;
+/* v5 (3 Dec): base outlines (all boards) use the full model, not the lighter outline copy: the lighter copy poked through low floors
+   as dark patches (ice floor, castle courtyard) */
+setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles)return;[0,12].forEach(i=>{const t=G.tiles[i];if(!t||!t.g)return;t.g.traverse(m=>{if(!m.userData.__nb||!m.geometry)return;m.children.forEach(h=>{if(h.userData.__ink4&&h.geometry!==m.geometry)h.geometry=m.geometry})})})}catch(e){}},400);
 setInterval(()=>{try{const o=on();
  if(o&&typeof P!=='undefined'&&P&&P[0])[0,1].forEach(i=>{try{want(P[i].bt)}catch(e){}});
  if(!window.__BG)return;window.__BGM=window.__BGM||{};
