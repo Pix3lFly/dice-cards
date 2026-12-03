@@ -48,7 +48,7 @@
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 /* Settings: Board style. Board 1 = the 3D island + island tiles (now); Board 2 = Pix's whole-board model (coming) */
 setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.querySelector('.pondset')||!(window.__ownAcct&&window.__ownAcct()))return;const r=document.createElement('label');r.className='fr3 st pondset';
- const has2=!!window.__board2;r.innerHTML='<b>Board style</b><select><option value="2"'+(has2?'':' disabled')+'>Board 1'+(has2?'':' (coming soon)')+'</option><option value="1">Board 2</option><option value="3">Board 3</option></select>'/* 2 Dec: names swapped — the whole-board model (value 2) is now called Board 1 and is the default */;const sel=r.querySelector('select');
- let v='2';try{v=localStorage.getItem('dc_board')||'2'}catch(e){}sel.value=has2?v:'1';
+ const has2=!!window.__board2;r.innerHTML='<b>Board style</b><select><option value="3">Default</option><option value="2"'+(has2?'':' disabled')+'>Board 1'+(has2?'':' (coming soon)')+'</option><option value="1">Board 2</option></select>'/* 2 Dec: names swapped — the whole-board model (value 2) is now called Board 1 and is the default */;const sel=r.querySelector('select');
+ let v='3';try{v=localStorage.getItem('dc_board')||'3'}catch(e){}sel.value=has2?v:'1';
  sel.onchange=()=>{try{localStorage.setItem('dc_board',sel.value)}catch(e){}window.__boardStyle=sel.value};
  const g=[...b.children].find(x=>/Graphics|الرسومات/.test(x.textContent));g?g.after(r):b.appendChild(r)}catch(e){}},500);
