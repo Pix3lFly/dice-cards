@@ -70,6 +70,19 @@
   [/^Monster won fight! -(.+)$/,m=>'الوحش فاز! -'+m[1]],
   [/^Burning tile! -(.+)$/,m=>'خانة مشتعلة! -'+m[1]],
   [/^Chest opened: \+(.+)$/,m=>'تم فتح الصندوق: +'+m[1]],
+  [/^Quest done! \+(\d+) Champion progress for (.+)$/,m=>'تمت المهمة! +'+m[1]+' تقدّم زي البطل لـ'+(m[2]==='your hero'?'بطلك':w1(m[2]))],
+  [/^W-L (\d+)-(\d+) · vs you (\d+)-(\d+) · plays (.+)$/,m=>'ف-خ '+m[1]+'-'+m[2]+' · ضدك '+m[3]+'-'+m[4]+' · يلعب '+w1(m[5])],
+  [/^(Bronze|Silver|Gold|Platinum|Diamond|Master|Grandmaster) · (.+)$/,m=>w1(m[1])+' · '+w1(m[2])],
+  [/^(.+) quests · Champion progress$/,m=>'مهام '+w1(m[1])+' · تقدّم زي البطل'],
+  [/^(.+) Skins$/,m=>'أزياء '+nm(m[1])],
+  [/^(.+) is now your friend$/,m=>m[1]+' أصبح صديقك'],
+  [/^(.+) is already your friend\.$/,m=>m[1]+' صديقك بالفعل.'],
+  [/^Friend request sent to (.+)$/,m=>'تم إرسال طلب صداقة إلى '+m[1]],
+  [/^You can send (\d+) gifts a day$/,m=>'يمكنك إرسال '+m[1]+' هدايا في اليوم'],
+  [/^You can claim (\d+) gifts a day — the rest wait for tomorrow$/,m=>'يمكنك استلام '+m[1]+' هدايا في اليوم — الباقي ينتظر حتى الغد'],
+  [/^Mail sent to (.+)$/,m=>'تم إرسال الرسالة إلى '+m[1]],
+  [/^(.+) will guide you in your next match!$/,m=>(m[1]==='Sparky'?'سباركي':m[1])+' سيرشدك في مباراتك القادمة!'],
+  [/^(.+) base!$/,m=>'قاعدة '+w1(m[1])+'!'],
   [/^Quest done! \+(.+)$/,m=>'تمت المهمة! +'+m[1]],
   [/^You buy (.+)$/,m=>'اشتريت '+w1(m[1])],
   [/^You sell (.+)$/,m=>'بعت '+w1(m[1])],
@@ -81,7 +94,7 @@
  const norm=h=>h.replace(/<(\/?)(b|i|em|strong|u|br)\b[^>]*>/gi,(m,a,t)=>'<'+a+t.toLowerCase()+'>').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().replace(/\d+([.,]\d+)?/g,'#');
  const RL=t=>/[\u0600-\u06FF]/.test(t)?'\u200F'+t+'\u200F':t;
  const fill=(v,src)=>{const ns=src.match(/\d+([.,]\d+)?/g)||[];let i=0;return RL(v.replace(/#/g,()=>i<ns.length?ns[i++]:'#'))};
- const MISS=new Set();
+ const MISS=new Set();window.__arMiss=()=>[...MISS];/* 3 Dec: list of texts with no Arabic yet (for checking) */
  function trText(t){const k=norm(t);if(!k||!/[A-Za-z]{2}/.test(k))return null;if(D[k])return fill(D[k],t);if(MISS.has(k))return null;
   const raw=t.replace(/\s+/g,' ').trim();for(const [re,f] of PAT){const m=raw.match(re);if(m){try{return RL(f(m))}catch(e){}}}
   if(NM[raw])return RL(NM[raw]);
