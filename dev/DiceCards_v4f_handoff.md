@@ -2,6 +2,23 @@
 
 Read `v4` to `v4e` first.
 
+## Version 4 is locked (3 Dec 2026, 10:37 Cairo)
+- **Locked copy of Version 4 (never edit):** https://claude.ai/artifact/Y96GvC8hZ4z8bFfe9B7Div
+  - slug `fc2c7fc5-4dd2-419c-8f3e-51a186dbdfff`, version `1796287022-646b`, title "Dice Cards — Version 4 (locked)".
+  - It is a byte-for-byte copy of all 55 files of the working game at version `1796285820-2b8e`; every sha256 matches.
+- **Repo:** branch `v4-locked` = commit `c668834`. Pushing tags fails through the proxy, so a branch is used instead.
+- The working game (`0c297988-…`) stays the place for later updates.
+- Locked V3 stays as it was.
+
+## Since the first v4f notes (3 Dec morning)
+- **New Default board** = Pix's "Floating Island Board": `m/board4.js` (`__B4B64`, scene `board4`, `dc_board '4'`), built by `dev/tools/b4_build.py src.glb 262 b4.glb 4096 88 .204 .358`.
+  - About 390k triangles; mid .645.
+  - The dice is ×1.12 (`__dK4`) and lands at z −0.108·scale (`__dieZ`, `__dZ4`).
+  - The top-right portal is raised +.08 (`__p6up4`).
+- The diorama board (`'3'`) is now "Board 3" (owner only) and keeps its look pass and its tweaks.
+- **Settings for owners:** Default `'4'`, Board 1 `'2'`, Board 2 `'1'`, Board 3 `'3'`.
+- **Play page** re-fits when opened again, after a resize, or when it doesn't fit (`fit.fresh`), so it no longer stays zoomed in after a match.
+
 ## Latest
 - Artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc`, version `1796259336-a6a4` or later. Repo `Pix3lFly/dice-cards`.
 - Pix published Firestore rules v11.
