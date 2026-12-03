@@ -44,11 +44,11 @@
  /* 2 Dec fix: at start-up the login isn't known yet, so the last known answer (saved on this phone) is used — before, owners got
     a broken mix of both boards until they picked a board again */
  window.__ownAcct=()=>{try{const F=window.__FRON;if(F&&F.uid&&window.__isOwnerUid){const o=!!window.__isOwnerUid(F.uid);try{localStorage.setItem('dc_own',o?'1':'0')}catch(e){}return o}return localStorage.getItem('dc_own')==='1'}catch(e){return false}};
- const BS=()=>{try{const v=localStorage.getItem('dc_board');return window.__ownAcct()&&(v==='1'||v==='2')?v:'3'}catch(e){return '3'}};/* 3 Dec: Board 3 is now the default board for everyone (called "Default" in Settings) *//* '3' = Board 3 (owner only, test) *//* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
+ const BS=()=>{try{const v=localStorage.getItem('dc_board');return window.__ownAcct()&&(v==='1'||v==='2'||v==='4')?v:'3'}catch(e){return '3'}};/* 3 Dec: Board 3 is now the default board for everyone (called "Default" in Settings) *//* '3' = Board 3 (owner only, test) *//* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
  const B=window.__b2p=Object.assign({s:1.38,y:.135,top:.311,mid:.4037,ow:.0045},window.__b2p||{});
  let R0=null;function ROOT(){if(!R0){const G=window.__3,V=G.V;R0=new V.Group();R0.name='board3d';R0.userData.__mine=1;window.__isl3=R0}return R0}
  /* 2 Dec: Board 3 (Pix's FloatingIslandDiorama) works exactly like the whole-board model: same loader, its own file and object */
- const WB={'2':{f:'m/board2.js?v=1',v:'__B2B64',id:'b2js',o:null,ld:false,fl:false},'3':{f:'m/board3.js?v=1',v:'__B3B64',id:'b3js',o:null,ld:false,fl:false,mid:.6489}};
+ const WB={'2':{f:'m/board2.js?v=1',v:'__B2B64',id:'b2js',o:null,ld:false,fl:false},'3':{f:'m/board3.js?v=1',v:'__B3B64',id:'b3js',o:null,ld:false,fl:false,mid:.6489},'4':{f:'m/board4.js?v=1',v:'__B4B64',id:'b4js',o:null,ld:false,fl:false,mid:.645}};/* 3 Dec: '4' = Pix's Floating Island Board, "Board 3" in Settings (owner only) */
  let B2=null,b2load=false,b2fail=false,CUR='2';
  function b2pre(k){const w=WB[k||CUR];let sc=document.getElementById(w.id);if(!sc){sc=document.createElement('script');sc.id=w.id;sc.src=w.f;document.head.appendChild(sc)}return sc}
  function b2(G){const W_=WB[CUR];B2=W_.o;b2load=W_.ld;b2fail=W_.fl;if(b2load||B2||b2fail)return;const K_=CUR;const L=G.V.GLTFLoader||window.THREE&&THREE.GLTFLoader;if(!L)return;b2load=true;
@@ -60,7 +60,7 @@
      vertexShader:'uniform float uW;void main(){vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 q=(projectionMatrix*vec4(n,0.0)).xy;float l=length(q);if(l>1e-5)c.xy+=q/l*uW*c.w;gl_Position=c;}',
      fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});om.userData.__ct=1;
     const h=new V.Mesh(o.geometry,om);h.userData.__olc=1;h.userData.__mine=1;h.renderOrder=-5;h.frustumCulled=false;h.raycast=()=>{};o.add(h)});
-    const sc_=g.scene;if(K_==='3')b3fx(sc_,V);sc_.name=K_==='2'?'board2':'board3';sc_.userData.__mine=1;W_.o=sc_;W_.ld=false;if(CUR===K_){B2=sc_;b2load=false}ROOT().add(sc_)},e=>{console.warn('board parse',e);W_.fl=true;W_.ld=false})}catch(e){console.warn('board',e);W_.fl=true;W_.ld=false}};
+    const sc_=g.scene;if(K_==='3')b3fx(sc_,V);sc_.name='board'+K_;sc_.userData.__mine=1;W_.o=sc_;W_.ld=false;if(CUR===K_){B2=sc_;b2load=false}ROOT().add(sc_)},e=>{console.warn('board parse',e);W_.fl=true;W_.ld=false})}catch(e){console.warn('board',e);W_.fl=true;W_.ld=false}};
   if(window[W_.v]){go();return}const sc=b2pre(K_);sc.addEventListener('load',go);sc.addEventListener('error',()=>{W_.fl=true;W_.ld=false})}
  afterSplash(()=>{const k=BS();if(k!=='1')b2pre(k)});
  /* 3 Dec: Board 3 look (can be switched off with window.__b3fx=0 to see the model as painted):
@@ -83,7 +83,7 @@
   m1.userData.__ct=1;m1.userData.__pcel=1;o.userData.__b3m=[m0,m1];o.material=window.__b3fx===0?m0:m1})}
  /* 3 Dec: only the board in use stays in graphics memory; the other whole-board model is freed (owners switching boards had both
     loaded, ~200 MB, and phones then drop the whole 3D view when the game is in the background) */
- setInterval(()=>{try{const bs=BS();['2','3'].forEach(k=>{const w=WB[k];if(!w.o||k===bs)return;const o=w.o;w.o=null;w.ld=false;w.fl=false;if(B2===o)B2=null;
+ setInterval(()=>{try{const bs=BS();['2','3','4'].forEach(k=>{const w=WB[k];if(!w.o||k===bs)return;const o=w.o;w.o=null;w.ld=false;w.fl=false;if(B2===o)B2=null;
   if(o.parent)o.parent.remove(o);o.traverse(m=>{if(m.isMesh){try{m.geometry&&m.geometry.dispose()}catch(e){}[].concat(m.material||[]).forEach(t=>{try{t.map&&t.map.dispose();t.uniforms&&t.uniforms.mp&&t.uniforms.mp.value&&t.uniforms.mp.value.dispose();t.dispose()}catch(e){}});const L=m.userData.__b3m;if(L)L.forEach(t=>{try{t.dispose()}catch(e){}})}});
   const sc=document.getElementById(w.id);if(sc)sc.remove()})}catch(e){}},2000);
  setInterval(()=>{try{const o=WB['3'].o;if(!o)return;const on=window.__b3fx!==0;o.traverse(m=>{const L=m.userData.__b3m;if(L)m.material=on?L[1]:L[0]})}catch(e){}},500);
@@ -94,9 +94,9 @@
   if(!G3&&(!want2||b2fail))load(G);/* 2 Dec: while Board 1 is still downloading, don't also download/show the island board */window.__isl3on=!!(two||G3);
   /* the game's own tile meshes: hidden on Board 2 (only the 20 normal tiles; bases and portals are separate) */
   if(lastHide!==two||(two&&(tick.n=(tick.n||0)+1)%60==0)){lastHide=two;(G.tiles||[]).forEach((o,i)=>{if(o&&o.cBlk&&i%6!==0)o.cBlk.visible=!two})}
-  ['2','3'].forEach(k=>{const o=WB[k].o;if(o){o.visible=two&&k===CUR;o.position.set(0,B.y,0);o.scale.setScalar(B.s)}});
+  ['2','3','4'].forEach(k=>{const o=WB[k].o;if(o){o.visible=two&&k===CUR;o.position.set(0,B.y,0);o.scale.setScalar(B.s)}});
   if(G3){G3.visible=!two;G3.position.set(0,P.y,0);G3.scale.set(P.sx,P.sy,P.sz);G3.rotation.y=P.ry}
   /* the dice never sinks into the middle (top of the dais + half the dice) */
-  window.__dieFloor=two?B.y+(CUR==='3'?WB['3'].mid:B.mid)*B.s+.52:P.y+.671*P.sy+.52}catch(e){if(!tick.e){tick.e=1;console.warn("b2tick",e&&e.stack)}}}
+  window.__dieFloor=two?B.y+(WB[CUR]&&WB[CUR].mid?WB[CUR].mid:B.mid)*B.s+.52:P.y+.671*P.sy+.52}catch(e){if(!tick.e){tick.e=1;console.warn("b2tick",e&&e.stack)}}}
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop);
 })();
