@@ -5,7 +5,8 @@
    - hero attacks hero: zoom .86, look first between the two heroes nearer the attacker, then, when the shot lands (window.__lastHit
      changes), swing to the target; it stays until the attack animation is over (window.__stageBusy) — at least 1.2 s, at most 6 s;
    - a hero teleports through a portal (towards where they come out);
-   - a hero is jailed, or levels up (towards that hero).
+   - a hero is jailed, or levels up (towards that hero);
+   - the match ends: a slow push in on the winner (zoom .82, 3.5 s).
    At most once every 5 s, never while another camera move holds the camera (monster duel, tutorial). window.__dynCam=0 turns it off. ===== */
 (function(){try{const G3=window.__3;if(!G3)return;const V=G3.V;let last=-1e9,mine=null,loop=0;const CD=()=>window.__dynCamCD||5000;
 const now=()=>performance.now();
@@ -26,6 +27,10 @@ const _a=window.attack;if(typeof _a==='function'){window.attack=function(i,o){tr
   /* until the hit, slide from the attacker's side towards the target as the shot flies; after it, sit on the target */
   const u=hitAt?.85:Math.min(.75,.3+el/1600);t.set((A.x+(B.x-A.x)*u)*K,0,(A.z+(B.z-A.z)*u)*K);
   return el>6000||(el>1200&&!busy()&&(!hitAt||el-hitAt>500))})}}catch(e){}return _a.apply(this,arguments)}}
+/* 4 Dec 21:27: the match ends — a slow push in on the winner while the result comes up (no cooldown; skipped if another move holds the camera) */
+(function hf(){if(typeof fin!=='function'){setTimeout(hf,300);return}const _f=fin;fin=function(win){try{const H=G3.H,k=win?0:1;
+ if(window.__dynCam!==0&&!window.__camHold&&!window.__lookT&&H&&H[k]){const q=H[k].position;last=now();release();const t=new V.Vector3(q.x*.6,0,q.z*.6);mine=t;window.__camHold=1;window.__lookT=t;window.__zmT=.82;
+  const t0=now();loop=setInterval(()=>{if(window.__lookT!==mine||now()-t0>3500)release()},100)}}catch(e){}return _f.apply(this,arguments)}})();
 /* teleport, jail, level up */
 const was=[{},{}];setInterval(()=>{try{if(typeof P==='undefined'||!P)return;[0,1].forEach(k=>{const p=P[k],w=was[k],tp=!!(G3.TP&&G3.TP[k]),H=G3.H;
  if(w.p===p&&ok()){

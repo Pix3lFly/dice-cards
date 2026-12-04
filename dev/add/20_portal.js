@@ -58,6 +58,13 @@ function make5(i,R){const g=G3(),V=g.V,S=g.S,B=window.__BG.portal5,Mt=window.__B
  const cx=w0.x+ox*ou*.7071-pu*.233,cz=w0.z+oz*ou*.7071-pu*.972,py=w0.y+.06+up,c=Math.cos(r),s=Math.sin(r),lx=.5*k,lz=.5*k;
  m.scale.set(k,k,k);m.rotation.y=r;const wp=new V.Vector3(cx-(lx*c+lz*s),py-Mt.plat*k,cz-(-lx*s+lz*c));S.updateMatrixWorld(true);m.position.copy(S.worldToLocal(wp.clone()));
  R.m.children.forEach(c=>{if(c.isMesh&&c.userData.__olc&&!m.userData.__ol){const ol=new V.Mesh(B.geo,tr?c.material.clone():c.material);ol.userData.__olc=1;ol.raycast=()=>{};m.add(ol);m.userData.__ol=1}});
+ /* 4 Dec 21:27 (Pix): the purple swirl of the old portals is back, on the face of the new gate's stone door (the face turned towards the
+    platform and the back face; measured from the model: centre (-.467,.771,-.561), facing (.42,0,.91), about .9 wide and .66 tall) */
+ try{if(window.__mkSwirl){const G5=window.__p5sw||[-.467,.80,-.561,.42,.91,.74,.56,.075,.24];
+  /* one swirl on each face of the door (it is .24 thick), so it shows whichever way the island is turned */
+  [G5[7],-(G5[8]+G5[7])].forEach(d=>{const sw=window.__mkSwirl();if(!sw)return;
+  sw.position.set(G5[0]+G5[3]*d,G5[1],G5[2]+G5[4]*d);sw.rotation.y=Math.atan2(G5[3],G5[4]);sw.scale.set(G5[5],G5[6],1);
+  sw.traverse(o=>{if(o.material){o.material.side=V.DoubleSide;o.material.depthWrite=false}});m.add(sw)})}}catch(e){}
  if(tr){/* pushed back in depth and drawn before the board, so overlapping tiles win */[m].concat(m.children).forEach(o=>{if(o.material){o.material.polygonOffset=true;o.material.polygonOffsetFactor=2;o.material.polygonOffsetUnits=12;o.material.needsUpdate=true}});m.renderOrder=-5.5;m.children.forEach(c=>{c.renderOrder=c.userData.__olc?-6:-5.4})}
  S.add(m);return {m,spot:new V.Vector3(cx,py,cz)}}
 function hideOld(){const S=G3().S;S.children.forEach(c=>{if(c.userData&&c.userData.__port!=null&&c.visible)c.visible=false})}

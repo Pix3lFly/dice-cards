@@ -890,11 +890,13 @@ function collUI(){const h=SV.mine,d=HD[h],g=gr(h),sh=SV.sh[h]||0,st=a=>({ap:d.ap
  return '<div class="pn"><b>Heroes</b>'+row+'</div><div class="pn"><div style="display:flex;gap:12px;align-items:center"><div style="font-size:64px;line-height:1;background:#0006;border:2px solid var(--gold);border-radius:14px;padding:10px 14px">'+d.e+'</div><div style="flex:1"><b style="font-size:16px">'+(d.nm||d.n)+'</b> <span style="opacity:.7">('+d.n+')</span><br>❤️ HP <b>'+cu.hp+'</b> · ⚔️ AP <b>'+cu.ap+'</b> · 🪙 Gold <b>'+cu.gd+'</b></div></div><div style="margin-top:8px">Your shards: <b>'+sh+'</b><br>'+ups+'</div><div style="margin-top:8px;font-size:12px;opacity:.85"><b>Skills</b> (level 1 → 3)<br>'+sks+'</div></div>'+deckUI()+'<div class="pn"><b>Dice cards (14 basic)</b><br>1 2 3 4 5 6 · Random · Even · Odd · Low · High · Extreme · Middle · Double</div>'}
 let miss=0,AUTO=0;const lim=()=>miss>=2?10:60;
 function manual(){if(miss>=2)tm=60;miss=0}
+/* V5 4 Dec (Pix): the turn clock keeps running while the skill-upgrade page is open */const upO=()=>{const u=$('upm');return !!(u&&u.style.display==='flex')};
 function upTb(){const el=$('tb');if(over||!P||$('intro').style.display==='flex'){el.style.display='none';return}
- const me=cur===0,res=me&&busy&&!FT,tmr=me&&mode!=='train'&&!window.__tutM&&!res;el.style.display='block';el.className=me?'tb-me'+(tmr&&tm<=5?' tb-low':''):'tb-en';
+ const me=cur===0,res=me&&busy&&!FT&&!upO(),tmr=me&&mode!=='train'&&!window.__tutM&&!res;el.style.display='block';el.className=me?'tb-me'+(tmr&&tm<=5?' tb-low':''):'tb-en';
  el.innerHTML=me?(res?'⏳ Resolving…':'🟢 <b>YOUR TURN</b>'+(mode==='train'||window.__tutM?' · no time limit':' · ⏱ '+tm+'s')+(tmr?'<div class="tbb"><i style="width:'+Math.max(0,100*tm/lim())+'%"></i></div>':'')+(miss>=1&&mode!=='train'?'<div class="tbm">⚠️ Missed turns: '+miss+'/4'+(miss>=2?' · 10s limit':'')+' · forfeit at 4</div>':'')):'🔴 <b>ENEMY\'S TURN</b>'}
-function tick1(){if($('menu').style.display==='flex'||over||!P||cur!==0||(busy&&!FT)||mode==='train'||window.__tutM||$('intro').style.display==='flex')return;if(--tm<=0)tmo();else if(document.querySelector('#hand .c.csel')){/* 3 Dec: a card is picked: only the clock text updates, so the picked card and its target glow don't restart every second */try{upTb()}catch(e){}const st=$('st');if(st&&/⏱ \d+s/.test(st.textContent))st.textContent=st.textContent.replace(/⏱ \d+s/,'⏱ '+tm+'s')}else render()}
+function tick1(){if($('menu').style.display==='flex'||over||!P||cur!==0||(busy&&!FT&&!upO())||mode==='train'||window.__tutM||$('intro').style.display==='flex')return;if(--tm<=0)tmo();else if(document.querySelector('#hand .c.csel')){/* 3 Dec: a card is picked: only the clock text updates, so the picked card and its target glow don't restart every second */try{upTb()}catch(e){}const st=$('st');if(st&&/⏱ \d+s/.test(st.textContent))st.textContent=st.textContent.replace(/⏱ \d+s/,'⏱ '+tm+'s')}else render()}
 function tmo(){tm=0;miss++;log('⏱ Time is up! Missed turns: '+miss+'/4');if(miss>=4){forfeit();return}
+ if(upO()){/* time ran out on the skill page: pick for the player, then the turn carries on */try{const p=P[0];let n=20;while(p.pts>0&&n--){const c=p.sk.map((l,j)=>l<3?j:-1).filter(j=>j>=0);if(!c.length)break;up(c[Math.floor(Math.random()*c.length)])}log('⭐ A skill was upgraded for you')}catch(e){}try{ask()}catch(e){}$('upm').style.display='none';return}
  AUTO=1;try{if(FT){if(FT.shop)bl();else fp(-1)}else{const p=P[0];if(p.jail){escape(0);if(FT)fp(-1)}else{const i=p.hand.findIndex(c=>!c.sp);if(i>=0)play(0,i);else end()}}}finally{AUTO=0}}
 function forfeit(){gid++;FT=null;['fgt','upm','intro'].forEach(k=>$(k).style.display='none');over=1;busy=1;render();$('ovt').textContent='You forfeited the match 💀';$('ov').style.display='flex';fin(false)}
 const _pm=play;play=function(i,ci){if(i===0&&!AUTO)manual();_pm(i,ci)};
@@ -6770,6 +6772,13 @@ function make5(i,R){const g=G3(),V=g.V,S=g.S,B=window.__BG.portal5,Mt=window.__B
  const cx=w0.x+ox*ou*.7071-pu*.233,cz=w0.z+oz*ou*.7071-pu*.972,py=w0.y+.06+up,c=Math.cos(r),s=Math.sin(r),lx=.5*k,lz=.5*k;
  m.scale.set(k,k,k);m.rotation.y=r;const wp=new V.Vector3(cx-(lx*c+lz*s),py-Mt.plat*k,cz-(-lx*s+lz*c));S.updateMatrixWorld(true);m.position.copy(S.worldToLocal(wp.clone()));
  R.m.children.forEach(c=>{if(c.isMesh&&c.userData.__olc&&!m.userData.__ol){const ol=new V.Mesh(B.geo,tr?c.material.clone():c.material);ol.userData.__olc=1;ol.raycast=()=>{};m.add(ol);m.userData.__ol=1}});
+ /* 4 Dec 21:27 (Pix): the purple swirl of the old portals is back, on the face of the new gate's stone door (the face turned towards the
+    platform and the back face; measured from the model: centre (-.467,.771,-.561), facing (.42,0,.91), about .9 wide and .66 tall) */
+ try{if(window.__mkSwirl){const G5=window.__p5sw||[-.467,.80,-.561,.42,.91,.74,.56,.075,.24];
+  /* one swirl on each face of the door (it is .24 thick), so it shows whichever way the island is turned */
+  [G5[7],-(G5[8]+G5[7])].forEach(d=>{const sw=window.__mkSwirl();if(!sw)return;
+  sw.position.set(G5[0]+G5[3]*d,G5[1],G5[2]+G5[4]*d);sw.rotation.y=Math.atan2(G5[3],G5[4]);sw.scale.set(G5[5],G5[6],1);
+  sw.traverse(o=>{if(o.material){o.material.side=V.DoubleSide;o.material.depthWrite=false}});m.add(sw)})}}catch(e){}
  if(tr){/* pushed back in depth and drawn before the board, so overlapping tiles win */[m].concat(m.children).forEach(o=>{if(o.material){o.material.polygonOffset=true;o.material.polygonOffsetFactor=2;o.material.polygonOffsetUnits=12;o.material.needsUpdate=true}});m.renderOrder=-5.5;m.children.forEach(c=>{c.renderOrder=c.userData.__olc?-6:-5.4})}
  S.add(m);return {m,spot:new V.Vector3(cx,py,cz)}}
 function hideOld(){const S=G3().S;S.children.forEach(c=>{if(c.userData&&c.userData.__port!=null&&c.visible)c.visible=false})}
@@ -7867,7 +7876,8 @@ setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.
  let v='4';try{v=localStorage.getItem('dc_board')||'4'}catch(e){}sel.value=has2?v:'1';
  sel.onchange=()=>{try{localStorage.setItem('dc_board',sel.value)}catch(e){}window.__boardStyle=sel.value};
  const g=[...b.children].find(x=>/Graphics|الرسومات/.test(x.textContent));g?g.after(r):b.appendChild(r)}catch(e){}},500);
-</script><script id="v4_35d_island3d">/* ===== v4 (27 Nov): Pix's 3D floating island (Meshy "Floating Island Diorama") as the centre island under the board.
+</script><script id="v4_35d_island3d">
+/* ===== v4 (27 Nov): Pix's 3D floating island (Meshy "Floating Island Diorama") as the centre island under the board.
    File m/island3.js (the .glb as base64) (texture seams kept, extra-fine triangles merged: 2.25M → 273k triangles, looks the same).
    The tiles sit on its grass rim, the dice lands on its orange ring in the middle.
    Settings → Centre island: 3D model (default) / Picture / 3D (old). Tuning: window.__ip ===== */
@@ -7912,7 +7922,7 @@ setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.
  /* 2 Dec fix: at start-up the login isn't known yet, so the last known answer (saved on this phone) is used — before, owners got
     a broken mix of both boards until they picked a board again */
  window.__ownAcct=()=>{try{const F=window.__FRON;if(F&&F.uid&&window.__isOwnerUid){const o=!!window.__isOwnerUid(F.uid);try{localStorage.setItem('dc_own',o?'1':'0')}catch(e){}return o}return localStorage.getItem('dc_own')==='1'}catch(e){return false}};
- const BS=()=>{try{const v=localStorage.getItem('dc_board');return window.__ownAcct()&&v==='2'?v:'4'/* 3 Dec v5: Boards 2 and 3 removed; only Default ('4') and Board 1 ('2') */}catch(e){return '4'}};/* 3 Dec: the Floating Island Board ('4') is now the Default for everyone; the previous default ('3') is "Board 3" (owner only) *//* 3 Dec: Board 3 is now the default board for everyone (called "Default" in Settings) *//* '3' = Board 3 (owner only, test) *//* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
+ const BS=()=>{try{const v=localStorage.getItem('dc_board');return '4'/* 4 Dec: Board 1 ('2') deleted too (Pix); the Test board ('5') is drawn as '4' */}catch(e){return '4'}};/* 3 Dec: the Floating Island Board ('4') is now the Default for everyone; the previous default ('3') is "Board 3" (owner only) *//* 3 Dec: Board 3 is now the default board for everyone (called "Default" in Settings) *//* '3' = Board 3 (owner only, test) *//* 2 Dec: board 2 model is the default */window.__boardStyleNow=BS;
  const B=window.__b2p=Object.assign({s:1.38,y:.135,top:.311,mid:.4037,ow:.0045},window.__b2p||{});
  let R0=null;function ROOT(){if(!R0){const G=window.__3,V=G.V;R0=new V.Group();R0.name='board3d';R0.userData.__mine=1;window.__isl3=R0}return R0}
  /* 2 Dec: Board 3 (Pix's FloatingIslandDiorama) works exactly like the whole-board model: same loader, its own file and object */
@@ -8620,7 +8630,7 @@ window.__stDelGo=async()=>{const v=((document.getElementById('dzin')||{}).value|
  try{localStorage.removeItem('dc7');localStorage.removeItem('dc7_sync')}catch(e){}location.reload()};
 
 /* ---------- 3) settings on the game board ---------- */
-function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let bs='3';try{bs=localStorage.getItem('dc_board');bs=bs==='2'||bs==='5'?bs:'4'}catch(e){}
+function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let bs='3';try{bs=localStorage.getItem('dc_board');bs=bs==='5'?bs:'4'}catch(e){}
  const sel=(on,opts)=>'<select onchange="'+on+'">'+opts.map(o=>'<option value="'+o[0]+'"'+(o[2]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
  const gx=st.gfx||'high';
  return '<div class="sbub">'+
@@ -8628,12 +8638,12 @@ function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let b
   '<label class="fr3 st"><b>Sound effects</b><input type="range" min="0" max="100" value="'+v(st.sfx)+'" oninput="SV.set.sfx=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Music</b><input type="range" min="0" max="100" value="'+v(st.music==null?.5:st.music)+'" oninput="SV.set.music=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Graphics quality</b>'+sel("SV.set.gfx=this.value;applySet();sv()",[['low','Low',gx==='low'],['med','Medium',gx==='med'],['high','High',gx==='high']])+'</label>'+
-  (window.__ownAcct&&window.__ownAcct()?'<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['4','Default',bs==='4'],['2','Board 1',bs==='2'],['5','Board 2',bs==='5']])+'</label>':'')+
+  (window.__ownAcct&&window.__ownAcct()?'<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['4','Default',bs==='4'],['5','Test board',bs==='5']]/* 4 Dec: Board 1 deleted, Board 2 renamed Test board (Pix) */)+'</label>':'')+
   '<label class="fr3 st"><b>Language</b>'+sel("window.__setLang&&__setLang(this.value)",[['en','English',SV.lang!=='ar'],['ar','العربية',SV.lang==='ar']])+'</label>'+
   '</div>'}
 /* 4 Dec: Board 2 ('5', owner only) is the Default board's model with Pix's new bases and portal base (20c, 20_portal); it is drawn as board '4' */
 window.__B2=()=>{try{return !!(window.__ownAcct&&window.__ownAcct())&&localStorage.getItem('dc_board')==='5'}catch(e){return false}};
-window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='2'||v==='5'?v:'4')}catch(e){}if(v==='5')v='4';window.__boardStyle=v;
+window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='5'?v:'4')}catch(e){}if(v==='2')v='4';if(v==='5')v='4';window.__boardStyle=v;
  /* the first switch to Board 2 has to download the model: say so until it shows */
  const nm='board'+v;if(!(window.__isl3&&window.__isl3.getObjectByName(nm))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading '+(v==='4'?'Default board':v==='3'?'Board 3':'Board 1')+'…';document.body.appendChild(n);
   const t=setInterval(()=>{if((window.__isl3&&window.__isl3.getObjectByName(nm))||localStorage.getItem('dc_board')!==v){clearInterval(t);n.remove()}},300)}};
@@ -9095,7 +9105,8 @@ hook();setInterval(chk,500);
    - hero attacks hero: zoom .86, look first between the two heroes nearer the attacker, then, when the shot lands (window.__lastHit
      changes), swing to the target; it stays until the attack animation is over (window.__stageBusy) — at least 1.2 s, at most 6 s;
    - a hero teleports through a portal (towards where they come out);
-   - a hero is jailed, or levels up (towards that hero).
+   - a hero is jailed, or levels up (towards that hero);
+   - the match ends: a slow push in on the winner (zoom .82, 3.5 s).
    At most once every 5 s, never while another camera move holds the camera (monster duel, tutorial). window.__dynCam=0 turns it off. ===== */
 (function(){try{const G3=window.__3;if(!G3)return;const V=G3.V;let last=-1e9,mine=null,loop=0;const CD=()=>window.__dynCamCD||5000;
 const now=()=>performance.now();
@@ -9116,6 +9127,10 @@ const _a=window.attack;if(typeof _a==='function'){window.attack=function(i,o){tr
   /* until the hit, slide from the attacker's side towards the target as the shot flies; after it, sit on the target */
   const u=hitAt?.85:Math.min(.75,.3+el/1600);t.set((A.x+(B.x-A.x)*u)*K,0,(A.z+(B.z-A.z)*u)*K);
   return el>6000||(el>1200&&!busy()&&(!hitAt||el-hitAt>500))})}}catch(e){}return _a.apply(this,arguments)}}
+/* 4 Dec 21:27: the match ends — a slow push in on the winner while the result comes up (no cooldown; skipped if another move holds the camera) */
+(function hf(){if(typeof fin!=='function'){setTimeout(hf,300);return}const _f=fin;fin=function(win){try{const H=G3.H,k=win?0:1;
+ if(window.__dynCam!==0&&!window.__camHold&&!window.__lookT&&H&&H[k]){const q=H[k].position;last=now();release();const t=new V.Vector3(q.x*.6,0,q.z*.6);mine=t;window.__camHold=1;window.__lookT=t;window.__zmT=.82;
+  const t0=now();loop=setInterval(()=>{if(window.__lookT!==mine||now()-t0>3500)release()},100)}}catch(e){}return _f.apply(this,arguments)}})();
 /* teleport, jail, level up */
 const was=[{},{}];setInterval(()=>{try{if(typeof P==='undefined'||!P)return;[0,1].forEach(k=>{const p=P[k],w=was[k],tp=!!(G3.TP&&G3.TP[k]),H=G3.H;
  if(w.p===p&&ok()){
@@ -9215,4 +9230,21 @@ hook();
    window.__lvDef=1;forfeit();return}}catch(e){console.warn('leave',e)}return _lg.apply(this,arguments)};
  const _fn=fin;fin=function(win){if(window.__lvDef){window.__lvDef=0;try{const t=document.getElementById('ovt');if(t)t.textContent='You left the match 💀'}catch(e){}}return _fn.apply(this,arguments)}})();
 }catch(e){console.warn('v5 win6',e)}})();
+</script>
+<script id="v4_59_ar5">
+/* ===== v5 (4 Dec): Arabic for the V5 additions (the Settings → Language translator looks each text up in window.__ARD, numbers as #). ===== */
+(function w(){if(!window.__ARD){setTimeout(w,200);return}try{const D=window.__ARD;
+const add=(k,v)=>{if(!D[k])D[k]=v};
+/* base tile tip (tap a base): title, then Pass / Land lines from bdesc() */
+const B={forest:['🌲','الغابة','Forest'],mine:['⛏️','المنجم','Mine'],fire:['🔥','النار','Fire'],ice:['❄️','الجليد','Ice'],castle:['🏰','القلعة','Castle'],electric:['⚡','الكهرباء','Electric'],market:['🛍️','السوق','Market']};
+Object.values(B).forEach(([e,a,n])=>{add(e+' Your '+n+' base',e+' قاعدتك ('+a+')');add(e+' Enemy '+n+' base',e+' قاعدة الخصم ('+a+')')});
+[['Pass: heal # HP','المرور: علاج # صحة'],['Land: heal # HP','الوقوف: علاج # صحة'],['Pass: +# gold','المرور: +# ذهب'],['Land: +# gold','الوقوف: +# ذهب'],
+ ['Pass: # burning tile ahead of the foe','المرور: # خانة مشتعلة أمام الخصم'],['Land: # burning tiles','الوقوف: # خانات مشتعلة'],
+ ['Pass: foe loses # card','المرور: الخصم يخسر # بطاقة'],['Land: foe slowed # turns','الوقوف: الخصم مُبطَّأ # أدوار'],
+ ['Pass: +# AP','المرور: +# هجوم'],['Land: +# AP','الوقوف: +# هجوم'],['Pass: foe stunned # turn','المرور: الخصم مصعوق # دور'],['Land: stunned # turns','الوقوف: مصعوق # أدوار'],
+ ['Land: shop #% off','الوقوف: خصم #% في المتجر'],
+ /* end windows, Settings, skill page */
+ ['No rewards — you forfeited before turn #.','لا مكافآت — انسحبت قبل الدور #.'],['Test board','لوحة التجربة'],['⭐ A skill was upgraded for you','⭐ تمت ترقية مهارة نيابةً عنك'],
+ ['Matchmaking','البحث عن خصم'],['Opponent found','تم العثور على خصم']].forEach(([k,v])=>add(k,v));
+}catch(e){console.warn('v5 ar',e)}})();
 </script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}</script></body></html>

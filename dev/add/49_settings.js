@@ -28,7 +28,7 @@ window.__stDelGo=async()=>{const v=((document.getElementById('dzin')||{}).value|
  try{localStorage.removeItem('dc7');localStorage.removeItem('dc7_sync')}catch(e){}location.reload()};
 
 /* ---------- 3) settings on the game board ---------- */
-function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let bs='3';try{bs=localStorage.getItem('dc_board');bs=bs==='2'||bs==='5'?bs:'4'}catch(e){}
+function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let bs='3';try{bs=localStorage.getItem('dc_board');bs=bs==='5'?bs:'4'}catch(e){}
  const sel=(on,opts)=>'<select onchange="'+on+'">'+opts.map(o=>'<option value="'+o[0]+'"'+(o[2]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select>';
  const gx=st.gfx||'high';
  return '<div class="sbub">'+
@@ -36,12 +36,12 @@ function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let b
   '<label class="fr3 st"><b>Sound effects</b><input type="range" min="0" max="100" value="'+v(st.sfx)+'" oninput="SV.set.sfx=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Music</b><input type="range" min="0" max="100" value="'+v(st.music==null?.5:st.music)+'" oninput="SV.set.music=this.value/100;sv()" onchange="snd(440,.08)"></label>'+
   '<label class="fr3 st"><b>Graphics quality</b>'+sel("SV.set.gfx=this.value;applySet();sv()",[['low','Low',gx==='low'],['med','Medium',gx==='med'],['high','High',gx==='high']])+'</label>'+
-  (window.__ownAcct&&window.__ownAcct()?'<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['4','Default',bs==='4'],['2','Board 1',bs==='2'],['5','Board 2',bs==='5']])+'</label>':'')+
+  (window.__ownAcct&&window.__ownAcct()?'<label class="fr3 st"><b>Board style</b>'+sel("__gsetBoard(this.value)",[['4','Default',bs==='4'],['5','Test board',bs==='5']]/* 4 Dec: Board 1 deleted, Board 2 renamed Test board (Pix) */)+'</label>':'')+
   '<label class="fr3 st"><b>Language</b>'+sel("window.__setLang&&__setLang(this.value)",[['en','English',SV.lang!=='ar'],['ar','العربية',SV.lang==='ar']])+'</label>'+
   '</div>'}
 /* 4 Dec: Board 2 ('5', owner only) is the Default board's model with Pix's new bases and portal base (20c, 20_portal); it is drawn as board '4' */
 window.__B2=()=>{try{return !!(window.__ownAcct&&window.__ownAcct())&&localStorage.getItem('dc_board')==='5'}catch(e){return false}};
-window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='2'||v==='5'?v:'4')}catch(e){}if(v==='5')v='4';window.__boardStyle=v;
+window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='5'?v:'4')}catch(e){}if(v==='2')v='4';if(v==='5')v='4';window.__boardStyle=v;
  /* the first switch to Board 2 has to download the model: say so until it shows */
  const nm='board'+v;if(!(window.__isl3&&window.__isl3.getObjectByName(nm))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading '+(v==='4'?'Default board':v==='3'?'Board 3':'Board 1')+'…';document.body.appendChild(n);
   const t=setInterval(()=>{if((window.__isl3&&window.__isl3.getObjectByName(nm))||localStorage.getItem('dc_board')!==v){clearInterval(t);n.remove()}},300)}};
