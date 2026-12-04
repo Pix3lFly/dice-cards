@@ -6,7 +6,7 @@ const KEYS=['forest','mine','fire','ice','castle','electric','market'],ask={},SQ
 const TILE=1.24*1.38;/* Board 1 tile: 1.24 grid steps across (gold ring to gold ring), ×1.38 world units per step */
 const on=()=>window.__SQB!==0&&window.__boardStyleNow&&window.__boardStyleNow()==='2';
 window.__sqOn=on;
-function want(k){if(!k||KEYS.indexOf(k)<0||ask[k])return;ask[k]=1;const s=document.createElement('script');s.src='m/nb4sq_'+k+'.js?v='+(k==='forest'?2:1);s.onload=()=>parse(k);s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
+function want(k){if(!k||KEYS.indexOf(k)<0||ask[k])return;ask[k]=1;const s=document.createElement('script');s.src='m/nb4sq_'+k+'.js?v='+(k==='forest'?3:1);s.onload=()=>parse(k);s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
 function parse(k){const L=window.THREE&&THREE.GLTFLoader,d=window.__NB4SQ&&window.__NB4SQ[k];if(!d||SQ[k])return;if(!L){setTimeout(()=>parse(k),400);return}
  try{const s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.b=null;
   new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=m.material.map;
