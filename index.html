@@ -387,9 +387,9 @@ function fr(now){const dt=Math.min(.05,(now-last)/1e3);last=now;t+=dt;
    else if(q.t>.45){TP[k]=null;h.scale.setScalar(.95);p.via=p.via2;p.via2=null}
    return}
   if(!hop[k]&&p.via!=null&&vis[k]===p.via&&(p.wf==null||window.__arr(p.wf))){burst(k,'#c77dff',26);vis[k]=p.pos;p.via=null;p.wf=null;land(vis[k],k)}
-  else if(!hop[k]&&vis[k]!==tg){const a=vis[k],b=(a+1)%N;hop[k]={a:WB(a),b:WB(b),t:0,to:b}}
-  if(hop[k]){const q=hop[k];q.t+=dt/(window.__hopT||.28);const u=Math.min(1,q.t);h.position.set(q.a.x+(q.b.x-q.a.x)*u+o[0],.56+Math.sin(u*Math.PI)*(window.__hopH?window.__hopH(k):.5),q.a.z+(q.b.z-q.a.z)*u+o[1]);{const ty=Math.atan2(q.b.x-q.a.x,q.b.z-q.a.z);if(window.__hopH&&window.__hopH(k)<.2){const d=Math.atan2(Math.sin(ty-h.rotation.y),Math.cos(ty-h.rotation.y));h.rotation.y+=d*Math.min(1,dt*10)}else h.rotation.y=ty}if(u>=1){vis[k]=q.to;hop[k]=null;land(q.to,k)}}
-  else{const w=WB(vis[k]);h.position.set(w.x+o[0],.56+Math.sin(t*2+k)*.02,w.z+o[1]);if(window.__faceIdle===1&&!TP[k]){let ty;try{if(typeof cur!=='undefined'&&cur===k&&!over){const n=WB((vis[k]+1)%N);ty=Math.atan2(n.x-w.x,n.z-w.z)}else ty=Math.atan2(-w.x,-w.z)}catch(e){ty=Math.atan2(-w.x,-w.z)}const d=Math.atan2(Math.sin(ty-h.rotation.y),Math.cos(ty-h.rotation.y));h.rotation.y+=d*Math.min(1,dt*5)}}
+  else if(!hop[k]&&vis[k]!==tg){const a=vis[k],b=(a+1)%N;hop[k]={a:WB(a),b:WB(b),t:0,to:b,fa:a}}
+  if(hop[k]){const q=hop[k];q.t+=dt/(window.__hopT||.28);const u=Math.min(1,q.t);h.position.set(q.a.x+(q.b.x-q.a.x)*u+o[0],.56+(window.__hyB?window.__hyB(q.fa)*(1-u)+window.__hyB(q.to)*u:0)+Math.sin(u*Math.PI)*(window.__hopH?window.__hopH(k):.5),q.a.z+(q.b.z-q.a.z)*u+o[1]);{const ty=Math.atan2(q.b.x-q.a.x,q.b.z-q.a.z);if(window.__hopH&&window.__hopH(k)<.2){const d=Math.atan2(Math.sin(ty-h.rotation.y),Math.cos(ty-h.rotation.y));h.rotation.y+=d*Math.min(1,dt*10)}else h.rotation.y=ty}if(u>=1){vis[k]=q.to;hop[k]=null;land(q.to,k)}}
+  else{const w=WB(vis[k]);h.position.set(w.x+o[0],.56+(window.__hyB?window.__hyB(vis[k]):0)+Math.sin(t*2+k)*.02,w.z+o[1]);if(window.__faceIdle===1&&!TP[k]){let ty;try{if(typeof cur!=='undefined'&&cur===k&&!over){const n=WB((vis[k]+1)%N);ty=Math.atan2(n.x-w.x,n.z-w.z)}else ty=Math.atan2(-w.x,-w.z)}catch(e){ty=Math.atan2(-w.x,-w.z)}const d=Math.atan2(Math.sin(ty-h.rotation.y),Math.cos(ty-h.rotation.y));h.rotation.y+=d*Math.min(1,dt*5)}}
   sk[k]=Math.max(0,sk[k]-dt);h.rotation.z=Math.sin(t*50)*sk[k]*.5;const sw=h.userData.sw||0;h.userData.sw=Math.max(0,sw-dt);h.scale.setScalar(.95*(1+sw*.9)*(window.__skF?window.__skF(k):1));
   {const mm=h.userData.m,hp2=hop[k];if(mm&&!mm.userData.rig){mm.scale.y=hp2?1+Math.sin(Math.min(1,hp2.t)*Math.PI)*.2:1+Math.sin(t*2.4+k)*.03;mm.rotation.y=hp2?0:Math.sin(t*1.3+k*2)*.15}}
   {let so=h.userData.orb;const on=p.gd>0||p.shield;if(on&&!so){so=h.userData.orb=new V.Mesh(new V.SphereGeometry(.75,18,14),new V.MeshBasicMaterial({color:0x7fd6ff,transparent:true,opacity:.28,blending:V.AdditiveBlending,depthWrite:false}));so.position.y=.55;h.add(so)}if(so){so.visible=!!on;so.scale.setScalar(1+.05*Math.sin(t*5));so.rotation.y+=dt}}
@@ -6714,10 +6714,10 @@ window.__PLA={"banL": "data:image/webp;base64,UklGRhILAABXRUJQVlA4WAoAAAAQAAAAVw
    its round platform sits on the corner tile, facing the middle island, at the same height and size as the base platforms.
    The hero's portal landing spot (window.__portSpot) is moved onto the round platform. */
 (function(){try{
-const PI=[6,18];let BUILT={portal2:{},portal3:{},portal3b1:{}},built=BUILT.portal2,spotFn=null;
+const PI=[6,18];let BUILT={portal2:{},portal3:{},portal3b1:{},portal5:{}},built=BUILT.portal2,spotFn=null;
 /* Board 2 portal (27 Nov): Pix's "Portal Tile Diorama". Same rules, same spots; only the model changes with Settings → Board style.
    Model data: platform top -.183 at (.01,.56), diamond tip facing +z like the old one; swirl painted on the arch at z -.73 (x .065, y .06). */
-const KEY=()=>{try{const bs=window.__boardStyleNow&&window.__boardStyleNow();return bs!=='1'&&window.__BG&&window.__BG.portal3?(bs==='2'?'portal3b1':'portal3'):'portal2'}catch(e){return 'portal2'}};
+const KEY=()=>{try{const bs=window.__boardStyleNow&&window.__boardStyleNow();if(bs==='4'&&window.__SQF4!==0&&window.__BG&&window.__BG.portal5)return 'portal5';return bs!=='1'&&window.__BG&&window.__BG.portal3?(bs==='2'?'portal3b1':'portal3'):'portal2'}catch(e){return 'portal2'}};
 /* v5 (4 Dec), Board 1 only: the portal is 10% smaller and its arch is 30% taller (only the part above the hedge, behind the platform, is stretched),
    and the spinning swirl is moved/stretched the same way so it still fills the doorway */
 const AY0=-.12,AF=()=>window.__p4arch||1.3;
@@ -6730,7 +6730,7 @@ let p3load=false;function p3(){if(p3load||!window.__BG||window.__BG.portal3)retu
 const G3=()=>window.__3;
 function ref(){const g=G3();let r=null;[0,12].forEach(i=>{const o=g.tiles&&g.tiles[i];if(!o||!o.g||r)return;o.g.traverse(m=>{if(!r&&m.isMesh&&m.userData.__nb)r={m,bt:o.__nbk}})});return r}
 function TP(i){const g=G3(),V=g.V,t=g.tiles[i],v=new V.Vector3();t.g.updateMatrixWorld(true);t.g.getWorldPosition(v);return v}
-function make(i,R,K){K=K||'portal2';const b1=K==='portal3b1';if(b1)K='portal3';const g=G3(),V=g.V,S=g.S,B=window.__BG[K],Mt=window.__BGM[K];
+function make(i,R,K){K=K||'portal2';if(K==='portal5')return make5(i,R);const b1=K==='portal3b1';if(b1)K='portal3';const g=G3(),V=g.V,S=g.S,B=window.__BG[K],Mt=window.__BGM[K];
  let mat;if(K==='portal3'){/* Board 2: painted colours as-is, like the board model (the base shader washed it out) */mat=new V.MeshBasicMaterial({map:B.map,toneMapped:false});mat.userData.__pcel=1}
  else{mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99}mat.userData.__ct=1;
  const GEO=b1?archGeo(B):B.geo;const m=new V.Mesh(GEO,mat);m.castShadow=false;m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;
@@ -6752,6 +6752,23 @@ function make(i,R,K){K=K||'portal2';const b1=K==='portal3b1';if(b1)K='portal3';c
  /* Board 2: drawn just before the board model, so the board's tiles stay on top where the portal's hedge reaches them */
  if(K==='portal3'){m.renderOrder=-5.5;m.children.forEach(c=>{c.renderOrder=c.userData.__olc?-6:-5.4;c.traverse(o=>{if(o!==c)o.renderOrder=c.renderOrder})})}
  S.add(m);return {m,spot:new V.Vector3(w0.x,py,w0.z)}}
+/* v5 (4 Dec), Default board: Pix's new 2×2 portal base (m/nb5_portal.js, built like the new bases: platform = one grid step at (.5,.5)).
+   Its platform sits on the portal corner tile like a base platform (same lift and outward nudge), the island facing away from the board.
+   The landing spot is the platform centre. No swirl: the model has its own gate. */
+let p5load=false;function p5(){if(p5load||!window.__BG||window.__BG.portal5)return;const L=window.THREE&&THREE.GLTFLoader;if(!L)return;p5load=true;
+ const go=()=>{try{const d=window.__NB5&&window.__NB5.portal;if(!d||!d.b)return;const s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.b=null;
+  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=m.material.map;if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}
+   window.__BGM.portal5=d.m;window.__BG.portal5={geo:m.geometry,map:mp}},e=>console.warn('portal5',e))}catch(e){console.warn('portal5',e)}};
+ if(window.__NB5&&window.__NB5.portal){go();return}const sc=document.createElement('script');sc.src='m/nb5_portal.js?v=1';sc.onload=go;sc.onerror=()=>{p5load=false};document.head.appendChild(sc)}
+function make5(i,R){const g=G3(),V=g.V,S=g.S,B=window.__BG.portal5,Mt=window.__BGM.portal5;
+ const mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99;mat.userData.__ct=1;
+ const m=new V.Mesh(B.geo,mat);m.castShadow=false;m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;
+ const k=1.38,w0=TP(i),ox=Math.sign(w0.x)||1,oz=Math.sign(w0.z)||1,r=ox<0?(oz<0?0:Math.PI/2):(oz<0?-Math.PI/2:Math.PI);
+ const up=window.__sqLift!=null?window.__sqLift:.07,ou=window.__sqOut!=null?window.__sqOut:.17;
+ const cx=w0.x+ox*ou*.7071,cz=w0.z+oz*ou*.7071,py=w0.y+.06+up,c=Math.cos(r),s=Math.sin(r),lx=.5*k,lz=.5*k;
+ m.scale.set(k,k,k);m.rotation.y=r;const wp=new V.Vector3(cx-(lx*c+lz*s),py-Mt.plat*k,cz-(-lx*s+lz*c));S.updateMatrixWorld(true);m.position.copy(S.worldToLocal(wp.clone()));
+ R.m.children.forEach(c=>{if(c.isMesh&&c.userData.__olc&&!m.userData.__ol){const ol=new V.Mesh(B.geo,c.material);ol.userData.__olc=1;ol.raycast=()=>{};m.add(ol);m.userData.__ol=1}});
+ S.add(m);return {m,spot:new V.Vector3(cx,py,cz)}}
 function hideOld(){const S=G3().S;S.children.forEach(c=>{if(c.userData&&c.userData.__port!=null&&c.visible)c.visible=false})}
 let ST='start',ERR='',t0=Date.now(),warned=false,oldSpot=null;window.__p4=()=>ST+(ERR?' | '+ERR:'');
 function tick(){const g=G3();
@@ -6762,7 +6779,7 @@ function tick(){const g=G3();
  if(window.__loadF&&window.__loadF()<1){ST='board loading';return}
  if(!g.tiles[6]||!g.tiles[6].g||!g.tiles[18]||!g.tiles[18].g){ST='portal tiles not built';return}
  const R=ref();if(!R){ST='no base model found';return}
- try{if(window.__boardStyleNow&&window.__boardStyleNow()!=='1')p3()}catch(e){}
+ try{if(window.__boardStyleNow&&window.__boardStyleNow()!=='1')p3()}catch(e){}try{if(window.__boardStyleNow&&window.__boardStyleNow()==='4'&&window.__SQF4!==0)p5()}catch(e){}
  const K=KEY();built=BUILT[K];Object.keys(BUILT).forEach(k=>{const on=k===K;PI.forEach(i=>{const b=BUILT[k][i];if(b&&b.m.visible!==on)b.m.visible=on})});
  let ok=0;PI.forEach(i=>{const b=built[i];if(b&&b.m.parent===g.S){ok++;return}try{built[i]=make(i,R,K);ok++}catch(e){ERR='make '+i+': '+(e&&e.message||e)}});
  try{hideOld()}catch(e){ERR='hide: '+(e&&e.message||e)}
@@ -6780,7 +6797,7 @@ setInterval(()=>{try{const g=window.__3;if(!g||!g.S)return;const bs=window.__boa
 (function(){try{
 window.__WBk=.115;/* 2 Dec: base pad sits just outside the two neighbour tiles (pad edge meets the tile edge) */
 const KEYS=['forest','mine','fire','ice','castle','electric','market'],ask={},done={};
-function want(k){if(!k||KEYS.indexOf(k)<0||ask[k])return;ask[k]=1;const s=document.createElement('script');s.src='m/nb4_'+k+'.js?v=2';s.onload=()=>parse(k);s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
+function want(k){if(!k||KEYS.indexOf(k)<0||ask[k])return;/* v5 (4 Dec): both boards now use the square-platform bases (20c), so the old m/nb4_ files are only loaded when window.__SQF4=0 */if(window.__SQF4!==0)return;ask[k]=1;const s=document.createElement('script');s.src='m/nb4_'+k+'.js?v=2';s.onload=()=>parse(k);s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
 function parse(k){const L=window.THREE&&THREE.GLTFLoader,d=window.__NB4&&window.__NB4[k];if(!d||done[k])return;if(!L||!window.__BG){setTimeout(()=>parse(k),400);return}
  try{const s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.b=null;
   new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=m.material.map;
@@ -6810,43 +6827,53 @@ setTimeout(()=>{try{want(SV.base)}catch(e){}},5000);
 (function(){setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles)return;const on=window.__boardStyleNow&&window.__boardStyleNow()!=='1';
  [0,12].forEach(i=>{const o=G.tiles[i]&&G.tiles[i].g;if(!o||!o.traverse)return;o.traverse(m=>{if(!m.isMesh)return;const u=m.userData;if(u.__ro0==null)u.__ro0=m.renderOrder;
   const isBase=u.__ed4||(m.parent&&m.parent.userData&&m.parent.userData.__ed4);if(!isBase)return;m.renderOrder=on?-4.6+(u.__ro0-(m.parent&&m.parent.userData.__ed4?(m.parent.userData.__ro0||0):u.__ro0))*.5:u.__ro0})})}catch(e){}},500)})();
-</script><script id="v4_20c_sqbase">/* ===== v5 (3 Dec): Board 1 only — 2×2-tile bases (m/nb4sq_<base>.js, built by dev/tools/padgrow.py: model kept whole, stretched to 2×2, round platform grown to 1 tile).
+</script><script id="v4_20c_sqbase">/* ===== v5 (3 Dec): Board 1 (and since 4 Dec the Default board's new bases) — 2×2-tile bases (m/nb4sq_<base>.js, built by dev/tools/padgrow.py: model kept whole, stretched to 2×2, round platform grown to 1 tile).
    The round platform (exactly one Board 1 tile) sits in the corner facing the board, centred on the corner spot.
    Other boards keep the old bases. window.__SQB=0 turns it off. ===== */
 (function(){try{
-const KEYS=['forest','mine','fire','ice','castle','electric','market'],ask={},SQ={},OLD={};
+const KEYS=['forest','mine','fire','ice','castle','electric','market'],ask={},SQ={},SQ5={},OLD={};
 const TILE=1.24*1.38;/* Board 1 tile: 1.24 grid steps across (gold ring to gold ring), ×1.38 world units per step */
 const on=()=>window.__SQB!==0&&window.__boardStyleNow&&window.__boardStyleNow()==='2';
 window.__sqOn=on;
-/* 4 Dec: hero spot on a square base: the forest is moved out from the board by __sqOut, so its hero follows (WB offset .12 per axis = k .277) */
-window.__sqHk=t=>t&&t.__nbk==='forest'?(window.__sqOut!=null?window.__sqOut:.17)*.7071*.277/.12:0;
+/* 4 Dec: Default board uses Pix's new square-platform bases (m/nb5_<base>.js; the forest is m/nb4sq_forest.js). window.__SQF4=0 turns them off. */
 const onF4=()=>window.__SQF4!==0&&window.__boardStyleNow&&window.__boardStyleNow()==='4';
-function want(k){if(!k||KEYS.indexOf(k)<0||ask[k])return;ask[k]=1;const s=document.createElement('script');s.src='m/nb4sq_'+k+'.js?v='+(k==='forest'?4:1);s.onload=()=>parse(k);s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
-function parse(k){const L=window.THREE&&THREE.GLTFLoader,d=window.__NB4SQ&&window.__NB4SQ[k];if(!d||SQ[k])return;if(!L){setTimeout(()=>parse(k),400);return}
+/* the new models (forest, and every nb5 base) have a platform of exactly one grid step, and are nudged out/up so the board's tiles don't hide its edge */
+const nudged=t=>!!(t&&t.__nbB&&t.__nbB.sq&&(t.__nbk==='forest'||t.__nbB.n5));
+const OUT=()=>window.__sqOut!=null?window.__sqOut:.17,LIFT=()=>window.__sqLift!=null?window.__sqLift:.07,LIFT0=()=>window.__sqLift0!=null?window.__sqLift0:.04;
+/* hero spot on a nudged base follows the platform (WB offset .12 per axis = k .277) */
+window.__sqHk=t=>nudged(t)?OUT()*.7071*.277/.12:0;
+/* hero height on a lifted base (the base sits in a holder scaled 1.05) */
+window.__hyB=i=>{try{if(i!==0&&i!==12)return 0;const G=window.__3,t=G&&G.tiles&&G.tiles[i];if(!nudged(t)||!(on()||onF4()))return 0;return (LIFT()+(onF4()&&i===0?LIFT0():0))*1.05}catch(e){return 0}};
+function load(k,n5){const id=(n5?'nb5_':'nb4sq_')+k;if(ask[id])return;ask[id]=1;const s=document.createElement('script');s.src='m/'+id+'.js?v='+(n5?1:k==='forest'?5:1);s.onload=()=>parse(k,n5);s.onerror=()=>{ask[id]=0};document.head.appendChild(s)}
+function want(k,d4){if(!k||KEYS.indexOf(k)<0)return;load(k,d4&&k!=='forest')}
+function parse(k,n5){const L=window.THREE&&THREE.GLTFLoader,src=n5?window.__NB5:window.__NB4SQ,d=src&&src[k],DST=n5?SQ5:SQ;if(!d||DST[k])return;if(!L){setTimeout(()=>parse(k,n5),400);return}
  try{const s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.b=null;
   new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=m.material.map;
-   if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}SQ[k]={B:{geo:m.geometry,map:mp,v4:1,sq:1},M:d.m}},e=>console.warn('sqb',k,e))}catch(e){console.warn('sqb',k,e)}}
+   if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}DST[k]={B:{geo:m.geometry,map:mp,v4:1,sq:1,n5:n5?1:0},M:d.m}},e=>console.warn('sqb',k,e))}catch(e){console.warn('sqb',k,e)}}
 let was=null;
 /* v5 (3 Dec): base outlines (all boards) use the full model, not the lighter outline copy: the lighter copy poked through low floors
    as dark patches (ice floor, castle courtyard) */
 setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles)return;[0,12].forEach(i=>{const t=G.tiles[i];if(!t||!t.g)return;t.g.traverse(m=>{if(!m.userData.__nb||!m.geometry)return;m.children.forEach(h=>{if(h.userData.__ink4&&h.geometry!==m.geometry)h.geometry=m.geometry})})})}catch(e){}},400);
-setInterval(()=>{try{const o=on(),d4=onF4();const use=k=>o||(d4&&k==='forest');
- if((o||d4)&&typeof P!=='undefined'&&P&&P[0])[0,1].forEach(i=>{try{const k=P[i].bt;if(use(k))want(k)}catch(e){}});
+setInterval(()=>{try{const o=on(),d4=onF4();const want2=k=>o?SQ[k]:d4?(k==='forest'?SQ.forest:SQ5[k]):null;
+ if((o||d4)&&typeof P!=='undefined'&&P&&P[0])[0,1].forEach(i=>{try{want(P[i].bt,d4)}catch(e){}});
  if(!window.__BG)return;window.__BGM=window.__BGM||{};
  /* swap the base models in or out (the board rebuilds a base tile when its model changes) */
- KEYS.forEach(k=>{const S=SQ[k];if(!S)return;const cur=window.__BG[k];
-  if(use(k)){if(cur!==S.B){if(cur&&!cur.sq)OLD[k]={B:cur,M:window.__BGM[k]};window.__BG[k]=S.B;window.__BGM[k]=S.M}}
-  else if(cur===S.B){if(OLD[k]){window.__BG[k]=OLD[k].B;window.__BGM[k]=OLD[k].M}else{delete window.__BG[k]}}});
- /* the hero stands on the platform centre = the corner spot itself */
+ KEYS.forEach(k=>{const D=want2(k),cur=window.__BG[k];
+  if(D){if(cur!==D.B){if(cur&&!cur.sq)OLD[k]={B:cur,M:window.__BGM[k]};window.__BG[k]=D.B;window.__BGM[k]=D.M}}
+  else if(cur&&cur.sq){if(OLD[k]){window.__BG[k]=OLD[k].B;window.__BGM[k]=OLD[k].M}else{delete window.__BG[k]}}});
+ /* the hero stands on the platform centre */
  const G=window.__3;
- if(o){window.__WBk0=window.__sqHk(G&&G.tiles&&G.tiles[0]);window.__WBk12=window.__sqHk(G&&G.tiles&&G.tiles[12])}else if(d4&&G&&G.tiles){/* 4 Dec: Default board, Pix's new forest only (window.__SQF4=0 turns it off); 20b leaves square bases alone */
-  const sq0=G.tiles[0]&&G.tiles[0].__nbB&&G.tiles[0].__nbB.sq;window.__WBk0=sq0?window.__sqHk(G.tiles[0]):.277}else if(was){window.__WBk0=.277;window.__WBk12=null}was=o||d4;
+ if(o){window.__WBk0=window.__sqHk(G&&G.tiles&&G.tiles[0]);window.__WBk12=window.__sqHk(G&&G.tiles&&G.tiles[12])}
+ else if(d4&&G&&G.tiles){const t0=G.tiles[0];window.__WBk0=t0&&t0.__nbB&&t0.__nbB.sq?window.__sqHk(t0):.277}/* 20b sets __WBk12 on the Default board */
+ else if(was){window.__WBk0=.277;window.__WBk12=null}was=o||d4;
  if(!(o||d4))return;if(!G||!G.tiles)return;
  [0,12].forEach(i=>{const t=G.tiles[i];if(!t||!t.g)return;let m=null;t.g.traverse(c=>{if(c.userData.__nb)m=c});if(!m)return;const B=t.__nbB,Mt=window.__BGM[t.__nbk];if(!B||!B.sq||!Mt)return;
-  /* 4 Dec: Pix's new forest has a square platform: it is one tile step across (1 grid × 1.38), so it sits in the corner like a normal tile */const k=t.__nbk==='forest'?1.38*(window.__sqF||1):TILE,r=i===0?0:Math.PI;if(m.userData.__sqk===k&&m.rotation.y===r&&m.userData.__sqUp===(t.__nbk==='forest'?(window.__sqLift!=null?window.__sqLift:.07)+(window.__sqOut!=null?window.__sqOut:.17)*7:0))return;
+  const nd=nudged(t),k=nd?1.38*(window.__sqF||1):TILE,r=i===0?0:Math.PI;
+  /* 4 Dec: lifted (window.__sqLift) and moved out along the diagonal (window.__sqOut); on the Default board the player's base (tile 0) is lifted a little more (window.__sqLift0) */
+  const up=nd?LIFT()+(d4&&i===0?LIFT0():0):0,ou=nd?OUT():0,od=i===0?-1:1,key=k+'|'+r+'|'+up+'|'+ou;if(m.userData.__sqKey===key)return;
   /* platform centre (local .5, plat, .5) lands at the tile spot, platform top at .06 like the other bases */
   const c=Math.cos(r),s=Math.sin(r),lx=.5*k,lz=.5*k;
-  m.scale.set(k,k,k);m.rotation.set(0,r,0);/* 4 Dec: Pix's forest is lifted a little so the board's tiles next to it don't hide the edge of its platform (window.__sqLift) */const up=t.__nbk==='forest'?(window.__sqLift!=null?window.__sqLift:.07):0;const ou=t.__nbk==='forest'?(window.__sqOut!=null?window.__sqOut:.17):0,od=i===0?-1:1;/* and moved out from the board along the diagonal (window.__sqOut) */m.position.set(-(lx*c+lz*s)+od*ou*.7071,.06+up-Mt.plat*k,-(-lx*s+lz*c)+od*ou*.7071);m.userData.__sqk=k;m.userData.__sqUp=up+ou*7;m.userData.__big4=1})}catch(e){}},300);
+  m.scale.set(k,k,k);m.rotation.set(0,r,0);m.position.set(-(lx*c+lz*s)+od*ou*.7071,.06+up-Mt.plat*k,-(-lx*s+lz*c)+od*ou*.7071);m.userData.__sqKey=key;m.userData.__big4=1})}catch(e){}},300);
 }catch(e){console.warn('v5 sqb',e)}})();
 </script><script id="v4_21_calm">/* V4: calmer board tiles (Pix 25 Nov): the coloured ring pattern under each item is smaller and fainter, and the pulsing tile glow is softer,
    so potions, monsters, chests etc. stand out. The marker no longer catches the item's shadow (the dark triangle). The marker sits just above the tile top: at the same height the two flickered and the tile's triangles showed through as dark patches. Pix 25 Nov (later): normal tiles show only the coloured ring + sprite: the inner marker disc and the sprite's blob shadow are hidden (set window.__calmKeepTop=1 to bring the disc back). The Meshy tile model has two triangle holes in its flat top (brown showed through): a flat cream patch is laid just under the top to cover them. Revert: drop this file. */

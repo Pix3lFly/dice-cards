@@ -1,6 +1,10 @@
 # V4 build-time patches to the V3 code inside base.html (base.html itself and the locked V3 artifact stay untouched).
 # Each patch: (name, old, new) - old must appear exactly once.
 P = [
+ # V5 (4 Dec): heroes stand on the lifted new base platforms (window.__hyB from 20c_sqbase.js)
+ ('hero on lifted base 0', 'hop[k]={a:WB(a),b:WB(b),t:0,to:b}}', 'hop[k]={a:WB(a),b:WB(b),t:0,to:b,fa:a}}'),
+ ('hero on lifted base 1', 'h.position.set(q.a.x+(q.b.x-q.a.x)*u+o[0],.56+Math.sin(u*Math.PI)*', 'h.position.set(q.a.x+(q.b.x-q.a.x)*u+o[0],.56+(window.__hyB?window.__hyB(q.fa)*(1-u)+window.__hyB(q.to)*u:0)+Math.sin(u*Math.PI)*'),
+ ('hero on lifted base 2', 'h.position.set(w.x+o[0],.56+Math.sin(t*2+k)*.02,w.z+o[1]);', 'h.position.set(w.x+o[0],.56+(window.__hyB?window.__hyB(vis[k]):0)+Math.sin(t*2+k)*.02,w.z+o[1]);'),
  # V5 (4 Dec): holding a card shows its target tiles
  ('hold shows targets 2', 'if(!found)selC=null;hlOn=new Set(selC?spots(selC):[])}', 'if(!found)selC=null;const hc=window.__hlHold!=null&&P&&P[0]?P[0].hand[+window.__hlHold]:null;hlOn=new Set(selC?spots(selC):hc?spots(hc):[])}'),
  ('hold shows targets 0', 'let hlOn=new Set();window.__hlGet=()=>hlOn;', 'let hlOn=new Set();window.__hlGet=()=>hlOn;/* v5 (4 Dec): holding a card (before a swipe) lights its target tiles like a first tap */window.__hlHold=null;window.__hlNow=()=>{try{if(selC)return;const c=window.__hlHold!=null&&P&&P[0]?P[0].hand[+window.__hlHold]:null;hlOn=new Set(c?spots(c):[])}catch(x){}};'),
