@@ -1,4 +1,4 @@
-/* ===== v5 (4 Dec): Board 2 only — a light dynamic camera (Pix: "sometimes slightly move in or zoom on an action when it will look cool,
+/* ===== v5 (4 Dec): all boards (Board 2 only until 18:41, then Pix: "use the same dynamic camera in all boards") — a light dynamic camera (Pix: "sometimes slightly move in or zoom on an action when it will look cool,
    without zooming too much or making it distracting… don't overuse it"; 18:31: "use it just a bit more… keep zoomed till the attack
    animation is over… follow the bullet from the attacker till it hits").
    The normal camera angle is untouched. For a moment the camera eases in and leans towards the action, then eases back:
@@ -9,7 +9,7 @@
    At most once every 5 s, never while another camera move holds the camera (monster duel, tutorial). window.__dynCam=0 turns it off. ===== */
 (function(){try{const G3=window.__3;if(!G3)return;const V=G3.V;let last=-1e9,mine=null,loop=0;const CD=()=>window.__dynCamCD||5000;
 const now=()=>performance.now();
-const ok=()=>window.__dynCam!==0&&window.__B2&&window.__B2()&&typeof P!=='undefined'&&P&&!over&&!window.__camHold&&!window.__lookT&&now()-last>CD()&&!(document.getElementById('tut3')&&document.getElementById('tut3').style.display==='block');
+const ok=()=>window.__dynCam!==0&&typeof P!=='undefined'&&P&&!over&&!window.__camHold&&!window.__lookT&&now()-last>CD()&&!(document.getElementById('tut3')&&document.getElementById('tut3').style.display==='block');
 function release(){clearInterval(loop);if(mine&&window.__lookT===mine){window.__lookT=null;window.__zmT=1;window.__camHold=0}mine=null}
 /* start a move; step(t,ms) is called every 60 ms and may move the look point; it returns true when the move is over */
 function run(x,z,zoom,step){last=now();release();const t=new V.Vector3(x,0,z);mine=t;window.__camHold=1;window.__lookT=t;window.__zmT=zoom;const t0=now();
