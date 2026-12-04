@@ -6733,7 +6733,7 @@ function TP(i){const g=G3(),V=g.V,t=g.tiles[i],v=new V.Vector3();t.g.updateMatri
 function make(i,R,K){K=K||'portal2';const b1=K==='portal3b1';if(b1)K='portal3';const g=G3(),V=g.V,S=g.S,B=window.__BG[K],Mt=window.__BGM[K];
  let mat;if(K==='portal3'){/* Board 2: painted colours as-is, like the board model (the base shader washed it out) */mat=new V.MeshBasicMaterial({map:B.map,toneMapped:false});mat.userData.__pcel=1}
  else{mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99}mat.userData.__ct=1;
- const GEO=b1?archGeo(B):B.geo;const m=new V.Mesh(GEO,mat);m.castShadow=m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;
+ const GEO=b1?archGeo(B):B.geo;const m=new V.Mesh(GEO,mat);m.castShadow=false;m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;
  // same size as the bases (they get ×1.2 on the board)
  const bs=R.m.userData.__bs||1.2,s=2.15/Mt.ext*bs*(window.__p4k||1.1)*(b1?(window.__p4k1||.9):1);
  // platform height = the base platform height
