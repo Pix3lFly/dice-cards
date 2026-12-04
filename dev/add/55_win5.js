@@ -4,8 +4,12 @@
    dice and buttons are laid on top in the same places. The old windows stay in the page (hidden) and keep running the logic;
    this only mirrors them, and every button clicks the old one. window.__W5=0 shows the old windows again. ===== */
 (function(){try{
-let ask=0;function load(){if(ask||window.__W5I)return;ask=1;const s=document.createElement('script');s.src='m/win5.js?v=2';s.onerror=()=>{ask=0};document.head.appendChild(s)}
-setTimeout(load,1500);
+/* 4 Dec: no flash of the old windows — the art loads at start-up and every picture is decoded before the new windows are used;
+   popups are caught by a MutationObserver (runs before the screen is drawn), not only by the timer */
+let ask=0,ready=false;
+function prep(){const D=window.__W5I;if(!D)return;Promise.all(Object.values(D).map(u=>{const i=new Image();i.src=u;(window.__W5C=window.__W5C||[]).push(i);return i.decode?i.decode().catch(()=>{}):Promise.resolve()})).then(()=>{ready=true;try{sync()}catch(e){}})}
+function load(){if(ask||window.__W5I)return;ask=1;const s=document.createElement('script');s.src='m/win5.js?v=2';s.onload=prep;s.onerror=()=>{ask=0;setTimeout(load,3000)};document.head.appendChild(s)}
+load();
 const st=document.createElement('style');st.textContent=`
 .w5{position:relative;container-type:inline-size;width:min(calc(100vw - 8px),470px);margin:0 auto;user-select:none;-webkit-user-select:none;pointer-events:auto;flex:none;animation:w5in .22s ease-out}
 @keyframes w5in{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
@@ -79,7 +83,7 @@ function mount(host,old,kind,cls){let d=host.querySelector(':scope>.w5');if(d&&d
  if(!d){d=build(kind);if(!d)return null;old.after(d)}host.classList.add(cls||'w5on');return d}
 function unmount(host){const d=host&&host.querySelector(':scope>.w5');if(d)d.remove();if(host)host.classList.remove('w5on')}
 function sync(){if(window.__W5===0){document.querySelectorAll('.w5').forEach(e=>{const h=e.parentNode;e.remove();h&&h.classList.remove('w5on')});return}
- if(!window.__W5I){const pop=document.querySelector('#menu .mpop .mm3'),ro=document.querySelector('#intro .ro3');if(pop||ro)load();return}
+ if(!window.__W5I||!ready){load();return}
  /* matchmaking popups */
  const pop=document.querySelector('#menu .mpop');const mm=pop&&pop.querySelector(':scope>.mm3');
  if(mm){const av=mm.querySelectorAll('.vs3 .av');const kind=mm.querySelector('.spin3')&&mm.querySelector('.tm3')?'search':av.length===2&&mm.querySelector('.nm3')?'found':null;
@@ -105,4 +109,6 @@ function sync(){if(window.__W5===0){document.querySelectorAll('.w5').forEach(e=>
     wire(d,{hitB:()=>{const b=ro.isConnected?ro.querySelector('.rob .bt'):document.querySelector('#intro .ro3 .rob .bt');if(b&&!b.disabled)b.click()},X:()=>{const m=document.getElementById('rs');if(m)m.click()}})}}}
  else if(I2)unmount(I2)}
 setInterval(()=>{try{sync()}catch(e){console.warn('w5',e)}},100);
+let busyS=0;const mo=new MutationObserver(()=>{if(busyS)return;busyS=1;try{sync()}catch(e){}finally{busyS=0}});
+(function hk(){const m=document.getElementById('menu'),i=document.getElementById('intro');if(!m||!i){setTimeout(hk,300);return}mo.observe(m,{childList:true,subtree:true});mo.observe(i,{childList:true,subtree:true,attributes:true,attributeFilter:['style']})})();
 }catch(e){console.warn('v5 win5',e)}})();
