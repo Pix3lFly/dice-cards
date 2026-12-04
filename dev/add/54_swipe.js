@@ -5,7 +5,7 @@
 (function(){try{
 const UP=48,FLICK=22,FLV=.55,MAXD=110;/* px up to play; or a quick flick of ≥22 px at ≥.55 px/ms */
 const st=document.createElement('style');st.textContent='#hand .c{touch-action:none}#hand .c.cswp{transition:none!important;z-index:6;position:relative}';document.head.appendChild(st);
-let D=null,lock=0,mine=0;
+let D=null,lock=0,mine=0,plk=0;
 const btn=t=>{const e=t&&t.closest&&t.closest('#hand .c[data-ci]');return e&&!e.disabled?e:null};
 /* 4 Dec: while a card is held (pressed / being swiped), its target tiles light up like after a first tap */
 function hold(ci){try{window.__hlHold=ci;window.__hlNow&&window.__hlNow()}catch(x){}}
@@ -24,7 +24,13 @@ function end(ev){if(!D||ev.pointerId!==D.id)return;const d=D;D=null;hold(null);i
  if(ev.type==='pointercancel'||!go)return;
  if(!(typeof cur!=='undefined'&&cur===0&&!busy&&!over))return;
  /* first click picks the card (if it isn't picked yet), the second plays it; picking can redraw the hand, so look the card up each time */
- mine=1;try{let e=at(d.ci);if(!e||e.disabled)return;if(!e.classList.contains('csel')){e.click();e=at(d.ci)}if(e&&!e.disabled&&e.classList.contains('csel'))e.click()}finally{mine=0}}
+ /* 4 Dec 18:47 (Pix: after swiping a special card, another dice card sometimes got played on its own): if the first click already played
+    the card (some cards play on one tap), the hand shifts and the next card takes this slot — so stop if the hand changed. After a swipe
+    plays a card, new swipes wait until the game is ready for the next card (not busy, and at least 700 ms). */
+ if(performance.now()<plk)return;
+ mine=1;try{let e=at(d.ci);if(!e||e.disabled)return;const n0=document.querySelectorAll('#hand .c[data-ci]').length,s0=e.textContent;
+  if(!e.classList.contains('csel')){e.click();const e2=at(d.ci);if(document.querySelectorAll('#hand .c[data-ci]').length!==n0||!e2||e2.textContent!==s0||typeof busy!=='undefined'&&busy){plk=performance.now()+700;return}e=e2}
+  if(e&&!e.disabled&&e.classList.contains('csel')){e.click();plk=performance.now()+700}}finally{mine=0}}
 document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
 /* the browser's own click right after a swipe must not pick/play the card a second time */
 document.addEventListener('click',ev=>{if(mine)return;if(performance.now()<lock&&btn(ev.target)){ev.stopImmediatePropagation();ev.preventDefault()}},true);
