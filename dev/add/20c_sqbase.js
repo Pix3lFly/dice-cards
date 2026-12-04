@@ -17,7 +17,7 @@ window.__sqHk=t=>nudged(t)?OUT()*.7071*.277/.12:0;
 /* hero height on a lifted base (the base sits in a holder scaled 1.05) */
 window.__hyB=i=>{try{if(i!==0&&i!==12)return 0;const G=window.__3,t=G&&G.tiles&&G.tiles[i];if(!nudged(t)||!(on()||onF4()))return 0;return (LIFT()+(onF4()&&i===0?LIFT0():0))*1.05}catch(e){return 0}};
 /* the nb5 models are split: geometry m/nb5_<base>.js (data in it), colour texture m/nb5_<base>.jpg (loaded as an image, window.__texJ from 20b) */
-function load(k,n5){const id=(n5?'nb5_':'nb4sq_')+k;if(ask[id])return;ask[id]=1;const s=document.createElement('script');s.src='m/'+id+'.js?v='+(n5?2:k==='forest'?5:1);
+function load(k,n5){const id=(n5?'nb5_':'nb4sq_')+k;if(ask[id])return;ask[id]=1;const s=document.createElement('script');s.src='m/'+id+'.js?v='+(n5?3:k==='forest'?6:1);
  s.onload=()=>{if(n5){const d=window.__NB5G&&window.__NB5G[k];if(!d)return;window.__NB5=window.__NB5||{};window.__NB5[k]={m:d.m,b:d.g,tex:'m/'+id+'.jpg?v=1'}}parse(k,n5)};s.onerror=()=>{ask[id]=0};document.head.appendChild(s)}
 function want(k,d4){if(!k||KEYS.indexOf(k)<0)return;load(k,d4&&k!=='forest')}
 function parse(k,n5){const L=window.THREE&&THREE.GLTFLoader,src=n5?window.__NB5:window.__NB4SQ,d=src&&src[k],DST=n5?SQ5:SQ;if(!d||DST[k])return;if(!L){setTimeout(()=>parse(k,n5),400);return}
