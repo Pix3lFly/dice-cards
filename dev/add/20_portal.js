@@ -54,9 +54,11 @@ function make5(i,R){const g=G3(),V=g.V,S=g.S,B=window.__BG.portal5,Mt=window.__B
  const m=new V.Mesh(B.geo,mat);m.castShadow=false;m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;
  const k=1.38,w0=TP(i),ox=Math.sign(w0.x)||1,oz=Math.sign(w0.z)||1,r=ox<0?(oz<0?0:Math.PI/2):(oz<0?-Math.PI/2:Math.PI);
  const up=window.__sqLift!=null?window.__sqLift:.07,ou=window.__sqOut!=null?window.__sqOut:.17;
- const cx=w0.x+ox*ou*.7071,cz=w0.z+oz*ou*.7071,py=w0.y+.06+up,c=Math.cos(r),s=Math.sin(r),lx=.5*k,lz=.5*k;
+ /* 4 Dec: the upper-right portal base (tile 6) is moved a little up the screen (window.__p5up, along world (-.24,-1)) and the board's tiles are drawn over it where they overlap */const tr=i===6,pu=tr?(window.__p5up!=null?window.__p5up:.15):0;
+ const cx=w0.x+ox*ou*.7071-pu*.233,cz=w0.z+oz*ou*.7071-pu*.972,py=w0.y+.06+up,c=Math.cos(r),s=Math.sin(r),lx=.5*k,lz=.5*k;
  m.scale.set(k,k,k);m.rotation.y=r;const wp=new V.Vector3(cx-(lx*c+lz*s),py-Mt.plat*k,cz-(-lx*s+lz*c));S.updateMatrixWorld(true);m.position.copy(S.worldToLocal(wp.clone()));
- R.m.children.forEach(c=>{if(c.isMesh&&c.userData.__olc&&!m.userData.__ol){const ol=new V.Mesh(B.geo,c.material);ol.userData.__olc=1;ol.raycast=()=>{};m.add(ol);m.userData.__ol=1}});
+ R.m.children.forEach(c=>{if(c.isMesh&&c.userData.__olc&&!m.userData.__ol){const ol=new V.Mesh(B.geo,tr?c.material.clone():c.material);ol.userData.__olc=1;ol.raycast=()=>{};m.add(ol);m.userData.__ol=1}});
+ if(tr){/* pushed back in depth and drawn before the board, so overlapping tiles win */[m].concat(m.children).forEach(o=>{if(o.material){o.material.polygonOffset=true;o.material.polygonOffsetFactor=2;o.material.polygonOffsetUnits=12;o.material.needsUpdate=true}});m.renderOrder=-5.5;m.children.forEach(c=>{c.renderOrder=c.userData.__olc?-6:-5.4})}
  S.add(m);return {m,spot:new V.Vector3(cx,py,cz)}}
 function hideOld(){const S=G3().S;S.children.forEach(c=>{if(c.userData&&c.userData.__port!=null&&c.visible)c.visible=false})}
 let ST='start',ERR='',t0=Date.now(),warned=false,oldSpot=null;window.__p4=()=>ST+(ERR?' | '+ERR:'');
