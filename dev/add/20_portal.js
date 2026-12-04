@@ -46,8 +46,8 @@ function make(i,R,K){K=K||'portal2';if(K==='portal5')return make5(i,R);const b1=
    The landing spot is the platform centre. No swirl: the model has its own gate. */
 let p5load=false;function p5(){if(p5load||!window.__BG||window.__BG.portal5)return;const L=window.THREE&&THREE.GLTFLoader;if(!L)return;p5load=true;
  const go=()=>{try{const d=window.__NB5G&&window.__NB5G.portal;if(!d||!d.g)return;const s=atob(d.g),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.g=null;
-  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=window.__texJ('m/nb5_portal.jpg?v=1');
-   window.__BGM.portal5=d.m;window.__BG.portal5={geo:m.geometry,map:mp}},e=>console.warn('portal5',e))}catch(e){console.warn('portal5',e)}};
+  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();window.__texJ('m/nb5_portal.jpg?v=1',mp=>{
+   window.__BGM.portal5=d.m;window.__BG.portal5={geo:m.geometry,map:mp}})},e=>console.warn('portal5',e))}catch(e){console.warn('portal5',e)}};
  const sc=document.createElement('script');sc.src='m/nb5_portal.js?v=2';sc.onload=go;sc.onerror=()=>{p5load=false};document.head.appendChild(sc)}
 function make5(i,R){const g=G3(),V=g.V,S=g.S,B=window.__BG.portal5,Mt=window.__BGM.portal5;
  const mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99;mat.userData.__ct=1;

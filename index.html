@@ -6758,8 +6758,8 @@ function make(i,R,K){K=K||'portal2';if(K==='portal5')return make5(i,R);const b1=
    The landing spot is the platform centre. No swirl: the model has its own gate. */
 let p5load=false;function p5(){if(p5load||!window.__BG||window.__BG.portal5)return;const L=window.THREE&&THREE.GLTFLoader;if(!L)return;p5load=true;
  const go=()=>{try{const d=window.__NB5G&&window.__NB5G.portal;if(!d||!d.g)return;const s=atob(d.g),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.g=null;
-  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=window.__texJ('m/nb5_portal.jpg?v=1');
-   window.__BGM.portal5=d.m;window.__BG.portal5={geo:m.geometry,map:mp}},e=>console.warn('portal5',e))}catch(e){console.warn('portal5',e)}};
+  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();window.__texJ('m/nb5_portal.jpg?v=1',mp=>{
+   window.__BGM.portal5=d.m;window.__BG.portal5={geo:m.geometry,map:mp}})},e=>console.warn('portal5',e))}catch(e){console.warn('portal5',e)}};
  const sc=document.createElement('script');sc.src='m/nb5_portal.js?v=2';sc.onload=go;sc.onerror=()=>{p5load=false};document.head.appendChild(sc)}
 function make5(i,R){const g=G3(),V=g.V,S=g.S,B=window.__BG.portal5,Mt=window.__BGM.portal5;
  const mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99;mat.userData.__ct=1;
@@ -6801,12 +6801,13 @@ window.__WBk=.115;/* 2 Dec: base pad sits just outside the two neighbour tiles (
 const KEYS=['forest','mine','fire','ice','castle','electric','market'],ask={},done={};
 /* v5 (4 Dec): to fit the artifact, each model is split into its geometry (m/nb4_<base>.js, small) and its colour texture (m/nb4_<base>.jpg, loaded as an image).
    window.__texJ(url) makes a texture set up like the glTF loader's (flipY false, repeat, mipmaps, anisotropy 8). */
-window.__texJ=window.__texJ||(u=>{const t=new THREE.TextureLoader().load(u);t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.LinearEncoding;t.anisotropy=8;return t});
+/* 4 Dec: cb(t) runs only once the picture is in, so a model is never shown black while its texture downloads (Pix saw black islands on Board 2); a failed download is retried */
+window.__texJ=(u,cb,n)=>{n=n||0;const t=new THREE.TextureLoader().load(u,()=>{if(cb)cb(t)},undefined,()=>{if(n<8)setTimeout(()=>window.__texJ(u,cb,n+1),1500*(n+1))});t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.LinearEncoding;t.anisotropy=8;return t};
 function want(k){if(!k||KEYS.indexOf(k)<0||ask[k])return;/* Board 2 uses the new square-platform bases (20c) */if(window.__B2&&window.__B2()&&window.__SQF4!==0)return;ask[k]=1;const s=document.createElement('script');s.src='m/nb4_'+k+'.js?v=3';s.onload=()=>{const d=window.__NB4G&&window.__NB4G[k];if(!d)return;window.__NB4=window.__NB4||{};window.__NB4[k]={m:d.m,b:d.g,tex:'m/nb4_'+k+'.jpg?v=1'};parse(k)};s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
 function parse(k){const L=window.THREE&&THREE.GLTFLoader,d=window.__NB4&&window.__NB4[k];if(!d||done[k])return;if(!L||!window.__BG){setTimeout(()=>parse(k),400);return}
  try{const s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.b=null;
-  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=window.__texJ(d.tex);
-   window.__BGM=window.__BGM||{};window.__BGM[k]=d.m;window.__BG[k]={geo:m.geometry,map:mp,v4:1};done[k]=1},e=>console.warn('nb4',k,e))}catch(e){console.warn('nb4',k,e)}}
+  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();window.__texJ(d.tex,mp=>{
+   window.__BGM=window.__BGM||{};window.__BGM[k]=d.m;window.__BG[k]={geo:m.geometry,map:mp,v4:1};done[k]=1})},e=>console.warn('nb4',k,e))}catch(e){console.warn('nb4',k,e)}}
 window.__nb4=()=>Object.keys(done);
 /* 2 Dec: the player's own base (top-left corner, tile 0) is 20% bigger; its pad moves out a little so it still just meets the neighbour tiles */
 window.__WBk0=.277;
@@ -6856,8 +6857,8 @@ function load(k,n5){const id=(n5?'nb5_':'nb4sq_')+k;if(ask[id])return;ask[id]=1;
 function want(k,d4){if(!k||KEYS.indexOf(k)<0)return;load(k,d4&&k!=='forest')}
 function parse(k,n5){const L=window.THREE&&THREE.GLTFLoader,src=n5?window.__NB5:window.__NB4SQ,d=src&&src[k],DST=n5?SQ5:SQ;if(!d||DST[k])return;if(!L){setTimeout(()=>parse(k,n5),400);return}
  try{const s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const tex=d.tex;d.b=null;
-  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=tex&&window.__texJ?window.__texJ(tex):m.material.map;
-   if(mp&&!tex){mp.encoding=THREE.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}DST[k]={B:{geo:m.geometry,map:mp,v4:1,sq:1,n5:n5?1:0},M:d.m}},e=>console.warn('sqb',k,e))}catch(e){console.warn('sqb',k,e)}}
+  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const fin=mp=>{DST[k]={B:{geo:m.geometry,map:mp,v4:1,sq:1,n5:n5?1:0},M:d.m}};
+   if(tex)window.__texJ(tex,fin);else{const mp=m.material.map;if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}fin(mp)}},e=>console.warn('sqb',k,e))}catch(e){console.warn('sqb',k,e)}}
 let was=null;
 /* v5 (3 Dec): base outlines (all boards) use the full model, not the lighter outline copy: the lighter copy poked through low floors
    as dark patches (ice floor, castle courtyard) */

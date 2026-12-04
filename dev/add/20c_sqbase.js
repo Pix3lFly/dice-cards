@@ -22,8 +22,8 @@ function load(k,n5){const id=(n5?'nb5_':'nb4sq_')+k;if(ask[id])return;ask[id]=1;
 function want(k,d4){if(!k||KEYS.indexOf(k)<0)return;load(k,d4&&k!=='forest')}
 function parse(k,n5){const L=window.THREE&&THREE.GLTFLoader,src=n5?window.__NB5:window.__NB4SQ,d=src&&src[k],DST=n5?SQ5:SQ;if(!d||DST[k])return;if(!L){setTimeout(()=>parse(k,n5),400);return}
  try{const s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const tex=d.tex;d.b=null;
-  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=tex&&window.__texJ?window.__texJ(tex):m.material.map;
-   if(mp&&!tex){mp.encoding=THREE.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}DST[k]={B:{geo:m.geometry,map:mp,v4:1,sq:1,n5:n5?1:0},M:d.m}},e=>console.warn('sqb',k,e))}catch(e){console.warn('sqb',k,e)}}
+  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const fin=mp=>{DST[k]={B:{geo:m.geometry,map:mp,v4:1,sq:1,n5:n5?1:0},M:d.m}};
+   if(tex)window.__texJ(tex,fin);else{const mp=m.material.map;if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}fin(mp)}},e=>console.warn('sqb',k,e))}catch(e){console.warn('sqb',k,e)}}
 let was=null;
 /* v5 (3 Dec): base outlines (all boards) use the full model, not the lighter outline copy: the lighter copy poked through low floors
    as dark patches (ice floor, castle courtyard) */
