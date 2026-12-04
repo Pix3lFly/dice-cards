@@ -6819,7 +6819,7 @@ const TILE=1.24*1.38;/* Board 1 tile: 1.24 grid steps across (gold ring to gold 
 const on=()=>window.__SQB!==0&&window.__boardStyleNow&&window.__boardStyleNow()==='2';
 window.__sqOn=on;
 /* 4 Dec: hero spot on a square base: the forest is moved out from the board by __sqOut, so its hero follows (WB offset .12 per axis = k .277) */
-window.__sqHk=t=>t&&t.__nbk==='forest'?(window.__sqOut!=null?window.__sqOut:.1)*.7071*.277/.12:0;
+window.__sqHk=t=>t&&t.__nbk==='forest'?(window.__sqOut!=null?window.__sqOut:.17)*.7071*.277/.12:0;
 const onF4=()=>window.__SQF4!==0&&window.__boardStyleNow&&window.__boardStyleNow()==='4';
 function want(k){if(!k||KEYS.indexOf(k)<0||ask[k])return;ask[k]=1;const s=document.createElement('script');s.src='m/nb4sq_'+k+'.js?v='+(k==='forest'?4:1);s.onload=()=>parse(k);s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
 function parse(k){const L=window.THREE&&THREE.GLTFLoader,d=window.__NB4SQ&&window.__NB4SQ[k];if(!d||SQ[k])return;if(!L){setTimeout(()=>parse(k),400);return}
@@ -6843,10 +6843,10 @@ setInterval(()=>{try{const o=on(),d4=onF4();const use=k=>o||(d4&&k==='forest');
   const sq0=G.tiles[0]&&G.tiles[0].__nbB&&G.tiles[0].__nbB.sq;window.__WBk0=sq0?window.__sqHk(G.tiles[0]):.277}else if(was){window.__WBk0=.277;window.__WBk12=null}was=o||d4;
  if(!(o||d4))return;if(!G||!G.tiles)return;
  [0,12].forEach(i=>{const t=G.tiles[i];if(!t||!t.g)return;let m=null;t.g.traverse(c=>{if(c.userData.__nb)m=c});if(!m)return;const B=t.__nbB,Mt=window.__BGM[t.__nbk];if(!B||!B.sq||!Mt)return;
-  /* 4 Dec: Pix's new forest has a square platform: it is one tile step across (1 grid × 1.38), so it sits in the corner like a normal tile */const k=t.__nbk==='forest'?1.38*(window.__sqF||1):TILE,r=i===0?0:Math.PI;if(m.userData.__sqk===k&&m.rotation.y===r&&m.userData.__sqUp===(t.__nbk==='forest'?(window.__sqLift!=null?window.__sqLift:.05)+(window.__sqOut!=null?window.__sqOut:.1)*7:0))return;
+  /* 4 Dec: Pix's new forest has a square platform: it is one tile step across (1 grid × 1.38), so it sits in the corner like a normal tile */const k=t.__nbk==='forest'?1.38*(window.__sqF||1):TILE,r=i===0?0:Math.PI;if(m.userData.__sqk===k&&m.rotation.y===r&&m.userData.__sqUp===(t.__nbk==='forest'?(window.__sqLift!=null?window.__sqLift:.07)+(window.__sqOut!=null?window.__sqOut:.17)*7:0))return;
   /* platform centre (local .5, plat, .5) lands at the tile spot, platform top at .06 like the other bases */
   const c=Math.cos(r),s=Math.sin(r),lx=.5*k,lz=.5*k;
-  m.scale.set(k,k,k);m.rotation.set(0,r,0);/* 4 Dec: Pix's forest is lifted a little so the board's tiles next to it don't hide the edge of its platform (window.__sqLift) */const up=t.__nbk==='forest'?(window.__sqLift!=null?window.__sqLift:.05):0;const ou=t.__nbk==='forest'?(window.__sqOut!=null?window.__sqOut:.1):0,od=i===0?-1:1;/* and moved out from the board along the diagonal (window.__sqOut) */m.position.set(-(lx*c+lz*s)+od*ou*.7071,.06+up-Mt.plat*k,-(-lx*s+lz*c)+od*ou*.7071);m.userData.__sqk=k;m.userData.__sqUp=up+ou*7;m.userData.__big4=1})}catch(e){}},300);
+  m.scale.set(k,k,k);m.rotation.set(0,r,0);/* 4 Dec: Pix's forest is lifted a little so the board's tiles next to it don't hide the edge of its platform (window.__sqLift) */const up=t.__nbk==='forest'?(window.__sqLift!=null?window.__sqLift:.07):0;const ou=t.__nbk==='forest'?(window.__sqOut!=null?window.__sqOut:.17):0,od=i===0?-1:1;/* and moved out from the board along the diagonal (window.__sqOut) */m.position.set(-(lx*c+lz*s)+od*ou*.7071,.06+up-Mt.plat*k,-(-lx*s+lz*c)+od*ou*.7071);m.userData.__sqk=k;m.userData.__sqUp=up+ou*7;m.userData.__big4=1})}catch(e){}},300);
 }catch(e){console.warn('v5 sqb',e)}})();
 </script><script id="v4_21_calm">/* V4: calmer board tiles (Pix 25 Nov): the coloured ring pattern under each item is smaller and fainter, and the pulsing tile glow is softer,
    so potions, monsters, chests etc. stand out. The marker no longer catches the item's shadow (the dark triangle). The marker sits just above the tile top: at the same height the two flickered and the tile's triangles showed through as dark patches. Pix 25 Nov (later): normal tiles show only the coloured ring + sprite: the inner marker disc and the sprite's blob shadow are hidden (set window.__calmKeepTop=1 to bring the disc back). The Meshy tile model has two triangle holes in its flat top (brown showed through): a flat cream patch is laid just under the top to cover them. Revert: drop this file. */
@@ -9026,4 +9026,15 @@ setInterval(()=>{try{sync()}catch(e){console.warn('w5',e)}},100);
 let busyS=0;const mo=new MutationObserver(()=>{if(busyS)return;busyS=1;try{sync()}catch(e){}finally{busyS=0}});
 (function hk(){const m=document.getElementById('menu'),i=document.getElementById('intro');if(!m||!i){setTimeout(hk,300);return}mo.observe(m,{childList:true,subtree:true});mo.observe(i,{childList:true,subtree:true,attributes:true,attributeFilter:['style']})})();
 }catch(e){console.warn('v5 win5',e)}})();
+</script>
+<script id="v4_56_tbm">
+/* ===== v5 (4 Dec): the "⚠️ Missed turns" line hangs under the turn banner (#tb .tbm) and was drawn on top of the status line (#st).
+   While it shows, the status line moves down by its height. ===== */
+(function(){try{
+const st=document.createElement('style');st.textContent='body.tbmOn #st{margin-top:var(--tbmH,18px)!important}';document.head.appendChild(st);
+function chk(){const tb=document.getElementById('tb'),m=tb&&tb.style.display!=='none'&&tb.querySelector('.tbm');document.body.classList.toggle('tbmOn',!!m);
+ if(m){const h=Math.ceil(m.getBoundingClientRect().height)+4;document.body.style.setProperty('--tbmH',h+'px')}}
+function hook(){const tb=document.getElementById('tb');if(!tb){setTimeout(hook,500);return}new MutationObserver(chk).observe(tb,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});chk()}
+hook();setInterval(chk,500);
+}catch(e){console.warn('v5 tbm',e)}})();
 </script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}</script></body></html>
