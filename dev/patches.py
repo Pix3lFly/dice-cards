@@ -1,6 +1,10 @@
 # V4 build-time patches to the V3 code inside base.html (base.html itself and the locked V3 artifact stay untouched).
 # Each patch: (name, old, new) - old must appear exactly once.
 P = [
+ # V5 (4 Dec): swipe up to play a card — hint texts
+ ('swipe text 0', "'👇 Tap a card, then tap it again to play'", "'👇 Swipe a card up to play it, or tap it twice'"),
+ ('swipe text 1', '#hand .c.csel::after{content:"Tap again to play";', '#hand .c.csel::after{content:"Tap again or swipe up";'),
+ ('swipe text 2', 'These are your <b>dice cards</b>. Tap a card, then tap it again to play it and move on the board.', 'These are your <b>dice cards</b>. Swipe a card up to play it and move on the board (or tap it twice).'),
  # V5: base upgrade blueprint costs (Pix, 3 Dec)
  ('base blueprint costs', 'const BPN=[0,2,4,7,12];', 'const BPN=[0,2,6,15,40];'),
  # V5: chest shards each go to a random hero (was: all shards to one hero)
