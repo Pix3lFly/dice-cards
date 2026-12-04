@@ -49,7 +49,11 @@ let p5load=false;function p5(){if(p5load||!window.__BG||window.__BG.portal5)retu
   new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();window.__texJ('m/nb5_portal.jpg?v=1',mp=>{
    window.__BGM.portal5=d.m;window.__BG.portal5={geo:m.geometry,map:mp}})},e=>console.warn('portal5',e))}catch(e){console.warn('portal5',e)}};
  const sc=document.createElement('script');sc.src='m/nb5_portal.js?v=3';sc.onload=go;sc.onerror=()=>{p5load=false};document.head.appendChild(sc)}
-function make5(i,R){const g=G3(),V=g.V,S=g.S,B=window.__BG.portal5,Mt=window.__BGM.portal5;
+/* 4 Dec 21:49 (Pix): the portal islands are mirrored across their diagonal (x and z swapped; the platform stays on the same tile, the island
+   still faces away from the board) so the stone door — and its swirl — faces the camera instead of being seen edge-on. window.__p5mir=0 undoes it. */
+function mirGeo(geo){if(geo.userData.__mir)return geo.userData.__mir;const G=geo.clone();['position','normal'].forEach(n=>{const a=G.getAttribute(n);if(!a)return;for(let j=0;j<a.count;j++){const x=a.getX(j);a.setX(j,a.getZ(j));a.setZ(j,x)}a.needsUpdate=true});
+ if(G.index){const ix=G.index;for(let j=0;j<ix.count;j+=3){const t=ix.getX(j+1);ix.setX(j+1,ix.getX(j+2));ix.setX(j+2,t)}ix.needsUpdate=true}G.computeBoundingBox();G.computeBoundingSphere();geo.userData.__mir=G;return G}
+function make5(i,R){const g=G3(),V=g.V,S=g.S,B0=window.__BG.portal5,Mt=window.__BGM.portal5,mir=window.__p5mir!==0,B={geo:mir?mirGeo(B0.geo):B0.geo,map:B0.map};
  const mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99;mat.userData.__ct=1;
  const m=new V.Mesh(B.geo,mat);m.castShadow=false;m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;
  const k=1.38,w0=TP(i),ox=Math.sign(w0.x)||1,oz=Math.sign(w0.z)||1,r=ox<0?(oz<0?0:Math.PI/2):(oz<0?-Math.PI/2:Math.PI);
@@ -63,7 +67,7 @@ function make5(i,R){const g=G3(),V=g.V,S=g.S,B=window.__BG.portal5,Mt=window.__B
  try{if(window.__mkSwirl){const G5=window.__p5sw||[-.467,.80,-.561,.42,.91,.74,.56,.075,.24];
   /* one swirl on each face of the door (it is .24 thick), so it shows whichever way the island is turned */
   [G5[7],-(G5[8]+G5[7])].forEach(d=>{const sw=window.__mkSwirl();if(!sw)return;
-  sw.position.set(G5[0]+G5[3]*d,G5[1],G5[2]+G5[4]*d);sw.rotation.y=Math.atan2(G5[3],G5[4]);sw.scale.set(G5[5],G5[6],1);
+  let px=G5[0]+G5[3]*d,pz=G5[2]+G5[4]*d,nx=G5[3],nz=G5[4];if(mir){[px,pz]=[pz,px];[nx,nz]=[nz,nx]}sw.position.set(px,G5[1],pz);sw.rotation.y=Math.atan2(nx,nz);sw.scale.set(G5[5],G5[6],1);
   sw.traverse(o=>{if(o.material){o.material.side=V.DoubleSide;o.material.depthWrite=false}});m.add(sw)})}}catch(e){}
  if(tr){/* pushed back in depth and drawn before the board, so overlapping tiles win */[m].concat(m.children).forEach(o=>{if(o.material){o.material.polygonOffset=true;o.material.polygonOffsetFactor=2;o.material.polygonOffsetUnits=12;o.material.needsUpdate=true}});m.renderOrder=-5.5;m.children.forEach(c=>{c.renderOrder=c.userData.__olc?-6:-5.4})}
  S.add(m);return {m,spot:new V.Vector3(cx,py,cz)}}
