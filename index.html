@@ -666,7 +666,7 @@ try{(function(){
  const TNM={atk:['⚔️ Attack','Hit your rival for your AP'],heal:['🧪 Heal','Restore HP'],gold:['💰 Gold','Gain gold'],trap:['🪤 Trap','Lose HP if you land here'],free:['🃏 Free card','Draw a dice card'],
   mon:['👹 Monster','Fight it for a reward'],shop:['🛒 Shop','Buy a card'],book:['📖 Magic book','Cast a random spell'],portal:['🌀 Portal','Jump to the other portal'],empty:['⬜ Empty','Nothing happens'],base:['🏰 Base','']};
  const tip=document.createElement('div');tip.style.cssText='position:fixed;z-index:60;pointer-events:none;background:rgba(18,14,28,.92);border:2px solid #f2c45a;border-radius:12px;padding:7px 12px;color:#fff;font:600 14px system-ui,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.45);opacity:0;transform:translate(-50%,-100%) scale(.9);transition:opacity .15s,transform .15s;white-space:nowrap';document.body.appendChild(tip);let tipT=0;
- function showTip(i,x,y){const t=T[i];let n=TNM[t]||[t,''];if(t==='base'){n=i===(P&&P[0]?P[0].base:0)?['🏰 Your base','Pass or land to level up']:['🏰 Enemy base','Landing here gets you jailed']}
+ function showTip(i,x,y){const t=T[i];let n=TNM[t]||[t,''];if(t==='base'){const me=i===(P&&P[0]?P[0].base:0),q=P&&P[me?0:1],bt=q&&q.bt;let nm='',d='',e='🏰';try{if(bt&&BASES[bt]){nm=BASES[bt].n+' ';e=BASES[bt].e;d=bdesc(bt,me?BL(bt):1).replace(' · ','<br>')+'<br>'}}catch(x){}n=me?[e+' Your '+nm+'base',d+'Pass or land to level up']:[e+' Enemy '+nm+'base',d+'Landing here gets you jailed']}
   if(t==='mon'){try{n=[n[0]+' · Lv '+MLV(),n[1]]}catch(e){}}
   tip.innerHTML='<div style="font-size:15px">'+n[0]+'</div>'+(n[1]?'<div style="font:500 12px system-ui,sans-serif;color:#f6e7c1;margin-top:2px">'+n[1]+'</div>':'');
   tip.style.left=Math.max(80,Math.min(innerWidth-80,x))+'px';tip.style.top=(y-14)+'px';tip.style.opacity='1';tip.style.transform='translate(-50%,-100%) scale(1)';clearTimeout(tipT);tipT=setTimeout(()=>{tip.style.opacity='0';tip.style.transform='translate(-50%,-100%) scale(.9)'},1400)}
@@ -6765,7 +6765,7 @@ function make5(i,R){const g=G3(),V=g.V,S=g.S,B=window.__BG.portal5,Mt=window.__B
  const mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99;mat.userData.__ct=1;
  const m=new V.Mesh(B.geo,mat);m.castShadow=false;m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;
  const k=1.38,w0=TP(i),ox=Math.sign(w0.x)||1,oz=Math.sign(w0.z)||1,r=ox<0?(oz<0?0:Math.PI/2):(oz<0?-Math.PI/2:Math.PI);
- /* 4 Dec 17:49: both portal bases raised a little more (window.__p5lift) */const up=(window.__sqLift!=null?window.__sqLift:.07)+(window.__p5lift!=null?window.__p5lift:.06),ou=window.__sqOut!=null?window.__sqOut:.17;
+ /* 4 Dec 17:49: both portal bases raised a little more (window.__p5lift) */const up=(window.__sqLift!=null?window.__sqLift:.07)+(window.__p5lift!=null?window.__p5lift:.06)+(i===18?(window.__p5lift18!=null?window.__p5lift18:.03):0)/* 4 Dec 18:13: lower-left portal a touch higher still */,ou=window.__sqOut!=null?window.__sqOut:.17;
  /* 4 Dec: the upper-right portal base (tile 6) is moved a little up the screen (window.__p5up, along world (-.24,-1)) and the board's tiles are drawn over it where they overlap */const tr=i===6||i===18/* 4 Dec 17:53: the lower-left portal base (tile 18) is drawn behind the board too */,pu=i===6?(window.__p5up!=null?window.__p5up:.15):0;
  const cx=w0.x+ox*ou*.7071-pu*.233,cz=w0.z+oz*ou*.7071-pu*.972,py=w0.y+.06+up,c=Math.cos(r),s=Math.sin(r),lx=.5*k,lz=.5*k;
  m.scale.set(k,k,k);m.rotation.y=r;const wp=new V.Vector3(cx-(lx*c+lz*s),py-Mt.plat*k,cz-(-lx*s+lz*c));S.updateMatrixWorld(true);m.position.copy(S.worldToLocal(wp.clone()));
@@ -6852,7 +6852,7 @@ const OUT=()=>window.__sqOut!=null?window.__sqOut:.17,LIFT=()=>window.__sqLift!=
 /* hero spot on a nudged base follows the platform (WB offset .12 per axis = k .277) */
 window.__sqHk=t=>nudged(t)?OUT()*.7071*.277/.12:0;
 /* hero height on a lifted base (the base sits in a holder scaled 1.05) */
-window.__hyB=i=>{try{if((i===6||i===18)&&onF4())return window.__p5lift!=null?window.__p5lift:.06;/* heroes on Board 2's raised portal bases rise with them */if(i!==0&&i!==12)return 0;const G=window.__3,t=G&&G.tiles&&G.tiles[i];if(!nudged(t)||!(on()||onF4()))return 0;return (LIFT()+(onF4()&&i===0?LIFT0():0))*1.05}catch(e){return 0}};
+window.__hyB=i=>{try{if((i===6||i===18)&&onF4())return (window.__p5lift!=null?window.__p5lift:.06)+(i===18?(window.__p5lift18!=null?window.__p5lift18:.03):0);/* heroes on Board 2's raised portal bases rise with them */if(i!==0&&i!==12)return 0;const G=window.__3,t=G&&G.tiles&&G.tiles[i];if(!nudged(t)||!(on()||onF4()))return 0;return (LIFT()+(onF4()&&i===0?LIFT0():0))*1.05}catch(e){return 0}};
 /* the nb5 models are split: geometry m/nb5_<base>.js (data in it), colour texture m/nb5_<base>.jpg (loaded as an image, window.__texJ from 20b) */
 function load(k,n5){const id=(n5?'nb5_':'nb4sq_')+k;if(ask[id])return;ask[id]=1;const s=document.createElement('script');s.src='m/'+id+'.js?v='+(n5?3:k==='forest'?6:1);
  s.onload=()=>{if(n5){const d=window.__NB5G&&window.__NB5G[k];if(!d)return;window.__NB5=window.__NB5||{};window.__NB5[k]={m:d.m,b:d.g,tex:'m/'+id+'.jpg?v=1'}}parse(k,n5)};s.onerror=()=>{ask[id]=0};document.head.appendChild(s)}

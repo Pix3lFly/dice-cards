@@ -1,6 +1,8 @@
 # V4 build-time patches to the V3 code inside base.html (base.html itself and the locked V3 artifact stay untouched).
 # Each patch: (name, old, new) - old must appear exactly once.
 P = [
+ # V5 (4 Dec): tapping a base says which base it is and what it does (Pix)
+ ('base tile info', "if(t==='base'){n=i===(P&&P[0]?P[0].base:0)?['🏰 Your base','Pass or land to level up']:['🏰 Enemy base','Landing here gets you jailed']}", "if(t==='base'){const me=i===(P&&P[0]?P[0].base:0),q=P&&P[me?0:1],bt=q&&q.bt;let nm='',d='',e='🏰';try{if(bt&&BASES[bt]){nm=BASES[bt].n+' ';e=BASES[bt].e;d=bdesc(bt,me?BL(bt):1).replace(' · ','<br>')+'<br>'}}catch(x){}n=me?[e+' Your '+nm+'base',d+'Pass or land to level up']:[e+' Enemy '+nm+'base',d+'Landing here gets you jailed']}"),
  # V5 (4 Dec): heroes stand on the lifted new base platforms (window.__hyB from 20c_sqbase.js)
  ('hero on lifted base 0', 'hop[k]={a:WB(a),b:WB(b),t:0,to:b}}', 'hop[k]={a:WB(a),b:WB(b),t:0,to:b,fa:a}}'),
  ('hero on lifted base 1', 'h.position.set(q.a.x+(q.b.x-q.a.x)*u+o[0],.56+Math.sin(u*Math.PI)*', 'h.position.set(q.a.x+(q.b.x-q.a.x)*u+o[0],.56+(window.__hyB?window.__hyB(q.fa)*(1-u)+window.__hyB(q.to)*u:0)+Math.sin(u*Math.PI)*'),
