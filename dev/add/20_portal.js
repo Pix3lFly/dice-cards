@@ -55,13 +55,13 @@ function mirGeo(geo){if(geo.userData.__mir)return geo.userData.__mir;const G=geo
  if(G.index){const ix=G.index;for(let j=0;j<ix.count;j+=3){const t=ix.getX(j+1);ix.setX(j+1,ix.getX(j+2));ix.setX(j+2,t)}ix.needsUpdate=true}G.computeBoundingBox();G.computeBoundingSphere();geo.userData.__mir=G;return G}
 function make5(i,R){const g=G3(),V=g.V,S=g.S,B0=window.__BG.portal5,Mt=window.__BGM.portal5,mir=window.__p5mir!==0,B={geo:mir?mirGeo(B0.geo):B0.geo,map:B0.map};
  const mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99;mat.userData.__ct=1;
- const m=new V.Mesh(B.geo,mat);m.castShadow=false;m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;
+ const m=new V.Mesh(B.geo,mat);m.castShadow=false;m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;m.userData.__p5=1;
  const k=1.38,w0=TP(i),ox=Math.sign(w0.x)||1,oz=Math.sign(w0.z)||1,r=ox<0?(oz<0?0:Math.PI/2):(oz<0?-Math.PI/2:Math.PI);
  /* 4 Dec 17:49: both portal bases raised a little more (window.__p5lift) */const up=(window.__sqLift!=null?window.__sqLift:.07)+(window.__p5lift!=null?window.__p5lift:.1)/* 18:31 raised again */+(i===18?(window.__p5lift18!=null?window.__p5lift18:.03):0)/* 4 Dec 18:13: lower-left portal a touch higher still */,ou=window.__sqOut!=null?window.__sqOut:.17;
  /* 4 Dec: the upper-right portal base (tile 6) is moved a little up the screen (window.__p5up, along world (-.24,-1)) and the board's tiles are drawn over it where they overlap */const tr=i===6||i===18/* 4 Dec 17:53: the lower-left portal base (tile 18) is drawn behind the board too */,pu=i===6?(window.__p5up!=null?window.__p5up:.15):0;
  const cx=w0.x+ox*ou*.7071-pu*.233,cz=w0.z+oz*ou*.7071-pu*.972,py=w0.y+.06+up,c=Math.cos(r),s=Math.sin(r),lx=.5*k,lz=.5*k;
  m.scale.set(k,k,k);m.rotation.y=r;const wp=new V.Vector3(cx-(lx*c+lz*s),py-Mt.plat*k,cz-(-lx*s+lz*c));S.updateMatrixWorld(true);m.position.copy(S.worldToLocal(wp.clone()));
- R.m.children.forEach(c=>{if(c.isMesh&&c.userData.__olc&&!m.userData.__ol){const ol=new V.Mesh(B.geo,tr?c.material.clone():c.material);ol.userData.__olc=1;ol.raycast=()=>{};m.add(ol);m.userData.__ol=1}});
+ R.m.children.forEach(c=>{if(c.isMesh&&c.userData.__olc&&!m.userData.__ol){const om=tr?c.material.clone():c.material;/* 5 Dec: the outline width is set by 50_ink (thinner for __p5 meshes, window.__p5ol) */const ol=new V.Mesh(B.geo,om);ol.userData.__olc=1;ol.raycast=()=>{};m.add(ol);m.userData.__ol=1}});
  /* 4 Dec 21:27 (Pix): the purple swirl of the old portals is back, on the face of the new gate's stone door (the face turned towards the
     platform and the back face; measured from the model: centre (-.467,.771,-.561), facing (.42,0,.91), about .9 wide and .66 tall) */
  try{if(window.__mkSwirl){const G5=window.__p5sw||[-.467,.80,-.561,.42,.91,.74,.56,.075,.24];

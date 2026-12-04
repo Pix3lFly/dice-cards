@@ -42,12 +42,12 @@ function lightGeo(mesh){const geo=mesh.geometry;if(window.__inkFull)return geo;c
 window.__lightGeo=lightGeo;
 /* one model: outline colour/width + inner bright edge */
 function deco(mesh,kind){if(!mesh||!mesh.isMesh||mesh.userData.__ed4||!mesh.geometry||!mesh.geometry.attributes.normal||!mesh.geometry.attributes.uv)return;const map=mapOf(mesh.material);if(!map)return;mesh.userData.__ed4=1;
- const ro=mesh.renderOrder||0,W={base:K.base,portal:K.portal,tile:K.tile,board:K.board,isl1:K.isl1,portal1:K.portal1}[kind]||K.base,col=kind==='tile'||kind==='board'||kind==='isl1'?K.tileInk:K.ink;
+ const ro=mesh.renderOrder||0,f5=mesh.userData.__p5?(window.__p5ol!=null?window.__p5ol:.55):1/* 5 Dec (Pix): thinner outline on the Test board's new portal bases */,W=({base:K.base,portal:K.portal,tile:K.tile,board:K.board,isl1:K.isl1,portal1:K.portal1}[kind]||K.base)*f5,col=kind==='tile'||kind==='board'||kind==='isl1'?K.tileInk:K.ink;
  let ink=mesh.children.find(c=>c.userData.__olc&&!c.userData.__ink4);
  if(ink&&ink.material){if(ink.material.uniforms&&ink.material.uniforms.uC){/* shared outline materials: own copy so only this kind changes */ink.material=kind==='isl1'?inkMatY(W,col,K.rock1):inkMat(W,col)}}
  else ink=hull(mesh,kind==='isl1'?inkMatY(W,col,K.rock1):inkMat(W,col),ro-.2);
  if(ink.renderOrder>=ro)ink.renderOrder=ro-.2;const lg=lightGeo(mesh);ink.geometry=lg;
- const eh=hull(mesh,edgeMat(map,kind==='tile'||kind==='board'||kind==='isl1'?K.edgeTile:K.edge),ink.renderOrder+.1);eh.geometry=lg}
+ const eh=hull(mesh,edgeMat(map,(kind==='tile'||kind==='board'||kind==='isl1'?K.edgeTile:K.edge)*f5),ink.renderOrder+.1);eh.geometry=lg}
 function scanBoard(){const B2=(window.__boardStyleNow?window.__boardStyleNow()!=='1':false)||!!(window.__isl3&&(window.__isl3.getObjectByName('board2')||window.__isl3.getObjectByName('board3')||window.__isl3.getObjectByName('board4'))),PK=B2?'portal':'portal1';/* 2 Dec: board 1 portals thinner */
  /* bases (corner tiles 0 / 12) and the board-1 portals (6 / 18) */
  [0,6,12,18].forEach(i=>{const t=G.tiles[i];if(!t||!t.g)return;t.g.traverse(c=>{if(c.isMesh&&!c.userData.__olc&&c.geometry&&c.geometry.attributes.position.count>3000)deco(c,i%12===0?'base':PK)})});
