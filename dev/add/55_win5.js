@@ -4,7 +4,7 @@
    dice and buttons are laid on top in the same places. The old windows stay in the page (hidden) and keep running the logic;
    this only mirrors them, and every button clicks the old one. window.__W5=0 shows the old windows again. ===== */
 (function(){try{
-let ask=0;function load(){if(ask||window.__W5I)return;ask=1;const s=document.createElement('script');s.src='m/win5.js?v=1';s.onerror=()=>{ask=0};document.head.appendChild(s)}
+let ask=0;function load(){if(ask||window.__W5I)return;ask=1;const s=document.createElement('script');s.src='m/win5.js?v=2';s.onerror=()=>{ask=0};document.head.appendChild(s)}
 setTimeout(load,1500);
 const st=document.createElement('style');st.textContent=`
 .w5{position:relative;container-type:inline-size;width:min(calc(100vw - 8px),470px);margin:0 auto;user-select:none;-webkit-user-select:none;pointer-events:auto;flex:none;animation:w5in .22s ease-out}
