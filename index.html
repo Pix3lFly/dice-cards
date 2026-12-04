@@ -6866,7 +6866,7 @@ let was=null;
    as dark patches (ice floor, castle courtyard) */
 setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles)return;[0,12].forEach(i=>{const t=G.tiles[i];if(!t||!t.g)return;t.g.traverse(m=>{if(!m.userData.__nb||!m.geometry)return;m.children.forEach(h=>{if(h.userData.__ink4&&h.geometry!==m.geometry)h.geometry=m.geometry})})})}catch(e){}},400);
 /* 4 Dec: Board 2's camera is further out so the whole board with its big islands fits (window.__b2Zoom; the fit code multiplies by __fitK) */let fk=0;
-setInterval(()=>{try{const o=on(),d4=onF4();if(d4){const z=1.1*(window.__b2Zoom||1.22);if(window.__fitK!==z){window.__fitK=z;fk=1}}else if(fk){window.__fitK=1.1;fk=0}const want2=k=>o?SQ[k]:d4?(k==='forest'?SQ.forest:SQ5[k]):null;
+setInterval(()=>{try{const o=on(),d4=onF4();{/* 4 Dec: the Default board is a little further out too (window.__defZoom), much less than Board 2; Board 1 keeps 1.1 */const bs=window.__boardStyleNow&&window.__boardStyleNow(),z=1.1*(d4?(window.__b2Zoom||1.22):bs==='4'?(window.__defZoom||1.06):1);if(window.__fitK!==z){window.__fitK=z;fk=1}}const want2=k=>o?SQ[k]:d4?(k==='forest'?SQ.forest:SQ5[k]):null;
  if((o||d4)&&typeof P!=='undefined'&&P&&P[0])[0,1].forEach(i=>{try{want(P[i].bt,d4)}catch(e){}});
  if(!window.__BG)return;window.__BGM=window.__BGM||{};
  /* swap the base models in or out (the board rebuilds a base tile when its model changes) */
