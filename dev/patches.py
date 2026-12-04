@@ -1,6 +1,10 @@
 # V4 build-time patches to the V3 code inside base.html (base.html itself and the locked V3 artifact stay untouched).
 # Each patch: (name, old, new) - old must appear exactly once.
 P = [
+ # V5 (4 Dec): holding a card shows its target tiles
+ ('hold shows targets 2', 'if(!found)selC=null;hlOn=new Set(selC?spots(selC):[])}', 'if(!found)selC=null;const hc=window.__hlHold!=null&&P&&P[0]?P[0].hand[+window.__hlHold]:null;hlOn=new Set(selC?spots(selC):hc?spots(hc):[])}'),
+ ('hold shows targets 0', 'let hlOn=new Set();window.__hlGet=()=>hlOn;', 'let hlOn=new Set();window.__hlGet=()=>hlOn;/* v5 (4 Dec): holding a card (before a swipe) lights its target tiles like a first tap */window.__hlHold=null;window.__hlNow=()=>{try{if(selC)return;const c=window.__hlHold!=null&&P&&P[0]?P[0].hand[+window.__hlHold]:null;hlOn=new Set(c?spots(c):[])}catch(x){}};'),
+ ('hold shows targets 1', "}else if(hlOn.size&&!document.querySelector('#hand .c:hover'))hlOn=new Set()}catch(x){}},200);", "}else if(window.__hlHold!=null)window.__hlNow();else if(hlOn.size&&!document.querySelector('#hand .c:hover'))hlOn=new Set()}catch(x){}},200);"),
  # V5 (4 Dec): swipe up to play a card — hint texts
  ('swipe text 0', "'👇 Tap a card, then tap it again to play'", "'👇 Swipe a card up to play it, or tap it twice'"),
  ('swipe text 1', '#hand .c.csel::after{content:"Tap again to play";', '#hand .c.csel::after{content:"Tap again or swipe up";'),

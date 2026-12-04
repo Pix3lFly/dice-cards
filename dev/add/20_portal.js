@@ -3,10 +3,14 @@
    its round platform sits on the corner tile, facing the middle island, at the same height and size as the base platforms.
    The hero's portal landing spot (window.__portSpot) is moved onto the round platform. */
 (function(){try{
-const PI=[6,18];let BUILT={portal2:{},portal3:{}},built=BUILT.portal2,spotFn=null;
+const PI=[6,18];let BUILT={portal2:{},portal3:{},portal3b1:{}},built=BUILT.portal2,spotFn=null;
 /* Board 2 portal (27 Nov): Pix's "Portal Tile Diorama". Same rules, same spots; only the model changes with Settings → Board style.
    Model data: platform top -.183 at (.01,.56), diamond tip facing +z like the old one; swirl painted on the arch at z -.73 (x .065, y .06). */
-const KEY=()=>{try{return window.__boardStyleNow&&window.__boardStyleNow()!=='1'&&window.__BG&&window.__BG.portal3?'portal3':'portal2'}catch(e){return 'portal2'}};
+const KEY=()=>{try{const bs=window.__boardStyleNow&&window.__boardStyleNow();return bs!=='1'&&window.__BG&&window.__BG.portal3?(bs==='2'?'portal3b1':'portal3'):'portal2'}catch(e){return 'portal2'}};
+/* v5 (4 Dec), Board 1 only: the portal is 10% smaller and its arch is 30% taller (only the part above the hedge, behind the platform, is stretched),
+   and the spinning swirl is moved/stretched the same way so it still fills the doorway */
+const AY0=-.12,AF=()=>window.__p4arch||1.3;
+function archGeo(B){const f=AF();if(B.__ag&&B.__agf===f)return B.__ag;const g=B.geo.clone(),p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),z=p.getZ(i);if(y<=AY0)continue;const w=Math.min(1,Math.max(0,(-.46-z)/.04));if(w>0)p.setY(i,y+(y-AY0)*(f-1)*w)}p.needsUpdate=true;g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();B.__ag=g;B.__agf=f;return g}
 let p3load=false;function p3(){if(p3load||!window.__BG||window.__BG.portal3)return;const L=window.THREE&&THREE.GLTFLoader;if(!L)return;p3load=true;
  const go=()=>{try{const s=atob(window.__PB2B64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);window.__PB2B64=null;
   new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeBoundingBox();const mp=m.material.map;if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=4;mp.needsUpdate=true}
@@ -15,12 +19,12 @@ let p3load=false;function p3(){if(p3load||!window.__BG||window.__BG.portal3)retu
 const G3=()=>window.__3;
 function ref(){const g=G3();let r=null;[0,12].forEach(i=>{const o=g.tiles&&g.tiles[i];if(!o||!o.g||r)return;o.g.traverse(m=>{if(!r&&m.isMesh&&m.userData.__nb)r={m,bt:o.__nbk}})});return r}
 function TP(i){const g=G3(),V=g.V,t=g.tiles[i],v=new V.Vector3();t.g.updateMatrixWorld(true);t.g.getWorldPosition(v);return v}
-function make(i,R,K){K=K||'portal2';const g=G3(),V=g.V,S=g.S,B=window.__BG[K],Mt=window.__BGM[K];
+function make(i,R,K){K=K||'portal2';const b1=K==='portal3b1';if(b1)K='portal3';const g=G3(),V=g.V,S=g.S,B=window.__BG[K],Mt=window.__BGM[K];
  let mat;if(K==='portal3'){/* Board 2: painted colours as-is, like the board model (the base shader washed it out) */mat=new V.MeshBasicMaterial({map:B.map,toneMapped:false});mat.userData.__pcel=1}
  else{mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99}mat.userData.__ct=1;
- const m=new V.Mesh(B.geo,mat);m.castShadow=m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;
+ const GEO=b1?archGeo(B):B.geo;const m=new V.Mesh(GEO,mat);m.castShadow=m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;
  // same size as the bases (they get ×1.2 on the board)
- const bs=R.m.userData.__bs||1.2,s=2.15/Mt.ext*bs*(window.__p4k||1.1);
+ const bs=R.m.userData.__bs||1.2,s=2.15/Mt.ext*bs*(window.__p4k||1.1)*(b1?(window.__p4k1||.9):1);
  // platform height = the base platform height
  const RM=window.__BGM[R.bt];let py=null;if(RM){R.m.updateMatrixWorld(true);py=R.m.localToWorld(new V.Vector3(RM.px,RM.plat,RM.pz)).y}
  const w0=TP(i);if(py==null)py=w0.y+.06;{const l0=Math.hypot(w0.x,w0.z)||1,inn=window.__p4in!=null?window.__p4in:.38;w0.x-=w0.x/l0*inn;w0.z-=w0.z/l0*inn}
@@ -30,9 +34,9 @@ function make(i,R,K){K=K||'portal2';const g=G3(),V=g.V,S=g.S,B=window.__BG[K],Mt
  m.scale.set(s*best.sx,s,s);m.rotation.y=best.r;const l=rot([Mt.px*best.sx*s,Mt.pz*s],best.r);
  const wp=new V.Vector3(w0.x-l[0],py-Mt.plat*s,w0.z-l[1]);S.updateMatrixWorld(true);m.position.copy(S.worldToLocal(wp.clone()));
  // cartoon outline like the bases
- R.m.children.forEach(c=>{if(c.isMesh&&c.userData.__olc&&!m.userData.__ol){const ol=new V.Mesh(B.geo,c.material);ol.userData.__olc=1;ol.raycast=()=>{};m.add(ol);m.userData.__ol=1}});
+ R.m.children.forEach(c=>{if(c.isMesh&&c.userData.__olc&&!m.userData.__ol){const ol=new V.Mesh(GEO,c.material);ol.userData.__olc=1;ol.raycast=()=>{};m.add(ol);m.userData.__ol=1}});
  // spinning swirl inside the arch, seen from the front AND from the back
- try{if(window.__mkSwirl){const W=Mt.sw||[0,.06,-.32,.34,.37],cy=Mt.front?W[1]:.12,w=W[3]*.92,h=Mt.front?W[4]:.34;
+ try{if(window.__mkSwirl){const W=Mt.sw||[0,.06,-.32,.34,.37],f1=b1?AF():1,cy=Mt.front?(b1?AY0+(W[1]-AY0)*f1:W[1]):.12,w=W[3]*.92,h=Mt.front?W[4]*f1:.34;
   (Mt.front?[[W[2],0]]:[[-.225,0],[-.385,Math.PI]]).forEach(([z,ry])=>{const sw=window.__mkSwirl();if(!sw)return;sw.position.set(W[0],cy,z);sw.rotation.y=ry;sw.scale.set(w,h,1);sw.traverse(o=>{if(o.material){o.material.side=V.DoubleSide;o.material.depthWrite=false}});m.add(sw)})}}catch(e){ERR='swirl: '+(e&&e.message||e)}
  /* Board 2: drawn just before the board model, so the board's tiles stay on top where the portal's hedge reaches them */
  if(K==='portal3'){m.renderOrder=-5.5;m.children.forEach(c=>{c.renderOrder=c.userData.__olc?-6:-5.4;c.traverse(o=>{if(o!==c)o.renderOrder=c.renderOrder})})}

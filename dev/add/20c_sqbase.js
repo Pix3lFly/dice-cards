@@ -26,7 +26,7 @@ setInterval(()=>{try{const o=on();
  if(o){window.__WBk0=0;window.__WBk12=0}else if(was){window.__WBk0=.277;window.__WBk12=null}was=o;
  if(!o)return;const G=window.__3;if(!G||!G.tiles)return;
  [0,12].forEach(i=>{const t=G.tiles[i];if(!t||!t.g)return;let m=null;t.g.traverse(c=>{if(c.userData.__nb)m=c});if(!m)return;const B=t.__nbB,Mt=window.__BGM[t.__nbk];if(!B||!B.sq||!Mt)return;
-  const k=TILE,r=i===0?0:Math.PI;if(m.userData.__sqk===k&&m.rotation.y===r)return;
+  /* 4 Dec: Pix's new forest has a square platform: it is one tile step across (1 grid × 1.38), so it sits in the corner like a normal tile */const k=t.__nbk==='forest'?1.38*(window.__sqF||1):TILE,r=i===0?0:Math.PI;if(m.userData.__sqk===k&&m.rotation.y===r)return;
   /* platform centre (local .5, plat, .5) lands at the tile spot, platform top at .06 like the other bases */
   const c=Math.cos(r),s=Math.sin(r),lx=.5*k,lz=.5*k;
   m.scale.set(k,k,k);m.rotation.set(0,r,0);m.position.set(-(lx*c+lz*s),.06-Mt.plat*k,-(-lx*s+lz*c));m.userData.__sqk=k;m.userData.__big4=1})}catch(e){}},300);
