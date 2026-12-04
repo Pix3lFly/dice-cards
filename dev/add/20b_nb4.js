@@ -16,7 +16,7 @@ window.__WBk0=.277;
 /* 3 Dec: on Board 3 the enemy base (bottom-right corner, tile 12) is also 20% bigger */
 setInterval(()=>{try{if(window.__sqOn&&window.__sqOn())return;/* v5: Board 1 bases place themselves (20c) */const G=window.__3;if(!G||!G.tiles)return;const V=G.V,b3=window.__boardStyleNow&&window.__boardStyleNow()==='3';
  /* 3 Dec: the castle model is bigger than the other bases: as the enemy base (tile 12) it is 20% smaller */
- const t12=G.tiles[12],f12=(b3?1.2:1)*(t12&&t12.__nbk==='castle'?.8:1);window.__WBk12=t12&&t12.__nbB&&t12.__nbB.sq?0:f12===1?null:.115+(f12-1)*(.277-.115)/.2;
+ const t12=G.tiles[12],f12=(b3?1.2:1)*(t12&&t12.__nbk==='castle'?.8:1);window.__WBk12=t12&&t12.__nbB&&t12.__nbB.sq?(window.__sqHk?window.__sqHk(t12):0):f12===1?null:.115+(f12-1)*(.277-.115)/.2;
  [0,12].forEach(i=>{const o=G.tiles[i];if(!o||!o.g)return;let m=null;o.g.traverse(c=>{if(c.userData.__nb)m=c});if(!m)return;const Mt=window.__BGM&&window.__BGM[o.__nbk];const B=window.__BG&&window.__BG[o.__nbk];if(!Mt||!B||!B.v4||B.sq)return;/* 4 Dec: square bases (20c) place themselves */
   const f=i===0?1.2:f12;if(m.userData.__big4===f)return;
   if(m.userData.__p0){m.position.copy(m.userData.__p0);m.scale.copy(m.userData.__s0)}else{m.userData.__p0=m.position.clone();m.userData.__s0=m.scale.clone()}m.userData.__big4=f;if(f===1)return;
