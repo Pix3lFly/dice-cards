@@ -7,7 +7,8 @@ const TILE=1.24*1.38;/* Board 1 tile: 1.24 grid steps across (gold ring to gold 
 const on=()=>window.__SQB!==0&&window.__boardStyleNow&&window.__boardStyleNow()==='2';
 window.__sqOn=on;
 /* 4 Dec: Default board uses Pix's new square-platform bases (m/nb5_<base>.js; the forest is m/nb4sq_forest.js). window.__SQF4=0 turns them off. */
-const onF4=()=>window.__SQF4!==0&&window.__boardStyleNow&&window.__boardStyleNow()==='4';
+/* 4 Dec 13:05: Pix moved these to a new Board 2 (Settings value '5', drawn as the Default board) and the Default board went back to its old bases */
+const onF4=()=>window.__SQF4!==0&&window.__boardStyleNow&&window.__boardStyleNow()==='4'&&!!(window.__B2&&window.__B2());
 /* the new models (forest, and every nb5 base) have a platform of exactly one grid step, and are nudged out/up so the board's tiles don't hide its edge */
 const nudged=t=>!!(t&&t.__nbB&&t.__nbB.sq&&(t.__nbk==='forest'||t.__nbB.n5));
 const OUT=()=>window.__sqOut!=null?window.__sqOut:.17,LIFT=()=>window.__sqLift!=null?window.__sqLift:.07,LIFT0=()=>window.__sqLift0!=null?window.__sqLift0:.04;
@@ -15,12 +16,14 @@ const OUT=()=>window.__sqOut!=null?window.__sqOut:.17,LIFT=()=>window.__sqLift!=
 window.__sqHk=t=>nudged(t)?OUT()*.7071*.277/.12:0;
 /* hero height on a lifted base (the base sits in a holder scaled 1.05) */
 window.__hyB=i=>{try{if(i!==0&&i!==12)return 0;const G=window.__3,t=G&&G.tiles&&G.tiles[i];if(!nudged(t)||!(on()||onF4()))return 0;return (LIFT()+(onF4()&&i===0?LIFT0():0))*1.05}catch(e){return 0}};
-function load(k,n5){const id=(n5?'nb5_':'nb4sq_')+k;if(ask[id])return;ask[id]=1;const s=document.createElement('script');s.src='m/'+id+'.js?v='+(n5?1:k==='forest'?5:1);s.onload=()=>parse(k,n5);s.onerror=()=>{ask[id]=0};document.head.appendChild(s)}
+/* the nb5 models are split: geometry m/nb5_<base>.js (data in it), colour texture m/nb5_<base>.jpg (loaded as an image, window.__texJ from 20b) */
+function load(k,n5){const id=(n5?'nb5_':'nb4sq_')+k;if(ask[id])return;ask[id]=1;const s=document.createElement('script');s.src='m/'+id+'.js?v='+(n5?2:k==='forest'?5:1);
+ s.onload=()=>{if(n5){const d=window.__NB5G&&window.__NB5G[k];if(!d)return;window.__NB5=window.__NB5||{};window.__NB5[k]={m:d.m,b:d.g,tex:'m/'+id+'.jpg?v=1'}}parse(k,n5)};s.onerror=()=>{ask[id]=0};document.head.appendChild(s)}
 function want(k,d4){if(!k||KEYS.indexOf(k)<0)return;load(k,d4&&k!=='forest')}
 function parse(k,n5){const L=window.THREE&&THREE.GLTFLoader,src=n5?window.__NB5:window.__NB4SQ,d=src&&src[k],DST=n5?SQ5:SQ;if(!d||DST[k])return;if(!L){setTimeout(()=>parse(k,n5),400);return}
- try{const s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.b=null;
-  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=m.material.map;
-   if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}DST[k]={B:{geo:m.geometry,map:mp,v4:1,sq:1,n5:n5?1:0},M:d.m}},e=>console.warn('sqb',k,e))}catch(e){console.warn('sqb',k,e)}}
+ try{const s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const tex=d.tex;d.b=null;
+  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=tex&&window.__texJ?window.__texJ(tex):m.material.map;
+   if(mp&&!tex){mp.encoding=THREE.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}DST[k]={B:{geo:m.geometry,map:mp,v4:1,sq:1,n5:n5?1:0},M:d.m}},e=>console.warn('sqb',k,e))}catch(e){console.warn('sqb',k,e)}}
 let was=null;
 /* v5 (3 Dec): base outlines (all boards) use the full model, not the lighter outline copy: the lighter copy poked through low floors
    as dark patches (ice floor, castle courtyard) */

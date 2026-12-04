@@ -6,7 +6,7 @@
 const PI=[6,18];let BUILT={portal2:{},portal3:{},portal3b1:{},portal5:{}},built=BUILT.portal2,spotFn=null;
 /* Board 2 portal (27 Nov): Pix's "Portal Tile Diorama". Same rules, same spots; only the model changes with Settings → Board style.
    Model data: platform top -.183 at (.01,.56), diamond tip facing +z like the old one; swirl painted on the arch at z -.73 (x .065, y .06). */
-const KEY=()=>{try{const bs=window.__boardStyleNow&&window.__boardStyleNow();if(bs==='4'&&window.__SQF4!==0&&window.__BG&&window.__BG.portal5)return 'portal5';return bs!=='1'&&window.__BG&&window.__BG.portal3?(bs==='2'?'portal3b1':'portal3'):'portal2'}catch(e){return 'portal2'}};
+const KEY=()=>{try{const bs=window.__boardStyleNow&&window.__boardStyleNow();if(bs==='4'&&window.__SQF4!==0&&window.__B2&&window.__B2()&&window.__BG&&window.__BG.portal5)return 'portal5';return bs!=='1'&&window.__BG&&window.__BG.portal3?(bs==='2'?'portal3b1':'portal3'):'portal2'}catch(e){return 'portal2'}};
 /* v5 (4 Dec), Board 1 only: the portal is 10% smaller and its arch is 30% taller (only the part above the hedge, behind the platform, is stretched),
    and the spinning swirl is moved/stretched the same way so it still fills the doorway */
 const AY0=-.12,AF=()=>window.__p4arch||1.3;
@@ -45,10 +45,10 @@ function make(i,R,K){K=K||'portal2';if(K==='portal5')return make5(i,R);const b1=
    Its platform sits on the portal corner tile like a base platform (same lift and outward nudge), the island facing away from the board.
    The landing spot is the platform centre. No swirl: the model has its own gate. */
 let p5load=false;function p5(){if(p5load||!window.__BG||window.__BG.portal5)return;const L=window.THREE&&THREE.GLTFLoader;if(!L)return;p5load=true;
- const go=()=>{try{const d=window.__NB5&&window.__NB5.portal;if(!d||!d.b)return;const s=atob(d.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.b=null;
-  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=m.material.map;if(mp){mp.encoding=THREE.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}
+ const go=()=>{try{const d=window.__NB5G&&window.__NB5G.portal;if(!d||!d.g)return;const s=atob(d.g),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.g=null;
+  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();const mp=window.__texJ('m/nb5_portal.jpg?v=1');
    window.__BGM.portal5=d.m;window.__BG.portal5={geo:m.geometry,map:mp}},e=>console.warn('portal5',e))}catch(e){console.warn('portal5',e)}};
- if(window.__NB5&&window.__NB5.portal){go();return}const sc=document.createElement('script');sc.src='m/nb5_portal.js?v=1';sc.onload=go;sc.onerror=()=>{p5load=false};document.head.appendChild(sc)}
+ const sc=document.createElement('script');sc.src='m/nb5_portal.js?v=2';sc.onload=go;sc.onerror=()=>{p5load=false};document.head.appendChild(sc)}
 function make5(i,R){const g=G3(),V=g.V,S=g.S,B=window.__BG.portal5,Mt=window.__BGM.portal5;
  const mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99;mat.userData.__ct=1;
  const m=new V.Mesh(B.geo,mat);m.castShadow=false;m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;
@@ -68,7 +68,7 @@ function tick(){const g=G3();
  if(window.__loadF&&window.__loadF()<1){ST='board loading';return}
  if(!g.tiles[6]||!g.tiles[6].g||!g.tiles[18]||!g.tiles[18].g){ST='portal tiles not built';return}
  const R=ref();if(!R){ST='no base model found';return}
- try{if(window.__boardStyleNow&&window.__boardStyleNow()!=='1')p3()}catch(e){}try{if(window.__boardStyleNow&&window.__boardStyleNow()==='4'&&window.__SQF4!==0)p5()}catch(e){}
+ try{if(window.__boardStyleNow&&window.__boardStyleNow()!=='1')p3()}catch(e){}try{if(window.__boardStyleNow&&window.__boardStyleNow()==='4'&&window.__SQF4!==0&&window.__B2&&window.__B2())p5()}catch(e){}
  const K=KEY();built=BUILT[K];Object.keys(BUILT).forEach(k=>{const on=k===K;PI.forEach(i=>{const b=BUILT[k][i];if(b&&b.m.visible!==on)b.m.visible=on})});
  let ok=0;PI.forEach(i=>{const b=built[i];if(b&&b.m.parent===g.S){ok++;return}try{built[i]=make(i,R,K);ok++}catch(e){ERR='make '+i+': '+(e&&e.message||e)}});
  try{hideOld()}catch(e){ERR='hide: '+(e&&e.message||e)}
