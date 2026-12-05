@@ -40,7 +40,11 @@ function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let b
   '<label class="fr3 st"><b>Language</b>'+sel("window.__setLang&&__setLang(this.value)",[['en','English',SV.lang!=='ar'],['ar','العربية',SV.lang==='ar']])+'</label>'+
   '</div>'}
 /* 4 Dec: Board 2 ('5', owner only) is the Default board's model with Pix's new bases and portal base (20c, 20_portal); it is drawn as board '4' */
-window.__B2=()=>{try{return !!(window.__ownAcct&&window.__ownAcct())&&localStorage.getItem('dc_board')==='5'}catch(e){return false}};
+/* 5 Dec 03:08 (Pix): boards switched. The new bases / portal / forest are now the Default board, for everyone; the Test board ('5', owner
+   only) is now the previous Default (old bases, old portal). __B2() = "new models on" is therefore true unless the owner picked '5'.
+   The owner was on '5' (the new board): moved to Default once, so he keeps seeing the same board. */
+try{if(!localStorage.getItem('dc_bswap5')){if(localStorage.getItem('dc_board')==='5')localStorage.setItem('dc_board','4');localStorage.setItem('dc_bswap5','1')}}catch(e){}
+window.__B2=()=>{try{return !((window.__ownAcct&&window.__ownAcct())&&localStorage.getItem('dc_board')==='5')}catch(e){return true}};
 window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='5'?v:'4')}catch(e){}if(v==='2')v='4';if(v==='5')v='4';window.__boardStyle=v;
  /* the first switch to Board 2 has to download the model: say so until it shows */
  const nm='board'+v;if(!(window.__isl3&&window.__isl3.getObjectByName(nm))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading '+(v==='4'?'Default board':v==='3'?'Board 3':'Board 1')+'…';document.body.appendChild(n);
