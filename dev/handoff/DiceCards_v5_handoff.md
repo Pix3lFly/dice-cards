@@ -77,7 +77,7 @@ A copy of this doc is kept in the repo at `dev/handoff/DiceCards_v5_handoff.md`:
 - **5 Dec 09:24 — ready indicators on the Quests page** (`add/5E_ready.js`, CSS only): a finished daily quest's CLAIM (`.dqw.go`, needs `html body #mb` specificity to beat `#mb.jr4 .dqw`) is gold and pulses, its row glows with a red dot; a ready chest (`.cs.rdy`) glows, bobs, gets a red "!" badge, green "Ready!" and a pulsing Open.
 - **5 Dec 09:26 — owner panel text areas** (Mail message, maintenance / update messages) were squashed to a sliver: `textarea.sin` gets `flex:none`, min-height 5.2em (in 5E).
 - Pix sometimes still sees an old version after a publish: tell him to close the artifact or app fully and reopen.
-- Latest: artifact `1796452xxx`.
+- Latest: artifact `1796455766-4d46`, repo `2a1c033`.
 
 ## Ideas given to Pix, not built ("none yet, I'll tell you later")
 - 5 Dec 04:03 new special cards. 3 pts: Ambush (trap a tile ahead of the foe), Pickpocket (steal a random card), Mirror (reflect the next foe special), Overcharge (next attack ×2), Grapple (pull foe 3 tiles), Loaded die (next move card = any 1–6), Fortify (base acts one level higher, 3 turns), Second wind (+6 HP and cleanse). 4 pts Extreme: Meteor (2× AP hit anywhere), Time warp (extra turn), Lockdown (foe to jail), Switcheroo (swap positions), Earthquake (reshuffle tiles), Doppelgänger (copy foe's last special), Summon (monsters on 3 tiles ahead of foe), Midas touch (gold ×2 for 3 turns). 1–2 pts: Scout, Roadblock, Reroll.
