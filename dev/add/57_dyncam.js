@@ -8,7 +8,7 @@
    - a hero is jailed, or levels up (towards that hero);
    - the match ends: a slow push in on the winner (zoom .82, 3.5 s).
    At most once every 5 s, never while another camera move holds the camera (monster duel, tutorial). window.__dynCam=0 turns it off. ===== */
-(function(){try{const G3=window.__3;if(!G3)return;const V=G3.V;let last=-1e9,mine=null,loop=0;const CD=()=>window.__dynCamCD||(window.__TB&&window.__TB()?3000:5000)/* 5 Dec: Test board more often */;
+(function(){try{const G3=window.__3;if(!G3)return;const V=G3.V;let last=-1e9,mine=null,loop=0;const CD=()=>window.__dynCamCD||3000/* 5 Dec 04:37: every 3 s on all boards (was 5 s) */;
 const now=()=>performance.now();
 const ok=()=>window.__dynCam!==0&&typeof P!=='undefined'&&P&&!over&&(!window.__camHold||(window.__lookT&&window.__lookT.__soft))&&(!window.__lookT||window.__lookT.__soft)/* 5 Dec: the Test board's light follow moves (5B) give way */&&now()-last>CD()&&!(document.getElementById('tut3')&&document.getElementById('tut3').style.display==='block');
 function release(){clearInterval(loop);if(mine&&window.__lookT===mine){window.__lookT=null;window.__zmT=1;window.__camHold=0}mine=null}
