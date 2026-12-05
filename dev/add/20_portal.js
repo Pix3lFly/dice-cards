@@ -1,3 +1,4 @@
+/* 5 Dec 03:23: both boards use the new models; __B2 is set again later by 49_settings (which waits for the menu), so it is defined here first */window.__B2=window.__B2||(()=>true);
 /* V4: Pix's new 3D portal (Meshy, 25 Nov) on both portal corners (tiles 6 and 18).
    The old portal (floor + arch built by V3's "fixed portal layout") is hidden; the new model is placed like the new bases:
    its round platform sits on the corner tile, facing the middle island, at the same height and size as the base platforms.
@@ -81,7 +82,7 @@ function tick(){const g=G3();
  if(window.__loadF&&window.__loadF()<1){ST='board loading';return}
  if(!g.tiles[6]||!g.tiles[6].g||!g.tiles[18]||!g.tiles[18].g){ST='portal tiles not built';return}
  const R=ref();if(!R){ST='no base model found';return}
- try{if(window.__boardStyleNow&&window.__boardStyleNow()!=='1')p3()}catch(e){}try{if(window.__boardStyleNow&&window.__boardStyleNow()==='4'&&window.__SQF4!==0&&window.__B2&&window.__B2())p5()}catch(e){}
+ try{if(window.__boardStyleNow&&window.__boardStyleNow()!=='1'&&!(window.__B2&&window.__B2()&&window.__SQF4!==0))p3()/* 5 Dec 03:23: the old portal (m/portalb2.js) belonged to the deleted old Test board; its file is removed */}catch(e){}try{if(window.__boardStyleNow&&window.__boardStyleNow()==='4'&&window.__SQF4!==0&&window.__B2&&window.__B2())p5()}catch(e){}
  const K=KEY();built=BUILT[K];Object.keys(BUILT).forEach(k=>{const on=k===K;PI.forEach(i=>{const b=BUILT[k][i];if(b&&b.m.visible!==on)b.m.visible=on})});
  let ok=0;PI.forEach(i=>{const b=built[i];if(b&&b.m.parent===g.S){ok++;return}try{built[i]=make(i,R,K);ok++}catch(e){ERR='make '+i+': '+(e&&e.message||e)}});
  try{hideOld()}catch(e){ERR='hide: '+(e&&e.message||e)}

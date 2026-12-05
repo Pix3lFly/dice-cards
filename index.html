@@ -6711,7 +6711,8 @@ window.__PLA={"banL": "data:image/webp;base64,UklGRhILAABXRUJQVlA4WAoAAAAQAAAAVw
 #mb .b4 .b4st.bst::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#9ff6e888 0 1px,transparent 2px),radial-gradient(circle at 75% 20%,#9ff6e888 0 1px,transparent 2px),radial-gradient(circle at 60% 70%,#9ff6e866 0 1px,transparent 2px),radial-gradient(circle at 35% 80%,#9ff6e866 0 1px,transparent 2px),radial-gradient(circle at 88% 55%,#9ff6e866 0 1px,transparent 2px);pointer-events:none}
 #mb .b4 .b4st.bst .b4base{z-index:2;filter:drop-shadow(0 0 8px #7ff0d0aa) drop-shadow(0 6px 6px #000a)!important}
 #mb .b4 .b4st .pla.lt{left:0;top:0;width:24%;z-index:3}#mb .b4 .b4st .pla.lb{right:0;bottom:0;width:26%;z-index:3}#mb .b4 .b4st .pla.rk{left:1%;bottom:2%;width:26%;z-index:3}`;document.head.appendChild(css)})();
-</script><script id="v4_20_portal">/* V4: Pix's new 3D portal (Meshy, 25 Nov) on both portal corners (tiles 6 and 18).
+</script><script id="v4_20_portal">/* 5 Dec 03:23: both boards use the new models; __B2 is set again later by 49_settings (which waits for the menu), so it is defined here first */window.__B2=window.__B2||(()=>true);
+/* V4: Pix's new 3D portal (Meshy, 25 Nov) on both portal corners (tiles 6 and 18).
    The old portal (floor + arch built by V3's "fixed portal layout") is hidden; the new model is placed like the new bases:
    its round platform sits on the corner tile, facing the middle island, at the same height and size as the base platforms.
    The hero's portal landing spot (window.__portSpot) is moved onto the round platform. */
@@ -6794,7 +6795,7 @@ function tick(){const g=G3();
  if(window.__loadF&&window.__loadF()<1){ST='board loading';return}
  if(!g.tiles[6]||!g.tiles[6].g||!g.tiles[18]||!g.tiles[18].g){ST='portal tiles not built';return}
  const R=ref();if(!R){ST='no base model found';return}
- try{if(window.__boardStyleNow&&window.__boardStyleNow()!=='1')p3()}catch(e){}try{if(window.__boardStyleNow&&window.__boardStyleNow()==='4'&&window.__SQF4!==0&&window.__B2&&window.__B2())p5()}catch(e){}
+ try{if(window.__boardStyleNow&&window.__boardStyleNow()!=='1'&&!(window.__B2&&window.__B2()&&window.__SQF4!==0))p3()/* 5 Dec 03:23: the old portal (m/portalb2.js) belonged to the deleted old Test board; its file is removed */}catch(e){}try{if(window.__boardStyleNow&&window.__boardStyleNow()==='4'&&window.__SQF4!==0&&window.__B2&&window.__B2())p5()}catch(e){}
  const K=KEY();built=BUILT[K];Object.keys(BUILT).forEach(k=>{const on=k===K;PI.forEach(i=>{const b=BUILT[k][i];if(b&&b.m.visible!==on)b.m.visible=on})});
  let ok=0;PI.forEach(i=>{const b=built[i];if(b&&b.m.parent===g.S){ok++;return}try{built[i]=make(i,R,K);ok++}catch(e){ERR='make '+i+': '+(e&&e.message||e)}});
  try{hideOld()}catch(e){ERR='hide: '+(e&&e.message||e)}
@@ -6806,7 +6807,7 @@ setInterval(()=>{try{tick()}catch(e){ERR='tick: '+(e&&e.message||e)}
 /* 2 Dec: Board 3 — the top-right portal (tile 6) sits a little higher, so its platform meets the board */
 setInterval(()=>{try{const g=window.__3;if(!g||!g.S)return;const bs=window.__boardStyleNow&&window.__boardStyleNow(),up=bs==='4'?(window.__p6up4!=null?window.__p6up4:.08):bs==='3'?(window.__p6up3!=null?window.__p6up3:.16):bs==='2'?(window.__p6up1!=null?window.__p6up1:.12):0;/* 3 Dec: higher on Board 3 and Board 1 */
  g.S.traverse(o=>{if(o.isMesh&&o.userData.__np4===6){if(o.userData.__y0==null||o.userData.__yp!==o.position.y)o.userData.__y0=o.position.y-(o.userData.__yu||0);o.position.y=o.userData.__y0+up;o.userData.__yu=up;o.userData.__yp=o.position.y}})}catch(e){}},400);
-</script><script id="v4_20b_nb4">
+</script><script id="v4_20b_nb4">/* 5 Dec 03:23: both boards use the new models; __B2 is set again later by 49_settings (which waits for the menu), so it is defined here first */window.__B2=window.__B2||(()=>true);
 /* ===== v4 (2 Dec): Pix's 7 new base models (both boards). One file per base (m/nb4_<base>.js), loaded only for the bases in play
    (the two players' bases) plus your own base a few seconds after start. Shown with their painted texture as-is.
    Replaces window.__BG[base] / __BGM[base]; the board rebuilds the base tile when the new model is in. ===== */
@@ -8647,7 +8648,11 @@ function gsetHTML(){const st=SV.set||{},v=x=>Math.round((x==null?1:x)*100);let b
    only) is now the previous Default (old bases, old portal). __B2() = "new models on" is therefore true unless the owner picked '5'.
    The owner was on '5' (the new board): moved to Default once, so he keeps seeing the same board. */
 try{if(!localStorage.getItem('dc_bswap5')){if(localStorage.getItem('dc_board')==='5')localStorage.setItem('dc_board','4');localStorage.setItem('dc_bswap5','1')}}catch(e){}
-window.__B2=()=>{try{return !((window.__ownAcct&&window.__ownAcct())&&localStorage.getItem('dc_board')==='5')}catch(e){return true}};
+/* 5 Dec 03:23 (Pix): "delete test board, and copy the current default board into a new test board". The old board (old bases,
+   old portal) is gone; both boards now show the new models (__B2() always true). window.__TB() = the owner is on the Test board:
+   use it for changes Pix wants on the Test board only. */
+window.__B2=()=>true;
+window.__TB=()=>{try{return !!(window.__ownAcct&&window.__ownAcct())&&localStorage.getItem('dc_board')==='5'}catch(e){return false}};
 window.__gsetBoard=v=>{try{localStorage.setItem('dc_board',v==='5'?v:'4')}catch(e){}if(v==='2')v='4';if(v==='5')v='4';window.__boardStyle=v;
  /* the first switch to Board 2 has to download the model: say so until it shows */
  const nm='board'+v;if(!(window.__isl3&&window.__isl3.getObjectByName(nm))){const n=document.createElement('div');n.className='m3note';n.textContent='Loading '+(v==='4'?'Default board':v==='3'?'Board 3':'Board 1')+'…';document.body.appendChild(n);

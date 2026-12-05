@@ -1,3 +1,4 @@
+/* 5 Dec 03:23: both boards use the new models; __B2 is set again later by 49_settings (which waits for the menu), so it is defined here first */window.__B2=window.__B2||(()=>true);
 /* ===== v4 (2 Dec): Pix's 7 new base models (both boards). One file per base (m/nb4_<base>.js), loaded only for the bases in play
    (the two players' bases) plus your own base a few seconds after start. Shown with their painted texture as-is.
    Replaces window.__BG[base] / __BGM[base]; the board rebuilds the base tile when the new model is in. ===== */
