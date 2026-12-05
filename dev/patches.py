@@ -218,6 +218,7 @@ P = [
  "if(--tm<=0)tmo();else if(document.querySelector('#hand .c.csel')){/* 3 Dec: a card is picked: only the clock text updates, so the picked card and its target glow don't restart every second */try{upTb()}catch(e){}const st=$('st');if(st&&/\u23f1 \\d+s/.test(st.textContent))st.textContent=st.textContent.replace(/\u23f1 \\d+s/,'\u23f1 '+tm+'s')}else render()}"),
 ('skin size on board', "h.userData.sw=Math.max(0,sw-dt);h.scale.setScalar(.95*(1+sw*.9));", "h.userData.sw=Math.max(0,sw-dt);h.scale.setScalar(.95*(1+sw*.9)*(window.__skF?window.__skF(k):1));"),
 ('fitMenu not on play page', "function fitMenu(){const mb=$('mb');if(!mb||!mb.style)return;", "function fitMenu(){const mb=$('mb');if(!mb||!mb.style)return;if(mb.classList.contains('b4on')){mb.style.zoom='';return}/* 3 Dec: the Play page scales itself; this shrink made it jump on every hero/base pick */"),
+('deck filter no 4 pts', "['3','3 pts'],['4','4 pts'],['x','★']]", "['3','3 pts'],['x','★ Extreme']]/* 5 Dec (Pix): no 4 pts filter; the star filter reads ★ Extreme */"),
 ('link preview picture', "<title>Dice Cards</title>", "<title>Dice Cards</title><link rel=\"artifact-thumbnail\" href=\"thumb.jpg\">"),
 ]
 import os
