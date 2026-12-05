@@ -46,9 +46,9 @@ function make(i,R,K){K=K||'portal2';if(K==='portal5')return make5(i,R);const b1=
    The landing spot is the platform centre. No swirl: the model has its own gate. */
 let p5load=false;function p5(){if(p5load||!window.__BG||window.__BG.portal5)return;const L=window.THREE&&THREE.GLTFLoader;if(!L)return;p5load=true;
  const go=()=>{try{const d=window.__NB5G&&window.__NB5G.portal;if(!d||!d.g)return;const s=atob(d.g),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);d.g=null;
-  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();window.__texJ('m/nb5_portal.jpg?v=1',mp=>{
+  new L().parse(u.buffer,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();window.__texJ('m/nb5_portal.jpg?v=2',mp=>{
    window.__BGM.portal5=d.m;window.__BG.portal5={geo:m.geometry,map:mp}})},e=>console.warn('portal5',e))}catch(e){console.warn('portal5',e)}};
- const sc=document.createElement('script');sc.src='m/nb5_portal.js?v=3';sc.onload=go;sc.onerror=()=>{p5load=false};document.head.appendChild(sc)}
+ const sc=document.createElement('script');sc.src='m/nb5_portal.js?v=4';sc.onload=go;sc.onerror=()=>{p5load=false};document.head.appendChild(sc)}
 /* 4 Dec 21:49 (Pix): the portal islands are mirrored across their diagonal (x and z swapped; the platform stays on the same tile, the island
    still faces away from the board) so the stone door — and its swirl — faces the camera instead of being seen edge-on. window.__p5mir=0 undoes it. */
 function mirGeo(geo){if(geo.userData.__mir)return geo.userData.__mir;const G=geo.clone();['position','normal'].forEach(n=>{const a=G.getAttribute(n);if(!a)return;for(let j=0;j<a.count;j++){const x=a.getX(j);a.setX(j,a.getZ(j));a.setZ(j,x)}a.needsUpdate=true});
@@ -64,7 +64,7 @@ function make5(i,R){const g=G3(),V=g.V,S=g.S,B0=window.__BG.portal5,Mt=window.__
  R.m.children.forEach(c=>{if(c.isMesh&&c.userData.__olc&&!m.userData.__ol){const om=tr?c.material.clone():c.material;/* 5 Dec: the outline width is set by 50_ink (thinner for __p5 meshes, window.__p5ol) */const ol=new V.Mesh(B.geo,om);ol.userData.__olc=1;ol.raycast=()=>{};m.add(ol);m.userData.__ol=1}});
  /* 4 Dec 21:27 (Pix): the purple swirl of the old portals is back, on the face of the new gate's stone door (the face turned towards the
     platform and the back face; measured from the model: centre (-.467,.771,-.561), facing (.42,0,.91), about .9 wide and .66 tall) */
- try{if(window.__mkSwirl){const G5=window.__p5sw||[-.467,.80,-.561,.42,.91,.74,.56,.075,.24];
+ try{if(window.__mkSwirl){/* 5 Dec 02:13 (Pix): new portal model (fantasy portal, Meshy remesh 10k); the swirl sits in its arch opening (front face of the panes at (-.528,.08,-.634), facing (.479,.878), opening about 1.25 × 1.45, panes .254 thick) */const G5=window.__p5sw||[-.528,.08,-.634,.479,.878,.5,.58,.02,.254];
   /* one swirl on each face of the door (it is .24 thick), so it shows whichever way the island is turned */
   [G5[7],-(G5[8]+G5[7])].forEach(d=>{const sw=window.__mkSwirl();if(!sw)return;
   let px=G5[0]+G5[3]*d,pz=G5[2]+G5[4]*d,nx=G5[3],nz=G5[4];if(mir){[px,pz]=[pz,px];[nx,nz]=[nz,nx]}sw.position.set(px,G5[1],pz);sw.rotation.y=Math.atan2(nx,nz);sw.scale.set(G5[5],G5[6],1);
