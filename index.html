@@ -7875,9 +7875,9 @@ window.__PONDIMG='data:image/webp;base64,UklGRnQjAwBXRUJQVlA4WAoAAAAQAAAA/wMA6AM
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 /* Settings: Board style. Board 1 = the 3D island + island tiles (now); Board 2 = Pix's whole-board model (coming) */
 setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.querySelector('.pondset')||!(window.__ownAcct&&window.__ownAcct()))return;const r=document.createElement('label');r.className='fr3 st pondset';
- const has2=!!window.__board2;r.innerHTML='<b>Board style</b><select><option value="4">Default</option><option value="2"'+(has2?'':' disabled')+'>Board 1'+(has2?'':' (coming soon)')+'</option><option value="1">Board 2</option><option value="3">Board 3</option></select>'/* 2 Dec: names swapped — the whole-board model (value 2) is now called Board 1 and is the default */;const sel=r.querySelector('select');
- let v='4';try{v=localStorage.getItem('dc_board')||'4'}catch(e){}sel.value=has2?v:'1';
- sel.onchange=()=>{try{localStorage.setItem('dc_board',sel.value)}catch(e){}window.__boardStyle=sel.value};
+ /* 5 Dec 04:33 (Pix): the menu Settings still listed the old boards — now Default / Test board, like the in-game settings (49) */r.innerHTML='<b>Board style</b><select><option value="4">Default</option><option value="5">Test board</option></select>';const sel=r.querySelector('select');
+ let v='4';try{v=localStorage.getItem('dc_board')==='5'?'5':'4'}catch(e){}sel.value=v;
+ sel.onchange=()=>{if(window.__gsetBoard)window.__gsetBoard(sel.value);else{try{localStorage.setItem('dc_board',sel.value)}catch(e){}window.__boardStyle='4'}};
  const g=[...b.children].find(x=>/Graphics|الرسومات/.test(x.textContent));g?g.after(r):b.appendChild(r)}catch(e){}},500);
 </script><script id="v4_35d_island3d">
 /* ===== v4 (27 Nov): Pix's 3D floating island (Meshy "Floating Island Diorama") as the centre island under the board.
