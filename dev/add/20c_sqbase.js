@@ -15,7 +15,7 @@ const OUT=()=>window.__sqOut!=null?window.__sqOut:.17,LIFT=()=>window.__sqLift!=
 /* hero spot on a nudged base follows the platform (WB offset .12 per axis = k .277) */
 window.__sqHk=t=>nudged(t)?OUT()*.7071*.277/.12:0;
 /* hero height on a lifted base (the base sits in a holder scaled 1.05) */
-window.__hyB=i=>{try{if((i===6||i===18)&&onF4())return (window.__p5lift!=null?window.__p5lift:.1)+(i===18?(window.__p5lift18!=null?window.__p5lift18:.03):0);/* heroes on Board 2's raised portal bases rise with them */if(i!==0&&i!==12)return 0;const G=window.__3,t=G&&G.tiles&&G.tiles[i];if(!nudged(t)||!(on()||onF4()))return 0;return (LIFT()+(onF4()&&i===0?LIFT0():0))*1.05}catch(e){return 0}};
+window.__hyB=i=>{try{if((i===6||i===18)&&onF4())return (window.__p5lift!=null?window.__p5lift:.25)+(i===18?(window.__p5lift18!=null?window.__p5lift18:.03):0);/* heroes on Board 2's raised portal bases rise with them */if(i!==0&&i!==12)return 0;const G=window.__3,t=G&&G.tiles&&G.tiles[i];if(!nudged(t)||!(on()||onF4()))return 0;return (LIFT()+(onF4()&&i===0?LIFT0():0))*1.05}catch(e){return 0}};
 /* the nb5 models are split: geometry m/nb5_<base>.js (data in it), colour texture m/nb5_<base>.jpg (loaded as an image, window.__texJ from 20b) */
 function load(k,n5){const id=(n5?'nb5_':'nb4sq_')+k;if(ask[id])return;ask[id]=1;const s=document.createElement('script');s.src='m/'+id+'.js?v='+(n5?3:k==='forest'?6:1);
  s.onload=()=>{if(n5){const d=window.__NB5G&&window.__NB5G[k];if(!d)return;window.__NB5=window.__NB5||{};window.__NB5[k]={m:d.m,b:d.g,tex:'m/'+id+'.jpg?v=1'}}parse(k,n5)};s.onerror=()=>{ask[id]=0};document.head.appendChild(s)}

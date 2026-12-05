@@ -6770,7 +6770,7 @@ function make5(i,R){const g=G3(),V=g.V,S=g.S,B0=window.__BG.portal5,Mt=window.__
  const mat=R.m.material.clone();if(mat.uniforms&&mat.uniforms.mp)mat.uniforms.mp.value=B.map;if(mat.uniforms&&mat.uniforms.ry)mat.uniforms.ry.value=-99;mat.userData.__ct=1;
  const m=new V.Mesh(B.geo,mat);m.castShadow=false;m.receiveShadow=true;m.userData.__mine=1;m.userData.__np4=i;m.userData.__p5=1;
  const k=1.38,w0=TP(i),ox=Math.sign(w0.x)||1,oz=Math.sign(w0.z)||1,r=ox<0?(oz<0?0:Math.PI/2):(oz<0?-Math.PI/2:Math.PI);
- /* 4 Dec 17:49: both portal bases raised a little more (window.__p5lift) */const up=(window.__sqLift!=null?window.__sqLift:.07)+(window.__p5lift!=null?window.__p5lift:.1)/* 18:31 raised again */+(i===18?(window.__p5lift18!=null?window.__p5lift18:.03):0)/* 4 Dec 18:13: lower-left portal a touch higher still */,ou=window.__sqOut!=null?window.__sqOut:.17;
+ /* 4 Dec 17:49: both portal bases raised a little more (window.__p5lift) */const up=(window.__sqLift!=null?window.__sqLift:.07)+(window.__p5lift!=null?window.__p5lift:.25)/* 18:31 raised again; 5 Dec 02:30 (Pix: raise both again) .1 → .25 */+(i===18?(window.__p5lift18!=null?window.__p5lift18:.03):0)/* 4 Dec 18:13: lower-left portal a touch higher still */,ou=window.__sqOut!=null?window.__sqOut:.17;
  /* 4 Dec: the upper-right portal base (tile 6) is moved a little up the screen (window.__p5up, along world (-.24,-1)) and the board's tiles are drawn over it where they overlap */const tr=i===6||i===18/* 4 Dec 17:53: the lower-left portal base (tile 18) is drawn behind the board too */,pu=i===6?(window.__p5up!=null?window.__p5up:.15):0;
  const cx=w0.x+ox*ou*.7071-pu*.233,cz=w0.z+oz*ou*.7071-pu*.972,py=w0.y+.06+up,c=Math.cos(r),s=Math.sin(r),lx=.5*k,lz=.5*k;
  m.scale.set(k,k,k);m.rotation.y=r;const wp=new V.Vector3(cx-(lx*c+lz*s),py-Mt.plat*k,cz-(-lx*s+lz*c));S.updateMatrixWorld(true);m.position.copy(S.worldToLocal(wp.clone()));
@@ -6846,8 +6846,7 @@ setTimeout(()=>{try{want(SV.base)}catch(e){}},5000);
 (function(){setInterval(()=>{try{const G=window.__3;if(!G||!G.tiles)return;const on=window.__boardStyleNow&&window.__boardStyleNow()!=='1';
  [0,12].forEach(i=>{const o=G.tiles[i]&&G.tiles[i].g;if(!o||!o.traverse)return;o.traverse(m=>{if(!m.isMesh)return;const u=m.userData;if(u.__ro0==null)u.__ro0=m.renderOrder;
   const isBase=u.__ed4||(m.parent&&m.parent.userData&&m.parent.userData.__ed4);if(!isBase)return;m.renderOrder=on?-4.6+(u.__ro0-(m.parent&&m.parent.userData.__ed4?(m.parent.userData.__ro0||0):u.__ro0))*.5:u.__ro0})})}catch(e){}},500)})();
-</script><script id="v4_20c_sqbase">
-/* ===== v5 (3 Dec): Board 1 (and since 4 Dec the Default board's new bases) — 2×2-tile bases (m/nb4sq_<base>.js, built by dev/tools/padgrow.py: model kept whole, stretched to 2×2, round platform grown to 1 tile).
+</script><script id="v4_20c_sqbase">/* ===== v5 (3 Dec): Board 1 (and since 4 Dec the Default board's new bases) — 2×2-tile bases (m/nb4sq_<base>.js, built by dev/tools/padgrow.py: model kept whole, stretched to 2×2, round platform grown to 1 tile).
    The round platform (exactly one Board 1 tile) sits in the corner facing the board, centred on the corner spot.
    Other boards keep the old bases. window.__SQB=0 turns it off. ===== */
 (function(){try{
@@ -6864,7 +6863,7 @@ const OUT=()=>window.__sqOut!=null?window.__sqOut:.17,LIFT=()=>window.__sqLift!=
 /* hero spot on a nudged base follows the platform (WB offset .12 per axis = k .277) */
 window.__sqHk=t=>nudged(t)?OUT()*.7071*.277/.12:0;
 /* hero height on a lifted base (the base sits in a holder scaled 1.05) */
-window.__hyB=i=>{try{if((i===6||i===18)&&onF4())return (window.__p5lift!=null?window.__p5lift:.1)+(i===18?(window.__p5lift18!=null?window.__p5lift18:.03):0);/* heroes on Board 2's raised portal bases rise with them */if(i!==0&&i!==12)return 0;const G=window.__3,t=G&&G.tiles&&G.tiles[i];if(!nudged(t)||!(on()||onF4()))return 0;return (LIFT()+(onF4()&&i===0?LIFT0():0))*1.05}catch(e){return 0}};
+window.__hyB=i=>{try{if((i===6||i===18)&&onF4())return (window.__p5lift!=null?window.__p5lift:.25)+(i===18?(window.__p5lift18!=null?window.__p5lift18:.03):0);/* heroes on Board 2's raised portal bases rise with them */if(i!==0&&i!==12)return 0;const G=window.__3,t=G&&G.tiles&&G.tiles[i];if(!nudged(t)||!(on()||onF4()))return 0;return (LIFT()+(onF4()&&i===0?LIFT0():0))*1.05}catch(e){return 0}};
 /* the nb5 models are split: geometry m/nb5_<base>.js (data in it), colour texture m/nb5_<base>.jpg (loaded as an image, window.__texJ from 20b) */
 function load(k,n5){const id=(n5?'nb5_':'nb4sq_')+k;if(ask[id])return;ask[id]=1;const s=document.createElement('script');s.src='m/'+id+'.js?v='+(n5?3:k==='forest'?6:1);
  s.onload=()=>{if(n5){const d=window.__NB5G&&window.__NB5G[k];if(!d)return;window.__NB5=window.__NB5||{};window.__NB5[k]={m:d.m,b:d.g,tex:'m/'+id+'.jpg?v=1'}}parse(k,n5)};s.onerror=()=>{ask[id]=0};document.head.appendChild(s)}
