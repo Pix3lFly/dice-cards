@@ -9108,8 +9108,7 @@ function hook(){const tb=document.getElementById('tb');if(!tb){setTimeout(hook,5
 hook();setInterval(chk,500);
 }catch(e){console.warn('v5 tbm',e)}})();
 </script>
-<script id="v4_57_dyncam">
-/* ===== v5 (4 Dec): all boards (Board 2 only until 18:41, then Pix: "use the same dynamic camera in all boards") — a light dynamic camera (Pix: "sometimes slightly move in or zoom on an action when it will look cool,
+<script id="v4_57_dyncam">/* ===== v5 (4 Dec): all boards (Board 2 only until 18:41, then Pix: "use the same dynamic camera in all boards") — a light dynamic camera (Pix: "sometimes slightly move in or zoom on an action when it will look cool,
    without zooming too much or making it distracting… don't overuse it"; 18:31: "use it just a bit more… keep zoomed till the attack
    animation is over… follow the bullet from the attacker till it hits").
    The normal camera angle is untouched. For a moment the camera eases in and leans towards the action, then eases back:
@@ -9119,9 +9118,9 @@ hook();setInterval(chk,500);
    - a hero is jailed, or levels up (towards that hero);
    - the match ends: a slow push in on the winner (zoom .82, 3.5 s).
    At most once every 5 s, never while another camera move holds the camera (monster duel, tutorial). window.__dynCam=0 turns it off. ===== */
-(function(){try{const G3=window.__3;if(!G3)return;const V=G3.V;let last=-1e9,mine=null,loop=0;const CD=()=>window.__dynCamCD||5000;
+(function(){try{const G3=window.__3;if(!G3)return;const V=G3.V;let last=-1e9,mine=null,loop=0;const CD=()=>window.__dynCamCD||(window.__TB&&window.__TB()?3000:5000)/* 5 Dec: Test board more often */;
 const now=()=>performance.now();
-const ok=()=>window.__dynCam!==0&&typeof P!=='undefined'&&P&&!over&&!window.__camHold&&!window.__lookT&&now()-last>CD()&&!(document.getElementById('tut3')&&document.getElementById('tut3').style.display==='block');
+const ok=()=>window.__dynCam!==0&&typeof P!=='undefined'&&P&&!over&&(!window.__camHold||(window.__lookT&&window.__lookT.__soft))&&(!window.__lookT||window.__lookT.__soft)/* 5 Dec: the Test board's light follow moves (5B) give way */&&now()-last>CD()&&!(document.getElementById('tut3')&&document.getElementById('tut3').style.display==='block');
 function release(){clearInterval(loop);if(mine&&window.__lookT===mine){window.__lookT=null;window.__zmT=1;window.__camHold=0}mine=null}
 /* start a move; step(t,ms) is called every 60 ms and may move the look point; it returns true when the move is over */
 function run(x,z,zoom,step){last=now();release();const t=new V.Vector3(x,0,z);mine=t;window.__camHold=1;window.__lookT=t;window.__zmT=zoom;const t0=now();
@@ -9140,7 +9139,7 @@ const _a=window.attack;if(typeof _a==='function'){window.attack=function(i,o){tr
   return el>6000||(el>1200&&!busy()&&(!hitAt||el-hitAt>500))})}}catch(e){}return _a.apply(this,arguments)}}
 /* 4 Dec 21:27: the match ends — a slow push in on the winner while the result comes up (no cooldown; skipped if another move holds the camera) */
 (function hf(){if(typeof fin!=='function'){setTimeout(hf,300);return}const _f=fin;fin=function(win){try{const H=G3.H,k=win?0:1;
- if(window.__dynCam!==0&&!window.__camHold&&!window.__lookT&&H&&H[k]){const q=H[k].position;last=now();release();const t=new V.Vector3(q.x*.6,0,q.z*.6);mine=t;window.__camHold=1;window.__lookT=t;window.__zmT=.82;
+ if(window.__dynCam!==0&&(!window.__lookT||window.__lookT.__soft)&&(!window.__camHold||(window.__lookT&&window.__lookT.__soft))&&H&&H[k]){const q=H[k].position;last=now();release();const t=new V.Vector3(q.x*.6,0,q.z*.6);mine=t;window.__camHold=1;window.__lookT=t;window.__zmT=.82;
   const t0=now();loop=setInterval(()=>{if(window.__lookT!==mine||now()-t0>3500)release()},100)}}catch(e){}return _f.apply(this,arguments)}})();
 /* teleport, jail, level up */
 const was=[{},{}];setInterval(()=>{try{if(typeof P==='undefined'||!P)return;[0,1].forEach(k=>{const p=P[k],w=was[k],tp=!!(G3.TP&&G3.TP[k]),H=G3.H;
@@ -9282,4 +9281,36 @@ Object.values(B).forEach(([e,a,n])=>{add(e+' Your '+n+' base',e+' قاعدتك (
  (function hook(){const M=document.getElementById('menu');if(!M){setTimeout(hook,500);return}mo.observe(M,{childList:true,subtree:true})})();
  addEventListener('resize',()=>setTimeout(grow,80));setInterval(()=>{if(document.getElementById('menu')&&document.getElementById('menu').style.display==='flex')grow()},1500);
 })();
+</script>
+<script id="v4_5B_dyncam2">/* v5 (5 Dec 04:24, Pix): "in test board. lets see how it looks with even more dynamic camera. your choice on what to add".
+   Test board only (window.__TB()). On top of 57_dyncam (attacks, portals, jail, level up, match end — now at most every 3 s here):
+   - turn start: the camera leans a little towards the hero whose turn it is (zoom .94, ~1 s);
+   - walking: the camera follows the moving hero (zoom .9) and eases back shortly after they stop;
+   - a big hit (6+ HP lost): a short zoom pulse towards the hurt hero.
+   These are "soft" moves (look point flagged __soft): 57's attack / portal / jail moves take over from them at once.
+   window.__dynCam2=0 turns them off. */
+(function w(){const G3=window.__3;if(!G3||!G3.V){setTimeout(w,500);return}try{const V=G3.V,now=()=>performance.now();
+ let mine=null,end=0,kind='',tgt=null;
+ const on=()=>window.__dynCam!==0&&window.__dynCam2!==0&&window.__TB&&window.__TB()&&typeof P!=='undefined'&&P&&typeof over!=='undefined'&&!over&&!(document.getElementById('tut3')&&document.getElementById('tut3').style.display==='block');
+ const free=()=>(!window.__lookT||window.__lookT===mine)&&(!window.__camHold||window.__lookT===mine);
+ const stop=()=>{if(mine&&window.__lookT===mine){window.__lookT=null;window.__zmT=1;window.__camHold=0}mine=null;kind='';tgt=null};
+ const soft=(k,x,z,zoom,ms,who)=>{if(!free())return false;if(!mine){mine=new V.Vector3();mine.__soft=1}mine.set(x,0,z);window.__lookT=mine;window.__camHold=1;window.__zmT=zoom;end=now()+ms;kind=k;tgt=who;return true};
+ window.__dc2k=()=>kind;const H=k=>G3.H&&G3.H[k]&&G3.H[k].position;
+ let lastCur=null,lp=[null,null],still=[0,0],hp=[null,null],walking=-1;
+ setInterval(()=>{try{
+  if(!on()){if(mine)stop();lastCur=null;hp=[null,null];return}
+  if(mine&&window.__lookT!==mine){mine=null;kind='';tgt=null}/* a 57 move took over */
+  const t=now();
+  /* walking: follow the hero that moves */
+  [0,1].forEach(k=>{const q=H(k);if(!q)return;const p=lp[k];const mv=p&&Math.hypot(q.x-p.x,q.z-p.z)>.012;lp[k]={x:q.x,z:q.z};
+   if(mv){still[k]=t;if(walking!==k&&(kind!=='walk'||tgt!==k)){if(soft('walk',q.x*.55,q.z*.55,.9,99999,k))walking=k}else if(kind==='walk'&&tgt===k)mine.set(q.x*.55,0,q.z*.55)}});
+  if(kind==='walk'&&t-still[tgt]>450){stop();walking=-1}
+  if(walking>=0&&kind!=='walk')walking=-1;
+  /* turn start */
+  const c=typeof cur!=='undefined'?cur:null;if(c!==lastCur){if(lastCur!==null&&c!=null&&kind!=='walk'){const q=H(c);if(q)soft('turn',q.x*.4,q.z*.4,.94,1000,c)}lastCur=c}
+  /* big hit */
+  [0,1].forEach(k=>{const v=P[k]&&P[k].hp;if(hp[k]!=null&&v!=null&&hp[k]-v>=6&&kind!=='walk'){const q=H(k);if(q)soft('hit',q.x*.45,q.z*.45,.92,600,k)}hp[k]=v});
+  if(mine&&kind!=='walk'&&t>end)stop();
+ }catch(e){}},60);
+}catch(e){console.warn('dyncam2',e)}})();
 </script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}</script></body></html>

@@ -8,9 +8,9 @@
    - a hero is jailed, or levels up (towards that hero);
    - the match ends: a slow push in on the winner (zoom .82, 3.5 s).
    At most once every 5 s, never while another camera move holds the camera (monster duel, tutorial). window.__dynCam=0 turns it off. ===== */
-(function(){try{const G3=window.__3;if(!G3)return;const V=G3.V;let last=-1e9,mine=null,loop=0;const CD=()=>window.__dynCamCD||5000;
+(function(){try{const G3=window.__3;if(!G3)return;const V=G3.V;let last=-1e9,mine=null,loop=0;const CD=()=>window.__dynCamCD||(window.__TB&&window.__TB()?3000:5000)/* 5 Dec: Test board more often */;
 const now=()=>performance.now();
-const ok=()=>window.__dynCam!==0&&typeof P!=='undefined'&&P&&!over&&!window.__camHold&&!window.__lookT&&now()-last>CD()&&!(document.getElementById('tut3')&&document.getElementById('tut3').style.display==='block');
+const ok=()=>window.__dynCam!==0&&typeof P!=='undefined'&&P&&!over&&(!window.__camHold||(window.__lookT&&window.__lookT.__soft))&&(!window.__lookT||window.__lookT.__soft)/* 5 Dec: the Test board's light follow moves (5B) give way */&&now()-last>CD()&&!(document.getElementById('tut3')&&document.getElementById('tut3').style.display==='block');
 function release(){clearInterval(loop);if(mine&&window.__lookT===mine){window.__lookT=null;window.__zmT=1;window.__camHold=0}mine=null}
 /* start a move; step(t,ms) is called every 60 ms and may move the look point; it returns true when the move is over */
 function run(x,z,zoom,step){last=now();release();const t=new V.Vector3(x,0,z);mine=t;window.__camHold=1;window.__lookT=t;window.__zmT=zoom;const t0=now();
@@ -29,7 +29,7 @@ const _a=window.attack;if(typeof _a==='function'){window.attack=function(i,o){tr
   return el>6000||(el>1200&&!busy()&&(!hitAt||el-hitAt>500))})}}catch(e){}return _a.apply(this,arguments)}}
 /* 4 Dec 21:27: the match ends — a slow push in on the winner while the result comes up (no cooldown; skipped if another move holds the camera) */
 (function hf(){if(typeof fin!=='function'){setTimeout(hf,300);return}const _f=fin;fin=function(win){try{const H=G3.H,k=win?0:1;
- if(window.__dynCam!==0&&!window.__camHold&&!window.__lookT&&H&&H[k]){const q=H[k].position;last=now();release();const t=new V.Vector3(q.x*.6,0,q.z*.6);mine=t;window.__camHold=1;window.__lookT=t;window.__zmT=.82;
+ if(window.__dynCam!==0&&(!window.__lookT||window.__lookT.__soft)&&(!window.__camHold||(window.__lookT&&window.__lookT.__soft))&&H&&H[k]){const q=H[k].position;last=now();release();const t=new V.Vector3(q.x*.6,0,q.z*.6);mine=t;window.__camHold=1;window.__lookT=t;window.__zmT=.82;
   const t0=now();loop=setInterval(()=>{if(window.__lookT!==mine||now()-t0>3500)release()},100)}}catch(e){}return _f.apply(this,arguments)}})();
 /* teleport, jail, level up */
 const was=[{},{}];setInterval(()=>{try{if(typeof P==='undefined'||!P)return;[0,1].forEach(k=>{const p=P[k],w=was[k],tp=!!(G3.TP&&G3.TP[k]),H=G3.H;
