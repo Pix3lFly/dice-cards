@@ -5760,7 +5760,7 @@ window.__skinPop=function(){const h=SV.mine,eq=eqOf(h),M=document.getElementById
     Live parts sit in .s5in, a box 780/940 of the window wide, so every size in cqw matches the portrait window; x in plate px / 7.8 = %. */
  if(window.__ls5on&&__ls5on()&&window.__skLS!==0){
   const G=qq?200:0,LH=886+G,CM=661,YL=y=>y>=CM?y+G:y,L=(x,y,w,h,fix)=>'left:'+(x/7.8).toFixed(3)+'%;top:'+((fix?y:YL(y))/LH*100).toFixed(3)+'%;width:'+(w/7.8).toFixed(3)+'%;height:'+(h/LH*100).toFixed(3)+'%';
-  const uL='(100cqw/940)',PL='m/skls.webp',sl=(x0,w,y0,h,sy,ss)=>'<div class="s5bp" style="left:'+(x0/9.4)+'%;width:'+(w/9.4+.12)+'%;top:'+(y0/LH*100)+'%;height:'+(h/LH*100+.12)+'%;background-image:url('+PL+');background-size:100cqw calc(886*'+uL+'*'+ss+');background-position:calc(-'+x0+'*'+uL+') calc(-'+sy+'*'+uL+'*'+ss+')"></div>';
+  const uL='(100cqw/940)',PL='m/skls.webp?v=2',sl=(x0,w,y0,h,sy,ss)=>'<div class="s5bp" style="left:'+(x0/9.4)+'%;width:'+(w/9.4+.12)+'%;top:'+(y0/LH*100)+'%;height:'+(h/LH*100+.12)+'%;background-image:url('+PL+');background-size:100cqw calc(886*'+uL+'*'+ss+');background-position:calc(-'+x0+'*'+uL+') calc(-'+sy+'*'+uL+'*'+ss+')"></div>';
   const bgL=G?[[0,150,600,560,8],[150,640,CM,657,4],[790,150,600,560,8]].map(([x0,w,c,src,n])=>sl(x0,w,0,c,0,1)+sl(x0,w,c,G,src,G/n)+sl(x0,w,c+G,886-c,c,1)).join(''):'<img class="s5bg" alt="" src="'+PL+'">';
   const stL=(x,cx,side)=>{const g=x.id===2,pw=g?340:294,ph=g?150:126,top=g?410:424,cy=g?452:451;
    return '<div class="s5g g'+x.id+'" style="'+L(cx-140,190,280,300)+'"></div>'+

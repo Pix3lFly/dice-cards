@@ -48,7 +48,7 @@ P=rowfill(P,226,808,372,858,4,3);P=rowfill(P,628,808,776,858,4,3)
 # alpha: rembg outline, inside made solid
 b=(A>100).astype(np.uint8);ff=b.copy();fl=np.zeros((H+2,W+2),np.uint8);cv2.floodFill(ff,fl,(0,0),1);inside=((b|(1-ff))>0).astype(np.uint8)
 inside=cv2.erode(inside,np.ones((5,5),np.uint8));AA=np.maximum(A,inside*255).astype(np.uint8)
-keep=rect(26,96,964,888)|rect(270,0,725,140)
+keep=rect(38,100,954,888)|rect(270,0,725,140)
 # around the dragon: sky, the castle behind the wing and the top bar's gem are background, not window
 hsv=cv2.cvtColor(S,cv2.COLOR_RGB2HSV);hu,sa,va=[hsv[...,i].astype(int) for i in range(3)]
 sky=((hu>=88)&(hu<=132)&(sa>50))
@@ -60,10 +60,11 @@ keep&=~bgtop
 # holes inside the dragon (mouth, eye) stay solid
 dr=nd.binary_fill_holes((A>100)&rect(270,0,725,140)&~bgtop);AA=np.maximum(AA,(dr*255).astype(np.uint8))
 AA=np.where(keep,AA,0).astype(np.uint8);AA=cv2.GaussianBlur(AA,(3,3),0)
-ring=keep&~rect(44,112,948,868)&~rect(270,0,725,140)
+FR=rect(39,130,953,868)
+ring=keep&~FR&~rect(270,0,725,140)
 AA[ring&(((hu>=35)&(hu<=132)&(sa>40))|((sa<45)&(va>140)))]=0
-AA=np.maximum(AA,(rect(42,112,950,868)*255).astype(np.uint8))
-ys,xs=np.where(AA>8);bb=[int(xs.min()),int(ys.min()),int(xs.max())+1,int(ys.max())+1]
+AA=np.maximum(AA,(FR*255).astype(np.uint8))
+bb=[25,0,965,886]  # fixed box: the game code places everything in these plate pixels (940x886)
 Image.fromarray(np.dstack([P,AA])).crop(bb).save('plate_ls.webp',quality=90,method=6)
 Image.fromarray(np.dstack([P,AA])).crop(bb).save('plate_ls.png')
 json.dump({'crop':bb},open('plate_ls.json','w'));print(bb)
