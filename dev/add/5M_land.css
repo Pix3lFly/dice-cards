@@ -198,3 +198,11 @@ html.ls5 body #menu.v2 #mb:has(>.dq3){grid-template-rows:auto 1.05fr 1fr!importa
 html.ls5 body #menu.v2 #mb:has(>.dq3)>.dq3{zoom:.92}
 html.ls5 body #menu.v2 #mb:has(>.dq3)>.spn2>.dls{zoom:1.2!important}
 html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3)>*{zoom:.7!important}
+/* 9 Dec 13:29 (Pix): chests overlapped the "Chests" title; achievements: two per row so more fit on the page */
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.csh{display:flex!important;flex-direction:column!important;justify-content:space-between!important;padding-top:8px!important;padding-bottom:8px!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.csh .csh-h{flex:none!important;margin:0 0 2px!important;zoom:.85}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.csh .csg{zoom:.78!important;flex:none!important;margin:0!important;align-items:flex-end!important;padding-top:22px!important}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist{display:grid!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:min-content!important;gap:6px 10px!important;align-content:start!important}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist>.arow{margin:0!important;min-height:0!important;height:auto!important;padding:5px 8px!important}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist>.arow .ae{zoom:.85}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist>:not(.arow){grid-column:1/-1!important}
