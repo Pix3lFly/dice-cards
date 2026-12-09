@@ -226,3 +226,9 @@ html.ls5 #menu .s5.ls .s5in{position:absolute;left:0;top:0;bottom:0;width:calc(1
 html.ls5 #menu .s5.ls .s5in>*{position:absolute;box-sizing:border-box}
 html.ls5 #menu .s5.ls .s5in>button{pointer-events:auto}
 html.ls5 body #menu .sk5p.ls>.s5.ls{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;outline:0!important}
+/* 9 Dec 19:26 (Pix): Achievements — Claim all sits beside the "Achievements ##/##" banner, so more rows show below */
+html.ls5 body #menu.v2 #mb>.spn2:has(>.alist){display:grid!important;grid-template-columns:1fr auto 1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important;align-items:center!important;column-gap:14px!important;row-gap:6px!important}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.shd{grid-column:2!important;grid-row:1!important;width:auto!important}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.acall{grid-column:3!important;grid-row:1!important;justify-self:start!important;margin:0!important}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.acat{grid-column:1/-1!important;grid-row:2!important}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist{grid-column:1/-1!important;grid-row:3!important;align-self:stretch!important;min-height:0!important}
