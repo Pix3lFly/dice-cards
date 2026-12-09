@@ -219,6 +219,8 @@ P = [
 ('skin size on board', "h.userData.sw=Math.max(0,sw-dt);h.scale.setScalar(.95*(1+sw*.9));", "h.userData.sw=Math.max(0,sw-dt);h.scale.setScalar(.95*(1+sw*.9)*(window.__skF?window.__skF(k):1));"),
 ('fitMenu not on play page', "function fitMenu(){const mb=$('mb');if(!mb||!mb.style)return;", "function fitMenu(){const mb=$('mb');if(!mb||!mb.style)return;if(mb.classList.contains('b4on')){mb.style.zoom='';return}/* 3 Dec: the Play page scales itself; this shrink made it jump on every hero/base pick */"),
 ('deck filter no 4 pts', "['3','3 pts'],['4','4 pts'],['x','★']]", "['3','3 pts'],['x','★ Extreme']]/* 5 Dec (Pix): no 4 pts filter; the star filter reads ★ Extreme */"),
+('music resume no reject', "try{if(c.state!=='running')c.resume()}catch(e){}", "try{if(c.state!=='running'){const p=c.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}"),
+('music suspend no reject', 'if(document.hidden)c.suspend();else if(want){c.resume();sync()}', 'if(document.hidden){const p=c.suspend();if(p&&p.catch)p.catch(()=>{})}else if(want){const p=c.resume();if(p&&p.catch)p.catch(()=>{});sync()}'),
 ('link preview picture', "<title>Dice Cards</title>", "<title>Dice Cards</title><link rel=\"artifact-thumbnail\" href=\"thumb.jpg\">"),
 ]
 import os

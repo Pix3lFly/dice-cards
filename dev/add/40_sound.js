@@ -1,6 +1,7 @@
+/* 9 Dec: resume()/suspend() return promises; on some phones (e.g. Instagram's in-app browser on iOS) they reject with "InvalidStateError: Failed to start the audio device" — swallow it (sound just stays off until the next tap) */var qp=window.__qp=window.__qp||(p=>{try{if(p&&p.catch)p.catch(()=>{})}catch(e){}return p});
 /* ===== v4 (27 Nov): sound pass — a sound for each tile when a hero lands on it, and a fuller victory / defeat fanfare ===== */
 (function w(){if(typeof snd!=='function'||!window.__sfx||typeof SV==='undefined'){setTimeout(w,400);return}try{
- const ctx=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+ const ctx=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')qp(AC.resume());return AC}catch(e){return null}};
  const vol=()=>{try{return (SV.vol==null?1:SV.vol)*(SV.set&&SV.set.sfx!=null?SV.set.sfx:1)}catch(e){return 1}};
  /* tone with pitch slide */
  const tone=(f0,f1,d,ty,v,at)=>{const c=ctx();if(!c||!vol())return;const t=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+d);

@@ -3007,11 +3007,11 @@ setInterval(()=>{try{const M=$('menu'),b=document.getElementById('v3tq');if(tab=
   const t=T[k];if(!t.buf){load(k);if(curK!==k)stop(true);return}
   stop(true);gain=c.createGain();gain.gain.value=0;gain.connect(c.destination);node=c.createBufferSource();node.buffer=t.buf;node.loop=true;node.connect(gain);node.start(0);curK=k;
   gain.gain.setTargetAtTime(level(),c.currentTime,.3);window.__musOn=1;window.__musK=k}
- function kick(){const c=ctx();if(!c)return;want=true;try{if(c.state!=='running')c.resume()}catch(e){}load('menu');load('b'+bi);sync()}
+ function kick(){const c=ctx();if(!c)return;want=true;try{if(c.state!=='running'){const p=c.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}load('menu');load('b'+bi);sync()}
  window.__musCtl={mute(){SV.set=SV.set||{};SV.set.mmute=!SV.set.mmute;try{sv()}catch(e){}const c=ctx();if(gain&&c)try{gain.gain.setTargetAtTime(level(),c.currentTime,.08)}catch(e){}return !!SV.set.mmute},next(){bi=(bi+1)%BL.length;if(curK&&curK!=='menu')stop(true);curK=null;want=true;load('b'+bi);sync();return bi},muted:()=>!!(SV.set&&SV.set.mmute)};
  ['click','touchend','pointerup','keydown'].forEach(ev=>document.addEventListener(ev,kick,{passive:true}));
  setInterval(()=>{if(gain&&node){const c=ctx();try{gain.gain.setTargetAtTime(level(),c.currentTime,.1)}catch(e){gain.gain.value=level()}}sync()},400);
- document.addEventListener('visibilitychange',()=>{const c=ctx();if(!c)return;try{if(document.hidden)c.suspend();else if(want){c.resume();sync()}}catch(e){}});
+ document.addEventListener('visibilitychange',()=>{const c=ctx();if(!c)return;try{if(document.hidden){const p=c.suspend();if(p&&p.catch)p.catch(()=>{})}else if(want){const p=c.resume();if(p&&p.catch)p.catch(()=>{});sync()}}catch(e){}});
 }catch(e){console.warn('v3 music',e)}})();
 </script><script id="v3_18">window.__RIGHERO=false;
 /* ===== v3: rigged + animated heroes and monsters (Meshy), loaded from separate files m/*.glb ===== */
@@ -8081,9 +8081,10 @@ window.__kf=n=>{n=+n||0;const a=Math.abs(n),t=(v,d)=>(+v.toFixed(d)).toString();
  const ZL=['They say when a player goes idle, a Barbie somewhere loses a slipper.','Once every blue moon, when a dove takes flight, a player gets a visit from a cheeky dragon.','Sleeping? And here I was waiting for you. Guess I’ll just drain your battery then.','Look at you, leaving your phone while there’s an actual dice war to be had.','QUICK! LOOK BEHIND YOU!!','The wheels on the bus go round and round. Round and round. Round and round.','I counted the pixels on your screen. All of them. Twice.','If you don’t tap something soon, I’m eating your gold. Nom.','Fun fact: dice can’t roll themselves. Believe me, I tried.','Are you blinking really slowly, or are you gone?','I’ve started naming your heroes. The knight is now called Gary.','Hello? Is this thing on? *tap tap*','Your enemy is out there training right now. Just saying.','I’ll just sit here. Quietly. Very quietly. VERY quietly.','Legend says if you stay idle long enough, the dice start rolling 1s forever.','Psst. The shop has new stuff. Don’t tell anyone I told you.','One more minute and I’m changing your name to SleepyPants.','Is it snack time? Did you go get snacks? Bring me one.','I was promised adventure. This is not adventure.','*yawns in dragon*'];
  let zi=-1;function say(d){const b=d.querySelector('.zb');if(!b)return;let i;do{i=Math.floor(Math.random()*ZL.length)}while(i===zi&&ZL.length>1);zi=i;b.textContent=ZL[i];b.style.animation='none';void b.offsetWidth;b.style.animation='';d.__t=Date.now()}
 }catch(e){console.warn('v4 sparky menus',e)}})();
-</script><script id="v4_40_sound">/* ===== v4 (27 Nov): sound pass — a sound for each tile when a hero lands on it, and a fuller victory / defeat fanfare ===== */
+</script><script id="v4_40_sound">/* 9 Dec: resume()/suspend() return promises; on some phones (e.g. Instagram's in-app browser on iOS) they reject with "InvalidStateError: Failed to start the audio device" — swallow it (sound just stays off until the next tap) */var qp=window.__qp=window.__qp||(p=>{try{if(p&&p.catch)p.catch(()=>{})}catch(e){}return p});
+/* ===== v4 (27 Nov): sound pass — a sound for each tile when a hero lands on it, and a fuller victory / defeat fanfare ===== */
 (function w(){if(typeof snd!=='function'||!window.__sfx||typeof SV==='undefined'){setTimeout(w,400);return}try{
- const ctx=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+ const ctx=()=>{try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')qp(AC.resume());return AC}catch(e){return null}};
  const vol=()=>{try{return (SV.vol==null?1:SV.vol)*(SV.set&&SV.set.sfx!=null?SV.set.sfx:1)}catch(e){return 1}};
  /* tone with pitch slide */
  const tone=(f0,f1,d,ty,v,at)=>{const c=ctx();if(!c||!vol())return;const t=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+d);
