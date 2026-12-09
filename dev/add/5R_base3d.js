@@ -2,11 +2,12 @@
    The Play page base window shows the same 3D base model as the board (m/nb5_<base>.js + .jpg, forest m/nb4sq_forest.js), unlit like
    the board (texture colours only), in its own small WebGL canvas over the 2D picture. It sways gently left/right and bobs.
    The 2D picture stays until the model and its texture are in (and is used if WebGL or the model is missing).
-   window.__base3d=0 turns it off. */
+   window.__base3d=0 turns it off.
+   23:10 (Pix): while the model shows, the base window has the hero window's blue background, grid lines and turning light rays. */
 (function w(){const V=window.THREE;if(!V||!V.GLTFLoader||!window.__texJ){setTimeout(w,700);return}try{
  const N5=['mine','fire','ice','castle','electric','market'],D={},ask={};
  let R=null,cv=null,S=null,cam=null,holder=null,key='',raf=0,failed=false;const dpr=Math.min(devicePixelRatio||1,2);
- const css=document.createElement('style');css.textContent='.b4st canvas.b3d{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(0 0 8px #7ff0d0aa) drop-shadow(0 6px 6px #000a)}.b4st.b3on .b4base{visibility:hidden}';document.head.appendChild(css);
+ const css=document.createElement('style');css.textContent='.b4st canvas.b3d{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(0 0 7px #8fd0ff) drop-shadow(0 6px 6px #000a)}.b4st.b3on .b4base{visibility:hidden}#mb .b4 .b4st.bst.b3on{background:radial-gradient(ellipse 70% 60% at 50% 52%,#d8f0ff 0%,#7cc4ff 16%,#3a80e8 34%,#2238a0 56%,#161c52 80%,#0e1230 100%)!important;box-shadow:inset 0 0 0 2px #d8a840,inset 0 0 18px #000a}#mb .b4 .b4st.bst.b3on::before{background:repeating-linear-gradient(0deg,#ffffff08 0 14px,transparent 14px 28px),repeating-linear-gradient(90deg,#00000014 0 1px,transparent 1px 34px)}#mb .b4 .b4st.bst.b3on::after{content:"";position:absolute;left:50%;top:46%;width:150%;height:150%;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,#bfe4ff22 0 4deg,transparent 4deg 16deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 46%);mask:radial-gradient(circle,#000 8%,transparent 46%);animation:pla_rot 22s linear infinite;pointer-events:none}';document.head.appendChild(css);
  const b64=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
  function parse(k,buf,tex){new V.GLTFLoader().parse(buf,'',g=>{let m=null;g.scene.traverse(c=>{if(c.isMesh&&!m)m=c});if(!m)return;const geo=m.geometry;geo.computeBoundingBox();
    const fin=mp=>{if(mp){mp.encoding=V.LinearEncoding;mp.anisotropy=8;mp.needsUpdate=true}D[k]={geo,mat:new V.MeshBasicMaterial({map:mp||null,color:mp?0xffffff:0x888888})};key='';sync()};
