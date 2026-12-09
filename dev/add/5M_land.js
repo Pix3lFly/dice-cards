@@ -118,10 +118,6 @@ html.ls5 body #menu.v2 #mb>.spn2.ls5ml>.opr.all{grid-column:2!important;grid-row
 html.ls5 body #menu.v2 #mb>.spn2.ls5ml>.ls5l .frh{justify-content:center!important;border-radius:12px!important;padding:8px!important;border:2px solid #e8b84e!important;background:linear-gradient(#2a3266,#1a1f44)!important}
 html.ls5 body #menu.v2 #mb>.spn2:has(>.flst.top)>.flst.top{flex:1 1 0!important;min-height:0!important;height:auto!important}
 /* settings: owner panel on the left, settings list on the right */
-html.ls5 body #menu.v2 #mb>.spn2>.flst.sset{display:grid!important;grid-template-columns:200px 1fr!important;column-gap:16px!important;align-items:start!important}
-html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.opent{grid-column:1!important;margin:6px 0 0!important;width:100%!important}
-html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.sbub{grid-column:2!important;height:auto!important}
-html.ls5 body #menu.v2 #mb>.spn2>.flst.sset:not(:has(>.opent))>.sbub{grid-column:1/-1!important}
 html.ls5 body #menu.v2 #mb>.spn2>.flst.sset .fr3.st{height:26px!important;min-height:26px!important;padding:0 10px!important}
 html.ls5 body #menu.v2 #mb>.spn2>.flst.sset .fr3.st b{font-size:15px!important}
 html.ls5 body #menu.v2 #mb>.spn2>.flst.sset .sbub{padding:4px 10px!important}
@@ -156,6 +152,17 @@ html.ls5 body #menu.v2 .sk5p .s5{zoom:.68}
 html.ls5 body #menu.v2 .mpop>.uc{max-height:calc(100% - 20px)!important;overflow-y:auto!important}
 /* Sparky's tips live outside the menu: scale them with it */
 html.ls5 body #sp4{zoom:calc(var(--lsz) * .62)}
+/* 9 Dec fixes from Pix's PC photos: signed-in settings (Log out / Delete account box) overlapped the list; gift counter ran out of its box */
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.sbub.sdz .fr3.st{height:auto!important;min-height:36px!important;padding:3px 10px!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5fr>.ls5l .gf3,html.ls5 body #menu.v2 #mb>.spn2.ls5fr>.ls5l .gf3 *{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5fr>.ls5l .gf3{width:auto!important;height:auto!important;font-size:13px!important;line-height:1.35!important;padding:8px 10px!important;text-align:left!important}
+
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset{display:block!important;overflow-y:auto!important;position:relative!important}
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.opent{position:absolute!important;left:0!important;top:6px!important;width:200px!important;margin:0!important}
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset:has(>.opent)>.sbub{margin-left:216px!important}
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.sbub{display:block!important;max-height:none!important;overflow:visible!important;height:auto!important;margin-bottom:10px!important}
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.sbub>.fr3.st{display:flex!important}
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.sbub.sdz .fr3.st{height:auto!important;min-height:36px!important;padding:3px 10px!important}
 `;
  const VH=540,VW=960,R=document.documentElement;
  window.__ls5on=()=>R.classList.contains('ls5');

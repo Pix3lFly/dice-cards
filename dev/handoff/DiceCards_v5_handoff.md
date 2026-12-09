@@ -98,7 +98,8 @@ A copy of this doc is kept in the repo at `dev/handoff/DiceCards_v5_handoff.md`:
   - Quests: Rewards = daily login (left, `.dls` zoom 1.3) | daily quests + chests, chest-info as a parchment card; Achievements = wide rows.
   - Start screen box wider (`#splash .spB`); skin window scaled to fit (zoom .68, same design); `.mpop>.uc` max height = screen; Sparky's tip (`#sp4`) scaled with the menu.
   - Not built: Mail "Sent" box (no sent-mail view exists), the wide skin-window design (photo 13) — scaled portrait design for now.
-- Latest: artifact `1796807997-0c11`.
+  - 9 Dec fix (Pix PC photos): signed-in Settings — the Log out / Delete account box (`.sbub.sdz`, 49_settings) overlapped the list; `.sset` is now block layout (owner panel button absolute on the left, lists 216 px in, scrolls). Friends gift counter (`.gf3` copy) wraps inside the left column.
+- Latest: artifact `1796810159-1e41`.
 
 ## Ideas given to Pix, not built ("none yet, I'll tell you later")
 - 5 Dec 04:03 new special cards. 3 pts: Ambush (trap a tile ahead of the foe), Pickpocket (steal a random card), Mirror (reflect the next foe special), Overcharge (next attack ×2), Grapple (pull foe 3 tiles), Loaded die (next move card = any 1–6), Fortify (base acts one level higher, 3 turns), Second wind (+6 HP and cleanse). 4 pts Extreme: Meteor (2× AP hit anywhere), Time warp (extra turn), Lockdown (foe to jail), Switcheroo (swap positions), Earthquake (reshuffle tiles), Doppelgänger (copy foe's last special), Summon (monsters on 3 tiles ahead of foe), Midas touch (gold ×2 for 3 turns). 1–2 pts: Scout, Roadblock, Reroll.
