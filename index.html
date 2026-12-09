@@ -864,7 +864,7 @@ const CAT=[
 {id:'hgold',n:'Treasure',h:'+12 gold',a:'👑',cost:2,fx:i=>{P[i].gold+=12}},
 {id:'stun',n:'Stun',h:'foe skips a turn',a:'⚡',cost:2,fx:i=>{P[1-i].skip=1}},
 {id:'swapg',n:'Swap gold',h:'trade gold',a:'🔄',cost:2,fx:i=>{const a=P[i],b=P[1-i],g=a.gold;a.gold=b.gold;b.gold=g}},
-{id:'tele',n:'Portal',h:'to nearest portal',a:'🌀',cost:2,fx:i=>{const p=P[i],o=P[1-i],cd=(a,b)=>Math.min(Math.abs(a-b),24-Math.abs(a-b)),d=[6,18].sort((a,b)=>cd(p.pos,a)-cd(p.pos,b))[0],e=d===6?18:6;p.via=p.pos;p.via2=d;p.pos=e;if(o.pos===d||o.pos===e){o.via=o.pos;o.wf=i;o.pos=p.base;o.jail=1;o.fails=0;o.esc=null;log(p.name+' uses the portal and jails '+o.name+'!')}else log(p.name+' uses the portal!')}},
+{id:'tele',n:'Portal',h:'to nearest portal',a:'🌀',cost:2,fx:i=>{const p=P[i],o=P[1-i],cd=(a,b)=>Math.min(Math.abs(a-b),24-Math.abs(a-b)),d=[6,18].sort((a,b)=>cd(p.pos,a)-cd(p.pos,b)||((b-p.pos+24)%24)-((a-p.pos+24)%24))[0],e=d===6?18:6;p.via=p.pos;p.via2=d;p.pos=e;if(o.pos===d||o.pos===e){o.via=o.pos;o.wf=i;o.pos=p.base;o.jail=1;o.fails=0;o.esc=null;log(p.name+' uses the portal and jails '+o.name+'!')}else log(p.name+' uses the portal!')}},
 {id:'swapc',n:'Swap hands',h:'trade cards',a:'🃏',cost:3,fx:i=>{const a=P[i],b=P[1-i],h=a.hand;a.hand=b.hand;b.hand=h}},
 {id:'ex1',x:1,n:'Cardstorm',h:'foe hand becomes random',a:'🌪️',cost:4,fx:i=>{const o=P[1-i],n=o.hand.length;o.hand=[];for(let k=0;k<n;k++)o.hand.push(pick(DEF))}},
 {id:'ex2',x:1,n:'Blink',h:'jump to nearest attack tile',a:'🏹',cost:4,fx:i=>{const p=P[i];for(let d=1;d<24;d++){if(T[(p.pos+d)%24]==='atk'){window.__spMv=1;try{move(i,d)}finally{window.__spMv=0}return}}}},
