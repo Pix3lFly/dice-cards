@@ -129,7 +129,11 @@ html.ls5 body #menu.v2 #mb>.spn2:has(>.ghd)>.flst{grid-column:2!important;grid-r
 html.ls5 body #menu.v2 #mb>.spn2:has(>.ghd)>.lv{grid-column:1/-1!important;justify-self:center!important;width:260px!important;margin:0!important}
 
 /* ---------- Quests → Rewards: daily login left, quests + chests right ---------- */
-html.ls5 body #menu.v2 #mb:has(>.dq3){display:grid!important;grid-template-columns:1fr 1.25fr!important;grid-template-rows:auto 1fr 1.15fr!important;column-gap:12px!important;row-gap:8px!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3){display:grid!important;grid-template-columns:1fr 1.25fr!important;grid-template-rows:auto 1fr 1.15fr!important;column-gap:10px!important;row-gap:8px!important;padding:0 12px 12px!important;box-sizing:border-box!important}
+/* one big frame behind both panels, the tabs sit on it (Pix: tabs looked cut off / not linked) */
+html.ls5 body #menu.v2 #mb:has(>.dq3)::before{content:'';position:absolute;left:0;right:0;top:36px;bottom:0;z-index:0;border:3px solid #e8b84e;border-radius:16px;background:linear-gradient(#1f2440,#161a2e);box-shadow:inset 0 0 0 2px #6a4a12,0 0 0 2px #3a2208,0 6px 14px #000a;pointer-events:none}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>*{position:relative;z-index:1}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.stabs{margin-bottom:2px!important;z-index:2}
 html.ls5 body #menu.v2 #mb:has(>.dq3)>.stabs{grid-column:1/-1!important;grid-row:1!important;justify-self:center!important}
 html.ls5 body #menu.v2 #mb:has(>.dq3)>.spn2{grid-column:1!important;grid-row:2/4!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;align-items:center!important;padding:12px!important}
 html.ls5 body #menu.v2 #mb:has(>.dq3)>.spn2>.dls{zoom:1.3}
@@ -145,7 +149,7 @@ html.ls5 body #menu.v2 #mb:has(>.dq3)>.jsc b{font-size:11px!important}
 html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist{flex:1 1 0!important;min-height:0!important;height:auto!important;overflow-y:auto!important}
 
 /* ---------- start screen ---------- */
-html.ls5 body #splash .spB{zoom:calc(var(--lsz) * .78);width:640px!important;max-width:none!important}
+html.ls5 body #splash .spB{zoom:calc(var(--lsz) * .8);width:640px!important;flex:none!important;max-width:none!important;position:relative;z-index:2}
 
 /* ---------- popups: never taller than the screen ---------- */
 html.ls5 body #menu.v2 .sk5p .s5{zoom:.68}
@@ -175,6 +179,19 @@ html.ls5 body #menu.v2 #mb .b4in>.b4g{zoom:.8!important}
 html.ls5 body #menu.v2 #mb .b4{align-items:center!important}
 html.ls5 body #menu.v2 #mb.ch4 .hv3 .hsh{zoom:.9}
 html.ls5 body #menu.v2 #mb>.spn2.dk3>.dsl{height:98px!important;min-height:98px!important;box-sizing:border-box!important;align-items:center!important}
+
+html.ls5 body #splash::after{bottom:calc(var(--lsz) * 128px)!important;top:calc(14px + 40svh * .521 + 4px)!important}
+html.ls5 body #splash::before{width:40svh!important}
+
+/* Play (Pix 12:52): panels closer, arrows inside the panels, both the same size */
+html.ls5 body #menu.v2 #mb .b4in{column-gap:16px!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p{width:420px!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p .b4r{position:relative!important;padding:0 30px!important;box-sizing:border-box!important;justify-content:space-between!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p .b4a.l{left:2px!important;right:auto!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p .b4a.r{right:2px!important;left:auto!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p .b4a{position:absolute!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important}
+/* never let anything make the page wider than the screen (a sideways overflow re-sizes the layout on phones) */
+html.ls5,html.ls5 body{overflow:hidden!important;overscroll-behavior:none!important}
 `;
  const VH=540,VW=960,R=document.documentElement;
  window.__ls5on=()=>R.classList.contains('ls5');
@@ -182,7 +199,9 @@ html.ls5 body #menu.v2 #mb>.spn2.dk3>.dsl{height:98px!important;min-height:98px!
   const W=innerWidth,H=innerHeight,on=window.__LS5!==0&&W>H*1.05;
   R.classList.toggle('ls5',on);const M=document.getElementById('menu');if(!M)return;
   if(!on){if(M.dataset.ls5){delete M.dataset.ls5;M.style.zoom='';M.style.width='';M.style.height='';M.style.right='';M.style.bottom='';delete M.dataset.fz}return}
-  const z=Math.min(H/VH,W/VW),k=z.toFixed(4)+'|'+W+'x'+H;if(M.dataset.ls5===k)return;M.dataset.ls5=k;M.dataset.fz='ls5';
+  const z=Math.min(H/VH,W/VW),k=z.toFixed(4)+'|'+W+'x'+H;if(M.dataset.ls5===k)return;
+  /* ignore tiny size wobbles (bars sliding in/out) so the menu doesn't rescale and flicker */
+  const pz=parseFloat(M.style.zoom)||0;if(M.dataset.ls5&&pz&&Math.abs(z-pz)/pz<.015&&Math.abs(W/pz-parseFloat(M.style.width))<12)return;M.dataset.ls5=k;M.dataset.fz='ls5';
   M.style.zoom=z.toFixed(4);M.style.right='auto';M.style.bottom='auto';M.style.width=(W/z).toFixed(1)+'px';M.style.height=(H/z).toFixed(1)+'px';
   R.style.setProperty('--lsz',z.toFixed(4))}catch(e){}}
  addEventListener('resize',fit);setInterval(fit,700);fit();

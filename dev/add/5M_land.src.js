@@ -10,7 +10,9 @@
   const W=innerWidth,H=innerHeight,on=window.__LS5!==0&&W>H*1.05;
   R.classList.toggle('ls5',on);const M=document.getElementById('menu');if(!M)return;
   if(!on){if(M.dataset.ls5){delete M.dataset.ls5;M.style.zoom='';M.style.width='';M.style.height='';M.style.right='';M.style.bottom='';delete M.dataset.fz}return}
-  const z=Math.min(H/VH,W/VW),k=z.toFixed(4)+'|'+W+'x'+H;if(M.dataset.ls5===k)return;M.dataset.ls5=k;M.dataset.fz='ls5';
+  const z=Math.min(H/VH,W/VW),k=z.toFixed(4)+'|'+W+'x'+H;if(M.dataset.ls5===k)return;
+  /* ignore tiny size wobbles (bars sliding in/out) so the menu doesn't rescale and flicker */
+  const pz=parseFloat(M.style.zoom)||0;if(M.dataset.ls5&&pz&&Math.abs(z-pz)/pz<.015&&Math.abs(W/pz-parseFloat(M.style.width))<12)return;M.dataset.ls5=k;M.dataset.fz='ls5';
   M.style.zoom=z.toFixed(4);M.style.right='auto';M.style.bottom='auto';M.style.width=(W/z).toFixed(1)+'px';M.style.height=(H/z).toFixed(1)+'px';
   R.style.setProperty('--lsz',z.toFixed(4))}catch(e){}}
  addEventListener('resize',fit);setInterval(fit,700);fit();
