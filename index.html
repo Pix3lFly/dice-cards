@@ -9796,19 +9796,26 @@ html.ls5 body #menu.v2 #mb>.spn2.dk3>.dsl{height:98px!important;min-height:98px!
 html.ls5 body #splash::after{bottom:calc(var(--lsz) * 128px)!important;top:calc(14px + 40svh * .521 + 4px)!important}
 html.ls5 body #splash::before{width:40svh!important}
 
-/* Play (Pix 12:52): panels closer, arrows inside the panels, both the same size */
-html.ls5 body #menu.v2 #mb .b4in{column-gap:16px!important}
-html.ls5 body #menu.v2 #mb .b4in>.b4p{width:420px!important}
-html.ls5 body #menu.v2 #mb .b4in>.b4p .b4r{position:relative!important;padding:0 30px!important;box-sizing:border-box!important;justify-content:space-between!important}
-html.ls5 body #menu.v2 #mb .b4in>.b4p .b4a.l{left:2px!important;right:auto!important}
-html.ls5 body #menu.v2 #mb .b4in>.b4p .b4a.r{right:2px!important;left:auto!important}
-html.ls5 body #menu.v2 #mb .b4in>.b4p .b4a{position:absolute!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important}
+/* Play (Pix 12:52 / 13:15): panels closer together (each hugs the middle), arrows stay where they were, outside the panels */
+html.ls5 body #menu.v2 #mb .b4in{column-gap:72px!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p:not(.bs){justify-self:end!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p.bs{justify-self:start!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4g{justify-self:center!important}
 /* never let anything make the page wider than the screen (a sideways overflow re-sizes the layout on phones) */
 html.ls5,html.ls5 body{overflow:hidden!important;overscroll-behavior:none!important}
 /* 9 Dec (Pix video): picking a hero/base keeps the OLD page on top (absolute) while the new pictures decode (19_battle hold());
    the landscape .b4 rule made that copy a second, normal-flow page for a moment = the flicker. Keep it exactly over the new one. */
 html.ls5 body #menu.v2 #mb>.b4[style*="absolute"]{position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;z-index:5!important}
 html.ls5 body #menu.v2 #mb.b4on{position:relative!important}
+/* 9 Dec 13:16 (Pix): top bar and bottom buttons clear of the gold screen frame */
+html.ls5 body #menu.v2{padding:22px 40px 20px!important}
+html.ls5 body #menu.v2 #mt{margin-top:0!important}
+html.ls5 body #menu.v2 #mb{margin-top:8px!important;margin-bottom:6px!important}
+html.ls5 body #menu.v2 #nv button{height:72px!important;flex-basis:104px!important;width:104px!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3){grid-template-rows:auto 1.05fr 1fr!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.dq3{zoom:.92}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.spn2>.dls{zoom:1.2!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3)>*{zoom:.7!important}
 `;
  const VH=540,VW=960,R=document.documentElement;
  window.__ls5on=()=>R.classList.contains('ls5');
