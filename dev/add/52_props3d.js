@@ -4,7 +4,7 @@
    and come back if a model is missing (easy to revert: window.__pr4off=1 or remove this file).
    Shops turn to face the middle island; everything else faces the camera. The monster duel on the island uses the same model. ===== */
 (function(){try{
-const KEYS=['atk','shop'],/* 2 Dec: potion, trap, chest, gold, monsters, spell book reverted to sprites */ask={},MD={};
+const KEYS=[]/* 9 Dec 17:44 (Pix): "use the old shop and sword sprite models" — sword and shop back to sprites on both boards (was ['atk','shop']) */,/* 2 Dec: potion, trap, chest, gold, monsters, spell book reverted to sprites */ask={},MD={};
 const H={atk:1.38,heal:.78,gold:.78,free:.8,trap:.5,shop:1.09,book:.66,mon1:.82,mon2:1.0,mon3:1.18},WMAX={atk:1.25,heal:.95,gold:1.0,free:1.0,trap:1.05,shop:1.44,book:1.05,mon1:1.0,mon2:1.15,mon3:1.3};
 function want(k){if(ask[k])return;ask[k]=1;const s=document.createElement('script');s.src='m/pr4_'+k+'.js?v='+(k==='shop'?2:1);s.onload=()=>parse(k);s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
 function parse(k){const L=window.THREE&&THREE.GLTFLoader,G=window.__3,d=window.__PR4&&window.__PR4[k];if(!d)return;if(!L||!G||!G.V){setTimeout(()=>parse(k),500);return}
