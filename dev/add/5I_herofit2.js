@@ -9,8 +9,10 @@
   const c=document.createElement('canvas'),w=c.width=Math.min(im.naturalWidth,256),h=c.height=Math.max(1,Math.round(im.naturalHeight*w/im.naturalWidth)),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);
   const d=x.getImageData(0,0,w,h).data;let t=h,b=-1,l=w,r=-1;for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>60){if(y<t)t=y;if(y>b)b=y;if(i<l)l=i;if(i>r)r=i}
   if(b<0)return null;return BB[k]={t:t/h,b:(b+1)/h,l:l/w,r:(r+1)/w}};
- const old=window.__b4fit;
- window.__b4fit=function(im){try{if(window.__hf2Off||!im.naturalWidth){return old&&old(im)}
+ /* 9 Dec 19:07 fix: 19_battle defines its own __b4fit only once its art (__BT4) has downloaded — on a slow/fresh start that came
+    AFTER this file and replaced the per-skin fit (legendary pictures stuck out of the window again). Now this fit is installed
+    over whatever __b4fit is current, and re-installed if anything replaces it later. */
+ let old=null;const mine=function(im){try{if(window.__hf2Off||!im.naturalWidth){return old&&old(im)}
   const st=im.parentNode;if(!st)return;const W=st.clientWidth,H=st.clientHeight;if(!W||!H)return;const f=box(im);if(!f)return old&&old(im);
   const ped=st.querySelector('.b4ped'),ph=ped&&ped.offsetHeight||24,feet=2+ph*.5;
   const sk=+((im.className.match(/\bsk(\d)/)||[])[1]||0),nw=im.naturalWidth,nh=im.naturalHeight;
@@ -19,6 +21,9 @@
   const ww=nw*s,hh=nh*s,S=(p,v)=>im.style.setProperty(p,v,'important');
   S('width',ww.toFixed(1)+'px');S('height',hh.toFixed(1)+'px');S('max-width','none');S('max-height','none');
   S('left',(W/2+(.5-(f.l+f.r)/2)*ww).toFixed(1)+'px');S('bottom',(feet-(1-f.b)*hh).toFixed(1)+'px');S('object-fit','fill')}catch(e){try{old&&old(im)}catch(e2){}}};
+ const install=()=>{if(window.__b4fit===mine)return;old=window.__b4fit||null;window.__b4fit=mine;
+  document.querySelectorAll('.b4hero').forEach(im=>{if(im.complete)mine(im)})};
+ install();setInterval(install,500);
  /* pictures already on screen */
  setTimeout(()=>document.querySelectorAll('.b4hero').forEach(im=>{if(im.complete)window.__b4fit(im)}),300);
  addEventListener('resize',()=>setTimeout(()=>document.querySelectorAll('.b4hero').forEach(im=>{if(im.complete)window.__b4fit(im)}),150));
