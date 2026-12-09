@@ -79,7 +79,7 @@ A copy of this doc is kept in the repo at `dev/handoff/DiceCards_v5_handoff.md`:
 - **5 Dec 09:53 — portals nudged towards the enemy base** (both boards, `20_portal.js` make5): lower-left portal (tile 18) +.22 world x (`__p5rt`), upper-right (tile 6) +.22 world z (`__p5dn`); landing spots follow (spot = platform centre).
 - **9 Dec — audio start error** (Pix forwarded a player report: iPhone, Instagram in-app browser, `PROMISE InvalidStateError: Failed to start the audio device`): `AudioContext.resume()/suspend()` promises are now caught — V3 music (patches `music resume no reject`, `music suspend no reject`) and 40_sound (`qp()` / `window.__qp`). Sound simply stays off on such browsers until it can start; no error box.
 - Pix sometimes still sees an old version after a publish: tell him to close the artifact or app fully and reopen.
-- Latest: artifact `1796x`.
+- Latest: artifact `1796795946-aa7d`, repo `7b0dbd5`.
 
 ## Ideas given to Pix, not built ("none yet, I'll tell you later")
 - 5 Dec 04:03 new special cards. 3 pts: Ambush (trap a tile ahead of the foe), Pickpocket (steal a random card), Mirror (reflect the next foe special), Overcharge (next attack ×2), Grapple (pull foe 3 tiles), Loaded die (next move card = any 1–6), Fortify (base acts one level higher, 3 turns), Second wind (+6 HP and cleanse). 4 pts Extreme: Meteor (2× AP hit anywhere), Time warp (extra turn), Lockdown (foe to jail), Switcheroo (swap positions), Earthquake (reshuffle tiles), Doppelgänger (copy foe's last special), Summon (monsters on 3 tiles ahead of foe), Midas touch (gold ×2 for 3 turns). 1–2 pts: Scout, Roadblock, Reroll.
