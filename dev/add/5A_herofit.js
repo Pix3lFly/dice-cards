@@ -7,7 +7,7 @@
  const grow=()=>{if(busy)return;busy=true;try{
   const mb=document.getElementById('mb');if(!mb)return;const kids=[...mb.children];
   const clear=()=>kids.forEach(c=>{if(c.dataset.hf){c.style.zoom='';c.style.width='';delete c.dataset.hf}});
-  if(window.__heroFit===0||!mb.querySelector('.hv3')||!matchMedia('(orientation:landscape)').matches||(parseFloat(mb.style.zoom)||1)<.999){clear();return}
+  if(window.__heroFit===0||(window.__ls5on&&__ls5on())||!mb.querySelector('.hv3')||!matchMedia('(orientation:landscape)').matches||(parseFloat(mb.style.zoom)||1)<.999){clear();return}
   clear();const sp=mb.querySelector('.spn2');if(!sp)return;
   const T=mb.getBoundingClientRect().top,S=sp.getBoundingClientRect().bottom;let b=0;
   kids.forEach(c=>{(c===sp?[...c.children]:[c]).forEach(k=>{const q=k.getBoundingClientRect();if(q.height>0)b=Math.max(b,q.bottom)})});

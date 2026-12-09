@@ -1,0 +1,153 @@
+/* ---------- shell ---------- */
+html.ls5 body #menu.v2{box-sizing:border-box!important;padding:10px 40px 8px!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+html.ls5 body #menu.v2 #mt{flex:none!important;width:540px!important;max-width:none!important;height:46px!important;margin:4px auto 6px!important;transform:scale(1.12);transform-origin:50% 0}
+html.ls5 body #menu.v2 #mb{flex:1 1 0!important;min-height:0!important;width:min(880px,100%)!important;max-width:none!important;margin:6px auto 0!important;padding:0!important;overflow:visible!important}
+html.ls5 body #menu.v2 #nv{flex:none!important;width:640px!important;max-width:none!important;margin:4px auto 0!important;gap:6px!important;justify-content:center!important}
+html.ls5 body #menu.v2 #nv button{flex:0 0 112px!important;width:112px!important;height:78px!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center bottom!important}
+html.ls5 body #menu.v2 #nv button.on{transform:scale(1.1) translateY(-3px)!important}
+html.ls5 body #menu.v2 #mt{width:470px!important;transform:none!important;height:44px!important;margin-top:2px!important}
+
+/* ---------- Play ---------- */
+html.ls5 body #menu.v2 #mb .b4{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important}
+html.ls5 body #menu.v2 #mb .b4in{zoom:1!important;transform:none!important;width:100%!important;max-width:none!important;height:auto!important;display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:44px!important;row-gap:10px!important;align-items:stretch!important;justify-items:center!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p{zoom:.86;width:410px!important;margin:26px 0 0!important;height:auto!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4g{grid-column:1/-1!important;zoom:.86;width:390px!important;margin:0!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p .b4r,html.ls5 body #menu.v2 #mb .b4in>.b4p .b4s{width:auto!important;max-width:none!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p .b4r{justify-content:center!important;gap:6px!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p .b4st.bst{height:192px!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p .b4st.bst img.b4emp.b,html.ls5 body #menu.v2 #mb .b4in>.b4p .b4st.bst>img{object-fit:contain!important}
+
+/* ---------- pages with tabs: tabs row, big framed panel, "?" next to the tabs ---------- */
+html.ls5 body #menu.v2 #mb:has(>.stabs){display:flex!important;flex-direction:column!important;align-items:stretch!important;position:relative!important;width:min(800px,100%)!important;gap:0!important}
+html.ls5 body #menu.v2 #mb:has(>.stabs)>*{zoom:1!important;width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+html.ls5 body #menu.v2 #mb>.stabs{flex:none!important;width:590px!important;align-self:center!important;margin:0 0 -2px!important;height:38px!important;gap:6px!important;padding:0!important;z-index:2}
+html.ls5 body #menu.v2 #mb>.stabs .stb{flex:1 1 0!important;height:36px!important;font-size:17px!important;margin-top:2px!important}
+html.ls5 body #menu.v2 #mb>.stabs .stb.on{height:38px!important;margin-top:0!important}
+html.ls5 body #menu.v2 #mb>.stabs .stb span{font-size:17px!important}
+html.ls5 body #mtq{left:var(--mtqx)!important;right:auto!important;top:var(--mtqy)!important;width:calc(34px * var(--lsz))!important;height:calc(34px * var(--lsz))!important;font-size:calc(21px * var(--lsz))!important}
+html.ls5 body #menu.v2 #mb>.spn2{flex:1 1 0!important;min-height:0!important;box-sizing:border-box!important;border:3px solid #e8b84e!important;border-radius:16px!important;background:linear-gradient(#1f2440,#161a2e)!important;box-shadow:inset 0 0 0 2px #6a4a12,0 0 0 2px #3a2208,0 6px 14px #000a!important;padding:12px!important;overflow:hidden!important}
+
+/* ---------- Arsenal → Heroes ---------- */
+html.ls5 body #menu.v2 #mb.ch4>.prow{position:absolute!important;left:12px!important;top:52px!important;bottom:12px!important;width:56px!important;display:flex!important;flex-direction:column!important;justify-content:space-around!important;align-items:center!important;padding:4px 0!important;background:none!important;border:0!important;box-shadow:none!important;z-index:3}
+html.ls5 body #menu.v2 #mb.ch4>.prow .pb{width:46px!important;height:46px!important;flex:none!important;margin:0!important}
+html.ls5 body #menu.v2 #mb.ch4>.prow .pb img{width:100%!important;height:100%!important}
+html.ls5 body #menu.v2 #mb.ch4>.spn2.hv3{display:grid!important;grid-template-columns:330px 1fr!important;column-gap:14px!important;padding:12px 12px 12px 72px!important}
+html.ls5 body #menu.v2 #mb.ch4 .hv3 .hst{height:auto!important;min-height:0!important;margin:0!important}
+html.ls5 body #menu.v2 #mb.ch4 .hv3 .hsh{height:auto!important;min-height:0!important;margin:0!important;display:flex!important}
+html.ls5 body #menu.v2 #mb.ch4 .hv3 .hsh .grs{flex:1!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important;height:100%!important}
+html.ls5 body #menu.v2 #mb.ch4 .hv3 .hsh .gr.g3{width:auto!important;height:100%!important;justify-content:space-evenly!important}
+html.ls5 body #menu.v2 #mb.ch4 .hv3 .hst img.chh{zoom:1.45}
+
+/* ---------- Arsenal → Bases ---------- */
+html.ls5 body #menu.v2 #mb>.brow{flex:none!important;height:56px!important;margin:0 0 8px!important;padding:0 20px!important;display:flex!important;justify-content:center!important;gap:24px!important;align-items:center!important}
+html.ls5 body #menu.v2 #mb>.brow .pb{width:46px!important;height:46px!important;flex:none!important;margin:0!important}
+html.ls5 body #menu.v2 #mb>.brow .pb img{width:100%!important;height:100%!important}
+html.ls5 body #menu.v2 #mb>.spn2.bv3{display:grid!important;grid-template-columns:1.25fr 1fr!important;column-gap:12px!important}
+html.ls5 body #menu.v2 #mb.cb4 .bv3 .bsh,html.ls5 body #menu.v2 #mb .bv3 .bsh{height:auto!important;min-height:0!important;margin:0!important}
+html.ls5 body #menu.v2 #mb .bv3 .bef4{height:auto!important;margin:0!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important}
+
+/* ---------- Arsenal → Deck ---------- */
+html.ls5 body #menu.v2 #mb>.spn2.dk3{display:grid!important;grid-template-columns:118px 1fr 1fr!important;grid-template-rows:auto auto auto auto 1fr!important;
+ grid-template-areas:"ld h1 g" "ld sl g" "ld pp g" "ld h2 g" "ld fl n"!important;column-gap:14px!important;row-gap:6px!important;align-content:stretch!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>*{margin:0!important;width:auto!important;max-width:none!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.lds{grid-area:ld!important;display:flex!important;flex-direction:column!important;gap:8px!important;height:auto!important;padding:8px!important;border:2px solid #e8b84e99!important;border-radius:12px!important;background:#0003!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.lds .ld{flex:1 1 0!important;width:100%!important;height:auto!important;max-height:72px!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.lds .ld b{font-size:19px!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.lds .ld small{font-size:12px!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.lds+.dkh{grid-area:h1!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.dsl{grid-area:sl!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.pps{grid-area:pp!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.pps+.dkh{grid-area:h2!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.dflt{grid-area:fl!important;align-self:start!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.dgd{grid-area:g!important;min-height:0!important;height:auto!important;overflow-y:auto!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.dnf{grid-area:n!important;align-self:end!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.dsl{height:auto!important;min-height:0!important;padding:8px!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.dflt{gap:5px!important;justify-content:flex-start!important;flex-wrap:nowrap!important}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.dflt button{font-size:14px!important;padding:0 9px!important;height:26px!important;flex:none!important}
+
+/* ---------- Shop ---------- */
+html.ls5 body #menu.v2 #mb.sh4>.stabs{height:44px!important;width:620px!important}
+html.ls5 body #menu.v2 #mb.sh4>.stabs .stb{flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:42px!important;padding:0 10px!important}
+html.ls5 body #menu.v2 #mb.sh4>.stabs .stb.on{height:44px!important}
+html.ls5 body #menu.v2 #mb.sh4>.stabs .stb img{height:34px!important;width:auto!important;position:static!important;margin:0!important;transform:none!important}
+html.ls5 body #menu.v2 #mb.sh4>.stabs .stb span{position:static!important;font-size:18px!important;transform:none!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2{display:flex!important;flex-direction:column!important;padding:12px 22px 46px!important;gap:10px!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2>.shd{flex:none!important;width:auto!important;display:flex!important;align-items:center!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2>.ogr,html.ls5 body #menu.v2 #mb.sh4>.spn2>.gpk3>.ogr{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:1fr!important;grid-template-rows:none!important;grid-auto-rows:1fr!important;align-items:stretch!important;gap:14px!important;flex:1 1 0!important;min-height:0!important;width:auto!important;height:auto!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2>.ogr>.ocd,html.ls5 body #menu.v2 #mb.sh4>.spn2>.gpk3>.ogr>.ocd{width:auto!important;height:auto!important;min-height:0!important;justify-content:space-evenly!important}
+html.ls5 body #menu.v2 #mb.sh4>.stl{position:absolute!important;left:50%!important;bottom:-20px!important;transform:translateX(-50%)!important;width:520px!important;height:74px!important;margin:0!important;z-index:4;pointer-events:none}
+html.ls5 body #menu.v2 #mb.sh4>.stl img.stl4{width:100%!important;height:74px!important;object-fit:contain!important}
+html.ls5 body #menu.v2 #mb.sh4:has(.gpk3)>.stl{display:none!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3){padding-bottom:12px!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3)>*{zoom:.78}
+html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3){gap:6px!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2>.gpk3>.ogr{flex:1 1 auto!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2>.gpk3{flex:1.25 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:6px!important;margin:0!important;width:auto!important;height:auto!important;padding:0!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3){justify-content:space-between!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3)>.shd{height:auto!important;min-height:0!important;margin:0!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3)>.ogr,html.ls5 body #menu.v2 #mb.sh4>.spn2>.gpk3,html.ls5 body #menu.v2 #mb.sh4>.spn2>.gpk3>.ogr{flex:none!important}
+html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3) .ocd{justify-content:flex-start!important;gap:4px!important}
+
+/* ---------- Social ---------- */
+html body #menu.v2 #mb .spn2>:is(.ls5l,.ls5r){display:none}
+html.ls5 body #menu.v2 #mb .ls5x{display:none!important}
+html.ls5 body #menu.v2 #mb>.stabs .stb .v4d.tb{top:4px!important}
+html.ls5 body #menu.v2 #mb.c3>.stabs,html.ls5 body #menu.v2 #mb:has(>.stabs .stb:nth-child(4))>.stabs{width:640px!important}
+html.ls5 body #menu.v2 #mb>.stabs .stb:has(img){flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:0 8px!important}
+html.ls5 body #menu.v2 #mb>.stabs .stb:has(img) img{height:32px!important;width:auto!important;position:static!important;margin:0!important;transform:none!important}
+html.ls5 body #menu.v2 #mb>.stabs .stb:has(img) span{position:static!important;transform:none!important;font-size:18px!important}
+html.ls5 body #menu.v2 #mb>.spn2>.shd{flex:none!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5fr{display:grid!important;grid-template-columns:150px 1fr 1fr!important;grid-template-rows:auto 1fr auto!important;column-gap:12px!important;row-gap:6px!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5fr>.shd{grid-column:1/-1!important;grid-row:1!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5fr>.ls5l{display:flex!important;flex-direction:column!important;gap:12px!important;grid-column:1!important;grid-row:2!important;padding:10px 8px!important;border:2px solid #e8b84e66!important;border-radius:12px!important;background:#0003!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5fr>.flst{grid-column:2!important;grid-row:2!important;min-height:0!important;height:auto!important;overflow-y:auto!important;margin:0!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5fr>.ls5r{display:block!important;grid-column:3!important;grid-row:2!important;min-height:0!important;overflow-y:auto!important;padding-left:12px!important;border-left:2px solid #e8b84e55!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5fr>.dnt{grid-column:1/-1!important;grid-row:3!important;margin:0!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5fr>.ls5l .frtop{width:100%!important;margin:0!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5fr>.ls5l .gf3{margin:0!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5ml{display:grid!important;grid-template-columns:170px 1fr!important;grid-template-rows:auto 1fr auto!important;column-gap:14px!important;row-gap:6px!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5ml>.shd{grid-column:1/-1!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5ml>.ls5l{display:flex!important;flex-direction:column!important;gap:14px!important;grid-column:1!important;grid-row:2/4!important;padding:6px 14px 0 0!important;border-right:2px solid #e8b84e55!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5ml>.flst{grid-column:2!important;grid-row:2!important;min-height:0!important;height:auto!important;overflow-y:auto!important;margin:0!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5ml>.opr.all{grid-column:2!important;grid-row:3!important;margin:0!important;width:auto!important}
+html.ls5 body #menu.v2 #mb>.spn2.ls5ml>.ls5l .frh{justify-content:center!important;border-radius:12px!important;padding:8px!important;border:2px solid #e8b84e!important;background:linear-gradient(#2a3266,#1a1f44)!important}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.flst.top)>.flst.top{flex:1 1 0!important;min-height:0!important;height:auto!important}
+/* settings: owner panel on the left, settings list on the right */
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset{display:grid!important;grid-template-columns:200px 1fr!important;column-gap:16px!important;align-items:start!important}
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.opent{grid-column:1!important;margin:6px 0 0!important;width:100%!important}
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.sbub{grid-column:2!important;height:auto!important}
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset:not(:has(>.opent))>.sbub{grid-column:1/-1!important}
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset .fr3.st{height:26px!important;min-height:26px!important;padding:0 10px!important}
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset .fr3.st b{font-size:15px!important}
+html.ls5 body #menu.v2 #mb>.spn2>.flst.sset .sbub{padding:4px 10px!important}
+/* guild (member view): level + message on the left, perks on the right */
+html.ls5 body #menu.v2 #mb>.spn2:has(>.ghd){display:grid!important;grid-template-columns:1.1fr 1fr!important;grid-template-rows:auto auto auto 1fr auto!important;column-gap:16px!important;row-gap:8px!important}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.ghd)>.shd{grid-column:1/-1!important}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.ghd)>:is(.gpl,.ghd,.gmb){grid-column:1!important;margin:0!important}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.ghd)>.flst{grid-column:2!important;grid-row:2/5!important;margin:0!important;overflow-y:auto!important;min-height:0!important}
+html.ls5 body #menu.v2 #mb>.spn2:has(>.ghd)>.lv{grid-column:1/-1!important;justify-self:center!important;width:260px!important;margin:0!important}
+
+/* ---------- Quests → Rewards: daily login left, quests + chests right ---------- */
+html.ls5 body #menu.v2 #mb:has(>.dq3){display:grid!important;grid-template-columns:1fr 1.25fr!important;grid-template-rows:auto 1fr 1.15fr!important;column-gap:12px!important;row-gap:8px!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.stabs{grid-column:1/-1!important;grid-row:1!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.spn2{grid-column:1!important;grid-row:2/4!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;align-items:center!important;padding:12px!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.spn2>.dls{zoom:1.3}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.dq3{grid-column:2!important;grid-row:2!important;margin:0!important;height:auto!important;min-height:0!important;overflow:hidden!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.csh .csg{zoom:.9}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.csh{grid-column:2!important;grid-row:3!important;margin:0!important;height:auto!important;min-height:0!important;padding-right:96px!important;position:relative!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.jsc{position:absolute!important;right:14px!important;bottom:18px!important;width:86px!important;height:118px!important;margin:0!important;z-index:3;border-radius:10px!important;border:2px solid #8a5a1a!important;background:linear-gradient(#f7e9c8,#e4c78e)!important;box-shadow:0 3px 6px #0008!important;cursor:pointer}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.jsc img{display:none!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.jsc *{color:#4a2a08!important;text-shadow:none!important;white-space:normal!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.jsc>div{position:absolute!important;inset:0!important;width:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.jsc b{font-size:11px!important}
+/* achievements: wide rows */
+html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist{flex:1 1 0!important;min-height:0!important;height:auto!important;overflow-y:auto!important}
+
+/* ---------- start screen ---------- */
+html.ls5 body #splash .spB{zoom:calc(var(--lsz) * .78);width:640px!important;max-width:none!important}
+
+/* ---------- popups: never taller than the screen ---------- */
+html.ls5 body #menu.v2 .sk5p .s5{zoom:.68}
+html.ls5 body #menu.v2 .mpop>.uc{max-height:calc(100% - 20px)!important;overflow-y:auto!important}
+/* Sparky's tips live outside the menu: scale them with it */
+html.ls5 body #sp4{zoom:calc(var(--lsz) * .62)}
