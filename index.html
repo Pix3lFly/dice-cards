@@ -3918,8 +3918,10 @@ html body #mt .rk{font-size:10.5px!important;letter-spacing:-.3px}html body #men
 `;document.head.appendChild(st);
  const d=document.createElement('div');d.id='rot3';d.innerHTML='<svg viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="52" rx="5" fill="#2a1a0b" stroke="#ffd05a" stroke-width="3"/><circle cx="32" cy="51" r="2.5" fill="#ffd05a"/></svg><div>Please turn your phone upright</div><small>Dice Cards is played in portrait mode</small>';document.body.appendChild(d);
  const phone=()=>('ontouchstart' in window||navigator.maxTouchPoints>0)&&Math.min(screen.width,screen.height)<700;
- const chk=()=>{const land=innerWidth>innerHeight*1.05;d.style.display=phone()&&land?'flex':'none'};
- const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('portrait').catch(()=>{})}catch(e){}};
+ /* 9 Dec (Pix): landscape is allowed in the menus now (5M); only a match on a phone still asks to turn upright until the board has its landscape layout */
+ const inGame=()=>{const m=document.getElementById('menu'),s=document.getElementById('splash');return !(m&&m.style.display==='flex')&&!(s&&getComputedStyle(s).display!=='none')};
+ const chk=()=>{const land=innerWidth>innerHeight*1.05;d.style.display=phone()&&land&&inGame()?'flex':'none'};setInterval(chk,800);
+ const lock=()=>{};
  addEventListener('resize',chk);addEventListener('orientationchange',()=>setTimeout(chk,150));document.addEventListener('fullscreenchange',lock);
  ['click','touchend'].forEach(e=>document.addEventListener(e,lock,{once:true,passive:true}));
  chk();lock();
@@ -9695,7 +9697,7 @@ html.ls5 body #menu.v2 #mb.sh4>.stl{position:absolute!important;left:50%!importa
 html.ls5 body #menu.v2 #mb.sh4>.stl img.stl4{width:100%!important;height:74px!important;object-fit:contain!important}
 html.ls5 body #menu.v2 #mb.sh4:has(.gpk3)>.stl{display:none!important}
 html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3){padding-bottom:12px!important}
-html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3)>*{zoom:.78}
+html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3)>*{zoom:.74}
 html.ls5 body #menu.v2 #mb.sh4>.spn2:has(.gpk3){gap:6px!important}
 html.ls5 body #menu.v2 #mb.sh4>.spn2>.gpk3>.ogr{flex:1 1 auto!important}
 html.ls5 body #menu.v2 #mb.sh4>.spn2>.gpk3{flex:1.25 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:6px!important;margin:0!important;width:auto!important;height:auto!important;padding:0!important}
@@ -9741,13 +9743,13 @@ html.ls5 body #menu.v2 #mb>.spn2:has(>.ghd)>.lv{grid-column:1/-1!important;justi
 
 /* ---------- Quests → Rewards: daily login left, quests + chests right ---------- */
 html.ls5 body #menu.v2 #mb:has(>.dq3){display:grid!important;grid-template-columns:1fr 1.25fr!important;grid-template-rows:auto 1fr 1.15fr!important;column-gap:12px!important;row-gap:8px!important}
-html.ls5 body #menu.v2 #mb:has(>.dq3)>.stabs{grid-column:1/-1!important;grid-row:1!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.stabs{grid-column:1/-1!important;grid-row:1!important;justify-self:center!important}
 html.ls5 body #menu.v2 #mb:has(>.dq3)>.spn2{grid-column:1!important;grid-row:2/4!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;align-items:center!important;padding:12px!important}
 html.ls5 body #menu.v2 #mb:has(>.dq3)>.spn2>.dls{zoom:1.3}
 html.ls5 body #menu.v2 #mb:has(>.dq3)>.dq3{grid-column:2!important;grid-row:2!important;margin:0!important;height:auto!important;min-height:0!important;overflow:hidden!important}
 html.ls5 body #menu.v2 #mb:has(>.dq3)>.csh .csg{zoom:.9}
-html.ls5 body #menu.v2 #mb:has(>.dq3)>.csh{grid-column:2!important;grid-row:3!important;margin:0!important;height:auto!important;min-height:0!important;padding-right:96px!important;position:relative!important}
-html.ls5 body #menu.v2 #mb:has(>.dq3)>.jsc{position:absolute!important;right:14px!important;bottom:18px!important;width:86px!important;height:118px!important;margin:0!important;z-index:3;border-radius:10px!important;border:2px solid #8a5a1a!important;background:linear-gradient(#f7e9c8,#e4c78e)!important;box-shadow:0 3px 6px #0008!important;cursor:pointer}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.csh{grid-column:2!important;grid-row:3!important;margin:0!important;height:auto!important;min-height:0!important;padding-right:104px!important;position:relative!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.jsc{position:relative!important;inset:auto!important;grid-column:2!important;grid-row:3!important;justify-self:end!important;align-self:end!important;margin:0 14px 16px 0!important;width:84px!important;height:96px!important;z-index:3;border-radius:10px!important;border:2px solid #8a5a1a!important;background:linear-gradient(#f7e9c8,#e4c78e)!important;box-shadow:0 3px 6px #0008!important;cursor:pointer;overflow:hidden!important}
 html.ls5 body #menu.v2 #mb:has(>.dq3)>.jsc img{display:none!important}
 html.ls5 body #menu.v2 #mb:has(>.dq3)>.jsc *{color:#4a2a08!important;text-shadow:none!important;white-space:normal!important}
 html.ls5 body #menu.v2 #mb:has(>.dq3)>.jsc>div{position:absolute!important;inset:0!important;width:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
@@ -9774,6 +9776,18 @@ html.ls5 body #menu.v2 #mb>.spn2>.flst.sset:has(>.opent)>.sbub{margin-left:216px
 html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.sbub{display:block!important;max-height:none!important;overflow:visible!important;height:auto!important;margin-bottom:10px!important}
 html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.sbub>.fr3.st{display:flex!important}
 html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.sbub.sdz .fr3.st{height:auto!important;min-height:36px!important;padding:3px 10px!important}
+
+/* 9 Dec (Pix): spacing from the top bar and the bottom buttons; nav and tab dots on the art */
+html.ls5 body #menu.v2 #mb{margin-top:12px!important;margin-bottom:10px!important}
+html.ls5 body #menu.v2 #nv button i.v4d,html.ls5 body #menu.v2 #nv button i.nvdot{right:calc(50% - 40px)!important;top:6px!important}
+html.ls5 body #menu.v2 #mb>.stabs .stb .v4d.tb{top:5px!important;right:12px!important;left:auto!important}
+/* Play: fixed panel heights (no resizing while picking a hero/base), a bit smaller so nothing touches the bars */
+html.ls5 body #menu.v2 #mb .b4in>.b4p,html.ls5 body #menu.v2 #mb .b4in>.b4p.bs{height:327px!important;zoom:.8!important;margin-top:30px!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4p .b4s{height:226px!important;box-sizing:border-box!important}
+html.ls5 body #menu.v2 #mb .b4in>.b4g{zoom:.8!important}
+html.ls5 body #menu.v2 #mb .b4{align-items:center!important}
+html.ls5 body #menu.v2 #mb.ch4 .hv3 .hsh{zoom:.9}
+html.ls5 body #menu.v2 #mb>.spn2.dk3>.dsl{height:98px!important;min-height:98px!important;box-sizing:border-box!important;align-items:center!important}
 `;
  const VH=540,VW=960,R=document.documentElement;
  window.__ls5on=()=>R.classList.contains('ls5');
@@ -9808,4 +9822,4 @@ html.ls5 body #menu.v2 #mb>.spn2>.flst.sset>.sbub.sdz .fr3.st{height:auto!import
  /* add-ons that inject their styles later must not win: keep this sheet last in <head> */
  setInterval(()=>{if(document.head.lastElementChild!==css)document.head.appendChild(css)},1500);
 })();
-</script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}</script></body></html>
+</script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
