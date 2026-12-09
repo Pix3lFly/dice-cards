@@ -216,7 +216,7 @@ html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist>:not(.arow){grid-column:1/-
 html.ls5 body #menu.v2 #mb.ch4>.prow{justify-content:space-evenly!important;padding:2px 0!important}
 html.ls5 body #menu.v2 #mb.ch4>.prow .pb{width:38px!important;height:38px!important}
 html.ls5 body #menu.v2 #mb.ch4 .hv3 .hst img.chh{zoom:1.2}
-html.ls5 body #menu.v2 #mb>.spn2.bv3{grid-template-rows:minmax(0,1fr)!important;grid-template-columns:1.12fr 1fr!important}
+html.ls5 body #menu.v2 #mb>.spn2.bv3{grid-template-rows:minmax(0,1fr)!important;grid-template-columns:1.9fr 1fr!important}
 html.ls5 body #menu.v2 #mb .bv3>.bsh,html.ls5 body #menu.v2 #mb .bv3>.bef4{min-height:0!important;overflow:hidden!important}
 html.ls5 body #menu.v2 #mb .bv3>.bef4>:not(.cco){zoom:var(--fz,1)}
 html.ls5 body #menu.v2 #mb .bv3 .bfx3>div:not(.ar3){font-size:12px!important;line-height:1.25!important}
