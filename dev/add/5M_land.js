@@ -237,6 +237,9 @@ html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.shd{grid-column:2!important;grid-
 html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.acall{grid-column:3!important;grid-row:1!important;justify-self:start!important;margin:0!important}
 html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.acat{grid-column:1/-1!important;grid-row:2!important}
 html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist{grid-column:1/-1!important;grid-row:3!important;align-self:stretch!important;min-height:0!important}
+/* 9 Dec 21:37 (Pix): Friends in landscape — gift counter up beside the "Friends" banner, no "last online" line in the rows (it is in the profile) */
+html.ls5 body #menu.v2 #mb>.spn2.ls5fr>.ls5l .gf3{position:absolute!important;left:14px!important;top:7px!important;width:212px!important;padding:5px 9px!important;font-size:11.5px!important;line-height:1.3!important;z-index:2!important}
+html.ls5 body #menu.v2 #mb .fr3 .lso{display:none!important}
 `;
  const VH=540,VW=960,R=document.documentElement;
  window.__ls5on=()=>R.classList.contains('ls5');

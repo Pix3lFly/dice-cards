@@ -9883,6 +9883,9 @@ html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.shd{grid-column:2!important;grid-
 html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.acall{grid-column:3!important;grid-row:1!important;justify-self:start!important;margin:0!important}
 html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.acat{grid-column:1/-1!important;grid-row:2!important}
 html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist{grid-column:1/-1!important;grid-row:3!important;align-self:stretch!important;min-height:0!important}
+/* 9 Dec 21:37 (Pix): Friends in landscape — gift counter up beside the "Friends" banner, no "last online" line in the rows (it is in the profile) */
+html.ls5 body #menu.v2 #mb>.spn2.ls5fr>.ls5l .gf3{position:absolute!important;left:14px!important;top:7px!important;width:212px!important;padding:5px 9px!important;font-size:11.5px!important;line-height:1.3!important;z-index:2!important}
+html.ls5 body #menu.v2 #mb .fr3 .lso{display:none!important}
 `;
  const VH=540,VW=960,R=document.documentElement;
  window.__ls5on=()=>R.classList.contains('ls5');
@@ -10158,5 +10161,26 @@ setInterval(()=>{try{if(typeof SV==='undefined'||!SV||window.__darkDef===0)retur
  if(SV.set.dark===undefined)SV.set.dark=true;
  const d=!!SV.set.dark;if(document.body&&document.body.classList.contains('dk3')!==d)document.body.classList.toggle('dk3',d);
  const b=document.getElementById('bdk');if(b&&b.classList.contains('on')!==d)b.classList.toggle('on',d)}catch(e){}},400);
+}catch(e){}})();
+</script><script id="v4_5Q_frprof">/* ===== V5 (9 Dec 21:37, Pix): (1) tapping a sent friend request ("Request sent · waiting for an answer") opens that player's
+   profile; (2) a friend's profile shows when they were last online (the line under the name said only Online/Offline) —
+   in landscape the friends list no longer shows that line (5M css). ===== */
+(function(){try{
+const D=()=>{try{return firebase.firestore()}catch(e){return null}};
+async function uidOf(n){const o=(SV.frOut||[]).find(x=>x.n===n);if(o&&o.id&&String(o.id).includes('_'))return String(o.id).split('_')[1];
+ try{const d=D();if(!d)return null;const s=await d.collection('names').doc(String(n).toLowerCase()).get();return s.exists?(s.data()||{}).uid:null}catch(e){return null}}
+document.addEventListener('click',async e=>{try{const t=e.target;if(!t||!t.closest)return;if(t.closest('button'))return;
+ const row=t.closest('#menu .fr3.rq.out');if(!row)return;const b=row.querySelector('.ff b');const n=b&&b.textContent.trim();if(!n)return;
+ e.stopPropagation();const u=await uidOf(n);
+ if(u&&window.__pfUid)window.__pfUid(u,n);
+ else if(window.__pfShow)window.__pfShow({id:'out:'+n,n:n,h:'k',note:'Request sent · waiting for an answer'})}catch(x){}},true);
+/* sent-request rows look tappable */
+const st=document.createElement('style');st.textContent='#menu .fr3.rq.out .ff{cursor:pointer}';(document.head||document.documentElement).appendChild(st);
+/* last online in a friend's profile */
+(function w(){const f=window.__pfShow;if(!f){setTimeout(w,700);return}if(f.__lo)return;
+ const g=function(o){const r=f.apply(this,arguments);try{o=o||{};const fr=(window.__friends?window.__friends():[]).find(x=>x.id===o.id);
+  if(fr&&window.__lastOn){const el=document.querySelector('#menu .mpop .pfp .psel');if(el){const h=window.__lastOn(fr.id,0,fr.seen),tx=String(h).replace(/<[^>]+>/g,'').trim();
+   if(tx){el.textContent=tx;el.style.color=/Online now/.test(tx)?'#7dff7d':'#c8c8c8'}}}}catch(x){}return r};
+ g.__lo=1;window.__pfShow=g;setTimeout(w,3000)})();
 }catch(e){}})();
 </script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
