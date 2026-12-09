@@ -3,6 +3,7 @@
    the board (texture colours only), in its own small WebGL canvas over the 2D picture. It sways gently left/right and bobs.
    The 2D picture stays until the model and its texture are in (and is used if WebGL or the model is missing).
    window.__base3d=0 turns it off.
+   10 Dec 00:22 (Pix): own base loaded at start, the other six downloaded in the background and kept (blobs) for a click.
    23:54 (Pix): old base pictures removed completely: __BT4[<base>] = the new picture, so the pages render it straight away (no old one first).
    23:33 (Pix): until the model is in, Pix's new base pictures (m/bp_<k>.webp) show instead of the old ones; Arsenal model always centred
    (horizontally centred; under the level pill, or full height and narrower — whichever gives the bigger base); landscape Arsenal base window wider (5M css).
@@ -13,7 +14,7 @@
 (function(){const K=['forest','mine','fire','ice','castle','electric','market'],BP=k=>'m/bp_'+k+'.webp?v=1';K.forEach(k=>{const i=new Image();i.src=BP(k)});
  (function bt(){const A=window.__BT4;if(!A){setTimeout(bt,100);return}K.forEach(k=>{A[k]=BP(k)})})()})();
 (function w(){const V=window.THREE;if(!V||!V.GLTFLoader||!window.__texJ){setTimeout(w,700);return}try{
- const N5=['mine','fire','ice','castle','electric','market'],D={},ask={};
+ const N5=['mine','fire','ice','castle','electric','market'],D={},ask={},PRE={};/* PRE: files downloaded ahead (url → blob) */
  let R=null,cv=null,S=null,cam=null,holder=null,key='',raf=0,failed=false;const dpr=Math.min(devicePixelRatio||1,2);
  const css=document.createElement('style');css.textContent='.b4st canvas.b3x,.bsh canvas.b3x{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(0 0 7px #8fd0ff) drop-shadow(0 6px 6px #000a)}.b4st.b3on .b4base{visibility:hidden}#mb .b4 .b4st.bst .pla{display:none!important}#mb .bv3 .bsh canvas.b3x{z-index:1;filter:drop-shadow(0 6px 6px #000a)}#mb .b4 .b4st.bst img.b4base.bp5{height:90%!important;max-width:90%!important;object-fit:contain!important}#mb .bv3 .bsh.bp5s>img.b2d.bp5{position:absolute!important;transform:none!important;margin:0!important;max-width:none!important;max-height:none!important;object-fit:contain!important;z-index:1}#mb .bv3 .bsh>img.isl,#mb .bv3 .bsh>img.bbig{visibility:hidden!important}#mb .bv3 .bsh.b3m>img.b2d,#mb .bv3 .bsh.b3m>img.isl,#mb .bv3 .bsh.b3m>img.bbig{visibility:hidden!important}#mb .b4 .b4st.bst.b3on{background:radial-gradient(ellipse 70% 60% at 50% 52%,#d8f0ff 0%,#7cc4ff 16%,#3a80e8 34%,#2238a0 56%,#161c52 80%,#0e1230 100%)!important;box-shadow:inset 0 0 0 2px #d8a840,inset 0 0 18px #000a}#mb .b4 .b4st.bst.b3on::before{background:repeating-linear-gradient(0deg,#ffffff08 0 14px,transparent 14px 28px),repeating-linear-gradient(90deg,#00000014 0 1px,transparent 1px 34px)}#mb .b4 .b4st.bst.b3on::after{content:"";position:absolute;left:50%;top:46%;width:150%;height:150%;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,#bfe4ff22 0 4deg,transparent 4deg 16deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 46%);mask:radial-gradient(circle,#000 8%,transparent 46%);animation:pla_rot 22s linear infinite;pointer-events:none}';document.head.appendChild(css);
  const b64=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer};
@@ -22,9 +23,9 @@
    if(tex)window.__texJ(tex,fin);else fin(m.material&&m.material.map)},e=>console.warn('base3d',k,e))}
  function load(k){if(D[k]||ask[k])return;ask[k]=1;
   const n5=N5.includes(k),src=()=>n5?(window.__NB5G&&window.__NB5G[k]&&window.__NB5G[k].g):(window.__NB4SQ&&window.__NB4SQ.forest&&window.__NB4SQ.forest.b);
-  const go2=()=>{const s=src();if(!s){ask[k]=0;return}parse(k,b64(s),n5?'m/nb5_'+k+'.jpg?v=1':null)};
+  const tu='m/nb5_'+k+'.jpg?v=1',go2=()=>{const s=src();if(!s){ask[k]=0;return}parse(k,b64(s),n5?(PRE[tu]?URL.createObjectURL(PRE[tu]):tu):null)};
   if(src()){go2();return}
-  const s=document.createElement('script');s.src=n5?'m/nb5_'+k+'.js?v=3':'m/nb4sq_forest.js?v=6';s.onload=go2;s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
+  const ju=n5?'m/nb5_'+k+'.js?v=3':'m/nb4sq_forest.js?v=6',s=document.createElement('script');s.src=PRE[ju]?URL.createObjectURL(PRE[ju]):ju;s.onload=go2;s.onerror=()=>{ask[k]=0};document.head.appendChild(s)}
  function mkR(){if(R||failed)return R;try{cv=document.createElement('canvas');cv.className='b3x';R=new V.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'low-power'});R.setPixelRatio(dpr);R.outputEncoding=V.LinearEncoding;
   S=new V.Scene();cam=new V.OrthographicCamera(-1,1,1,-1,1,4000);
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;off()})}catch(e){failed=true;R=null}return R}
@@ -73,4 +74,13 @@
  addEventListener('resize',()=>{key='';setTimeout(sync,150)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
  setInterval(()=>{if(!cv||!cv.isConnected)sync();else{const T=target();if(T&&T.st===cv.parentNode){const k2=T.k+'|'+T.st.clientWidth+'x'+T.st.clientHeight+'|'+[T.A.x,T.A.y,T.A.w,T.A.h,T.A.f].map(v=>Math.round(v)).join(',');if(k2!==key)sync()}else sync()}},700);
  window.__b3sync=()=>{key='';sync()};
+ /* 10 Dec 00:22 (Pix): load the base models before they are clicked. Your own base is loaded fully at once; the other six are
+    downloaded quietly one after another and kept as files in memory (compressed, not decoded), so a click only has to
+    unpack them and the picture rarely shows. Skipped when the phone asks to save data. window.__b3pre=0 turns it off. */
+ (function pre(){if(window.__b3pre===0)return;if(typeof SV==='undefined'||!SV){setTimeout(pre,1000);return}
+  const own=ALL.includes(SV.base)?SV.base:'forest';load(own);
+  const c=navigator.connection;if(c&&c.saveData)return;
+  const urls=[];ALL.filter(k=>k!==own).forEach(k=>{if(N5.includes(k))urls.push('m/nb5_'+k+'.js?v=3','m/nb5_'+k+'.jpg?v=1');else urls.push('m/nb4sq_forest.js?v=6')});
+  let i=0;const next=()=>{if(i>=urls.length)return;const u=urls[i++];fetch(u,{cache:'force-cache'}).then(r=>r.ok?r.blob():null).then(b=>{if(b)PRE[u]=b}).catch(()=>{}).then(()=>setTimeout(next,150))};
+  setTimeout(next,2500)})();
 }catch(e){console.warn('v5 base3d',e)}})();
