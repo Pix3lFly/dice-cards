@@ -211,6 +211,25 @@ html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist{display:grid!important;grid
 html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist>.arow{margin:0!important;min-height:0!important;height:auto!important;padding:5px 8px!important}
 html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist>.arow .ae{zoom:.85}
 html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist>:not(.arow){grid-column:1/-1!important}
+/* 9 Dec 13:47 (Pix phone photos): Arsenal pages and chests must stay inside their windows on every screen */
+html.ls5 body #menu.v2 #mb.ch4>.prow{justify-content:space-evenly!important;padding:2px 0!important}
+html.ls5 body #menu.v2 #mb.ch4>.prow .pb{width:38px!important;height:38px!important}
+html.ls5 body #menu.v2 #mb.ch4 .hv3 .hst img.chh{zoom:1.2}
+html.ls5 body #menu.v2 #mb>.spn2.bv3{grid-template-rows:minmax(0,1fr)!important;grid-template-columns:1.12fr 1fr!important}
+html.ls5 body #menu.v2 #mb .bv3>.bsh,html.ls5 body #menu.v2 #mb .bv3>.bef4{min-height:0!important;overflow:hidden!important}
+html.ls5 body #menu.v2 #mb .bv3>.bef4>:not(.cco){zoom:var(--fz,1)}
+html.ls5 body #menu.v2 #mb .bv3 .bfx3>div:not(.ar3){font-size:12px!important;line-height:1.25!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.csh{overflow:hidden!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.csh .csg{zoom:calc(.78*var(--fz,1))!important}
+html.ls5 body #menu.v2 #mb:has(>.dq3)>.csh .csh-h{zoom:calc(.85*var(--fz,1))}
+/* skin window: the wide design (16_skins builds .sk5p.ls with plate m/skls.webp); sized to the screen, never cut */
+html.ls5 body #menu .mpop.sk5p.ls{container-type:size;padding:0!important}
+html.ls5 body #menu.v2 .sk5p.ls .s5.ls{zoom:1;width:min(94cqw,calc((100cqh - 12px)*var(--lar)));max-width:none}
+html.ls5 #menu .s5.ls .s5bg{filter:drop-shadow(0 10px 18px #000c)}
+html.ls5 #menu .s5.ls .s5in{position:absolute;left:0;top:0;bottom:0;width:calc(100%*780/940);container-type:inline-size;pointer-events:none}
+html.ls5 #menu .s5.ls .s5in>*{position:absolute;box-sizing:border-box}
+html.ls5 #menu .s5.ls .s5in>button{pointer-events:auto}
+html.ls5 body #menu .sk5p.ls>.s5.ls{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;outline:0!important}
 `;
  const VH=540,VW=960,R=document.documentElement;
  window.__ls5on=()=>R.classList.contains('ls5');
@@ -243,6 +262,12 @@ html.ls5 body #menu.v2 #mb>.spn2:has(>.alist)>.alist>:not(.arow){grid-column:1/-
  /* the page help "?" (#mtq) lives outside the menu: park it just right of the tabs */
  setInterval(()=>{try{if(!R.classList.contains('ls5'))return;const t=document.querySelector('#mb>.stabs');if(!t)return;const r=t.getBoundingClientRect();if(!r.width)return;
   const z=parseFloat(getComputedStyle(R).getPropertyValue('--lsz'))||1;R.style.setProperty('--mtqx',(r.right+8*z).toFixed(1)+'px');R.style.setProperty('--mtqy',(r.top+(r.height-34*z)/2).toFixed(1)+'px')}catch(e){}},300);
+ /* shrink a window's contents (CSS var --fz on the window) until they fit, whatever the screen, text length or chest count */
+ const FIT=['#mb .bv3>.bef4','#mb:has(>.dq3)>.csh'];
+ setInterval(()=>{try{if(!R.classList.contains('ls5'))return;FIT.forEach(q=>{const b=document.querySelector(q);if(!b||!b.clientHeight)return;
+  const old=b.style.getPropertyValue('--fz');b.style.setProperty('--fz','1');let z=1;
+  for(let i=0;i<10&&b.scrollHeight>b.clientHeight+1;i++){z=+(z-.05).toFixed(2);b.style.setProperty('--fz',String(z))}
+  if(z===1)b.style.removeProperty('--fz');else if(old===String(z))b.style.setProperty('--fz',old)})}catch(e){}},400);
  const css=document.createElement('style');css.id='ls5css';css.textContent=CSS;document.head.appendChild(css);
  /* add-ons that inject their styles later must not win: keep this sheet last in <head> */
  setInterval(()=>{if(document.head.lastElementChild!==css)document.head.appendChild(css)},1500);

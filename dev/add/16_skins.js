@@ -74,6 +74,32 @@ window.__skinPop=function(){const h=SV.mine,eq=eqOf(h),M=document.getElementById
  const gem=sel===2&&/gem/i.test(s.d);
  const stx=sel===eq?'✓ Equipped':ow?'✓ Unlocked':sel===1?'🔒 '+Math.min(hw,100)+' / 100 wins':'🔒 Locked';
  const dis=sel===eq||(sel===1&&!ow);
+ /* 9 Dec: landscape / PC — the wide window from Pix's mock-up (photo 13): plate m/skls.webp (940×886, dev/tools/skinls_build.py).
+    Live parts sit in .s5in, a box 780/940 of the window wide, so every size in cqw matches the portrait window; x in plate px / 7.8 = %. */
+ if(window.__ls5on&&__ls5on()&&window.__skLS!==0){
+  const G=qq?200:0,LH=886+G,CM=661,YL=y=>y>=CM?y+G:y,L=(x,y,w,h,fix)=>'left:'+(x/7.8).toFixed(3)+'%;top:'+((fix?y:YL(y))/LH*100).toFixed(3)+'%;width:'+(w/7.8).toFixed(3)+'%;height:'+(h/LH*100).toFixed(3)+'%';
+  const uL='(100cqw/940)',PL='m/skls.webp',sl=(x0,w,y0,h,sy,ss)=>'<div class="s5bp" style="left:'+(x0/9.4)+'%;width:'+(w/9.4+.12)+'%;top:'+(y0/LH*100)+'%;height:'+(h/LH*100+.12)+'%;background-image:url('+PL+');background-size:100cqw calc(886*'+uL+'*'+ss+');background-position:calc(-'+x0+'*'+uL+') calc(-'+sy+'*'+uL+'*'+ss+')"></div>';
+  const bgL=G?[[0,150,600,560,8],[150,640,CM,657,4],[790,150,600,560,8]].map(([x0,w,c,src,n])=>sl(x0,w,0,c,0,1)+sl(x0,w,c,G,src,G/n)+sl(x0,w,c+G,886-c,c,1)).join(''):'<img class="s5bg" alt="" src="'+PL+'">';
+  const stL=(x,cx,side)=>{const g=x.id===2,pw=g?340:294,ph=g?150:126,top=g?410:424,cy=g?452:451;
+   return '<div class="s5g g'+x.id+'" style="'+L(cx-140,190,280,300)+'"></div>'+
+    '<img class="s5h '+side+' h'+x.id+'" alt="" src="'+img(h,x.id,1)+'" style="left:'+((cx-131)/7.8).toFixed(2)+'%;width:'+(262/7.8).toFixed(2)+'%;bottom:'+((LH-cy-8)/LH*100).toFixed(3)+'%;height:'+((x.id?265:240)/LH*100).toFixed(3)+'%">'+
+    '<img class="s5p" alt="" src="'+(K['p'+x.id]||'')+'" style="'+L(cx-pw/2,top,pw,ph)+'">'+
+    '<span class="s5n n'+x.id+'" style="'+L(cx-(g?80:70),g?493:482,g?160:140,g?38:46)+'">'+x.n+'</span>'+
+    (g?'<i class="s5sp" style="'+L(cx-100,215,200,210)+'"><b>✦</b><b>✦</b><b>✦</b><b>✦</b></i>':'')};
+  p=document.createElement('div');p.className='mpop spop sk5p ls'+(qq?' q':'');
+  p.innerHTML='<div class="s5 ls" style="aspect-ratio:940/'+LH+';--lar:'+(940/LH).toFixed(4)+'">'+bgL+'<div class="s5in">'+
+   (qq?'<div class="s5q" style="'+L(150,CM+8,640,G-26,1)+'">'+qq+'</div>':'')+
+   '<span class="s5t" style="'+L(275,138,415,60)+'">'+(HD[h].nm||HD[h].n)+' Skins</span>'+
+   stL(SK[eq],270,'l')+stL(s,647,'r')+
+   '<svg class="s5c" viewBox="0 0 80 60" style="'+L(420,338,85,62)+'" aria-hidden="true"><defs><linearGradient id="s5cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".5" stop-color="#ffc531"/><stop offset="1" stop-color="#e8820e"/></linearGradient></defs><g stroke="#5a2a04" stroke-width="5" stroke-linejoin="round" fill="url(#s5cg)"><path d="M6 8h16l20 22-20 22H6l20-22z"/><path d="M36 8h16l20 22-20 22H36l20-22z"/></g></svg>'+
+   (gem?'<img class="s5gm" alt="" src="'+(K.gems||'')+'" style="'+L(190,550,80,60)+'">':'')+
+   '<span class="s5d'+(s.d.length>26?' sm':'')+(gem?' gm':'')+'" style="'+L(gem?272:200,558,gem?470:540,46)+'">'+s.d.replace(/(\d[\d,]*\s*gems?)/i,'<em>$1</em>')+'</span>'+
+   '<span class="s5st'+(ow||sel===eq?'':' lk')+'" style="'+L(373,621,192,38)+'">'+stx+'</span>'+
+   SK.map((x,k)=>{const x0=[156,378,597][k];return '<button class="s5k'+(x.id===sel?' on':'')+'" style="'+L(x0+6,668,174,118)+'" onclick="__skinSel('+x.id+')"><img alt="" src="'+img(h,x.id,0)+'"><span>'+x.n+'</span>'+(owned(h,x.id)?'':'<i>🔒</i>')+'</button>'+(x.id===sel&&x.id===2?'<img class="s5cr" alt="" src="'+(K.crown||'')+'" style="'+L(x0+59,632+G,68,42,1)+'">':'')}).join('')+
+   '<button class="s5b cl" style="'+L(100,797,345,74)+'" onclick="soClose()">Close</button>'+
+   '<button class="s5b eq'+(dis?' off':'')+'" style="'+L(495,797,345,74)+'" onclick="__skinEq()">'+(sel===2&&!ow?'Buy':sel===eq?'Equipped':'Equip')+'</button>'+
+   '</div></div>';
+  p.onclick=e=>{if(e.target===p)p.remove()};M.appendChild(p);return}
  p=document.createElement('div');p.className='mpop spop sk5p'+(qq?' q':'');p.innerHTML='<div class="s5" style="aspect-ratio:780/'+HT+'">'+bg+(qq?'<div class="s5q" style="left:'+(110/7.8)+'%;width:'+(560/7.8)+'%;top:'+((CUT+8)/HT*100)+'%;height:'+((GAP-30)/HT*100)+'%">'+qq+'</div>':'')+
   '<span class="s5t" style="'+X(186,152,418,66)+'">'+(HD[h].nm||HD[h].n)+' Skins</span>'+
   stage(SK[eq],201,'l')+stage(s,550,'r')+
@@ -129,3 +155,5 @@ const css=document.createElement('style');css.textContent=`
 #menu .skt i{position:absolute;right:4px;top:3px;font-style:normal;font-size:12px}
 `;document.head.appendChild(css);
 }catch(e){console.log('v4 skins',e)}})();
+/* 9 Dec: an open skin window switches layout when the screen turns (portrait ↔ landscape) */
+setInterval(()=>{try{const p=document.querySelector('#menu .sk5p');if(p&&window.__ls5on&&p.classList.contains('ls')!==__ls5on())__skinPop()}catch(e){}},700);

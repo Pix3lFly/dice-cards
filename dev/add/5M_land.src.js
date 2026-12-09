@@ -35,6 +35,12 @@
  /* the page help "?" (#mtq) lives outside the menu: park it just right of the tabs */
  setInterval(()=>{try{if(!R.classList.contains('ls5'))return;const t=document.querySelector('#mb>.stabs');if(!t)return;const r=t.getBoundingClientRect();if(!r.width)return;
   const z=parseFloat(getComputedStyle(R).getPropertyValue('--lsz'))||1;R.style.setProperty('--mtqx',(r.right+8*z).toFixed(1)+'px');R.style.setProperty('--mtqy',(r.top+(r.height-34*z)/2).toFixed(1)+'px')}catch(e){}},300);
+ /* shrink a window's contents (CSS var --fz on the window) until they fit, whatever the screen, text length or chest count */
+ const FIT=['#mb .bv3>.bef4','#mb:has(>.dq3)>.csh'];
+ setInterval(()=>{try{if(!R.classList.contains('ls5'))return;FIT.forEach(q=>{const b=document.querySelector(q);if(!b||!b.clientHeight)return;
+  const old=b.style.getPropertyValue('--fz');b.style.setProperty('--fz','1');let z=1;
+  for(let i=0;i<10&&b.scrollHeight>b.clientHeight+1;i++){z=+(z-.05).toFixed(2);b.style.setProperty('--fz',String(z))}
+  if(z===1)b.style.removeProperty('--fz');else if(old===String(z))b.style.setProperty('--fz',old)})}catch(e){}},400);
  const css=document.createElement('style');css.id='ls5css';css.textContent=CSS;document.head.appendChild(css);
  /* add-ons that inject their styles later must not win: keep this sheet last in <head> */
  setInterval(()=>{if(document.head.lastElementChild!==css)document.head.appendChild(css)},1500);

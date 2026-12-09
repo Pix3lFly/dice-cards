@@ -74,7 +74,13 @@ try{
  BK.forEach(b=>{const nm=(BASES[b]&&BASES[b].n)||b;NEW.push(['b_'+b,'🏯',[nm+' keeper',nm+' guardian',nm+' warden',nm+' lord',nm+' master',nm+' legend'],()=>st().bw[b]||0,T6,n=>'Win '+pl(n,'match','matches')+' with the '+nm+' base'])});
  const DESC={};
  const rew=(k)=>k%3===2?{gems:[5,10,20][Math.floor(k/3)]||20}:{gold:[50,100,0,200,300][k]||150};
- if(!ACH.some(a=>a[6]==='n_cw'))NEW.forEach(f=>{const key='n_'+f[0];DESC[key]=f[5];f[4].forEach((t,k)=>ACH.push(['n_'+f[0]+'_'+t,f[1],f[2][k]||f[2][f[2].length-1],f[3],t,rew(k),key,k+1,f[4].length]))});
+ const NEWE=[];NEW.forEach(f=>{const key='n_'+f[0];DESC[key]=f[5];f[4].forEach((t,k)=>NEWE.push(['n_'+f[0]+'_'+t,f[1],f[2][k]||f[2][f[2].length-1],f[3],t,rew(k),key,k+1,f[4].length]))});
+ /* 51_admin keeps a copy of the original table and puts it back whenever the online settings arrive (owner balance):
+    add the new entries to that copy too, and put any missing ones back */
+ const ensure=()=>{try{const have=new Set(ACH.map(a=>a[0]));NEWE.forEach(e=>{if(!have.has(e[0]))ACH.push(e)});
+  const T=window.__admTables&&__admTables();if(T&&T.DEF&&Array.isArray(T.DEF.ACH)&&!T.DEF.ACH.some(a=>a&&a[0]==='n_cw_1')){const ser=JSON.parse(JSON.stringify(NEWE,(k,v)=>typeof v==='function'?undefined:v));ser.forEach(x=>T.DEF.ACH.push(x))}
+  if(T&&T.TB&&T.TB.ACH&&T.TB.ACH!==ACH)NEWE.forEach(e=>{if(!T.TB.ACH.some(a=>a[0]===e[0]))T.TB.ACH.push(e)})}catch(e){}};
+ ensure();setInterval(ensure,1000);
  /* old families: same wording as before */
  const OD=(f,n)=>{const p=(w,x)=>pl(n,w,x);return ({w:'Win '+p('battle'),p:'Play '+p('match','matches'),d:'Deal '+n+' damage to enemies',m:'Defeat '+p('monster'),b:'Cast '+p('magic book spell'),s:'Buy '+p('card')+' in shops',j:'Send your enemy to jail '+p('time'),e:'Escape jail '+p('time'),c:'Play '+p('card'),x:'Open '+p('chest'),g:'Make '+p('gear upgrade')+' in total',h:'Win a match with all 6 heroes',sh:'Collect '+p('hero shard'),r:'Reach '+n+' rank points (RP)'})[f]||('Reach '+n)};
  const desc=(key,n)=>DESC[key]?DESC[key](n):OD(key,n);
@@ -100,7 +106,7 @@ try{
  const U=window.__U||{};
  const row=a=>{let v=0;try{v=Math.min(a[3](),a[4])}catch(e){}const ok=v>=a[4],cl=SV.ach[a[0]],gem=!a[5].gold,rw='<img alt="" src="'+(gem?U.gem:U.coin)+'">'+(a[5].gold||a[5].gems);
   return `<div class="arow ${cl?'cl':''}" onclick="window.achPop&&achPop('${a[0]}')"><span class="ae">${a[1]}</span><div class="ai"><b>${a[2]}${a[8]>1?'<i class="axp">+</i>':''}</b><div class="gbar"><i style="width:${100*v/a[4]}%"></i></div><small>${v} / ${a[4]}${a[7]?' · Level '+a[7]+' of '+a[8]:''}</small></div>${cl?'<em>✓ Done</em>':ok?`<button class="opr" onclick="event.stopPropagation();cla('${a[0]}')">${rw}</button>`:`<span class="arw">${rw}</span>`}</div>`};
- function build(){try{
+ function build(){try{ensure();
   if(typeof tab==='undefined'||tab!=='jour'||typeof JT==='undefined'||JT!=='ach')return;const L=document.querySelector('#mb .spn2 .alist');if(!L||L.dataset.c2)return;
   const G=fams(),extra=Object.keys(G).filter(k=>!placed.has(k));
   const cats=CATS.map(c=>[c[0],c[1],c[2],c[3].concat(c[0]==='rnk'&&extra.length?[['More',extra]]:[])]);
