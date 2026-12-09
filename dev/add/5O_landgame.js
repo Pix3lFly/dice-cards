@@ -67,6 +67,9 @@ setInterval(()=>{try{if(css.nextElementSibling)document.head.appendChild(css)}ca
  const D=document,full=()=>!!(D.fullscreenElement||D.webkitFullscreenElement)||matchMedia('(display-mode: fullscreen)').matches;
  const go=()=>{try{if(window.__FS===0||full())return;const e=D.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(!f)return;
   const p=f.call(e,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}catch(x){}};
- let first=1;D.addEventListener('pointerup',ev=>{if(first){first=0;go();return}
+ /* 9 Dec 18:56: after the game is minimized and reopened, or the player swipes out of full screen, the next tap goes full screen again */
+ let first=1;D.addEventListener('visibilitychange',()=>{if(D.visibilityState==='visible')first=1});
+ D.addEventListener('fullscreenchange',()=>{if(!full())first=1});D.addEventListener('webkitfullscreenchange',()=>{if(!full())first=1});
+ D.addEventListener('pointerup',ev=>{if(first){first=0;go();return}
   const t=ev.target&&ev.target.closest&&ev.target.closest('#splash .spB button,#splash .spB .bt,#splash [onclick]');if(t)go()},true);
 }catch(e){}})();
