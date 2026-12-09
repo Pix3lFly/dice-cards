@@ -15,7 +15,7 @@ let last='';
 function tick(){try{
  const on=window.__LSG!==0&&R.classList.contains('ls5')&&inGame();
  R.classList.toggle('lsg',on);const A=document.getElementById('app');if(!A)return;
- if(!on){document.querySelectorAll('[data-lsgf]').forEach(e=>{e.style.maxWidth='';delete e.dataset.lsgf});if(A.dataset.fz==='lsg'){A.style.zoom='';A.style.width='';A.style.height='';delete A.dataset.fz;window.__fitM=1;dispatchEvent(new Event('resize'))}last='';return}
+ if(!on){try{const c=window.__3&&__3.cam;if(c&&c.__lsgVO){c.clearViewOffset();c.__lsgVO=0}}catch(x){}document.querySelectorAll('[data-lsgf]').forEach(e=>{e.style.maxWidth='';delete e.dataset.lsgf});if(A.dataset.fz==='lsg'){A.style.zoom='';A.style.width='';A.style.height='';delete A.dataset.fz;window.__fitM=1;dispatchEvent(new Event('resize'))}last='';return}
  const W=innerWidth,H=innerHeight,z=Math.min(H/540,W/960),k=z.toFixed(4)+'|'+W+'x'+H;
  R.style.setProperty('--gz',z.toFixed(4));R.style.setProperty('--gvw',(W/z).toFixed(1)+'px');
  if(A.dataset.fz!=='lsg'||last!==k){A.dataset.fz='lsg';last=k;A.style.zoom=z.toFixed(4);A.style.width=(W/z)+'px';A.style.height=(H/z)+'px';setTimeout(()=>dispatchEvent(new Event('resize')),30)}
@@ -23,6 +23,9 @@ function tick(){try{
  /* windows drawn for a tall screen (roll-off, shop, jail, monster, level-up, end of match): no taller than the screen */
  document.querySelectorAll('.w5,.w6,.w8,.lv7').forEach(e=>{try{if(!e.offsetWidth)return;const b=e.getBoundingClientRect(),sc=b.width/e.offsetWidth;
   if(b.height>H-8){e.style.maxWidth=Math.floor(e.offsetWidth*(H-14)/b.height)+'px';e.dataset.lsgf=1}}catch(x){}});
+ /* 9 Dec 19:50 (Pix): top bar is one thin row now — draw the board a little higher (no zoom change): camera view offset */
+ {const G=window.__3,c=G&&G.cam;if(c&&c.setViewOffset){const up=(window.__lsgUp!=null?window.__lsgUp:25)*z,v=c.view;
+  if(!v||!v.enabled||v.offsetY!==up||v.fullWidth!==W||v.fullHeight!==H){c.setViewOffset(W,H,0,up,W,H);c.__lsgVO=1}}}
  /* camera: the board fills the space between the top bar and the cards. V3 fit(): CR = 15.4·max(1,1.05/a)·1.12·wide·__fitK (·__fitM) */
  const a=W/H,base=15.4*Math.max(1,1.05/a),wide=a>1&&W>=800?Math.min(1.45,1+(a-1)*.4):1;
  window.__fitM=(window.__lsgCR||30)/(base*1.12*wide*(window.__fitK||1.1));
@@ -31,13 +34,13 @@ setInterval(tick,250);tick();
 const css=document.createElement('style');css.id='lsgcss';css.textContent=`
 html.lsg #rot3{display:none!important}
 /* top: player panels + turn counter */
-html.lsg #app #hud{justify-content:center!important;align-items:flex-start!important;gap:10px!important;padding:12px 0 0!important;height:auto!important}
-html.lsg #app #hud .hc{flex:none!important;width:262px!important;zoom:1.24}
-html.lsg #app #hud .tn{zoom:1.35;margin:0 4px!important}
+html.lsg #app #hud{justify-content:space-between!important;align-items:flex-start!important;gap:10px!important;padding:8px 14px 0!important;height:auto!important}
+html.lsg #app #hud .hc{flex:none!important;width:262px!important;zoom:1.12}
+html.lsg #app #hud .tn{zoom:.85;margin:0!important;translate:calc((min(330px,calc(var(--gvw) - 720px)) / -2 - 32px) / .85) 0}
 /* YOUR TURN bar and the status line under it */
-html.lsg body #tb{zoom:var(--gz);left:calc(var(--gvw)/2)!important;right:auto!important;top:108px!important;width:330px!important;max-width:none!important}
+html.lsg body #tb{zoom:var(--gz);left:calc(var(--gvw)/2)!important;right:auto!important;top:12px!important;width:min(330px,calc(var(--gvw) - 720px))!important;max-width:none!important}
 /* V3 puts #st under the bar with an inline top in screen px, but #st is inside the zoomed #app: shift it by the difference (--stdy) */
-html.lsg body #app #st{left:200px!important;right:200px!important;bottom:auto!important;font-size:15px!important;translate:0 var(--stdy,0px)}
+html.lsg body #app #st{left:320px!important;right:320px!important;bottom:auto!important;font-size:15px!important;translate:0 var(--stdy,0px)}
 /* hand: centred at the bottom */
 html.lsg #app #bot{padding:0 0 10px!important;height:auto!important;bottom:0!important;top:auto!important;background:none!important;pointer-events:none}
 html.lsg #app #bot #hand{justify-content:center!important;pointer-events:auto;zoom:1.05}
