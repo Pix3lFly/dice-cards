@@ -45,6 +45,8 @@ html.lsg body #app #st{left:320px!important;right:320px!important;bottom:auto!im
 html.lsg #app #bot{padding:0 0 10px!important;height:auto!important;bottom:0!important;top:auto!important;background:none!important;pointer-events:none}
 html.lsg #app #bot #hand{justify-content:center!important;pointer-events:auto;zoom:1.05}
 html.lsg #app #bot #log{display:none!important}
+/* 9 Dec 20:11 (Pix): 5–6 cards stay at the bottom too (portrait lifts the row for 5+ cards: #bot:has(#hand .c:nth-child(5)) padding 70px) */
+html.lsg body #app #bot:is(*,:has(#hand .c)){padding-bottom:10px!important}
 html.lsg #app #bot::before{height:62px!important}
 /* bottom-left: Menu + Sparky; left: ? */
 html.lsg #app #rs{left:22px!important;bottom:14px!important;top:auto!important;right:auto!important;zoom:1.15}
