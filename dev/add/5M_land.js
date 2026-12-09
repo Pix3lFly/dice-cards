@@ -4,7 +4,8 @@
    window.__LS5=0 turns it off. */
 (function(){
  const CSS=`/* ---------- shell ---------- */
-html.ls5 body #menu.v2{box-sizing:border-box!important;padding:10px 40px 8px!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+html.ls5 body #menu.v2{box-sizing:border-box!important;padding:10px 40px 8px!important;}
+html.ls5 body #menu.v2:not([style*="display: none"]):not([style*="display:none"]){display:flex!important;flex-direction:column!important;align-items:center!important}
 html.ls5 body #menu.v2 #mt{flex:none!important;width:540px!important;max-width:none!important;height:46px!important;margin:4px auto 6px!important;transform:scale(1.12);transform-origin:50% 0}
 html.ls5 body #menu.v2 #mb{flex:1 1 0!important;min-height:0!important;width:min(880px,100%)!important;max-width:none!important;margin:6px auto 0!important;padding:0!important;overflow:visible!important}
 html.ls5 body #menu.v2 #nv{flex:none!important;width:640px!important;max-width:none!important;margin:4px auto 0!important;gap:6px!important;justify-content:center!important}
