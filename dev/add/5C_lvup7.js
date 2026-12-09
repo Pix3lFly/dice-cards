@@ -10,6 +10,7 @@
  const css=`
 ${S}{all:unset;box-sizing:border-box!important;position:relative!important;display:block!important;width:min(94vw,470px,calc(88svh*${W}/${H}))!important;max-width:none!important;aspect-ratio:${W}/${H};container-type:inline-size;background:url(m/lvup.webp?v=1) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;padding:0!important;filter:drop-shadow(0 10px 18px #000a);animation:lv7in .35s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes lv7in{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+${S}.lv7s{animation:none!important}
 ${S}::before,${S}::after{content:none!important;display:none!important}
 ${S} .rib{display:none!important}
 ${S} .sub{position:absolute!important;left:${pc(312-X0,W)};top:${pc(468-Y0,H)};width:${pc(460,W)};height:${pc(50,H)};margin:0!important;display:flex!important;align-items:center;justify-content:center;font:400 4.3cqw/1 'Lilita One',system-ui,sans-serif!important;color:#5a3010!important;text-shadow:0 1px 0 #fff4d0!important;opacity:1!important;white-space:nowrap}
@@ -30,6 +31,12 @@ ${S} .sr .nv i{font-style:normal;color:#ffc93d!important;margin:0 .8cqw}
 ${S} .sr .nv u{text-decoration:none;color:#8dff4a!important}
 `;
  const st=document.createElement('style');st.id='lv7css';st.textContent=css;document.head.appendChild(st);
- const tag=()=>{if(window.__LV7===0)return;const u=document.querySelector('#upm .uc.lv4');if(u&&!u.classList.contains('lv7'))u.classList.add('lv7')};
- (function hook(){const el=document.getElementById('upm');if(!el){setTimeout(hook,500);return}new MutationObserver(tag).observe(el,{childList:true,subtree:true});tag()})();
+ /* 9 Dec (Pix: "keeps disappearing and appearing"): V3 calls ask() again every 400 ms while skill points are left, which rebuilds the
+    window; the pop-in animation then replayed each time. Now it plays only when the window first opens (class lv7s = no animation). */
+ let shown=false;
+ const tag=()=>{if(window.__LV7===0)return;const el=document.getElementById('upm');const u=document.querySelector('#upm .uc.lv4');if(!u)return;
+  if(!u.classList.contains('lv7')){u.classList.add('lv7');if(shown)u.classList.add('lv7s')}
+  if(el&&el.style.display!=='none')shown=true};
+ (function hook(){const el=document.getElementById('upm');if(!el){setTimeout(hook,500);return}new MutationObserver(tag).observe(el,{childList:true,subtree:true});
+  new MutationObserver(()=>{if(el.style.display==='none')shown=false}).observe(el,{attributes:true,attributeFilter:['style']});tag()})();
 })();

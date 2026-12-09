@@ -221,6 +221,8 @@ P = [
 ('deck filter no 4 pts', "['3','3 pts'],['4','4 pts'],['x','★']]", "['3','3 pts'],['x','★ Extreme']]/* 5 Dec (Pix): no 4 pts filter; the star filter reads ★ Extreme */"),
 ('music resume no reject', "try{if(c.state!=='running')c.resume()}catch(e){}", "try{if(c.state!=='running'){const p=c.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}"),
 ('music suspend no reject', 'if(document.hidden)c.suspend();else if(want){c.resume();sync()}', 'if(document.hidden){const p=c.suspend();if(p&&p.catch)p.catch(()=>{})}else if(want){const p=c.resume();if(p&&p.catch)p.catch(()=>{});sync()}'),
+('die stays until move ends', '{const on=!!dr||(window.__dOn&&window.__dOn());', '{const on=!!dr||(window.__dOn&&window.__dOn())||(window.__dHold&&window.__dHold());'),
+('tutorial wins roll-off', 'n++;RO.a=r(6);RO.b=r(6);if(n<9){drawRO();return}', 'n++;RO.a=r(6);RO.b=r(6);if(n>=9&&window.__tutM){/* 9 Dec (Pix): the tutorial match — the player always wins the roll-off */RO.a=2+Math.floor(Math.random()*5);RO.b=1+Math.floor(Math.random()*(RO.a-1))}if(n<9){drawRO();return}'),
 ('link preview picture', "<title>Dice Cards</title>", "<title>Dice Cards</title><link rel=\"artifact-thumbnail\" href=\"thumb.jpg\">"),
 ]
 import os

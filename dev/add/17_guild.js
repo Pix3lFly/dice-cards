@@ -52,7 +52,7 @@ const members=(id,g)=>{const L=[];Object.entries(g.mem||{}).forEach(([k,m])=>L.p
  if(id===BOT||g.bot)botAI(realN(g)).forEach(([k,m])=>L.push(Object.assign({id:k},m)));
  else Object.entries(g.ai||{}).forEach(([k,m])=>L.push(Object.assign({id:k},aiNow(k,m))));
  L.forEach(m=>{if(m.you)Object.assign(m,meEntry(m.role))});return L};
-const total=(id,g)=>members(id,g).reduce((a,m)=>a+(+m.gp||0),0);
+/* 9 Dec (Pix): guild points stay with the guild when a member leaves or is removed — banked in g.xg (guilds never lose XP) */const total=(id,g)=>members(id,g).reduce((a,m)=>a+(+m.gp||0),(+(g&&g.xg)||0));
 const count=(id,g)=>members(id,g).length;
 const myRole=()=>G&&G.mem&&G.mem[UID()]?G.mem[UID()].role:'m';
 window.__glv=()=>ON()&&G&&SV.guild?lvlOf(total(GID,G)):0;
@@ -84,10 +84,10 @@ setInterval(()=>{if(document.visibilityState==='visible')upMe()},5*60e3);
 function aiTick(){if(!G||!GID||G.bot||GID===BOT||Date.now()-AIT<60e3)return;AIT=Date.now();
  const now=Date.now(),last=G.aiT||G.t||now,hrs=(now-last)/36e5;if(hrs<6)return;
  const ai=Object.keys(G.ai||{}),n=realN(G)+ai.length,up={aiT:now};
- if(n>=ROOM&&ai.length)up['ai.'+ai[hs(now+'x')%ai.length]]=FV().delete();
+ if(n>=ROOM&&ai.length){const k=ai[hs(now+'x')%ai.length],gp=+(aiNow(k,G.ai[k]).gp||0);up['ai.'+k]=FV().delete();if(gp>0)up.xg=FV().increment(gp)}
  else if(ai.length<2&&n<ROOM-1&&G.type!=='inv'&&Math.random()<Math.min(.6,hrs/48)){const id='ai_'+Math.floor(Math.random()*1e9).toString(36),p=aiMake(id,G.mw,G.mr);
   if(G.type==='open')up['ai.'+id]=p;else if(myRole()!=='m'&&Object.keys(G.apps||{}).length<6)up['apps.'+id]=p;}
- gref(GID).update(up).catch(e=>console.log('guild ai',e&&e.code))}
+ gref(GID).update(up).catch(e=>{if(up.xg){delete up.xg;return gref(GID).update(up)}throw e}).catch(e=>console.log('guild ai',e&&e.code))}
 
 /* move an old offline guild to the online one */
 let mig=false;
@@ -124,7 +124,7 @@ window.guLeave=function(){if(!ON()||!SV.gid)return OF.guLeave.apply(this,argumen
  pop(L?'<b class="st">Disband guild?</b><p>You are the leader of <b>'+esc(SV.guild)+'</b>. Leaving will disband the guild for everyone.</p><div class="us2"><button class="opr rm" onclick="guLeaveGo()">Yes, disband</button><button class="opr" onclick="soClose()">No</button></div>'
   :'<b class="st">Leave guild?</b><p>Are you sure you want to leave <b>'+esc(SV.guild)+'</b>?</p><div class="us2"><button class="opr rm" onclick="guLeaveGo()">Yes, leave</button><button class="opr" onclick="soClose()">No</button></div>')};
 window.guLeaveGo=async function(){if(!ON()||!SV.gid)return OF.guLeaveGo.apply(this,arguments);const id=SV.gid,L=myRole()==='L',nl=G&&G.nl;close();
- try{if(L){const b=db().batch();b.delete(gref(id));if(nl)b.delete(db().collection('gnames').doc(nl));await b.commit()}else await gref(id).update({['mem.'+UID()]:FV().delete()})}catch(e){console.log('leave',e&&e.code);note('Could not leave — try again');return}
+ try{if(L){const b=db().batch();b.delete(gref(id));if(nl)b.delete(db().collection('gnames').doc(nl));await b.commit()}else{const gp=Math.max(0,+(((G&&G.mem||{})[UID()]||{}).gp||SV.gp||0));try{await gref(id).update(Object.assign({['mem.'+UID()]:FV().delete()},gp>0?{xg:FV().increment(gp)}:{}))}catch(e2){/* rules without xg (not deployed yet): leave anyway */await gref(id).update({['mem.'+UID()]:FV().delete()})}}}catch(e){console.log('leave',e&&e.code);note('Could not leave — try again');return}
  if(GU_&&GU_.u)GU_.u();GU_=null;G=null;GID=null;SV.guild=null;SV.gid=null;SV.myGuild=null;GT='ov';sv();LT=0;menu()};
 window.guTab=k=>{GT=k;menu()};window.guSort=k=>{SORT=k;menu()};
 const mBy=id=>G&&members(GID,G).find(x=>x.id===id);
@@ -139,7 +139,7 @@ window.guMem=function(id){if(!ON()||!SV.gid)return OF.guMem.apply(this,arguments
 window.guRole=function(id,r){if(!ON()||!SV.gid)return OF.guRole.apply(this,arguments);const m=mBy(id);if(!m)return;const k=(G.ai||{})[id]?'ai.':'mem.';
  gref(GID).update({[k+id+'.role']:r}).then(()=>{close();note(m.n+(r==='c'?' is now a co-leader':' is now a member'));ding()}).catch(e=>console.log('role',e&&e.code))};
 window.guKickAsk=function(id){if(!ON()||!SV.gid)return OF.guKickAsk.apply(this,arguments);const m=mBy(id);if(!m)return;pop('<b class="st">Remove member?</b><p>Remove <b>'+esc(m.n)+'</b> from your guild?</p><div class="us2"><button class="opr rm" onclick="guKick(\''+id+'\')">Yes, remove</button><button class="opr" onclick="soClose()">No</button></div>')};
-window.guKick=function(id){if(!ON()||!SV.gid)return OF.guKick.apply(this,arguments);const k=(G.ai||{})[id]?'ai.':'mem.';gref(GID).update({[k+id]:FV().delete()}).then(()=>{close()}).catch(e=>console.log('kick',e&&e.code))};
+window.guKick=function(id){if(!ON()||!SV.gid)return OF.guKick.apply(this,arguments);const k=(G.ai||{})[id]?'ai.':'mem.',km=k==='ai.'?aiNow(id,G.ai[id]):(G.mem||{})[id],kg=Math.max(0,+((km&&km.gp)||0));gref(GID).update(Object.assign({[k+id]:FV().delete()},kg>0?{xg:FV().increment(kg)}:{})).catch(()=>gref(GID).update({[k+id]:FV().delete()})).then(()=>{close()}).catch(e=>console.log('kick',e&&e.code))};
 window.guApp=function(id,ok){if(!ON()||!SV.gid)return OF.guApp.apply(this,arguments);const p=(G.apps||{})[id];if(!p)return;const up={['apps.'+id]:FV().delete()};
  if(ok){if(count(GID,G)>=MXG(GID,G)){note('Your guild is full');return}const e=Object.assign({},p,{role:'m',j:Date.now()});delete e.t;if(/^ai_/.test(id)){e.gp=0;up['ai.'+id]=e}else{e.gp=0;up['mem.'+id]=e}}
  gref(GID).update(up).then(()=>{if(ok)note(p.n+' joined your guild');ding(ok?784:300)}).catch(e=>console.log('app',e&&e.code))};

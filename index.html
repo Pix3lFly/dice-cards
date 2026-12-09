@@ -395,7 +395,7 @@ function fr(now){const dt=Math.min(.05,(now-last)/1e3);last=now;t+=dt;
   {let so=h.userData.orb;const on=p.gd>0||p.shield;if(on&&!so){so=h.userData.orb=new V.Mesh(new V.SphereGeometry(.75,18,14),new V.MeshBasicMaterial({color:0x7fd6ff,transparent:true,opacity:.28,blending:V.AdditiveBlending,depthWrite:false}));so.position.y=.55;h.add(so)}if(so){so.visible=!!on;so.scale.setScalar(1+.05*Math.sin(t*5));so.rotation.y+=dt}}
   {const jl=!!p.jail&&vis[k]===p.pos&&!hop[k]&&p.via==null;let cg=h.userData.cage;if(jl&&!cg){cg=h.userData.cage=G();for(let n=0;n<8;n++){const a2=n*Math.PI/4;cg.add(at(cy(.03,.03,1.3,0x2a2f3a,6),Math.cos(a2)*.55,.65,Math.sin(a2)*.55))}[0,1.3].forEach(y2=>{const tr2=new V.Mesh(new V.TorusGeometry(.55,.035,6,16),mt(0x2a2f3a));tr2.rotation.x=Math.PI/2;tr2.position.y=y2;cg.add(tr2)});cg.add(at(new V.Mesh(new V.TorusGeometry(.1,.025,6,10),mt(0x999999)),0,1.55,0));cg.userData.y=5;cg.userData.was=0;cg.scale.setScalar(1.3*(window.__cageS||.75));S.add(cg)}
    if(cg){if(jl&&!cg.userData.was){cg.userData.was=1;setTimeout(()=>burst(k,'#9aa0aa',14),450)}if(!jl&&cg.userData.was){cg.userData.was=0;burst(k,'#cfd3d9',20)}const ty2=jl?.56:5;cg.userData.y+=(ty2-cg.userData.y)*Math.min(1,dt*(jl?9:4));cg.position.set(h.position.x,cg.userData.y,h.position.z);cg.visible=cg.userData.y<4.8;try{const mm=h.userData.m;const sf=window.__skF?window.__skF(k):1;if(mm&&(cg.userData.fm!==mm||cg.userData.sf!==sf)){cg.userData.fm=mm;cg.userData.sf=sf;const b=new V.Box3().setFromObject(mm),hh=(b.max.y-b.min.y)/(h.scale.y||1)*.95*sf;if(hh>0)cg.scale.setScalar(Math.max(1.3*(window.__cageS||.75)*sf,hh*1.1/1.55))}}catch(e){}}}const ha=h.userData.halo;ha.visible=cur===k&&!over;ha.scale.setScalar(1+.12*Math.sin(t*4))});
- if(dr){dr.t+=dt/.75;const u=Math.min(1,dr.t),e=1-Math.pow(1-u,3),q=dr.s.clone().slerp(dr.e,e);die.quaternion.copy(new V.Quaternion().setFromAxisAngle(dr.ax,(1-e)*16).multiply(q));die.position.y=DY+Math.sin(Math.PI*u)*1.8;if(u>=1)dr=null}else{die.position.y=DY+Math.sin(t*2)*.06}{const on=!!dr||(window.__dOn&&window.__dOn());window.__dV=Math.max(0,Math.min(1,(window.__dV||0)+(on?dt*6:-dt*4)));const e2=window.__dV,bs=window.__dB||1;die.scale.setScalar(bs*(on?e2*(2-e2)*(1+.25*Math.sin(e2*Math.PI)):e2*e2));die.visible=e2>.01}
+ if(dr){dr.t+=dt/.75;const u=Math.min(1,dr.t),e=1-Math.pow(1-u,3),q=dr.s.clone().slerp(dr.e,e);die.quaternion.copy(new V.Quaternion().setFromAxisAngle(dr.ax,(1-e)*16).multiply(q));die.position.y=DY+Math.sin(Math.PI*u)*1.8;if(u>=1)dr=null}else{die.position.y=DY+Math.sin(t*2)*.06}{const on=!!dr||(window.__dOn&&window.__dOn())||(window.__dHold&&window.__dHold());window.__dV=Math.max(0,Math.min(1,(window.__dV||0)+(on?dt*6:-dt*4)));const e2=window.__dV,bs=window.__dB||1;die.scale.setScalar(bs*(on?e2*(2-e2)*(1+.25*Math.sin(e2*Math.PI)):e2*e2));die.visible=e2>.01}
  for(let j=pts.length-1;j>=0;j--){const o=pts[j];o.v.y-=9*dt;o.m.position.addScaledVector(o.v,dt);o.l-=dt*1.4;o.m.material.opacity=Math.max(0,o.l);if(o.l<=0){S.remove(o.m);o.m.geometry.dispose();o.m.material.dispose();pts.splice(j,1)}}
  for(let i=1;i<150;i+=3){ep[i]+=dt*.3;if(ep[i]>5)ep[i]=0}eg.attributes.position.needsUpdate=true;
  tiles.forEach((o,i)=>{o.gl.material.opacity=o.go*.4*(.65+.35*Math.sin(t*2.2+i));if(o.bounce>0){o.bounce=Math.max(0,o.bounce-dt*1.6);o.g.position.y=(o.yo||0)-Math.abs(Math.sin(o.bounce*14))*o.bounce*.5}else o.g.position.y=(o.yo||0)});
@@ -986,7 +986,7 @@ intro=function(){const el=$('intro');busy=1;RO=null;el.style.display='flex';
  setTimeout(gt(()=>{RO={a:0,b:0,spin:0,fin:0};drawRO();RO.t=setTimeout(gt(()=>{if(RO&&!RO.fin)doRoll()}),20000)}),3000)};
 function drawRO(msg){if(!RO)return;const blk=(pl,v,mine)=>`<div class="rob ${mine?'me':'en'}"><div style="font-size:34px">${pl.av}</div><b>${mine?'You':pl.name}</b><div class="rod">${v||'?'}</div>${mine?`<button class="bt" ${RO.spin||RO.fin?'disabled':''} onclick="doRoll()">${RO.fin?'Rolled':RO.spin?'Rolling…':'🎲 Roll'}</button>`:`<div style="height:34px;font-size:12px;opacity:.8;line-height:34px">${RO.fin?'Rolled':RO.spin?'Rolling…':'Waiting for your roll'}</div>`}</div>`;
  $('intro').innerHTML='<div class="it" style="font-size:22px">🎲 Roll dice to see who goes first</div><div class="rrow">'+blk(P[0],RO.a,1)+blk(P[1],RO.b,0)+'</div><div class="it" style="font-size:22px;margin-top:10px;min-height:30px;color:'+(msg?msg[1]:'#fff')+'">'+(msg?msg[0]:'')+'</div>'}
-function doRoll(){if(!RO||RO.fin||RO.spin)return;RO.spin=1;clearTimeout(RO.t);snd(300,.08,'square');let n=0;const g=gid,iv=setInterval(()=>{if(g!==gid||!RO){clearInterval(iv);return}n++;RO.a=r(6);RO.b=r(6);if(n<9){drawRO();return}clearInterval(iv);RO.spin=0;
+function doRoll(){if(!RO||RO.fin||RO.spin)return;RO.spin=1;clearTimeout(RO.t);snd(300,.08,'square');let n=0;const g=gid,iv=setInterval(()=>{if(g!==gid||!RO){clearInterval(iv);return}n++;RO.a=r(6);RO.b=r(6);if(n>=9&&window.__tutM){/* 9 Dec (Pix): the tutorial match — the player always wins the roll-off */RO.a=2+Math.floor(Math.random()*5);RO.b=1+Math.floor(Math.random()*(RO.a-1))}if(n<9){drawRO();return}clearInterval(iv);RO.spin=0;
  if(RO.a===RO.b){drawRO(['Tie! Roll again','#ffd166']);RO.a=RO.b=0;RO.t=setTimeout(gt(()=>{if(RO&&!RO.fin)doRoll()}),20000);return}
  RO.fin=1;const me=RO.a>RO.b;roll(me?RO.a:RO.b);drawRO([me?'You go first!':P[1].name+' goes first!',me?'#6fe39a':'#ff8a7e']);setTimeout(gt(()=>startSeq(me)),1600)},90)}
 function startSeq(me){const el=$('intro');RO=null;let sp='';for(let k=0;k<18;k++){const a=k/18*6.283,d=110+(k%3)*45;sp+='<i style="--x:'+Math.round(Math.cos(a)*d*1.6)+'px;--y:'+Math.round(Math.sin(a)*d)+'px;animation-delay:'+(.42+(k%4)*.04)+'s"></i>'}
@@ -5927,7 +5927,7 @@ const members=(id,g)=>{const L=[];Object.entries(g.mem||{}).forEach(([k,m])=>L.p
  if(id===BOT||g.bot)botAI(realN(g)).forEach(([k,m])=>L.push(Object.assign({id:k},m)));
  else Object.entries(g.ai||{}).forEach(([k,m])=>L.push(Object.assign({id:k},aiNow(k,m))));
  L.forEach(m=>{if(m.you)Object.assign(m,meEntry(m.role))});return L};
-const total=(id,g)=>members(id,g).reduce((a,m)=>a+(+m.gp||0),0);
+/* 9 Dec (Pix): guild points stay with the guild when a member leaves or is removed — banked in g.xg (guilds never lose XP) */const total=(id,g)=>members(id,g).reduce((a,m)=>a+(+m.gp||0),(+(g&&g.xg)||0));
 const count=(id,g)=>members(id,g).length;
 const myRole=()=>G&&G.mem&&G.mem[UID()]?G.mem[UID()].role:'m';
 window.__glv=()=>ON()&&G&&SV.guild?lvlOf(total(GID,G)):0;
@@ -5959,10 +5959,10 @@ setInterval(()=>{if(document.visibilityState==='visible')upMe()},5*60e3);
 function aiTick(){if(!G||!GID||G.bot||GID===BOT||Date.now()-AIT<60e3)return;AIT=Date.now();
  const now=Date.now(),last=G.aiT||G.t||now,hrs=(now-last)/36e5;if(hrs<6)return;
  const ai=Object.keys(G.ai||{}),n=realN(G)+ai.length,up={aiT:now};
- if(n>=ROOM&&ai.length)up['ai.'+ai[hs(now+'x')%ai.length]]=FV().delete();
+ if(n>=ROOM&&ai.length){const k=ai[hs(now+'x')%ai.length],gp=+(aiNow(k,G.ai[k]).gp||0);up['ai.'+k]=FV().delete();if(gp>0)up.xg=FV().increment(gp)}
  else if(ai.length<2&&n<ROOM-1&&G.type!=='inv'&&Math.random()<Math.min(.6,hrs/48)){const id='ai_'+Math.floor(Math.random()*1e9).toString(36),p=aiMake(id,G.mw,G.mr);
   if(G.type==='open')up['ai.'+id]=p;else if(myRole()!=='m'&&Object.keys(G.apps||{}).length<6)up['apps.'+id]=p;}
- gref(GID).update(up).catch(e=>console.log('guild ai',e&&e.code))}
+ gref(GID).update(up).catch(e=>{if(up.xg){delete up.xg;return gref(GID).update(up)}throw e}).catch(e=>console.log('guild ai',e&&e.code))}
 
 /* move an old offline guild to the online one */
 let mig=false;
@@ -5999,7 +5999,7 @@ window.guLeave=function(){if(!ON()||!SV.gid)return OF.guLeave.apply(this,argumen
  pop(L?'<b class="st">Disband guild?</b><p>You are the leader of <b>'+esc(SV.guild)+'</b>. Leaving will disband the guild for everyone.</p><div class="us2"><button class="opr rm" onclick="guLeaveGo()">Yes, disband</button><button class="opr" onclick="soClose()">No</button></div>'
   :'<b class="st">Leave guild?</b><p>Are you sure you want to leave <b>'+esc(SV.guild)+'</b>?</p><div class="us2"><button class="opr rm" onclick="guLeaveGo()">Yes, leave</button><button class="opr" onclick="soClose()">No</button></div>')};
 window.guLeaveGo=async function(){if(!ON()||!SV.gid)return OF.guLeaveGo.apply(this,arguments);const id=SV.gid,L=myRole()==='L',nl=G&&G.nl;close();
- try{if(L){const b=db().batch();b.delete(gref(id));if(nl)b.delete(db().collection('gnames').doc(nl));await b.commit()}else await gref(id).update({['mem.'+UID()]:FV().delete()})}catch(e){console.log('leave',e&&e.code);note('Could not leave — try again');return}
+ try{if(L){const b=db().batch();b.delete(gref(id));if(nl)b.delete(db().collection('gnames').doc(nl));await b.commit()}else{const gp=Math.max(0,+(((G&&G.mem||{})[UID()]||{}).gp||SV.gp||0));try{await gref(id).update(Object.assign({['mem.'+UID()]:FV().delete()},gp>0?{xg:FV().increment(gp)}:{}))}catch(e2){/* rules without xg (not deployed yet): leave anyway */await gref(id).update({['mem.'+UID()]:FV().delete()})}}}catch(e){console.log('leave',e&&e.code);note('Could not leave — try again');return}
  if(GU_&&GU_.u)GU_.u();GU_=null;G=null;GID=null;SV.guild=null;SV.gid=null;SV.myGuild=null;GT='ov';sv();LT=0;menu()};
 window.guTab=k=>{GT=k;menu()};window.guSort=k=>{SORT=k;menu()};
 const mBy=id=>G&&members(GID,G).find(x=>x.id===id);
@@ -6014,7 +6014,7 @@ window.guMem=function(id){if(!ON()||!SV.gid)return OF.guMem.apply(this,arguments
 window.guRole=function(id,r){if(!ON()||!SV.gid)return OF.guRole.apply(this,arguments);const m=mBy(id);if(!m)return;const k=(G.ai||{})[id]?'ai.':'mem.';
  gref(GID).update({[k+id+'.role']:r}).then(()=>{close();note(m.n+(r==='c'?' is now a co-leader':' is now a member'));ding()}).catch(e=>console.log('role',e&&e.code))};
 window.guKickAsk=function(id){if(!ON()||!SV.gid)return OF.guKickAsk.apply(this,arguments);const m=mBy(id);if(!m)return;pop('<b class="st">Remove member?</b><p>Remove <b>'+esc(m.n)+'</b> from your guild?</p><div class="us2"><button class="opr rm" onclick="guKick(\''+id+'\')">Yes, remove</button><button class="opr" onclick="soClose()">No</button></div>')};
-window.guKick=function(id){if(!ON()||!SV.gid)return OF.guKick.apply(this,arguments);const k=(G.ai||{})[id]?'ai.':'mem.';gref(GID).update({[k+id]:FV().delete()}).then(()=>{close()}).catch(e=>console.log('kick',e&&e.code))};
+window.guKick=function(id){if(!ON()||!SV.gid)return OF.guKick.apply(this,arguments);const k=(G.ai||{})[id]?'ai.':'mem.',km=k==='ai.'?aiNow(id,G.ai[id]):(G.mem||{})[id],kg=Math.max(0,+((km&&km.gp)||0));gref(GID).update(Object.assign({[k+id]:FV().delete()},kg>0?{xg:FV().increment(kg)}:{})).catch(()=>gref(GID).update({[k+id]:FV().delete()})).then(()=>{close()}).catch(e=>console.log('kick',e&&e.code))};
 window.guApp=function(id,ok){if(!ON()||!SV.gid)return OF.guApp.apply(this,arguments);const p=(G.apps||{})[id];if(!p)return;const up={['apps.'+id]:FV().delete()};
  if(ok){if(count(GID,G)>=MXG(GID,G)){note('Your guild is full');return}const e=Object.assign({},p,{role:'m',j:Date.now()});delete e.t;if(/^ai_/.test(id)){e.gp=0;up['ai.'+id]=e}else{e.gp=0;up['mem.'+id]=e}}
  gref(GID).update(up).then(()=>{if(ok)note(p.n+' joined your guild');ding(ok?784:300)}).catch(e=>console.log('app',e&&e.code))};
@@ -9327,6 +9327,7 @@ Object.values(B).forEach(([e,a,n])=>{add(e+' Your '+n+' base',e+' قاعدتك (
  const css=`
 ${S}{all:unset;box-sizing:border-box!important;position:relative!important;display:block!important;width:min(94vw,470px,calc(88svh*${W}/${H}))!important;max-width:none!important;aspect-ratio:${W}/${H};container-type:inline-size;background:url(m/lvup.webp?v=1) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;padding:0!important;filter:drop-shadow(0 10px 18px #000a);animation:lv7in .35s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes lv7in{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+${S}.lv7s{animation:none!important}
 ${S}::before,${S}::after{content:none!important;display:none!important}
 ${S} .rib{display:none!important}
 ${S} .sub{position:absolute!important;left:${pc(312-X0,W)};top:${pc(468-Y0,H)};width:${pc(460,W)};height:${pc(50,H)};margin:0!important;display:flex!important;align-items:center;justify-content:center;font:400 4.3cqw/1 'Lilita One',system-ui,sans-serif!important;color:#5a3010!important;text-shadow:0 1px 0 #fff4d0!important;opacity:1!important;white-space:nowrap}
@@ -9347,8 +9348,14 @@ ${S} .sr .nv i{font-style:normal;color:#ffc93d!important;margin:0 .8cqw}
 ${S} .sr .nv u{text-decoration:none;color:#8dff4a!important}
 `;
  const st=document.createElement('style');st.id='lv7css';st.textContent=css;document.head.appendChild(st);
- const tag=()=>{if(window.__LV7===0)return;const u=document.querySelector('#upm .uc.lv4');if(u&&!u.classList.contains('lv7'))u.classList.add('lv7')};
- (function hook(){const el=document.getElementById('upm');if(!el){setTimeout(hook,500);return}new MutationObserver(tag).observe(el,{childList:true,subtree:true});tag()})();
+ /* 9 Dec (Pix: "keeps disappearing and appearing"): V3 calls ask() again every 400 ms while skill points are left, which rebuilds the
+    window; the pop-in animation then replayed each time. Now it plays only when the window first opens (class lv7s = no animation). */
+ let shown=false;
+ const tag=()=>{if(window.__LV7===0)return;const el=document.getElementById('upm');const u=document.querySelector('#upm .uc.lv4');if(!u)return;
+  if(!u.classList.contains('lv7')){u.classList.add('lv7');if(shown)u.classList.add('lv7s')}
+  if(el&&el.style.display!=='none')shown=true};
+ (function hook(){const el=document.getElementById('upm');if(!el){setTimeout(hook,500);return}new MutationObserver(tag).observe(el,{childList:true,subtree:true});
+  new MutationObserver(()=>{if(el.style.display==='none')shown=false}).observe(el,{attributes:true,attributeFilter:['style']});tag()})();
 })();
 </script>
 <script id="v4_5D_win8">/* v5 (5 Dec 05:00, Pix): the board game's shop, jail break and monster fight windows drawn from Pix's designs (both boards), like the
@@ -9471,4 +9478,165 @@ html body #mb .dqw.go,html body #mb.jr4 .dq3 .dqw.go{background:linear-gradient(
 textarea.sin{height:auto!important;min-height:5.2em!important;flex:none!important;line-height:1.35!important;padding:10px 14px!important;resize:vertical;box-sizing:border-box!important;overflow:auto!important}
 textarea.sin[rows="14"]{min-height:16em!important}
 `;document.head.appendChild(st)})();
+</script>
+<script id="v4_5F_dicehold">/* v5 (9 Dec, Pix): "When a dice is rolled on the middle island it should remain on the middle platform on the rolled number until the
+   character moves that amount of tiles forward." The die's visibility (V3 render: dr || __dOn()) now also holds while window.__dHold()
+   is true: from the roll until the hero whose turn it is has arrived where the roll sends them (+.5 s), then it shrinks away as before.
+   Safety: ends on a turn change, a new roll, or after 15 s. window.__dHoldOff=1 turns it off. */
+(function w(){if(typeof roll!=='function'||!window.__3||!window.__3.H){setTimeout(w,500);return}try{
+ const now=()=>performance.now();let t0=0,who=-1,moved=false,on=false,arrT=0;
+ const _r=roll;roll=function(){try{on=true;t0=now();who=typeof cur!=='undefined'?cur:-1;moved=false;arrT=0}catch(e){}return _r.apply(this,arguments)};
+ window.__dHold=()=>{if(!on||window.__dHoldOff)return false;const t=now();
+  if((typeof over!=='undefined'&&over)||(typeof cur!=='undefined'&&cur!==who)||t-t0>15000){on=false;return false}
+  /* the roll itself takes ~1.7 s (V3 __dOn); after it the die stays until the hero has walked to where the roll sends them (__arr = arrived),
+     plus .5 s; if they never move (e.g. still jailed) it goes after ~1.5 s */
+  if(t-t0<1800){arrT=0;return true}
+  let arr=true;try{arr=window.__arr?window.__arr(who):true}catch(e){}
+  if(!arr){arrT=0;moved=true;return true}
+  if(!arrT)arrT=t;if(t-arrT<(moved?500:1500))return true;on=false;return false};
+}catch(e){console.warn('v5 dicehold',e)}})();
+</script>
+<script id="v4_5G_tutpf">/* v5 (9 Dec, Pix): "The first match an account plays (the tutorial match) — always against an AI named "PixelFly"; the player always wins
+   the starting dice roll." The roll-off is fixed in V3 doRoll (patch "tutorial wins roll-off"); here the AI opponent is renamed PixelFly
+   whenever window.__tutM (set by 25_tutorial for the first match) is on: after init(), at intro() and for the first seconds of the match. */
+(function w(){if(typeof init!=='function'||typeof intro!=='function'){setTimeout(w,500);return}try{
+ const NM='PixelFly';
+ const fix=()=>{try{if(window.__tutM&&typeof P!=='undefined'&&P&&P[1]&&P[1].name!==NM){P[1].name=NM;try{render()}catch(e){}}}catch(e){}};
+ const _i=init;init=function(){const r=_i.apply(this,arguments);fix();return r};
+ const _n=intro;intro=function(){fix();return _n.apply(this,arguments)};
+ setInterval(()=>{if(window.__tutM)fix()},700);
+}catch(e){console.warn('v5 tutpf',e)}})();
+</script>
+<script id="v4_5H_zoomfix">/* v5 (9 Dec, Pix: victory / defeat / forfeit screens "messed up on larger screens like pc"): on short screens (window height under 700 px,
+   typical for a PC browser) 37_fit zooms the whole #app down. Chrome then sizes container units (cqw) without that zoom, so the
+   text and rows laid over the window art (end windows .w6, level-up .lv7, shop / jail / monster .w8) came out too small and slid off the art.
+   Fix: these windows cancel the #app zoom (zoom 1/z, so cqw match again) and are shrunk back with `scale: z` (visual only).
+   They are also capped to the screen height. */
+(function(){
+ const st=document.createElement('style');st.textContent=`
+html.zf5 #ov .w6,html.zf5 #upm .uc.lv7,html.zf5 #fgt .uc.w8{zoom:var(--iz5)!important;scale:var(--z5)}
+#ov .w6{width:min(calc(100vw - 8px),440px,calc(88svh*.72))!important}
+`;document.head.appendChild(st);
+ const H=document.documentElement;let last='';
+ const upd=()=>{try{const a=document.getElementById('app');const z=a&&parseFloat(a.style.zoom)||1;const k=z.toFixed(3);if(k===last)return;last=k;
+  if(z<.999){H.classList.add('zf5');H.style.setProperty('--iz5',(1/z).toFixed(4));H.style.setProperty('--z5',k)}else{H.classList.remove('zf5')}}catch(e){}};
+ addEventListener('resize',()=>setTimeout(upd,120));setInterval(upd,1000);upd();
+})();
+</script>
+<script id="v4_5I_herofit2">/* v5 (9 Dec, Pix): "Make sure all hero models in play menu all fit in their little window. The legendary skin should take the whole window
+   without sticking out and adjust each previous skin to be smaller than that." Replaces 19_battle's __b4fit: the picture's visible
+   (non-transparent) area is measured once, then the hero is scaled so that area fits inside the window (5% margin at the top, 4% each
+   side) with the feet on the pedestal: legendary (skin 2) at 100% of that fit, epic (1) 90%, basic (0) 80%; centred on the visible part.
+   window.__hf2Off=1 goes back to the old sizes. */
+(function(){
+ const BB={},K=[.8,.9,1];
+ const box=im=>{const k=im.src.length+':'+im.src.slice(-48);if(BB[k])return BB[k];
+  const c=document.createElement('canvas'),w=c.width=Math.min(im.naturalWidth,256),h=c.height=Math.max(1,Math.round(im.naturalHeight*w/im.naturalWidth)),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data;let t=h,b=-1,l=w,r=-1;for(let y=0;y<h;y++)for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>60){if(y<t)t=y;if(y>b)b=y;if(i<l)l=i;if(i>r)r=i}
+  if(b<0)return null;return BB[k]={t:t/h,b:(b+1)/h,l:l/w,r:(r+1)/w}};
+ const old=window.__b4fit;
+ window.__b4fit=function(im){try{if(window.__hf2Off||!im.naturalWidth){return old&&old(im)}
+  const st=im.parentNode;if(!st)return;const W=st.clientWidth,H=st.clientHeight;if(!W||!H)return;const f=box(im);if(!f)return old&&old(im);
+  const ped=st.querySelector('.b4ped'),ph=ped&&ped.offsetHeight||24,feet=2+ph*.5;
+  const sk=+((im.className.match(/\bsk(\d)/)||[])[1]||0),nw=im.naturalWidth,nh=im.naturalHeight;
+  const aw=W*.92,ah=H*.95-feet-3;/* 3 px for the idle bob */
+  const s=Math.min(ah/((f.b-f.t)*nh),aw/((f.r-f.l)*nw))*(K[sk]||1);
+  const ww=nw*s,hh=nh*s,S=(p,v)=>im.style.setProperty(p,v,'important');
+  S('width',ww.toFixed(1)+'px');S('height',hh.toFixed(1)+'px');S('max-width','none');S('max-height','none');
+  S('left',(W/2+(.5-(f.l+f.r)/2)*ww).toFixed(1)+'px');S('bottom',(feet-(1-f.b)*hh).toFixed(1)+'px');S('object-fit','fill')}catch(e){try{old&&old(im)}catch(e2){}}};
+ /* pictures already on screen */
+ setTimeout(()=>document.querySelectorAll('.b4hero').forEach(im=>{if(im.complete)window.__b4fit(im)}),300);
+ addEventListener('resize',()=>setTimeout(()=>document.querySelectorAll('.b4hero').forEach(im=>{if(im.complete)window.__b4fit(im)}),150));
+})();
+</script>
+<script id="v4_5J_hero3d">/* v5 (9 Dec, Pix): "Aren't we using 3D models for our heroes in game board? Why can't we use the same models to make the play screen hero
+   rotatable by swiping left and right?" — the board heroes ARE 3D models (window.__GM: knight, vampire, spectre, firemage, icemage,
+   huntress; skins as GM['k1'], GM['k2']… loaded by __loadSkin). The Play page now shows the same model in the hero window, in its own
+   small WebGL canvas: swipe left/right to turn it (any amount), let go and it slowly turns back to face you. A tap still opens the hero
+   info. Sizes follow the 2D rule (legendary fills the window, epic 90%, basic 80%). The 2D picture stays underneath until the model is
+   ready (and is used if WebGL or the model is missing). window.__hero3d=0 turns it off. */
+(function w(){const V=window.THREE;if(!V||!window.__GM){setTimeout(w,600);return}try{
+ const HM={k:'knight',v:'vampire',s:'spectre',f:'firemage',i:'icemage',h:'huntress'},K=[.8,.9,1];
+ let R=null,cv=null,S=null,cam=null,holder=null,key='',ang=0,drag=null,lastT=0,rel=0,raf=0,dpr=Math.min(devicePixelRatio||1,2),failed=false;
+ const css=document.createElement('style');css.textContent='.b4st canvas.h3d{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;touch-action:pan-y;cursor:grab}.b4st.h3on .b4hero{visibility:hidden}';document.head.appendChild(css);
+ function mkR(){if(R||failed)return R;try{cv=document.createElement('canvas');cv.className='h3d';R=new V.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'low-power'});R.setPixelRatio(dpr);R.outputEncoding=V.sRGBEncoding;
+  S=new V.Scene();S.add(new V.HemisphereLight(0xfff4e0,0x5a4a8a,.95));const d=new V.DirectionalLight(0xffffff,.75);d.position.set(2,4,5);S.add(d);const d2=new V.DirectionalLight(0x9fc4ff,.35);d2.position.set(-4,2,-3);S.add(d2);
+  cam=new V.OrthographicCamera(-1,1,1,-1,.1,100);
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:ang,moved:false,id:e.pointerId};try{cv.setPointerCapture(e.pointerId)}catch(x){}go()});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.moved=true;if(drag.moved){ang=drag.a+dx*.013;lastT=performance.now();go()}});
+  const up=e=>{if(!drag)return;const d0=drag;drag=null;rel=performance.now();if(!d0.moved){const im=cv.parentNode&&cv.parentNode.querySelector('.b4hero');if(im&&im.onclick)im.onclick()}go()};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();failed=true;off()});
+  }catch(e){failed=true;R=null}return R}
+ function off(){const st=document.querySelector('.b4st.h3on');if(st)st.classList.remove('h3on');if(cv&&cv.parentNode)cv.remove()}
+ function modelFor(h){const n=((SV.skin||{})[h])|0;const sk=n?h+n:null;
+  if(sk&&!window.__GM[sk]){if(window.__loadSkin)window.__loadSkin(sk,()=>{key='';sync()});return null}
+  const src=(sk&&window.__GM[sk])||window.__GM[HM[h]];return src?{src,k:(sk||HM[h])+'|'+n,n}:null}
+ function setModel(st,h){const M=modelFor(h);if(!M)return false;const W=st.clientWidth,H=st.clientHeight;if(!W||!H)return false;
+  const k=M.k+'|'+W+'x'+H;if(k===key&&holder)return true;key=k;
+  if(holder){S.remove(holder)}holder=new V.Group();const m=M.src.clone(true);m.traverse(o=>{if(o.isMesh){o.castShadow=false;o.frustumCulled=false}});
+  const b=new V.Box3().setFromObject(M.src),sz=b.getSize(new V.Vector3());
+  /* world unit = 1 px of the window; feet on the pedestal, height like the 2D rule */
+  const ped=st.querySelector('.b4ped'),ph=ped&&ped.offsetHeight||24,feet=2+ph*.5,ah=H*.95-feet-3,aw=W*.92;
+  const s=Math.min(ah/sz.y,aw/Math.max(sz.x,sz.z))*(K[M.n]||1);
+  m.scale.setScalar(s);m.position.set(-(b.min.x+b.max.x)/2*s,-b.min.y*s,-(b.min.z+b.max.z)/2*s);holder.add(m);holder.position.set(0,feet-H/2,0);S.add(holder);
+  cam.left=-W/2;cam.right=W/2;cam.top=H/2;cam.bottom=-H/2;/* a slight look from above (8°), straight on otherwise; the model is placed for this view */cam.position.set(0,Math.sin(.14)*1000,Math.cos(.14)*1000);cam.lookAt(0,0,0);cam.near=1;cam.far=4000;cam.updateProjectionMatrix();
+  R.setSize(W,H,false);return true}
+ function sync(){if(window.__hero3d===0||failed){off();return}
+  const st=document.querySelector('#mb .b4st'),im=st&&st.querySelector('.b4hero');if(!st||!im){if(cv&&cv.parentNode)cv.remove();return}
+  const h=(typeof SV!=='undefined'&&(SV.mine||SV.hero))||'k';const hk=(im.getAttribute('src')||'');
+  if(!mkR())return;let hh=h;try{if(window.__b4H)hh=window.__b4H()}catch(e){}
+  if(!setModel(st,hh)){off();return}
+  if(cv.parentNode!==st)st.appendChild(cv);st.classList.add('h3on');go()}
+ function frame(t){raf=0;if(!cv||!cv.isConnected||document.hidden)return;
+  const dt=Math.min(.05,(t-(frame.t||t))/1000);frame.t=t;
+  if(!drag&&performance.now()-lastT>300){ang*=Math.exp(-dt/.55);if(Math.abs(ang)<.002)ang=0}
+  if(holder){holder.rotation.y=ang;holder.position.y=holder.position.y-(holder.userData.bob||0);const b=Math.sin(t/1000*2.1)*2;holder.userData.bob=b;holder.position.y+=b}
+  R.render(S,cam);raf=requestAnimationFrame(frame)}
+ function go(){if(!raf&&cv&&cv.isConnected)raf=requestAnimationFrame(frame)}
+ /* which hero the Play page shows */
+ window.__b4H=window.__b4H||(()=>{try{const im=document.querySelector('#mb .b4hero');const u=im&&im.getAttribute('src')||'';return (typeof SV!=='undefined'&&SV.mine)||'k'}catch(e){return 'k'}});
+ let q=0;const mo=new MutationObserver(()=>{if(q)return;q=1;setTimeout(()=>{q=0;key='';sync()},60)});
+ (function hook(){const mb=document.getElementById('mb');if(!mb){setTimeout(hook,500);return}mo.observe(mb,{childList:true,subtree:true});sync()})();
+ addEventListener('resize',()=>{key='';setTimeout(sync,150)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
+ setInterval(()=>{if(!cv||!cv.isConnected)sync()},1500);
+}catch(e){console.warn('v5 hero3d',e)}})();
+</script>
+<script id="v4_5K_tbpolish">/* v5 (9 Dec, Pix): "Test board: final game board polish — do whatever you feel would make the board look more polished, only in the Test
+   board. Don't change how the board / game works or the sizes of anything. List the changes so I can keep or revert each."
+   Everything here runs only while window.__TB() is true (owner + Test board) and is undone when it isn't. Each part has its own switch:
+   window.__tbp = {grade, vig, motes, rim, glow} (set any to 0 to turn that part off).
+   - grade: colour grade of the 3D view (a touch more saturation and contrast, very slightly warmer) — CSS filter on the board canvas
+   - vig:   soft dark vignette at the screen edges so the eye goes to the board (above the 3D view, below the HUD and cards)
+   - motes: ~70 slow golden light motes drifting over the board (additive points, no gameplay effect)
+   - rim:   a warm back light + cool fill on the heroes and models, so they stand out from the board (two extra lights)
+   - glow:  a soft breathing golden glow under the hero whose turn it is */
+(function w(){const G=window.__3;if(!G||!G.S||!G.V||!G.H){setTimeout(w,700);return}try{
+ const {S,V,H}=G,O=()=>Object.assign({grade:1,vig:1,motes:1,rim:1,glow:1},window.__tbp||{});
+ let on=false,parts=null;
+ const st=document.createElement('style');st.textContent=`
+html.tbp-grade #cv{filter:saturate(1.12) contrast(1.06) brightness(1.02) sepia(.04)}
+#tbpVig{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 75% 70% at 50% 48%,transparent 55%,rgba(10,6,30,.38) 100%)}
+`;document.head.appendChild(st);
+ const dot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,240,190,1)');g.addColorStop(.35,'rgba(255,210,120,.55)');g.addColorStop(1,'rgba(255,190,80,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new V.CanvasTexture(c)})();
+ function build(){const o=O(),p={};
+  if(o.grade)document.documentElement.classList.add('tbp-grade');
+  if(o.vig){const gl=document.getElementById('gl');if(gl){const d=document.createElement('div');d.id='tbpVig';gl.appendChild(d);p.vig=d}}
+  if(o.motes){const N=70,pos=new Float32Array(N*3),sd=[];for(let i=0;i<N;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random())*7;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=.6+Math.random()*3.2;pos[i*3+2]=Math.sin(a)*r;sd.push([Math.random()*6.283,.15+Math.random()*.25])}
+   const g=new V.BufferGeometry();g.setAttribute('position',new V.BufferAttribute(pos,3));const m=new V.PointsMaterial({map:dot,size:.16,transparent:true,depthWrite:false,blending:V.AdditiveBlending,opacity:.75,sizeAttenuation:true});
+   const pts=new V.Points(g,m);pts.renderOrder=5;pts.frustumCulled=false;S.add(pts);p.motes={pts,sd,N}}
+  if(o.rim){const a=new V.DirectionalLight(0xffc27a,.2);a.position.set(-6,5,-9);const b=new V.DirectionalLight(0x8fb6ff,.1);b.position.set(7,3,6);S.add(a);S.add(b);p.rim=[a,b]}
+  if(o.glow){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,214,110,.75)');gr.addColorStop(.5,'rgba(255,180,60,.28)');gr.addColorStop(1,'rgba(255,160,40,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
+   const gm=new V.Mesh(new V.PlaneGeometry(1.5,1.5),new V.MeshBasicMaterial({map:new V.CanvasTexture(c),transparent:true,depthWrite:false,blending:V.AdditiveBlending}));gm.rotation.x=-Math.PI/2;gm.renderOrder=3;S.add(gm);p.glow=gm}
+  return p}
+ function tear(p){document.documentElement.classList.remove('tbp-grade');if(!p)return;if(p.vig)p.vig.remove();if(p.motes){S.remove(p.motes.pts);p.motes.pts.geometry.dispose();p.motes.pts.material.dispose()}if(p.rim)p.rim.forEach(l=>S.remove(l));if(p.glow){S.remove(p.glow);p.glow.geometry.dispose();p.glow.material.map.dispose();p.glow.material.dispose()}}
+ let last=performance.now(),sig='';
+ (function tick(){const t=performance.now(),dt=Math.min(.05,(t-last)/1000);last=t;
+  const want=!!(window.__TB&&window.__TB()),s2=JSON.stringify(O());
+  if(want!==on||(on&&s2!==sig)){tear(parts);parts=null;on=want;sig=s2;if(on)parts=build()}
+  if(on&&parts){
+   if(parts.motes){const a=parts.motes.pts.geometry.attributes.position,v=a.array;for(let i=0;i<parts.motes.N;i++){const d=parts.motes.sd[i];d[0]+=dt*.35;v[i*3]+=Math.cos(d[0])*dt*.12;v[i*3+2]+=Math.sin(d[0]*.8)*dt*.12;v[i*3+1]+=d[1]*dt*.25;if(v[i*3+1]>4.2){v[i*3+1]=.5;const an=Math.random()*6.283,r=Math.sqrt(Math.random())*7;v[i*3]=Math.cos(an)*r;v[i*3+2]=Math.sin(an)*r}}a.needsUpdate=true;parts.motes.pts.material.opacity=.55+.2*Math.sin(t/900)}
+   if(parts.glow){const k=typeof cur!=='undefined'?cur:-1,h=H[k];if(h&&typeof over!=='undefined'&&!over){parts.glow.visible=true;parts.glow.position.set(h.position.x,h.position.y+.04,h.position.z);const s=1+.12*Math.sin(t/420);parts.glow.scale.set(s,s,s);parts.glow.material.opacity=.75+.25*Math.sin(t/420)}else parts.glow.visible=false}}
+  requestAnimationFrame(tick)})();
+}catch(e){console.warn('v5 tb polish',e)}})();
 </script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("portrait").catch(()=>{})}catch(e){}</script></body></html>
