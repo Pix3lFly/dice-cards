@@ -25,7 +25,17 @@ html.lsg #tut3 .sp5{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rg
 html.lsg #tut3 .bx:has(.tleg){width:min(780px,calc(100vw - 24px))!important}
 html.lsg #tut3 .bx:has(.tleg) .uc{max-width:none!important;width:100%!important;box-sizing:border-box}
 html.lsg #tut3 .bx:has(.tleg) .tleg{grid-template-columns:repeat(4,1fr)!important}
-html.lsg #tut3 .bx:has(.tleg) .mscb .msh{margin-bottom:2px;padding-bottom:2px}
+html.lsg #tut3 .bx:has(.tleg) .uc{display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;column-gap:10px;padding:6px 10px!important}
+html.lsg #tut3 .bx:has(.tleg) .uc>p{display:none!important}
+html.lsg #tut3 .bx:has(.tleg) .msh{grid-column:1;flex-direction:column;align-items:center;gap:2px;margin:0!important;padding:0!important;border:0!important}
+html.lsg #tut3 .bx:has(.tleg) .msh .msc{width:40px!important;height:40px!important}
+html.lsg #tut3 .bx:has(.tleg) .msh .mst{text-align:center}
+html.lsg #tut3 .bx:has(.tleg) .msh .mst>*{text-align:center!important}
+html.lsg #tut3 .bx:has(.tleg) .msh .mscn{font-size:12px}
+html.lsg #tut3 .bx:has(.tleg) .msh .st{font-size:9.5px!important;white-space:nowrap}
+html.lsg #tut3 .bx:has(.tleg) .tleg{grid-column:2;margin:0!important}
+html.lsg #tut3 .bx:has(.tleg) .tnv{grid-column:3;flex-direction:column;margin:0!important;gap:6px!important}
+html.lsg #tut3 .bx:has(.tleg) .tnv .bt{min-width:80px!important;height:28px!important}
 html.lsg #tut3 .bx[data-ls="9"]{width:210px!important}
 `;document.head.appendChild(css);
  const R=e=>{if(!e)return null;const r=e.getBoundingClientRect();return r.width||r.height?r:null};
@@ -53,9 +63,9 @@ html.lsg #tut3 .bx[data-ls="9"]{width:210px!important}
   else if(n===4){/* the board only */const N0=typeof N!=='undefined'?N:24,ids=[...Array(N0).keys()],tb=tilesBox(ids,.2,1.4);
    if(tb){const pad=Math.max(20,tb.width*.06);own={left:Math.max(m,tb.left-pad),top:Math.max(G.top,tb.top-pad),right:Math.min(W-m,tb.right+pad),bottom:Math.min(G.board,tb.bottom+pad*.6)};own.width=own.right-own.left;own.height=own.bottom-own.top}
    const sr=own||spr;x=sr&&W-sr.right>=sr.left?Math.max(sr.right+16,W-w-m):m;if(sr&&W-sr.right<w+24&&sr.left<w+24)x=W-w-m;y=G.top+((G.low-G.top)-h)/2}
-  else if(n===5){/* the marked spaces (and their labels), Sparky wide below them */x=(W-w)/2;y=H-h-8;
+  else if(n===5){/* the marked spaces (and their labels), Sparky wide below them; camera a little further out than portrait so every label fits */x=(W-w)/2;y=H-h-8;{const L=window.__lookT,g=window.__3;if(L&&g&&g.cam){/* look further along the camera's view so the spaces sit lower on screen, leaving room above for every label */if(!L.__b)L.__b={x:L.x,z:L.z};const f=new g.V.Vector3();g.cam.getWorldDirection(f);f.y=0;if(f.lengthSq()>1e-6){f.normalize();const d=window.__tutD5!=null?window.__tutD5:8;L.x=L.__b.x+f.x*d;L.z=L.__b.z+f.z*d}}}
    const D=window.__demo||[],tb=D.length?tilesBox(D,.2,1.3):null,labs=[...document.querySelectorAll('.tlab:not(.tstem)')].map(R);const u=uni([tb].concat(labs));
-   if(u){own={left:Math.max(m,u.left-10),top:Math.max(G.top,u.top-8),right:Math.min(W-m,u.right+10),bottom:Math.min(y-8,u.bottom+10)};own.width=own.right-own.left;own.height=own.bottom-own.top}}
+   if(u){own={left:Math.max(m,u.left-24),top:Math.max(G.top,u.top-8),right:Math.min(W-m,u.right+24),bottom:Math.min(y-8,u.bottom+10)};own.width=own.right-own.left;own.height=own.bottom-own.top}}
   else if((n===6||n===7)&&spr){x=(W-w)/2;y=spr.bottom+10;if(y+h>H-8)y=H-h-8}
   else if(n===8&&spr){x=(W-w)/2;y=spr.top-h-10}
   else if(n===9){/* the whole jail window lit, Sparky tall beside it */const fg=RQ('#fgt .uc')||RQ('#fgt');
