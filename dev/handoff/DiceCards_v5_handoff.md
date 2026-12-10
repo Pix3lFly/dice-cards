@@ -151,5 +151,3 @@ A copy of this doc is kept in the repo at `dev/handoff/DiceCards_v5_handoff.md`:
 ## Open questions from Pix
 - Rewarded ads (double match rewards, free gold/gems in the shop) and notifications: options given 9 Dec, waiting for his choice.
 - Real-money payments (Google Play Billing via Bubblewrap TWA + Firebase Blaze Cloud Function): start now with an internal-test build, or after the game is final?
-- Should shops face the camera (`__shopCam`)?
-- Shop blueprint offer sizes vs the new costs.
