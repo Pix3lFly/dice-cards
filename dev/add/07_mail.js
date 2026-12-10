@@ -44,7 +44,7 @@ function threads(){const T={};if(!ON())return [];
  RM.forEach(m=>{const x=T[m.from]=T[m.from]||{u:m.from,n:m.f,h:m.h,L:[],hT:0};x.L.push({me:0,t:m.t,ts:m.ts,read:m.read,doc:m.doc,id:m.id});if(m.ts>=x.hT){x.n=m.f;x.h=m.h;x.hT=m.ts}});
  sentL().forEach(z=>{if(!z.toId)return;const x=T[z.toId]=T[z.toId]||{u:z.toId,n:z.to,h:null,L:[],hT:0};x.L.push({me:1,t:z.t,ts:z.at})});
  return Object.values(T).map(x=>{if(isFr(x.u)){try{const f=F().fobj(x.u);if(f){x.n=f.n||x.n;x.h=x.h||f.h}}catch(e){}}
-  x.L.sort((a,b)=>a.ts-b.ts);x.last=x.L[x.L.length-1];x.un=x.L.filter(m=>!m.me&&!m.read).length;return x}).sort((a,b)=>b.last.ts-a.last.ts)}
+  x.L.sort((a,b)=>a.ts-b.ts);x.last=x.L[x.L.length-1];x.un=x.L.filter(m=>!m.me&&!m.read).length;return x}).filter(x=>!(window.__isBlk&&__isBlk(x.u))).sort((a,b)=>b.last.ts-a.last.ts)}
 const tm=ms=>{const d=new Date(ms),n=new Date(),hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
  return d.toDateString()===n.toDateString()?hm:d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+hm};
 let CH=null;/* uid of the open chat */
@@ -56,6 +56,7 @@ const findT=u=>threads().find(x=>x.u===u)||{u,n:(()=>{try{return F().fobj(u).n}c
 window.mlChat=function(u){if(!u)return;const x=findT(u),fr=isFr(u);CH=u;markRead(x);
  const pic=POR()[x.h]?'<img alt="" src="'+POR()[x.h]+'">':'<img alt="" src="'+U.m_mail+'" style="border-radius:0;background:none;border:0">';
  const p=pop('<div class="mch" data-u="'+esc(u)+'"><div class="mlh tp" onclick="mlWhoU(\''+u+'\')"><span class="mla">'+pic+'</span><span class="mln"><b class="notr">'+esc(x.n)+'</b><small>'+(fr?'Friend':'Not on your friends list')+'</small></span><button class="mcx" onclick="event.stopPropagation();soClose()">✕</button></div>'+
+  '<div class="mcr"><button onclick="mcBlk(\''+u+'\')">🚫 Block</button><button class="rb" onclick="mcRep(\''+u+'\')">🚩 Report &amp; block</button></div>'+
   '<div class="mcl">'+chatHTML(x)+'</div>'+
   (fr?'<div class="mci"><textarea id="mctx" maxlength="200" rows="1" placeholder="Write a message…"></textarea><button class="opr" onclick="mcSend(\''+u+'\')">Send</button></div><div id="mcm" class="mcm"></div>':'<div class="mlw">You can only chat with friends.</div>')+
   (x.L.length?'<button class="mldl" onclick="mcDel(\''+u+'\',this)">🗑 Delete chat</button>':'')+'</div>');
@@ -72,6 +73,7 @@ window.mcSend=async function(u){if(csend)return;const tx=document.getElementById
  const P=F().prof||{},me=UID(),mid=Date.now().toString(36)+Math.random().toString(36).slice(2,8),b=document.querySelector('#menu .mpop .mci .opr');
  csend=true;if(b)b.disabled=true;say('');
  try{await D().collection('mail').doc(u).collection('in').doc(me+'_'+mid).set({from:me,fromName:P.name||'Player',fromH:F().okH?F().okH(SV.pav||SV.mine):'k',text:t.slice(0,200),t:firebase.firestore.FieldValue.serverTimestamp(),c:Date.now(),read:false});
+  logMsg(u,me,me+'_'+mid,t.slice(0,200));
   let fn='Player';try{fn=F().fobj(u).n}catch(e){}
   sentL().push({toId:u,to:fn,t:t.slice(0,200),at:Date.now()});SV.sent=SV.sent.slice(-300);try{sv()}catch(e){}
   if(tx){tx.value='';tx.focus()}try{snd(660,.06,'triangle')}catch(e){}
@@ -84,6 +86,10 @@ window.mcDel=function(u,btn){if(btn&&!btn.dataset.ok){btn.dataset.ok=1;btn.textC
  RM.filter(m=>m.from===u).forEach(m=>{try{D().collection('mail').doc(UID()).collection('in').doc(m.doc).delete().catch(e=>console.log('chat del',e&&e.code))}catch(e){}});
  RM=RM.filter(m=>m.from!==u);SV.sent=sentL().filter(z=>z.toId!==u);try{sv()}catch(e){}CH=null;shut();note('Chat deleted');try{menu()}catch(e){}};
 window.mlWhoU=function(u){const x=findT(u);showUid(u,x.n,x.h)};
+window.mcBlk=function(u){const x=findT(u);if(window.__blkFor)__blkFor(u,x.n)};
+window.mcRep=function(u){const x=findT(u);if(window.__rpFor)__rpFor(u,x.n,'',{block:1,chat:1})};
+/* every chat message is also kept in chatlog/{pair}/m for moderators (players can't delete it) */
+const logMsg=(u,me,id,t)=>{try{const pair=[me,u].sort().join('_');D().collection('chatlog').doc(pair).collection('m').doc(id).set({from:me,to:u,text:t,c:Date.now(),t:firebase.firestore.FieldValue.serverTimestamp()}).catch(e=>console.log('chatlog',e&&e.code))}catch(e){}};
 
 /* ---------- the Mail page ---------- */
 const mailUI=function(PC4){const TH=threads(),L=sysMail().map((m,i)=>[m,i]).sort((a,b)=>((!hasR(b[0])&&isNew(b[0]))-(!hasR(a[0])&&isNew(a[0])))||a[1]-b[1]).map(x=>x[0]),un=L.filter(isNew).length+TH.reduce((a,x)=>a+(x.un?1:0),0),uc=sysMail().filter(m=>hasR(m)&&!m.c).length;
@@ -128,6 +134,7 @@ window.mlSend=async function(){if(!ON())return _send&&_send.apply(this,arguments
  const P=F().prof||{},u=UID(),mid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
  sending=true;say('Sending…');const b=document.querySelector('#menu .mpop .us2 .opr:not(.rm)');if(b)b.disabled=true;
  try{await D().collection('mail').doc(id).collection('in').doc(u+'_'+mid).set({from:u,fromName:P.name||'Player',fromH:F().okH?F().okH(SV.pav||SV.mine):'k',text:t.slice(0,200),t:firebase.firestore.FieldValue.serverTimestamp(),c:Date.now(),read:false});
+  logMsg(id,u,u+'_'+mid,t.slice(0,200));
   SV.sent=SV.sent||[];SV.sent.push({toId:id,to:fr.n,t:t.slice(0,200),at:Date.now()});SV.sent=SV.sent.slice(-300);try{sv()}catch(e){}
   shut();note('Mail sent to '+fr.n);try{mlChat(id)}catch(e){}try{snd(660,.08,'triangle')}catch(e){}}
  catch(e){console.log('mail send',e&&e.code);say(e&&e.code==='unavailable'?'No internet connection.':e&&e.code==='permission-denied'?'You can only send mail to friends.':'Something went wrong — try again.')}
@@ -152,5 +159,5 @@ window.__pfAdd=async function(b,u){if(b)b.disabled=true;const ok=F().reqTo?await
 (function arw(){const D=window.__ARD;if(!D){setTimeout(arw,500);return}const add=(k,v)=>{if(!D[k])D[k]=v};
  [['💬 Chats','💬 المحادثات'],['✉ Game mail','✉ رسائل اللعبة'],['No messages yet — say hi!','لا توجد رسائل بعد — قل مرحبًا!'],['Write a message…','اكتب رسالة…'],['Send','إرسال'],
   ['🗑 Delete chat','🗑 حذف المحادثة'],['Tap again to delete','اضغط مرة أخرى للحذف'],['You can only chat with friends.','يمكنك الدردشة مع الأصدقاء فقط.'],['Friend','صديق'],
-  ['Not on your friends list','ليس في قائمة أصدقائك'],['Chat deleted','تم حذف المحادثة'],['# new','# جديدة'],['You:','أنت:'],['💬 Chat','💬 دردشة']].forEach(([a,b])=>add(a,b))})();
+  ['Not on your friends list','ليس في قائمة أصدقائك'],['Chat deleted','تم حذف المحادثة'],['# new','# جديدة'],['You:','أنت:'],['💬 Chat','💬 دردشة'],['🚫 Block','🚫 حظر'],['🚩 Report & block','🚩 إبلاغ وحظر'],['Report & block','إبلاغ وحظر']].forEach(([a,b])=>add(a,b))})();
 }catch(e){console.warn('v4 mail',e)}})();

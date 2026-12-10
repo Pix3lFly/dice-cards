@@ -44,3 +44,6 @@
 #menu .spop .mci .opr[disabled]{opacity:.6}
 #menu .spop .mcm{font:700 12px system-ui;color:#ffb3a0;min-height:0;margin-bottom:4px}
 #menu .spop .mcm:empty{display:none}
+#menu .spop .mcr{display:flex;gap:6px;justify-content:flex-end;margin:-4px 0 6px}
+#menu .spop .mcr button{height:26px;padding:0 10px;border-radius:9px;border:1.5px solid #26303a;background:linear-gradient(#6a7a8a,#46525e);color:#fff;font:400 12.5px 'Lilita One',system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 0 #0006}
+#menu .spop .mcr button.rb{border-color:#5a2a14;background:linear-gradient(#7a3a24,#5a2614);color:#ffd9c8}

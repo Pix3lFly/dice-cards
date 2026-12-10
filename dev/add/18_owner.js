@@ -309,9 +309,19 @@ async function pReports(){busy();let A=[];try{A=(await db().collection('reports'
  const G={};A.forEach(a=>{(G[a.uid]=G[a.uid]||{uid:a.uid,name:a.name,num:a.num,L:[]}).L.push(a)});const L=Object.values(G).sort((a,b)=>b.L.length-a.L.length||Math.max(...b.L.map(x=>x.t))-Math.max(...a.L.map(x=>x.t)));
  body(L.length?'<div class="dnt">'+A.length+' report'+(A.length>1?'s':'')+' about '+L.length+' player'+(L.length>1?'s':'')+'</div>'+L.map(g=>{const cnt={};g.L.forEach(x=>cnt[x.reason]=(cnt[x.reason]||0)+1);
   return '<div class="opc al"><div class="opn"><b onclick="__opPlayer(\''+g.uid+'\')">🚩 '+esc(g.name||'Player')+' <small>#'+esc(g.num||'')+'</small></b><span>'+g.L.length+' report'+(g.L.length>1?'s':'')+' · '+Object.entries(cnt).map(([k,n])=>esc(RSN[k]||k)+(n>1?' ×'+n:'')).join(', ')+'</span></div>'+
-   '<details><summary>Details</summary>'+g.L.sort((a,b)=>b.t-a.t).map(x=>'<div class="alg"><small>'+when(x.t)+'</small> <b>'+esc(x.fromName||'Player')+'</b>: '+esc(RSN[x.reason]||x.reason)+(x.text?' — <i>'+esc(x.text)+'</i>':'')+'</div>').join('')+'</details>'+
+   '<details><summary>Details</summary>'+g.L.sort((a,b)=>b.t-a.t).map(x=>'<div class="alg"><small>'+when(x.t)+'</small> <b>'+esc(x.fromName||'Player')+'</b>: '+esc(RSN[x.reason]||x.reason)+(x.chat?' <em class="rpch">from chat</em>':'')+(x.text?' — <i>'+esc(x.text)+'</i>':'')+' <button class="opr sm rpcl" onclick="__opChat(\''+esc(x.from)+'\',\''+esc(g.uid)+'\',\''+esc(String(x.fromName||'Player').replace(/'/g,''))+'\',\''+esc(String(g.name||'Player').replace(/'/g,''))+'\')">💬 Chat log</button></div>').join('')+'</details>'+
    '<div class="opa"><button class="opr sm" onclick="__opPlayer(\''+g.uid+'\')">Open player</button><button class="opr rm sm" onclick="__opRpDel(\''+g.uid+'\')">Dismiss</button></div></div>'}).join(''):'<div class="dnt">No reports. 🎉</div>');
  window.__opRpAll=A}
+/* 10 Dec: chat log between two players (kept in chatlog/{pair}/m even when the players delete their chat) — staff only */
+window.__opChat=async(a,b,an,bn)=>{busy();const pair=[a,b].sort().join('_');let L=[];
+ try{L=(await db().collection('chatlog').doc(pair).collection('m').get()).docs.map(d=>d.data())}catch(e){console.log('chatlog',e&&e.code);body('<div class="opa"><button class="opr sm" onclick="__opRp()">← Reports</button></div><div class="dnt">Could not load the chat log ('+esc(e&&e.code||'error')+'). Are Firestore rules v13 deployed?</div>');return}
+ L.sort((x,y)=>(x.c||0)-(y.c||0));const nm=u=>u===a?an:u===b?bn:'?';
+ body('<div class="opa"><button class="opr sm" onclick="__opRp()">← Reports</button></div><div class="dnt">💬 Chat log: <b>'+esc(an)+'</b> ↔ <b>'+esc(bn)+'</b> · '+L.length+' message'+(L.length===1?'':'s')+'</div>'+
+  (L.length?'<div class="opcl">'+L.map(m=>'<div class="opcm '+(m.from===b?'rp':'')+'"><small>'+when(m.c)+' · <b>'+esc(nm(m.from))+'</b></small><div>'+esc(m.text)+'</div></div>').join('')+'</div>':'<div class="dnt">No messages logged between these players (only chats sent after 10 Dec are logged).</div>'))};
+window.__opRp=()=>pReports();
+(function(){const st=document.createElement('style');st.textContent=`#ownp .alg .rpcl{margin-left:6px;height:22px;padding:0 8px;font-size:11.5px}#ownp .alg .rpch{font-style:normal;font-size:11px;color:#ffb3a0}
+#ownp .opcl{display:flex;flex-direction:column;gap:6px;padding:6px 2px}#ownp .opcm{align-self:flex-start;max-width:85%;background:#2a2f4a;border:1.5px solid #4a5480;border-radius:10px;padding:5px 9px;color:#eef;font:600 13px/1.35 system-ui;white-space:pre-wrap;overflow-wrap:anywhere}
+#ownp .opcm.rp{align-self:flex-end;background:#4a2424;border-color:#a85050}#ownp .opcm small{display:block;font:700 10.5px system-ui;opacity:.75;margin-bottom:2px}`;document.head.appendChild(st)})();
 window.__opRpDel=async u=>{try{const D=db(),b=D.batch();(window.__opRpAll||[]).filter(a=>a.uid===u).forEach(a=>b.delete(D.collection('reports').doc(a.id)));await b.commit();pReports()}catch(e){note('Could not dismiss')}};
 
 /* cheat alerts (owner) */

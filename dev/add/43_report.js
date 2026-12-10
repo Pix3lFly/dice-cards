@@ -29,21 +29,28 @@ const pop=html=>{const M=document.getElementById('menu');let p=M.querySelector('
   const us=box.querySelector('.us2');const b=__isBlk(u)?'<button class="ub" onclick="__unblk()">Unblock</button>':'<button onclick="__blkAsk()">Block</button>';
   (us||box).insertAdjacentHTML(us?'beforebegin':'beforeend','<div class="pfrb"><button onclick="__rpAsk()">Report</button>'+b+'</div>')}catch(e){console.log('rp btn',e)}return r};
  /* report */
- let RS='';
- window.__rpAsk=()=>{const c=CUR;if(!c)return;RS='';
-  pop('<div class="rpw"><b class="st">Report '+esc(c.n)+'</b><p>Why are you reporting this player?</p><div class="rpl">'+REASONS.map(([k,l])=>'<label data-k="'+k+'"><input type="radio" name="rpr" value="'+k+'">'+l+'</label>').join('')+'</div>'+
-   '<textarea id="rptx" rows="2" maxlength="200" placeholder="More details (optional)"></textarea><div id="rpm" class="smsg"></div><div class="us2"><button class="opr rm" onclick="soClose()">Cancel</button><button class="opr" id="rpgo" onclick="__rpSend()">Send report</button></div></div>');
+ let RS='',RPO={};
+ /* 10 Dec: from the chat window — report (and block) a player who isn't on a profile window */
+ window.__rpFor=(u,n,num,o)=>{CUR={u,n:n||'Player',num:num||''};RPO=o||{};__rpAsk(o&&o.block?'Report & block ':'')};
+ window.__blkFor=(u,n)=>{CUR={u,n:n||'Player',num:''};RPO={};__blkAsk()};
+ window.__rpAsk=(pre)=>{const c=CUR;if(!c)return;RS='';if(typeof pre!=='string'){pre='';RPO={}}
+  pop('<div class="rpw"><b class="st">'+(pre||'Report ')+esc(c.n)+'</b><p>Why are you reporting this player?</p><div class="rpl">'+REASONS.map(([k,l])=>'<label data-k="'+k+'"><input type="radio" name="rpr" value="'+k+'">'+l+'</label>').join('')+'</div>'+
+   '<textarea id="rptx" rows="2" maxlength="200" placeholder="More details (optional)"></textarea><div id="rpm" class="smsg"></div><div class="us2"><button class="opr rm" onclick="soClose()">Cancel</button><button class="opr" id="rpgo" onclick="__rpSend()">'+(RPO.block?'Report & block':'Send report')+'</button></div></div>');
   document.querySelectorAll('#menu .rpl label').forEach(l=>l.onclick=()=>{RS=l.dataset.k;document.querySelectorAll('#menu .rpl label').forEach(x=>x.classList.toggle('on',x===l));const i=l.querySelector('input');if(i)i.checked=true})};
  window.__rpSend=async()=>{const c=CUR,m=document.getElementById('rpm'),say=t=>{if(m)m.textContent=t};if(!c)return;if(!RS){say('Pick a reason.');return}
   const tx=((document.getElementById('rptx')||{}).value||'').trim().slice(0,200),b=document.getElementById('rpgo');
-  const done=()=>{try{soClose()}catch(e){}note('Thanks — our team will look into it.')};
+  const done=()=>{try{soClose()}catch(e){}if(RPO.block){blkNow(c);note(c.n+' is reported and blocked')}else note('Thanks — our team will look into it.');RPO={}};
   if(!real(c.u)||!ON()){SV.rpd=SV.rpd||{};SV.rpd[c.u]=Date.now();try{sv()}catch(e){}return done()}
   const day=Math.floor(Date.now()/864e5),id=F.uid+'_'+c.u+'_'+day;if(b)b.disabled=true;say('Sending…');
-  try{await db().collection('reports').doc(id).set({from:F.uid,fromName:(F.prof&&F.prof.name)||SV.pname||'Player',uid:c.u,name:String(c.n).slice(0,16),num:String(c.num||''),reason:RS,text:tx,day:day,t:Date.now()});done()}
+  const doc={from:F.uid,fromName:(F.prof&&F.prof.name)||SV.pname||'Player',uid:c.u,name:String(c.n).slice(0,16),num:String(c.num||''),reason:RS,text:tx,day:day,t:Date.now()};
+  try{if(RPO.chat){try{await db().collection('reports').doc(id).set(Object.assign({chat:1},doc))}catch(e){if(e&&e.code==='permission-denied')await db().collection('reports').doc(id).set(doc);else throw e}}else await db().collection('reports').doc(id).set(doc);done()}
   catch(e){console.log('report',e&&e.code);if(b)b.disabled=false;say(e&&e.code==='permission-denied'?'You already reported this player today.':e&&e.code==='unavailable'?'No internet connection.':'Something went wrong — try again.')}};
  /* block */
  window.__blkAsk=()=>{const c=CUR;if(!c)return;
   pop('<b class="st">Block '+esc(c.n)+'?</b><p>They’ll be removed from your friends. You won’t get their friend requests, battle requests or mail, and you won’t be matched with them.</p><div class="us2"><button class="opr rm" onclick="soClose()">Cancel</button><button class="opr" onclick="__blkGo()">Block</button></div>')};
+ function blkNow(c){BL()[c.u]={n:String(c.n).slice(0,16),t:Date.now()};try{sv()}catch(e){}
+  try{const ids=F.ids?F.ids():[];if(ids.includes(c.u)||/^ai_/.test(c.u))window.frDel&&frDel(c.u)}catch(e){}
+  try{const q=F.reqFrom&&F.reqFrom(c.u);if(q)window.frAcc&&frAcc(q.id,0)}catch(e){}try{menu()}catch(e){}}
  window.__blkGo=()=>{const c=CUR;if(!c)return;BL()[c.u]={n:String(c.n).slice(0,16),t:Date.now()};try{sv()}catch(e){}
   try{const ids=F.ids?F.ids():[];if(ids.includes(c.u)||/^ai_/.test(c.u))window.frDel&&frDel(c.u)}catch(e){}
   try{const q=F.reqFrom&&F.reqFrom(c.u);if(q)window.frAcc&&frAcc(q.id,0)}catch(e){}

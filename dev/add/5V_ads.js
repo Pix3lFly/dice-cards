@@ -1,0 +1,69 @@
+/* v5 (10 Dec, Pix): "watch an ad" buttons — for now pressing one counts as a watched ad (real ads come in a later version).
+   Shop → Gold & Gems: free gold (+100) and free gems (+3), 3 of each per day.
+   End-of-match window: "Watch ad · Double rewards" once per match (gold, gems, shards and blueprints won in that match).
+   window.__ADS=0 hides all ad buttons. window.__adShow(cb) is the single place to plug a real ad SDK in later: call cb(true) when the ad was watched. */
+(function w(){if(typeof SV==='undefined'||typeof menu!=='function'||typeof fin!=='function'||!document.getElementById('ov')||!document.querySelector('script#v4_58_win6')){setTimeout(w,400);return}
+try{
+ const GOLD=100,GEMS=3,PERDAY=3;
+ const note=t=>{try{const n=document.createElement('div');n.className='m3note';n.textContent=t;document.body.appendChild(n);setTimeout(()=>n.remove(),2000)}catch(e){}};
+ const U=()=>window.__U||{};
+ window.__adShow=window.__adShow||function(cb){/* placeholder: no real ad yet */setTimeout(()=>cb(true),250)};
+ const day=()=>Math.floor(Date.now()/864e5);
+ const AD=()=>{let a=SV.adD;if(!a||a.d!==day())a=SV.adD={d:day(),g:0,m:0};return a};
+ let busy=false;
+ window.__adFree=function(k){if(busy)return;const a=AD(),n=k==='g'?a.g:a.m;if(n>=PERDAY){note('No more today — come back tomorrow!');return}busy=true;
+  window.__adShow(ok=>{busy=false;if(!ok)return;const a2=AD();if(k==='g'){a2.g++;SV.gold=(SV.gold||0)+GOLD;note('+'+GOLD+' gold!')}else{a2.m++;SV.gems=(SV.gems||0)+GEMS;note('+'+GEMS+' gems!')}
+   try{snd(880,.08,'triangle')}catch(e){}try{sv()}catch(e){}try{menu()}catch(e){}})};
+ const card=(k,img,lbl)=>{const a=AD(),left=PERDAY-(k==='g'?a.g:a.m);
+  return '<div class="ocd ad5"><i class="pc pc1"></i><i class="pc pc2"></i><i class="pc pc3"></i><i class="pc pc4"></i><span class="adtv">📺 Free</span><div class="otop"><div class="omed big"><img alt="" src="'+img+'"></div></div><div class="onm">'+lbl+'</div>'+
+   '<button class="opr adb" '+(left>0?'':'disabled ')+'onclick="__adFree(\''+k+'\')">▶ Watch ad</button><small class="adl">'+(left>0?left+' left today':'Come back tomorrow')+'</small></div>'};
+ function shop(){try{if(window.__ADS===0||typeof tab==='undefined'||tab!=='shop')return;const sp=document.querySelector('#mb .spn2');if(!sp||!sp.querySelector('.gpk3')||sp.querySelector('.adrw'))return;
+  const g=sp.querySelector('.ogr');if(!g)return;
+  g.insertAdjacentHTML('beforebegin','<div class="adrw ogr c3">'+card('g',U().coin||'',GOLD+' gold')+card('m',U().gem||'',GEMS+' gems')+'</div>')}catch(e){console.warn('ads shop',e)}}
+ const _m=menu;menu=function(){const r=_m.apply(this,arguments);shop();return r};setInterval(shop,700);
+
+ /* ---------- end of match: double rewards ---------- */
+ let pre=null,used=false;
+ const cp=o=>JSON.parse(JSON.stringify(o||{}));
+ const _f=fin;fin=function(){const real=typeof mode!=='undefined'&&mode!=='train';
+  try{document.querySelectorAll('#ov .ad6').forEach(e=>e.remove())}catch(e){}pre=real?{g:SV.gold||0,m:SV.gems||0,sh:cp(SV.sh),bs:cp(SV.bs)}:null;used=false;const r=_f.apply(this,arguments);let n=0;const iv=setInterval(()=>{n++;try{addBtn()}catch(e){}const ov=document.getElementById('ov');if(n>60||(ov&&ov.querySelector('.ad6')))clearInterval(iv)},300);return r};
+ const gain=()=>{if(!pre)return null;const d={g:Math.max(0,(SV.gold||0)-pre.g),m:Math.max(0,(SV.gems||0)-pre.m),sh:{},bs:{}};let any=d.g+d.m;
+  Object.keys(SV.sh||{}).forEach(h=>{const x=(SV.sh[h]||0)-(pre.sh[h]||0);if(x>0){d.sh[h]=x;any+=x}});Object.keys(SV.bs||{}).forEach(b=>{const x=(SV.bs[b]||0)-(pre.bs[b]||0);if(x>0){d.bs[b]=x;any+=x}});return any>0?d:null};
+ function addBtn(){try{if(window.__ADS===0||used)return;const ov=document.getElementById('ov');if(!ov||ov.style.display==='none')return;const w6=ov.querySelector('.w6');
+  if(w6&&/w6f/.test(w6.className))return;/* forfeit: no rewards */
+  if(!gain())return;
+  const host=w6||ov.querySelector('.ov3');if(!host||ov.querySelector('.ad6'))return;
+  const b=document.createElement('button');b.className='ad6';b.innerHTML='📺 Watch ad · <b>Double rewards</b>';
+  if(w6){b.classList.add('fl');const pos=()=>{if(!b.isConnected){clearInterval(pv);return}const r=w6.getBoundingClientRect(),o=ov.getBoundingClientRect(),z=parseFloat(getComputedStyle(ov).zoom)||1;b.style.top=((r.bottom-o.top)/z+6)+'px'};const pv=setInterval(pos,400);setTimeout(pos,0)}
+  else{const bt=host.querySelector('.bt3');if(bt)bt.parentNode.insertBefore(b,bt)}
+  b.onclick=e=>{e.stopPropagation();if(used)return;b.disabled=true;window.__adShow(ok=>{if(!ok){b.disabled=false;return}const d=gain();if(!d)return;used=true;
+   SV.gold=(SV.gold||0)+d.g;SV.gems=(SV.gems||0)+d.m;SV.sh=SV.sh||{};SV.bs=SV.bs||{};Object.entries(d.sh).forEach(([h,x])=>{SV.sh[h]=(SV.sh[h]||0)+x});Object.entries(d.bs).forEach(([k,x])=>{SV.bs[k]=(SV.bs[k]||0)+x});
+   try{sv()}catch(e){}try{snd(880,.1,'triangle')}catch(e){}
+   /* show the doubled numbers */
+   host.querySelectorAll('.r6').forEach(r=>{const lb=(r.querySelector('.lb')||{}).textContent||'',vl=r.querySelector('.vl');if(!vl)return;if(/gold|gem|shard|blueprint|ذهب|جوهر|شظ|مخطط/i.test(lb)){const v=+vl.dataset.v||0;if(v>0){vl.dataset.v=v*2;vl.textContent=v*2;vl.classList.add('x2')}}});
+   b.classList.add('done');b.innerHTML='✓ Rewards doubled!'})};
+  (w6?ov:host).appendChild(b)}catch(e){console.warn('ads end',e)}}
+ window.__adBtn=addBtn;window.__adDbg=()=>({pre,used,gain:gain(),mode:typeof mode!=='undefined'?mode:'?'});
+
+ const st=document.createElement('style');st.textContent=`
+#mb .adrw{margin-bottom:8px}
+#mb .ocd.ad5{position:relative}
+#mb .ocd.ad5 .adtv{position:absolute;top:-7px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;font:400 12px 'Lilita One',system-ui,sans-serif;color:#fff;background:linear-gradient(#5fd06a,#2e9a3c);border:1.5px solid #1d5a24;border-radius:8px;padding:1px 8px;box-shadow:0 2px 0 #0006}
+#mb .ogr .ocd.ad5 .opr.adb{background:linear-gradient(#7de08a,#38a84a 60%,#2a8a3a)!important;border-color:#1d5a24!important;color:#fff!important;text-shadow:0 1px 0 #0008;font-size:14px!important;white-space:nowrap}
+#mb .ogr .ocd.ad5 .opr.adb[disabled]{filter:grayscale(.7);opacity:.7}
+#mb .ocd.ad5 .adl{display:block;text-align:center;font:700 10.5px system-ui;color:#e8dcc0cc;margin-top:3px}
+#ov .ad6.fl{position:absolute;left:50%;transform:translateX(-50%);z-index:20;opacity:1!important;animation:ad6p 1.6s ease-in-out infinite!important}
+#ov .ad6.fl.done{animation:none!important}
+#ov .ad6{height:auto;padding:7px 16px;border-radius:12px;border:2px solid #1d5a24;background:linear-gradient(#7de08a,#38a84a 60%,#2a8a3a);color:#fff;font:400 15px 'Lilita One',system-ui,sans-serif;text-shadow:0 1px 0 #0008;box-shadow:inset 0 2px 0 #c8ffd0,0 3px 6px #0008;cursor:pointer;white-space:nowrap;animation:ad6p 1.6s ease-in-out infinite}
+#ov .ad6 b{font-weight:400;color:#fff6b0}
+#ov .ad6.done{animation:none;background:linear-gradient(#ffe38e,#e9ac2e);border-color:#8a5f17;color:#3a2508;text-shadow:none}
+#ov .ad6[disabled]:not(.done){opacity:.7}
+#ov .ov3 .ad6{display:block;margin:6px auto}
+#ov .w6 .vl.x2{color:#9bff8a!important}
+@keyframes ad6p{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.05)}}
+#ov .ov3 .ad6{animation:none}`;document.head.appendChild(st);
+
+ (function arw(){const D=window.__ARD;if(!D){setTimeout(arw,500);return}const add=(k,v)=>{if(!D[k])D[k]=v};
+  [['📺 Free','📺 مجانًا'],['▶ Watch ad','▶ شاهد إعلانًا'],['# left today','# متبقية اليوم'],['Come back tomorrow','عُد غدًا'],['No more today — come back tomorrow!','لا مزيد اليوم — عُد غدًا!'],
+   ['📺 Watch ad · <b>Double rewards</b>','📺 شاهد إعلانًا · <b>ضاعف المكافآت</b>'],['✓ Rewards doubled!','✓ تمت مضاعفة المكافآت!'],['+# gold!','+# ذهب!'],['+# gems!','+# جواهر!'],['# gold','# ذهب'],['# gems','# جواهر']].forEach(([a,b])=>add(a,b))})();
+}catch(e){console.warn('v5 ads',e)}})();
