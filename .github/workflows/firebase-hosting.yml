@@ -1,0 +1,25 @@
+# Copies the game to Firebase Hosting (https://dice-cards.web.app) on every push to main, so it matches GitHub Pages.
+# Needs the repository secret FIREBASE_SERVICE_ACCOUNT (a Google service-account JSON key for the dice-cards project).
+# Without the secret the job does nothing. Only game files are uploaded: dev/ and repo files are left out (firebase.json).
+name: Firebase Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - if: env.SA == ''
+        run: echo "FIREBASE_SERVICE_ACCOUNT secret not set yet - skipping the Firebase copy."
+      - if: env.SA != ''
+        uses: actions/checkout@v4
+      - if: env.SA != ''
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: dice-cards
