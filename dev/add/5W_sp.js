@@ -291,6 +291,7 @@ try{
 .b4 .b4i:has(.b4sp){gap:4px}
 .b4 .b4sp b{font-weight:400;font-size:13px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff6e0;text-shadow:0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000}
 .b4 .b4sp span{font:600 9.5px/1.15 system-ui,sans-serif;color:#e6dcc8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ls5 .b4p .b4s:has(.b4L){zoom:.91}
 @media (orientation:landscape) and (max-height:500px){.b4 .b4L .b4st{min-height:60px}.b4 .b4sp{padding:3px 6px}.b4 .b4sp span{font-size:8.5px}.b4 .b4sp b{font-size:12px}}
 @media (orientation:landscape) and (max-height:500px){.spsp img{top:4vh;height:54vh}.spsp .tx{bottom:5vh}.spsp .tx b{font-size:min(9vh,56px)}.spsp .tx span{font-size:30px;margin-top:2px}}
 `;document.head.appendChild(st);
