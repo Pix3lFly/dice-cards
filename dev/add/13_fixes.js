@@ -24,11 +24,11 @@ window.__sdPop=function(){try{
  d.innerHTML='<b>SUDDEN DEATH!</b><span>BOARD TRANSFORMED.</span>';
  document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),3200);setTimeout(()=>d.remove(),3800)}catch(e){}};
 (function(){const st=document.createElement('style');st.textContent=`
-#v4sd{position:fixed;left:0;right:0;top:34%;z-index:40;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;animation:v4sdIn .5s cubic-bezier(.2,1.5,.4,1) both;transition:opacity .5s}
+#v4sd{position:fixed;left:0;right:0;top:34%;z-index:9000;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;animation:v4sdIn .5s cubic-bezier(.2,1.5,.4,1) both;transition:opacity .5s}
 #v4sd.out{opacity:0}
 #v4sd b{font:400 clamp(46px,15vw,92px)/.95 'Lilita One',system-ui,sans-serif;letter-spacing:1px;color:#ff4a3a;-webkit-text-stroke:3px #2a0606;paint-order:stroke fill;text-shadow:0 5px 0 #2a0606,0 0 26px #ff3a2acc;transform:rotate(-4deg);text-align:center}
 #v4sd span{max-width:min(88vw,420px);text-align:center;font:400 clamp(15px,4.4vw,20px)/1.25 'Lilita One',system-ui,sans-serif;color:#fff2d8;background:#2a0606dd;border:2px solid #ff6a4a;border-radius:12px;padding:8px 14px;box-shadow:0 4px 12px #000a}
-@keyframes v4sdIn{from{transform:scale(2.2);opacity:0}}`;document.head.appendChild(st)})();
+@keyframes v4sdIn{from{transform:scale(1.8)}}`;document.head.appendChild(st)})();
 
 /* 3 */
 (function w(){const G=window.__3;if(!(G&&G.tiles&&G.V&&window.__portSpot)){setTimeout(w,800);return}const V=G.V;
