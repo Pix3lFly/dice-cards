@@ -162,7 +162,13 @@ A copy of this doc is kept in the repo at `dev/handoff/DiceCards_v5_handoff.md`:
   - **AI:** uses its SP card at once; Vampire/Spectre only when HP ≤ 50%. Not in live matches (the other phone plays).
   - **Play page:** a 250 ms watcher (`playFix`) wraps `.b4st` + the Customize button in `.b4L` (column: hero window above, button under, window fills the rest — ~110 px tall instead of 154) and adds `.b4sp` (SP badge, name, one-line info `BUB[h]`) in the right column where Customize was. `window.__spInfo(h)`.
   - Arabic for all new strings.
-- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1796981625-a41c`.
+- **11 Dec 12:00 (Pix, first SP try):**
+  - **Portal card from a base:** the hero enters the portal ahead and that portal then sends them on to the other portal (0 → via 6 → 18, 12 → via 18 → 6; foe on the exit portal is jailed). Patch text updated in `patches.py` + index copies.
+  - **SP timing:** every SP effect now runs `SPD` (1.9 s) after the card is played, when the splash is gone (`seq()`; the player's turn is `busy` meanwhile, AI waits via `__spRun()`). Knight / Huntress hits go through `attack()`, which plays the normal hero attack animation; Huntress waits for `__stageBusy()` (max 1.6 s) between her 5 hits.
+  - **Fire Mage:** no buttons — "☄️ Pick a row to burn" banner, all side tiles pulse orange, one tap picks. A meteor (rock + flame sprites, real-time fall .8 s) drops on the middle tile of the row; on impact: flame burst + shake, the row starts burning (`srt=3`), foe on the row takes the ×2 hit.
+  - **Burning tiles now clearly show fire:** flame sprites (canvas flame texture, 11 flickering rising tongues + glowing disc) as children of the tile group, for the SP row AND the Fire base's `__burn` tiles (v3_1's old cone flames were invisible).
+  - **Enemy SP bar** was only as wide as its text (`.hc.e .in` aligns right): `.spb` `align-self:stretch`.
+- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1796984221-1b1f`.
 
 ## Ideas given to Pix, not built ("none yet, I'll tell you later")
 - 5 Dec 04:03 new special cards (10 Dec: Pickpocket, Mirror, Overcharge, Second wind, Summon, Time warp, Lockdown, Earthquake were built — see Changes). 3 pts: Ambush (trap a tile ahead of the foe), Pickpocket (steal a random card), Mirror (reflect the next foe special), Overcharge (next attack ×2), Grapple (pull foe 3 tiles), Loaded die (next move card = any 1–6), Fortify (base acts one level higher, 3 turns), Second wind (+6 HP and cleanse). 4 pts Extreme: Meteor (2× AP hit anywhere), Time warp (extra turn), Lockdown (foe to jail), Switcheroo (swap positions), Earthquake (reshuffle tiles), Doppelgänger (copy foe's last special), Summon (monsters on 3 tiles ahead of foe), Midas touch (gold ×2 for 3 turns). 1–2 pts: Scout, Roadblock, Reroll.
