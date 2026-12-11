@@ -40,13 +40,14 @@ try{
    SV.gold=(SV.gold||0)+d.g;SV.gems=(SV.gems||0)+d.m;SV.sh=SV.sh||{};SV.bs=SV.bs||{};Object.entries(d.sh).forEach(([h,x])=>{SV.sh[h]=(SV.sh[h]||0)+x});Object.entries(d.bs).forEach(([k,x])=>{SV.bs[k]=(SV.bs[k]||0)+x});
    try{sv()}catch(e){}try{snd(880,.1,'triangle')}catch(e){}
    /* show the doubled numbers */
-   host.querySelectorAll('.r6').forEach(r=>{const lb=(r.querySelector('.lb')||{}).textContent||'',vl=r.querySelector('.vl');if(!vl)return;if(/gold|gem|shard|blueprint|ذهب|جوهر|شظ|مخطط/i.test(lb)){const v=+vl.dataset.v||0;if(v>0){vl.dataset.v=v*2;vl.textContent=v*2;vl.classList.add('x2')}}});
-   b.classList.add('done');b.innerHTML='✓ Rewards doubled!'})};
+   host.querySelectorAll('.r6').forEach(r=>{const lb=(r.querySelector('.lb')||{}).textContent||'',vl=r.querySelector('.vl');if(!vl)return;if(/gold|gem|shard|blueprint|ذهب|جوهر|شظ|مخطط/i.test(lb)){const v=+vl.dataset.v||0;if(v>0){vl.dataset.v=v*2;vl.textContent='+'+v*2;vl.classList.add('x2');const L=r.querySelector('.lb');if(L&&!L.dataset.x2){L.dataset.x2=1;L.insertAdjacentHTML('beforeend',' <span class="x2t">x2</span>')}}}});
+   b.classList.add('done');b.disabled=true;b.innerHTML='✓ Claimed'})};
   (w6?ov:host).appendChild(b)}catch(e){console.warn('ads end',e)}}
  window.__adBtn=addBtn;window.__adDbg=()=>({pre,used,gain:gain(),mode:typeof mode!=='undefined'?mode:'?'});
 
  const st=document.createElement('style');st.textContent=`
 #mb .adrw{margin-bottom:8px}
+#ov .w6 .x2t{color:#7dff8a;font-weight:inherit}
 html.ls5 body #menu.v2 #mb>.spn2:has(>.adrw){overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e8b84e #0000}
 html.ls5 #mb .spn2:has(.adrw)::-webkit-scrollbar{width:6px}html.ls5 #mb .spn2:has(.adrw)::-webkit-scrollbar-thumb{background:#e8b84e;border-radius:3px}
 #mb .ocd.ad5{position:relative}

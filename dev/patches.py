@@ -231,6 +231,7 @@ P = [
 ('arcane tome: Meteor renamed Fireball 0', "log('📖 Meteor! burns 2 cards')", "log('📖 Fireball! burns 2 cards')"),
 ('arcane tome: Meteor renamed Fireball 1', "if(x===1){nm='Meteor';", "if(x===1){nm='Fireball';"),
 ('arcane tome: Meteor renamed Fireball 2', "'Meteor':'Enemy loses 2 cards'", "'Fireball':'Enemy loses 2 cards'"),
+('ice mage skill freezes a card in hand', "if(Math.random()<.7&&v.hand.length>1){v.hand.splice(Math.floor(Math.random()*v.hand.length),1);log('❄️ A card freezes!')}", "if(Math.random()<.7&&v.hand.length>1){if(!(window.__frzCard&&window.__frzCard(o)))v.hand.splice(Math.floor(Math.random()*v.hand.length),1);log('❄️ A card freezes!')}"),
 ('link preview picture', "<title>Dice Cards</title>", "<title>Dice Cards</title><link rel=\"artifact-thumbnail\" href=\"thumb.jpg\">"),
 ]
 import os

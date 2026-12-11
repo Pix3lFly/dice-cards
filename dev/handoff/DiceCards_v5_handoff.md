@@ -177,7 +177,11 @@ A copy of this doc is kept in the repo at `dev/handoff/DiceCards_v5_handoff.md`:
   - Gold & Gems shop on PC (landscape): `.spn2:has(>.adrw)` scrolls (the ad row pushed the gem packs out).
   - Arcane tome level-3 spell **Meteor → Fireball** (patches 'arcane tome: Meteor renamed Fireball 0–2' + 46a Arabic كرة نارية).
   - SP splash hero smaller (top 9vh, 50vh tall) above the text; picture = the skin the player uses (`P[k].skn`, own fallback `SV.skin[h]`).
-- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1796986398-174c`.
+- **11 Dec 13:45 (Pix):**
+  - **Burning hero** (`P[k].burn>0`): 9 flame sprites around the lower half of the hero, children of `__3.H[k]` (scale compensated) — 5W loop `hb[]`.
+  - **Frozen cards:** the Ice Mage's "Freeze a card" skill now freezes a card IN the hand instead of removing it (patch 'ice mage skill freezes a card in hand' → `window.__frzCard(k)`: a copy of a random non-SP card gets `fzt:2`). Frozen card: ice layer (`#hand .c.frz::after`, ❄️), disabled, `play` refuses it ("This card is frozen"), AI ignores it; thaws at the start of the owner's turn after next (`fzt` counts down per owner turn start). If only frozen dice cards are left the owner draws, else they thaw. Live: `serC` sends `fz`, `deC` restores `fzt`. The Ice BASE pass still removes cards (its description says "foe loses a card").
+  - **Ad double rewards:** button becomes "✓ Claimed" (disabled); doubled rows get a green " x2" after the label and the value "+80".
+- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1796989844-decf`.
 
 ## Ideas given to Pix, not built ("none yet, I'll tell you later")
 - 5 Dec 04:03 new special cards (10 Dec: Pickpocket, Mirror, Overcharge, Second wind, Summon, Time warp, Lockdown, Earthquake were built — see Changes). 3 pts: Ambush (trap a tile ahead of the foe), Pickpocket (steal a random card), Mirror (reflect the next foe special), Overcharge (next attack ×2), Grapple (pull foe 3 tiles), Loaded die (next move card = any 1–6), Fortify (base acts one level higher, 3 turns), Second wind (+6 HP and cleanse). 4 pts Extreme: Meteor (2× AP hit anywhere), Time warp (extra turn), Lockdown (foe to jail), Switcheroo (swap positions), Earthquake (reshuffle tiles), Doppelgänger (copy foe's last special), Summon (monsters on 3 tiles ahead of foe), Midas touch (gold ×2 for 3 turns). 1–2 pts: Scout, Roadblock, Reroll.

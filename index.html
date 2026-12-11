@@ -794,7 +794,7 @@ const _at2=attack;attack=function(i,o){const a=P[i],v=P[o],ap=a.ap,hp0=v.hp;let 
  if(bl){v.gd=0;const r=Math.round(ap*bl*[1,1.5,2][v.sk[2]-1]);if(r>0){log('🪞 '+v.name+' reflects '+r);hurt(i,r,'reflect')}if(over)return}
  if(a.h==='s')a.gd=[.25,.5,.75][a.sk[0]-1];
  else if(a.h==='f'){v.burn=[3,4,6][a.sk[0]-1];v.bd=[2,3,4][a.sk[1]-1];if(Math.random()<[.2,.3,.5][a.sk[2]-1]&&v.hand.length>1){v.hand.splice(Math.floor(Math.random()*v.hand.length),1);log('🔥 A card burns!')}}
- else if(a.h==='i'){v.slow=[2,3,4][a.sk[0]-1];if(Math.random()<.7&&v.hand.length>1){v.hand.splice(Math.floor(Math.random()*v.hand.length),1);log('❄️ A card freezes!')}if(Math.random()<[.4,.5,.6][a.sk[2]-1]&&!v.skip){v.skip=1;v.frz=1;log('❄️ '+v.name+' is frozen in ice!')}}
+ else if(a.h==='i'){v.slow=[2,3,4][a.sk[0]-1];if(Math.random()<.7&&v.hand.length>1){if(!(window.__frzCard&&window.__frzCard(o)))v.hand.splice(Math.floor(Math.random()*v.hand.length),1);log('❄️ A card freezes!')}if(Math.random()<[.4,.5,.6][a.sk[2]-1]&&!v.skip){v.skip=1;v.frz=1;log('❄️ '+v.name+' is frozen in ice!')}}
  else if(a.h==='h'){v.ent=2;v.entd=[1,2,3][a.sk[0]-1];log('🏹 '+v.name+' is entangled')}};
 const _f2=fl;fl=function(i,t,c){_f2(i,t,c);const p=P[i];if(t[0]==='+'&&p&&p.h==='s'){p.hp=Math.min(p.max,p.hp+p.sk[1]);if(!p.gd&&Math.random()<[.2,.3,.5][p.sk[1]-1])p.gd=.5}};
 const _a=ai;ai=function(){const p=P[1];if(p.skip){p.skip--;log(p.name+(p.frz?' is frozen!':' is stunned!'));p.frz=0;end();return}if(!p.jail&&!p.spu){const si=p.hand.findIndex(c=>c.sp&&!c.auto);if(si>=0&&Math.random()<.6){play(1,si);return}}const sps=p.hand.filter(c=>c.sp);p.hand=p.hand.filter(c=>!c.sp);if(!p.hand.length&&!p.jail){p.hand=sps;log(p.name+' has no dice card');end();return}_a();p.hand=p.hand.concat(sps)};
@@ -4997,8 +4997,9 @@ const myTurn=()=>live()&&cur===0;
 const theirTurn=()=>live()&&cur!==0;
 
 /* ---------- cards & state (de)serialising ---------- */
-function serC(c){if(!c)return null;const o=c.id?{i:c.id}:{n:c.n};if(c.sp)o.sp=1;return o}
+function serC(c){if(!c)return null;const o=c.id?{i:c.id}:{n:c.n};if(c.sp)o.sp=1;if(c.fzt)o.fz=c.fzt;return o}
 function deC(o){if(!o)return null;let t;
+ if(o.fz){const r=deC(Object.assign({},o,{fz:0}));return r?Object.assign({},r,{fzt:o.fz}):r}
  if(o.i&&/^sp_/.test(o.i)&&window.__spCard)return window.__spCard(o.i);
  if(o.i&&(t=CAT.find(c=>c.id===o.i)))return Object.assign({},t,{sp:1});
  if(o.n&&(t=DEF.find(c=>c.n===o.n)))return o.sp?Object.assign({},t,{sp:1}):t;
@@ -10636,13 +10637,14 @@ try{
    SV.gold=(SV.gold||0)+d.g;SV.gems=(SV.gems||0)+d.m;SV.sh=SV.sh||{};SV.bs=SV.bs||{};Object.entries(d.sh).forEach(([h,x])=>{SV.sh[h]=(SV.sh[h]||0)+x});Object.entries(d.bs).forEach(([k,x])=>{SV.bs[k]=(SV.bs[k]||0)+x});
    try{sv()}catch(e){}try{snd(880,.1,'triangle')}catch(e){}
    /* show the doubled numbers */
-   host.querySelectorAll('.r6').forEach(r=>{const lb=(r.querySelector('.lb')||{}).textContent||'',vl=r.querySelector('.vl');if(!vl)return;if(/gold|gem|shard|blueprint|ذهب|جوهر|شظ|مخطط/i.test(lb)){const v=+vl.dataset.v||0;if(v>0){vl.dataset.v=v*2;vl.textContent=v*2;vl.classList.add('x2')}}});
-   b.classList.add('done');b.innerHTML='✓ Rewards doubled!'})};
+   host.querySelectorAll('.r6').forEach(r=>{const lb=(r.querySelector('.lb')||{}).textContent||'',vl=r.querySelector('.vl');if(!vl)return;if(/gold|gem|shard|blueprint|ذهب|جوهر|شظ|مخطط/i.test(lb)){const v=+vl.dataset.v||0;if(v>0){vl.dataset.v=v*2;vl.textContent='+'+v*2;vl.classList.add('x2');const L=r.querySelector('.lb');if(L&&!L.dataset.x2){L.dataset.x2=1;L.insertAdjacentHTML('beforeend',' <span class="x2t">x2</span>')}}}});
+   b.classList.add('done');b.disabled=true;b.innerHTML='✓ Claimed'})};
   (w6?ov:host).appendChild(b)}catch(e){console.warn('ads end',e)}}
  window.__adBtn=addBtn;window.__adDbg=()=>({pre,used,gain:gain(),mode:typeof mode!=='undefined'?mode:'?'});
 
  const st=document.createElement('style');st.textContent=`
 #mb .adrw{margin-bottom:8px}
+#ov .w6 .x2t{color:#7dff8a;font-weight:inherit}
 html.ls5 body #menu.v2 #mb>.spn2:has(>.adrw){overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e8b84e #0000}
 html.ls5 #mb .spn2:has(.adrw)::-webkit-scrollbar{width:6px}html.ls5 #mb .spn2:has(.adrw)::-webkit-scrollbar-thumb{background:#e8b84e;border-radius:3px}
 #mb .ocd.ad5{position:relative}
@@ -10776,6 +10778,18 @@ try{
  /* every special card (also when cast by other means) keeps its hands off SP cards */
  CAT.forEach(c=>{if(c.__spg||typeof c.fx!=='function')return;const f=c.fx;c.fx=function(){return guard(f,this,arguments)};c.__spg=1});
 
+ /* ---------- frozen cards (Ice Mage skill): stay in hand under ice, can't be played on the owner's next turn ---------- */
+ window.__frzCard=k=>{try{const p=P[k];const ix=p.hand.map((c,j)=>j).filter(j=>{const c=p.hand[j];return c&&!isX(c)&&!c.fzt});if(!ix.length)return false;
+   const j=ix[Math.floor(Math.random()*ix.length)];p.hand[j]=Object.assign({},p.hand[j],{fzt:2});return true}catch(e){return false}};
+ const isF=c=>!!(c&&c.fzt>0);
+ {const _p2=play;play=function(i,ci){const p=P&&P[i],c=p&&p.hand[ci];if(isF(c)){if(i===0){tst(0,'❄️ '+tr('This card is frozen'),'#9fe3ff');render();return}
+   const j=p.hand.findIndex(x=>!isF(x)&&!x.sp);if(j>=0)return play(1,j);try{end()}catch(e){}return}return _p2.apply(this,arguments)}}
+ {const _a2=ai;ai=function(){const p=P&&P[1];if(!p||!p.hand||!p.hand.some(isF))return _a2.apply(this,arguments);const x=p.hand.filter(isF);p.hand=p.hand.filter(c=>!isF(c));
+   try{return _a2.apply(this,arguments)}finally{const q=P[1];if(q)x.forEach(c=>{if(!q.hand.includes(c))q.hand.push(c)})}}}
+ {const _n2=next;next=function(){const c0=cur,r0=typeof round!=='undefined'?round:0;const r=_n2.apply(this,arguments);try{if(P&&!over&&(cur!==c0||round!==r0)){const p=P[cur];
+   p.hand.forEach(c=>{if(c&&c.fzt>0)c.fzt--;if(c&&c.fzt<=0)delete c.fzt});
+   if(!p.hand.some(c=>!c.sp&&!isF(c))){let d=0;while(d++<3&&p.hand.length<6&&!p.hand.some(c=>!c.sp&&!isF(c)))draw(cur);if(!p.hand.some(c=>!c.sp&&!isF(c)))p.hand.forEach(c=>{delete c.fzt})}render()}}catch(e){}return r}}
+
  /* ---------- card look ---------- */
  const a0=window.__art;window.__art=function(c){if(isX(c)){const h=c.hh||String(c.id).slice(3);const u=(window.__POR&&__POR[h])||'';
   return '<span class="cimg spxa" style="--sc:'+(COL[h]||'#ffd166')+'">'+(u?'<img alt="" src="'+u+'">':'<i>'+c.a+'</i>')+'<em>SP</em></span>'}return a0?a0(c):null};
@@ -10789,7 +10803,7 @@ try{
    if(!b){b=document.createElement('div');b.className='spb';b.innerHTML='<i></i><span></span>';bar.after(b)}
    const f=p.spd?0:Math.min(1,(p.spm||0)/MAX);b.firstChild.style.width=(p.spg&&!p.spd?100:100*f)+'%';b.lastChild.textContent=stat(p);
    b.classList.toggle('rd',!!(p.spg&&!p.spd));b.classList.toggle('us',!!p.spd&&!(p.bats>0||p.phan>0||rowTiles(k).length))});
-  const me=P[0];[...(document.getElementById('hand')||{children:[]}).children].forEach((e,j)=>{const c=me.hand[j];if(e.classList)e.classList.toggle('spx',isX(c))})}catch(e){}return r};
+  const me=P[0];[...(document.getElementById('hand')||{children:[]}).children].forEach((e,j)=>{const c=me.hand[j];if(e.classList){e.classList.toggle('spx',isX(c));e.classList.toggle('frz',isF(c));if(isF(c))e.disabled=true}})}catch(e){}return r};
 
  /* ---------- splash (shown on both phones: watches spd) ---------- */
  const seen=[0,0];let sg=null;
@@ -10809,7 +10823,7 @@ try{
  /* ---------- 3D: prism crystal, veil aura, burning row, meteor ---------- */
  const G=window.__3,V=G.V;
  const glow=c=>new V.MeshBasicMaterial({color:c,transparent:true,opacity:.5,depthWrite:false,fog:false});
- const pris=[null,null],aura=[null,null],FL={};let meteors=[];window.__spDbg={pris,aura,FL};
+ const pris=[null,null],aura=[null,null],hb=[null,null],FL={};let meteors=[];window.__spDbg={pris,aura,FL,hb};
  function heroPos(k){const v=new V.Vector3();try{G.H[k].getWorldPosition(v)}catch(e){}return v}
  function shatterFx(k){try{G.burst&&G.burst(k,'#bff4ff',30)}catch(e){}}
  function shatterPre(k){try{G.burst&&G.burst(k,'#7fe3ff',20)}catch(e){}}
@@ -10832,6 +10846,10 @@ try{
    if(wa&&!aura[k]){const g=new V.Group();const s=new V.Mesh(new V.SphereGeometry(1.05,20,14),glow(0x9a6cff));s.scale.set(1,1.4,1);s.position.y=1.1;const r=new V.Mesh(new V.TorusGeometry(.95,.07,6,40),glow(0xe6dcff));r.material.opacity=.85;r.rotation.x=Math.PI/2;r.position.y=.15;g.add(s,r);G.S.add(g);aura[k]={g,s,r}}
    if(!wa&&aura[k]){G.S.remove(aura[k].g);aura[k]=null}
    if(aura[k]){const v=heroPos(k);aura[k].g.position.set(v.x,v.y,v.z);aura[k].s.material.opacity=.32+.12*Math.sin(t*4);aura[k].r.scale.setScalar(1+.15*Math.sin(t*3));aura[k].g.rotation.y=t}}
+  for(let k=0;k<2;k++){const p=P&&P[k],on=!!(p&&p.burn>0&&!over);if(on&&!hb[k]){const f=new V.Group();for(let j=0;j<9;j++){const sp=new V.Sprite(new V.SpriteMaterial({map:flameTex(),color:j%3?0xffc040:0xff6a1a,transparent:true,depthWrite:false,fog:false}));const a=j/9*6.28;sp.userData.f=[Math.cos(a)*.42,Math.sin(a)*.42,j*.37,1.5];sp.renderOrder=8;f.add(sp)}
+    hb[k]=f}
+   if(!on&&hb[k]){hb[k].parent&&hb[k].parent.remove(hb[k]);hb[k]=null}
+   if(hb[k]){const H=G.H[k];if(H&&hb[k].parent!==H)H.add(hb[k]);if(H){const ws=new V.Vector3();H.getWorldScale(ws);hb[k].scale.set(1/ws.x,1/ws.y,1/ws.z);hb[k].position.set(0,.05/ws.y,0)}hb[k].children.forEach(c=>{const u=c.userData.f;if(!u)return;const a=(t*1.9+u[2])%1;c.position.set(u[0]*(1-a*.3),.3+a*.8,u[1]*(1-a*.3));const s=u[3]*(.7+.3*Math.sin(t*14+u[2]*5))*(1-a*.5);c.scale.set(s*.55,s,1);c.material.opacity=Math.min(.85,(1-a)*1.4)})}}
   const want=new Set();if(P&&!over){[0,1].forEach(k=>rowTiles(k).forEach(q=>want.add(q)));try{(window.__burn||[]).forEach(b=>{if(b&&b.gid===gid&&b.tiles)b.tiles.forEach(q=>want.add(q))})}catch(e){}}
   Object.keys(FL).forEach(q=>{if(!want.has(+q)){FL[q].parent&&FL[q].parent.remove(FL[q]);delete FL[q]}});
   want.forEach(q=>{let f=FL[q];const tl=G.tiles[q];if(!tl||!tl.g)return;if(!f){f=mkFire();f.position.y=.64;FL[q]=f}if(f.parent!==tl.g)tl.g.add(f);animFire(f,t+q*.13)});
@@ -10897,6 +10915,10 @@ try{
 #hand .c.spx{filter:saturate(1.2) drop-shadow(0 0 5px #ffd166) drop-shadow(0 4px 0 #0007)!important;animation:spCard 1.3s ease-in-out infinite alternate}
 #hand .c.spx::before{content:'';position:absolute;inset:0;background:inherit;filter:sepia(1) saturate(4.5) hue-rotate(-6deg) brightness(1.18);pointer-events:none}
 #hand .c.spx small{color:#ffe9a0!important}
+#hand .c.frz{filter:saturate(.6) hue-rotate(10deg)!important;opacity:1!important}
+#hand .c.frz::after{content:'❄️';position:absolute;inset:4%;border-radius:10%;pointer-events:none;z-index:5;display:flex;align-items:flex-start;justify-content:flex-end;padding:4%;font-size:18px;
+ background:linear-gradient(160deg,#e8fbff70,#9fe3ff30 35%,#5ab8e028 60%,#d8f6ff70),repeating-linear-gradient(120deg,#ffffff40 0 2px,transparent 2px 16px);
+ box-shadow:inset 0 0 0 2px #e8fbff,inset 0 0 14px #fff,0 0 10px #9fe3ff;}
 @keyframes spCard{to{filter:saturate(1.2) drop-shadow(0 0 12px #ffe08a) drop-shadow(0 4px 0 #0007)}}
 .spxa{display:inline-flex!important;align-items:center;justify-content:center;aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle,var(--sc),#5a3a08 72%);box-shadow:0 0 0 2px #ffd166,0 0 12px var(--sc);overflow:visible}
 .spxa img{width:92%;height:92%;object-fit:cover;border-radius:50%}
@@ -10950,7 +10972,7 @@ try{
    ['Phantom Veil','الحجاب الشبحي'],['dodge the next 2 attacks (4 turns) and hit back for half your AP','تفادَ الهجومين التاليين (# أدوار) واضرب بنصف قوة هجومك'],
    ['Arrow Storm','عاصفة السهام'],['Mighty hit · ×2.5 damage','ضربة جبّارة · ضرر ×#.#'],['Next 3 hits heal you','الضربات الـ# التالية تشفيك'],['Burn a side + meteor','احرق جانبًا + نيزك'],['Freeze · next hit ×2','تجميد · الضربة التالية ×#'],['Dodge 2 attacks, hit back','تفادَ هجومين واضرب'],['5 quick hits in a row','# ضربات سريعة متتالية'],['attack ×2.5','هجوم ×#.#'],['next 3 hits heal you','الضربات الـ# التالية تشفيك'],['burn a board side','احرق جانبًا من اللوحة'],['freeze · next hit ×2','تجميد · الضربة التالية ×#'],['dodge 2 attacks','تفادَ هجومين'],['5 quick hits','# ضربات سريعة'],['5 quick hits in a row (40% AP each)','# ضربات سريعة متتالية (#% من قوة الهجوم لكل منها)'],
    ['heals left','شفاء متبقٍ'],['dodges','تفادي'],['row','الصف'],['SP used','استُخدمت SP'],['SP READY','SP جاهزة'],['ENEMY SP','SP الخصم'],['SP ATTACK','هجوم SP'],
-   ['Pick a row to burn','اختر صفًا لإحراقه'],['Corners don’t burn. Anyone crossing it takes 3 damage for 3 turns — you too!','الزوايا لا تحترق. كل من يعبره يتلقى # ضرر لمدة # أدوار — وأنت أيضًا!'],
+   ['Pick a row to burn','اختر صفًا لإحراقه'],['❄️ This card is frozen','❄️ هذه البطاقة مجمّدة'],['This card is frozen','هذه البطاقة مجمّدة'],['Corners don’t burn. Anyone crossing it takes 3 damage for 3 turns — you too!','الزوايا لا تحترق. كل من يعبره يتلقى # ضرر لمدة # أدوار — وأنت أيضًا!'],
    ['Auto','تلقائي'],['Burn it','أحرقه'],['Corners don’t burn — pick a side','الزوايا لا تحترق — اختر جانبًا'],['The SP card can’t be sold','لا يمكن بيع بطاقة SP'],
    ['SP ready!','SP جاهزة!'],['⚡ SP ready! Check your hand','⚡ SP جاهزة! تفقد يدك'],['Enemy SP ready!','SP الخصم جاهزة!'],['🔥 Burning row! -3 HP','🔥 صف مشتعل! -# صحة'],
    ['Bat Swarm!','سرب الخفافيش!'],['Frozen!','متجمّد!'],['Phantom Veil!','الحجاب الشبحي!'],['Meteor Row!','صف النيازك!'],['SHATTER!','تحطّم!'],['DODGE!','تفادٍ!']].forEach(([a,b])=>add(a.replace(/\d+/g,'#'),b))})();
