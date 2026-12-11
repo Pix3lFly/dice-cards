@@ -10791,6 +10791,13 @@ try{
    p.hand.forEach(c=>{if(c&&c.fzt>0)c.fzt--;if(c&&c.fzt<=0)delete c.fzt});
    if(!p.hand.some(c=>!c.sp&&!isF(c))){let d=0;while(d++<3&&p.hand.length<6&&!p.hand.some(c=>!c.sp&&!isF(c)))draw(cur);if(!p.hand.some(c=>!c.sp&&!isF(c)))p.hand.forEach(c=>{delete c.fzt})}render()}}catch(e){}return r}}
 
+ /* 12 Dec (Pix): Ice base freezes enemy cards — pass: 1 (2 from Lv 3), land: 2 (3 at Lv 5) */
+ try{BN.ice=L=>({p:L>=3?2:1,l:L>=5?3:2});BASES.ice.d='Pass: freeze 1 foe card · Land: freeze 2 foe cards'}catch(e){}
+ if(typeof bdesc==='function'){const _bd=bdesc;bdesc=function(b,L){if(b==='ice'){const v=BN.ice(L);return 'Pass: freeze '+v.p+' foe card'+(v.p>1?'s':'')+' · Land: freeze '+v.l+' foe cards'}return _bd.apply(this,arguments)}}
+ {const _bf=bfx;bfx=function(i,land){const p=P&&P[i];if(!p||p.bt!=='ice')return _bf.apply(this,arguments);
+  const v=BN.ice(i===0&&typeof BL==='function'?BL('ice'):1),n=land?v.l:v.p;let c=0;for(let k=0;k<n;k++)if(window.__frzCard(1-i))c++;
+  if(c)lab(1-i,[[c+(c===1?' card':' cards')+' frozen','#9fe3ff']]);toast(i,'Ice base: '+c+' foe card'+(c===1?'':'s')+' frozen','#9fe3ff');render()}}
+
  /* ---------- card look ---------- */
  const a0=window.__art;window.__art=function(c){if(isX(c)){const h=c.hh||String(c.id).slice(3);const u=(window.__POR&&__POR[h])||'';
   return '<span class="cimg spxa" style="--sc:'+(COL[h]||'#ffd166')+'">'+(u?'<img alt="" src="'+u+'">':'<i>'+c.a+'</i>')+'<em>SP</em></span>'}return a0?a0(c):null};
@@ -10896,7 +10903,7 @@ try{
   const g=gid;(function chk(){if(!document.body.contains(bar))return;if(g!==gid||over){cv&&cv.removeEventListener('pointerup',up,true);bar.remove();clear();return}if(cur!==0){fin(aiSide(0));return}setTimeout(chk,400)})()}
 
  /* ---------- Play page: Customize under the hero window, SP info bubble in its place ---------- */
- function playFix(){try{const s=document.querySelector('.b4p .b4s');if(!s)return;const st=s.querySelector(':scope>.b4st');
+ function playFix(){try{const s=document.querySelector('.b4p:not(.bs) .b4s');if(!s)return;const st=s.querySelector(':scope>.b4st');
   if(st){const L=document.createElement('div');L.className='b4L';st.before(L);L.appendChild(st)}
   const L=s.querySelector('.b4L');if(!L)return;const cu=s.querySelector('.b4i .b4cu');if(cu)L.appendChild(cu);
   const on=document.querySelector('.b4p .b4c.on');const m=on&&/m3h\('(\w)'\)/.exec(on.getAttribute('onclick')||'');const h=m&&m[1];const I=h&&window.__spInfo(h);
@@ -10904,8 +10911,10 @@ try{
   if(I&&i&&L.querySelector('.b4cu')){if(!b||b.dataset.h!==h){if(b)b.remove();b=document.createElement('div');b.className='b4sp';b.dataset.h=h;b.style.setProperty('--sc',I.c);
     b.innerHTML='<i>'+I.e+'</i><div><b><small>SP</small>'+tr(I.n)+'</b><span>'+tr(I.b)+'</span></div>';i.appendChild(b)}}
   else if(b)b.remove();
-  if(st){const im=L.querySelector('.b4hero');if(im&&window.__b4fit)setTimeout(()=>{try{__b4fit(im)}catch(e){}},30)}}catch(e){}}
+  if(st){const im=L.querySelector('.b4hero');if(im&&window.__b4fit){try{__b4fit(im)}catch(e){}setTimeout(()=>{try{__b4fit(im)}catch(e){}},60)}}}catch(e){}}
  setInterval(playFix,250);
+ /* run the change before the browser paints the re-rendered panel (no flash of the old layout) */
+ try{new MutationObserver(()=>{if(document.querySelector('.b4p:not(.bs) .b4s>.b4st')||document.querySelector('.b4p:not(.bs) .b4i .b4cu'))playFix()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 
  /* ---------- styles ---------- */
  const st=document.createElement('style');st.id='v5spcss';st.textContent=`
@@ -10978,7 +10987,13 @@ html.ls5 .b4p .b4s:has(.b4L){zoom:.91}
    ['Phantom Veil','الحجاب الشبحي'],['dodge the next 2 attacks (4 turns) and hit back for half your AP','تفادَ الهجومين التاليين (# أدوار) واضرب بنصف قوة هجومك'],
    ['Arrow Storm','عاصفة السهام'],['Mighty hit · ×2.5 damage','ضربة جبّارة · ضرر ×#.#'],['Next 3 hits heal you','الضربات الـ# التالية تشفيك'],['Burn a side + meteor','احرق جانبًا + نيزك'],['Freeze · next hit ×2','تجميد · الضربة التالية ×#'],['Dodge 2 attacks, hit back','تفادَ هجومين واضرب'],['5 quick hits in a row','# ضربات سريعة متتالية'],['attack ×2.5','هجوم ×#.#'],['next 3 hits heal you','الضربات الـ# التالية تشفيك'],['burn a board side','احرق جانبًا من اللوحة'],['freeze · next hit ×2','تجميد · الضربة التالية ×#'],['dodge 2 attacks','تفادَ هجومين'],['5 quick hits','# ضربات سريعة'],['5 quick hits in a row (40% AP each)','# ضربات سريعة متتالية (#% من قوة الهجوم لكل منها)'],
    ['heals left','شفاء متبقٍ'],['dodges','تفادي'],['row','الصف'],['SP used','استُخدمت SP'],['SP READY','SP جاهزة'],['ENEMY SP','SP الخصم'],['SP ATTACK','هجوم SP'],
-   ['Pick a row to burn','اختر صفًا لإحراقه'],['❄️ This card is frozen','❄️ هذه البطاقة مجمّدة'],['This card is frozen','هذه البطاقة مجمّدة'],['Corners don’t burn. Anyone crossing it takes 3 damage for 3 turns — you too!','الزوايا لا تحترق. كل من يعبره يتلقى # ضرر لمدة # أدوار — وأنت أيضًا!'],
+   ['Pick a row to burn','اختر صفًا لإحراقه'],['Pass: freeze # foe card · Land: freeze # foe cards','المرور: تجميد # بطاقة للخصم · الوقوف: تجميد # بطاقات للخصم'],['Pass: freeze # foe cards · Land: freeze # foe cards','المرور: تجميد # بطاقات للخصم · الوقوف: تجميد # بطاقات للخصم'],
+   ['Pass: freeze # foe card','المرور: تجميد # بطاقة للخصم'],['Pass: freeze # foe cards','المرور: تجميد # بطاقات للخصم'],['Land: freeze # foe cards','الوقوف: تجميد # بطاقات للخصم'],
+   ['<i>💚</i>Pass: freeze # foe card','<i>💚</i>المرور: تجميد # بطاقة للخصم'],['<i>💚</i>Pass: freeze # foe cards','<i>💚</i>المرور: تجميد # بطاقات للخصم'],['<i>💚</i>Land: freeze # foe cards','<i>💚</i>الوقوف: تجميد # بطاقات للخصم'],
+   ['<b>Ice Lv #:</b> Pass: freeze # foe card · Land: freeze # foe cards','<b>الجليد مستوى #:</b> المرور: تجميد # بطاقة للخصم · الوقوف: تجميد # بطاقات للخصم'],['<b>Ice Lv #:</b> Pass: freeze # foe cards · Land: freeze # foe cards','<b>الجليد مستوى #:</b> المرور: تجميد # بطاقات للخصم · الوقوف: تجميد # بطاقات للخصم'],
+   ['<b>❄️ Ice (Lv #)</b>: Pass: freeze # foe card · Land: freeze # foe cards','<b>❄️ الجليد (مستوى #)</b>: المرور: تجميد # بطاقة للخصم · الوقوف: تجميد # بطاقات للخصم'],['<b>❄️ Ice (Lv #)</b>: Pass: freeze # foe cards · Land: freeze # foe cards','<b>❄️ الجليد (مستوى #)</b>: المرور: تجميد # بطاقات للخصم · الوقوف: تجميد # بطاقات للخصم'],
+   ['<b>❄️ Ice</b>: Pass: freeze # foe card · Land: freeze # foe cards','<b>❄️ الجليد</b>: المرور: تجميد # بطاقة للخصم · الوقوف: تجميد # بطاقات للخصم'],
+   ['Ice base: # foe card frozen','قاعدة الجليد: تجميد # بطاقة للخصم'],['Ice base: # foe cards frozen','قاعدة الجليد: تجميد # بطاقات للخصم'],['# cards frozen','# بطاقات مجمَّدة'],['❄️ This card is frozen','❄️ هذه البطاقة مجمّدة'],['This card is frozen','هذه البطاقة مجمّدة'],['Corners don’t burn. Anyone crossing it takes 3 damage for 3 turns — you too!','الزوايا لا تحترق. كل من يعبره يتلقى # ضرر لمدة # أدوار — وأنت أيضًا!'],
    ['Auto','تلقائي'],['Burn it','أحرقه'],['Corners don’t burn — pick a side','الزوايا لا تحترق — اختر جانبًا'],['The SP card can’t be sold','لا يمكن بيع بطاقة SP'],
    ['SP ready!','SP جاهزة!'],['⚡ SP ready! Check your hand','⚡ SP جاهزة! تفقد يدك'],['Enemy SP ready!','SP الخصم جاهزة!'],['🔥 Burning row! -3 HP','🔥 صف مشتعل! -# صحة'],
    ['Bat Swarm!','سرب الخفافيش!'],['Frozen!','متجمّد!'],['Phantom Veil!','الحجاب الشبحي!'],['Meteor Row!','صف النيازك!'],['SHATTER!','تحطّم!'],['DODGE!','تفادٍ!']].forEach(([a,b])=>add(a.replace(/\d+/g,'#'),b))})();

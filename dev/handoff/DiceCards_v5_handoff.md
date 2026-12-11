@@ -184,7 +184,10 @@ A copy of this doc is kept in the repo at `dev/handoff/DiceCards_v5_handoff.md`:
 - **11 Dec 17:45:** victory ad button couldn't be tapped (inherited `pointer-events:none` and sat under `.rows6`) → `.ad6.fl` `pointer-events:auto; z-index:99`.
 - **11 Dec 20:05:** landscape Play page — Customize stuck out under the hero panel frame → `html.ls5 .b4p .b4s:has(.b4L){zoom:.91}` (5W).
 - **12 Dec 01:05 (Pix):** Vampire SP is now **Absorb Blood 🩸** — 12 blood orbs fly from the foe to the vampire (`bloodFx`, via the arrow loop), then `hurt(foe,10,'attack')` and he heals what was actually taken. Bat Swarm code (`bats`) left in but unused. Card text 'drain 10 HP', bubble 'Steal 10 HP from the enemy', Arabic added.
-- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1797030291-9a23`.
+- **12 Dec 01:25 (Pix):**
+  - **Ice base** now freezes foe cards (5W): `BN.ice` = pass 1 (2 from Lv 3), land 2 (3 at Lv 5); `bdesc`/`BASES.ice.d` text "Pass: freeze N foe card(s) · Land: freeze N foe cards"; `bfx` wrapper uses `__frzCard`. No more slow on land. Arabic for all variants.
+  - **Play page flicker** (video): every hero/base pick re-renders the panel and the old layout (big hero, Customize on the right) showed for up to 250 ms until `playFix` ran. Now a MutationObserver runs `playFix` (and `__b4fit` right away) before paint; only the hero panel (`.b4p:not(.bs)`) is touched.
+- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1797031416-5539`.
 
 ## Ideas given to Pix, not built ("none yet, I'll tell you later")
 - 5 Dec 04:03 new special cards (10 Dec: Pickpocket, Mirror, Overcharge, Second wind, Summon, Time warp, Lockdown, Earthquake were built — see Changes). 3 pts: Ambush (trap a tile ahead of the foe), Pickpocket (steal a random card), Mirror (reflect the next foe special), Overcharge (next attack ×2), Grapple (pull foe 3 tiles), Loaded die (next move card = any 1–6), Fortify (base acts one level higher, 3 turns), Second wind (+6 HP and cleanse). 4 pts Extreme: Meteor (2× AP hit anywhere), Time warp (extra turn), Lockdown (foe to jail), Switcheroo (swap positions), Earthquake (reshuffle tiles), Doppelgänger (copy foe's last special), Summon (monsters on 3 tiles ahead of foe), Midas touch (gold ×2 for 3 turns). 1–2 pts: Scout, Roadblock, Reroll.
