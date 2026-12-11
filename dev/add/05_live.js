@@ -15,6 +15,7 @@ const theirTurn=()=>live()&&cur!==0;
 /* ---------- cards & state (de)serialising ---------- */
 function serC(c){if(!c)return null;const o=c.id?{i:c.id}:{n:c.n};if(c.sp)o.sp=1;return o}
 function deC(o){if(!o)return null;let t;
+ if(o.i&&/^sp_/.test(o.i)&&window.__spCard)return window.__spCard(o.i);
  if(o.i&&(t=CAT.find(c=>c.id===o.i)))return Object.assign({},t,{sp:1});
  if(o.n&&(t=DEF.find(c=>c.n===o.n)))return o.sp?Object.assign({},t,{sp:1}):t;
  if(o.n&&(t=CAT.find(c=>c.n===o.n)))return Object.assign({},t,{sp:1});
