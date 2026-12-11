@@ -1063,7 +1063,7 @@ function frUI(){const day=Math.floor(Date.now()/864e5);if(!SV.gift||SV.gift.d!==
 function fav(id){SV.fav=SV.fav.includes(id)?SV.fav.filter(x=>x!==id):SV.fav.concat(id);sv();menu()}
 function gift(id){if(SV.gift.ids.length<10&&!SV.gift.ids.includes(id)){SV.gift.ids.push(id);sv()}menu()}
 function fbat(id){window.__foe=FR.find(f=>f.id===id);go('casual')}
-function mailInit(){const day=Math.floor(Date.now()/864e5);SV.mail=SV.mail||[];if(!SV.mwel){SV.mwel=1;SV.mail.unshift({id:'wel',f:'Dice Cards',t:'Welcome! Here is a starter gift.',r:{gold:200,gems:5}})}if(SV.mday!==day&&!(window.__FRON&&window.__FRON.on)){SV.mday=day;shuf(FR).slice(0,2).forEach((f,k)=>SV.mail.unshift({id:'g'+day+k,f:f.n,t:'sent you a friendly gift.',r:{gold:20}}))}SV.mail=SV.mail.filter((m,i)=>i<30||(m.g&&!m.c))}
+function mailInit(){const day=Math.floor(Date.now()/864e5);SV.mail=SV.mail||[];if(!SV.mwel){SV.mwel=1;SV.mail.unshift({id:'wel',f:'Dice Cards',t:'Welcome! Here is a starter gift.',r:{gold:200,gems:5}})}/* 12 Dec (Pix): no more daily gifts from made-up friends; unclaimed old ones are removed */SV.mday=day;SV.mail=SV.mail.filter(m=>m.c||m.t!=='sent you a friendly gift.');SV.mail=SV.mail.filter((m,i)=>i<30||(m.g&&!m.c))}
 function mailUI(){mailInit();const un=SV.mail.filter(m=>!m.c).length;return '<div class="pn"><b>✉️ Mail</b> · '+un+' unclaimed '+(un?'<button class="bt" onclick="mclaim()">Claim all</button>':'')+'<div class="flist">'+(SV.mail.length?SV.mail.map(m=>`<div class="frow ${m.c?'dim':''}"><span class="fe">✉️</span><div class="fi"><b>${m.f}</b> <small>${m.t}</small><br><small>${m.r.gold?'🪙 '+m.r.gold+' ':''}${m.r.gems?'💎 '+m.r.gems:''}</small></div>${m.c?'<small>Claimed</small>':`<button class="bt" onclick="mclaim('${m.id}')">Claim</button>`}</div>`).join(''):'<small>No mail yet.</small>')+'</div></div>'}
 function mclaim(id){SV.mail.forEach(m=>{if(!m.c&&(!id||m.id===id)){m.c=1;SV.gold+=m.r.gold||0;SV.gems+=m.r.gems||0}});sv();menu()}
 const GU=[{n:'Moonblades',e:'🌙',m:18},{n:'Iron Dice',e:'🎲',m:24},{n:'Crimson Crows',e:'🦅',m:12}],GPK=[[2,'Loot box timers -10%',1],[3,'+1 starting AP',1],[4,'+2 starting HP',1],[5,'+5 starting gold',1],[6,'Deck points +1',1],[7,'+10 guild members',1],[8,'Shard shop -20%',1]],glv=()=>(window.__glv&&window.__glv())||Math.min(8,1+Math.floor((SV.gp||0)/100));
@@ -7088,8 +7088,10 @@ function listen(){if(!ON()){if(unIn){unIn();unIn=null;inUid=null;inbox=[]}return
 setInterval(listen,1500);
 /* gifts arrive as Mail (like the AI mails): moved into SV.mail with a 25-gold reward, claimed there */
 const pull=()=>{try{if(typeof mailInit==='function')mailInit()}catch(e){}SV.mail=SV.mail||[];let n=0;const d=day();
- inbox.forEach(x=>{const id='gf_'+x.id;if(!SV.mail.some(m=>m.id===id)){SV.mail.unshift({id,f:String(x.fromName||'Player').slice(0,16),t:'sent you a gift! 🎁',r:{gold:GOLD},g:1});n++}try{x.ref.delete()}catch(e){}});
- SV.aiGd=SV.aiGd||{};let aiN=0;aiList().forEach(a=>{if(SV.aiGd[a.id]===d)return;SV.aiGd[a.id]=d;/* 2 Dec: AI friends gift only now and then */if(aiN>=2||(hsh(a.id+'_'+d)%4)!==0)return;aiN++;SV.mail.unshift({id:'ga_'+a.id+'_'+d,f:a.n,t:'sent you a gift! 🎁',r:{gold:GOLD},g:1});n++});
+ /* 12 Dec (Pix): gifts only from people who are your friends right now */
+ let FL=[];try{FL=window.__friends?window.__friends():[]}catch(e){}const fr=new Set(FL.map(f=>f.id)),hasReal=FL.some(f=>f.real);
+ inbox.forEach(x=>{if(!fr.has(x.from)){if(hasReal)try{x.ref.delete()}catch(e){}return}const id='gf_'+x.id;if(!SV.mail.some(m=>m.id===id)){SV.mail.unshift({id,f:String(x.fromName||'Player').slice(0,16),t:'sent you a gift! 🎁',r:{gold:GOLD},g:1});n++}try{x.ref.delete()}catch(e){}});
+ SV.aiGd=SV.aiGd||{};let aiN=0;aiList().forEach(a=>{if(SV.aiGd[a.id]===d||!fr.has(a.id))return;SV.aiGd[a.id]=d;/* 2 Dec: AI friends gift only now and then */if(aiN>=2||(hsh(a.id+'_'+d)%4)!==0)return;aiN++;SV.mail.unshift({id:'ga_'+a.id+'_'+d,f:a.n,t:'sent you a gift! 🎁',r:{gold:GOLD},g:1});n++});
  if(n){save();try{if(typeof tab!=='undefined'&&tab==='comm'&&!document.querySelector('#menu .mpop'))menu()}catch(e){}}};
 window.__giftPull=pull;
 setInterval(()=>{if(ON()&&(inbox.length||aiList().some(a=>(SV.aiGd||{})[a.id]!==day())))pull()},2000);

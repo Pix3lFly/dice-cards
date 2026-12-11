@@ -46,8 +46,10 @@ function listen(){if(!ON()){if(unIn){unIn();unIn=null;inUid=null;inbox=[]}return
 setInterval(listen,1500);
 /* gifts arrive as Mail (like the AI mails): moved into SV.mail with a 25-gold reward, claimed there */
 const pull=()=>{try{if(typeof mailInit==='function')mailInit()}catch(e){}SV.mail=SV.mail||[];let n=0;const d=day();
- inbox.forEach(x=>{const id='gf_'+x.id;if(!SV.mail.some(m=>m.id===id)){SV.mail.unshift({id,f:String(x.fromName||'Player').slice(0,16),t:'sent you a gift! 🎁',r:{gold:GOLD},g:1});n++}try{x.ref.delete()}catch(e){}});
- SV.aiGd=SV.aiGd||{};let aiN=0;aiList().forEach(a=>{if(SV.aiGd[a.id]===d)return;SV.aiGd[a.id]=d;/* 2 Dec: AI friends gift only now and then */if(aiN>=2||(hsh(a.id+'_'+d)%4)!==0)return;aiN++;SV.mail.unshift({id:'ga_'+a.id+'_'+d,f:a.n,t:'sent you a gift! 🎁',r:{gold:GOLD},g:1});n++});
+ /* 12 Dec (Pix): gifts only from people who are your friends right now */
+ let FL=[];try{FL=window.__friends?window.__friends():[]}catch(e){}const fr=new Set(FL.map(f=>f.id)),hasReal=FL.some(f=>f.real);
+ inbox.forEach(x=>{if(!fr.has(x.from)){if(hasReal)try{x.ref.delete()}catch(e){}return}const id='gf_'+x.id;if(!SV.mail.some(m=>m.id===id)){SV.mail.unshift({id,f:String(x.fromName||'Player').slice(0,16),t:'sent you a gift! 🎁',r:{gold:GOLD},g:1});n++}try{x.ref.delete()}catch(e){}});
+ SV.aiGd=SV.aiGd||{};let aiN=0;aiList().forEach(a=>{if(SV.aiGd[a.id]===d||!fr.has(a.id))return;SV.aiGd[a.id]=d;/* 2 Dec: AI friends gift only now and then */if(aiN>=2||(hsh(a.id+'_'+d)%4)!==0)return;aiN++;SV.mail.unshift({id:'ga_'+a.id+'_'+d,f:a.n,t:'sent you a gift! 🎁',r:{gold:GOLD},g:1});n++});
  if(n){save();try{if(typeof tab!=='undefined'&&tab==='comm'&&!document.querySelector('#menu .mpop'))menu()}catch(e){}}};
 window.__giftPull=pull;
 setInterval(()=>{if(ON()&&(inbox.length||aiList().some(a=>(SV.aiGd||{})[a.id]!==day())))pull()},2000);
