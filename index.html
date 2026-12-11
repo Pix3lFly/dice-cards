@@ -10678,7 +10678,7 @@ try{
  if(window.__spOn)return;window.__spOn=1;
  const MAX=130;
  const SPN={k:['Royal Strike','⚔️','a mighty attack ×2.5'],
-  v:['Bat Swarm','🦇','your next 3 hits heal you for all the damage'],
+  v:['Absorb Blood','🩸','drain 10 HP from the enemy and heal yourself by that much'],
   f:['Meteor Row','☄️','burn a whole side of the board for 3 turns + a meteor hits the foe there'],
   i:['Shatter Prism','💎','freeze the foe in ice for 1 turn; the next hit on them does ×2'],
   s:['Phantom Veil','👻','dodge the next 2 attacks (4 turns) and hit back for half your AP'],
@@ -10692,8 +10692,8 @@ try{
  const R=x=>Math.max(1,Math.round(x));
 
  /* ---------- SP card ---------- */
- const SHORT={k:'attack ×2.5',v:'next 3 hits heal you',f:'burn a board side',i:'freeze · next hit ×2',s:'dodge 2 attacks',h:'5 quick hits'};
- const BUB={k:'Mighty hit · ×2.5 damage',v:'Next 3 hits heal you',f:'Burn a side + meteor',i:'Freeze · next hit ×2',s:'Dodge 2 attacks, hit back',h:'5 quick hits in a row'};
+ const SHORT={k:'attack ×2.5',v:'drain 10 HP',f:'burn a board side',i:'freeze · next hit ×2',s:'dodge 2 attacks',h:'5 quick hits'};
+ const BUB={k:'Mighty hit · ×2.5 damage',v:'Steal 10 HP from the enemy',f:'Burn a side + meteor',i:'Freeze · next hit ×2',s:'Dodge 2 attacks, hit back',h:'5 quick hits in a row'};
  window.__spInfo=h=>SPN[h]?{n:SPN[h][0],e:SPN[h][1],d:SPN[h][2],s:SHORT[h],b:BUB[h],c:COL[h]}:null;
  function mk(h){const d=SPN[h];if(!d)return null;return{id:'sp_'+h,n:d[0],h:SHORT[h],a:d[1],cost:0,sp:1,spx:1,hh:h,fx:i=>FX[h](i)}}
  window.__spCard=id=>mk(String(id).slice(3));
@@ -10733,7 +10733,8 @@ try{
   setTimeout(()=>{if(g!==gid||over){run=0;return}try{body(()=>{run=0;if(g!==gid||over)return;if(cur===i&&i===0){busy=0}render()})}catch(e){run=0;if(i===0)busy=0;render()}},SPD)}
  const FX={
   k:i=>{const o=1-i;P[i].spd=1;seq(i,done=>{log('⚔️ '+P[i].name+' unleashes Royal Strike!');hit(i,o,ap=>R(ap*2.5));render();idle(done,6000)})},
-  v:i=>{P[i].spd=1;seq(i,done=>{P[i].bats=3;batFx();log('🦇 A bat swarm surrounds '+P[i].name+'!');say(i,'Bat Swarm!','#ff4d6d');done()})},
+  v:i=>{const o=1-i;P[i].spd=1;seq(i,done=>{log('🩸 '+P[i].name+' absorbs the enemy’s blood!');say(i,'Absorb Blood!','#ff4d6d');let n=0;
+   for(let j=0;j<12;j++)setTimeout(()=>bloodFx(o,i,()=>{if(++n===12){const h0=P[o].hp;if(!over)hurt(o,10,'attack');const got=Math.max(0,h0-P[o].hp);if(got&&!over){heal(i,got);log('🩸 '+P[i].name+' drains '+got+' HP')}render();idle(done,2500)}}),j*70)})},
   i:i=>{const o=1-i,v=P[o];P[i].spd=1;seq(i,done=>{v.skip=Math.max(v.skip||0,1);v.frz=1;v.prism=1;v.prismT=3;shatterPre(o);log('💎 '+v.name+' is sealed in an ice prism!');say(o,'Frozen!','#7fe3ff');done()})},
   s:i=>{const p=P[i];p.spd=1;seq(i,done=>{p.phan=2;p.phanT=4;log('👻 '+p.name+' fades into the Phantom Veil!');say(i,'Phantom Veil!','#c9a7ff');done()})},
   h:i=>{const o=1-i,p=P[i];p.spd=1;seq(i,done=>{log('🏹 '+p.name+' fires an Arrow Storm!');let n=0,left=5;
@@ -10866,8 +10867,12 @@ try{
    const hd=new V.Mesh(new V.ConeGeometry(.09,.25,6),new V.MeshBasicMaterial({color:0xd8ffd0,fog:false}));hd.rotation.x=Math.PI/2;hd.position.z=.6;g.add(hd);
    const tr=new V.Sprite(new V.SpriteMaterial({map:flameTex(),color:0x8cff7a,transparent:true,opacity:.8,depthWrite:false,fog:false}));tr.scale.set(.35,.9,1);tr.position.z=-.5;g.add(tr);
    g.position.copy(a);G.S.add(g);const A={g,a,b,t0:performance.now()};A.cb=()=>{if(A.x)return;A.x=1;cb()};arrows.push(A);setTimeout(()=>{if(!A.x){G.S.remove(g);const j=arrows.indexOf(A);if(j>=0)arrows.splice(j,1);A.cb()}},1500)}catch(e){setTimeout(cb,350)}}
- (function al(){try{for(let j=arrows.length-1;j>=0;j--){const A=arrows[j],k=Math.min(1,(performance.now()-A.t0)/380);const p=A.a.clone().lerp(A.b,k);p.y+=Math.sin(k*Math.PI)*1.1;A.g.lookAt(p.x+(A.b.x-A.a.x),p.y+Math.cos(k*Math.PI)*1.1*.6,p.z+(A.b.z-A.a.z));A.g.position.copy(p);
+ (function al(){try{for(let j=arrows.length-1;j>=0;j--){const A=arrows[j],k=Math.min(1,(performance.now()-A.t0)/(A.blood?650:380));const p=A.a.clone().lerp(A.b,k);p.y+=Math.sin(k*Math.PI)*(A.h||1.1);if(!A.blood)A.g.lookAt(p.x+(A.b.x-A.a.x),p.y+Math.cos(k*Math.PI)*1.1*.6,p.z+(A.b.z-A.a.z));A.g.position.copy(p);
    if(k>=1){G.S.remove(A.g);arrows.splice(j,1);try{A.cb()}catch(e){}}}}catch(e){}requestAnimationFrame(al)})();
+ /* blood orbs flying from the enemy to the vampire */
+ function bloodFx(o,i,cb){try{const a=heroPos(o),b=heroPos(i);a.y+=1+Math.random()*.6;b.y+=1.2;a.x+=(Math.random()-.5)*.6;a.z+=(Math.random()-.5)*.6;
+   const sp=new V.Sprite(new V.SpriteMaterial({map:flameTex(),color:0xd0102a,transparent:true,depthWrite:false,fog:false}));sp.scale.set(.32,.32,1);sp.position.copy(a);G.S.add(sp);
+   const A={g:sp,a,b,t0:performance.now(),blood:1,h:.6+Math.random()*1.2};A.cb=()=>{if(A.x)return;A.x=1;cb()};arrows.push(A);setTimeout(()=>{if(!A.x){G.S.remove(sp);const j=arrows.indexOf(A);if(j>=0)arrows.splice(j,1);A.cb()}},1800)}catch(e){setTimeout(cb,500)}}
  function boom(p){try{for(let j=0;j<26;j++){const sp=new V.Sprite(new V.SpriteMaterial({map:flameTex(),color:[0xfff0a0,0xffb02a,0xff5a1a][j%3],transparent:true,depthWrite:false,fog:false}));
    sp.position.copy(p);const a=Math.random()*6.28,v=new V.Vector3(Math.cos(a)*(1+Math.random()*2.5),1.5+Math.random()*3,Math.sin(a)*(1+Math.random()*2.5));G.S.add(sp);booms.push({sp,v,l:0})}}catch(e){}}
  const booms=[];(function bl(){try{for(let j=booms.length-1;j>=0;j--){const b=booms[j];const dt=Math.min(.05,(performance.now()-(b.lt||performance.now()))/1000)||1/60;b.lt=performance.now();b.l+=dt;b.sp.position.addScaledVector(b.v,dt);b.v.y-=4*dt;const s=.9+b.l*1.5;b.sp.scale.set(s,s*1.4,1);b.sp.material.opacity=Math.max(0,1-b.l/.8);if(b.l>.8){G.S.remove(b.sp);booms.splice(j,1)}}}catch(e){}requestAnimationFrame(bl)})();
@@ -10967,7 +10972,7 @@ html.ls5 .b4p .b4s:has(.b4L){zoom:.91}
 
  /* ---------- Arabic ---------- */
  (function arw(){const D=window.__ARD;if(!D){setTimeout(arw,500);return}const add=(k,v)=>{if(!D[k])D[k]=v};
-  [['Royal Strike','الضربة الملكية'],['a mighty attack ×2.5','هجوم جبّار ×#.#'],['Bat Swarm','سرب الخفافيش'],['your next 3 hits heal you for all the damage','ضرباتك الـ# التالية تشفيك بكامل الضرر'],
+  [['Royal Strike','الضربة الملكية'],['a mighty attack ×2.5','هجوم جبّار ×#.#'],['Absorb Blood','امتصاص الدم'],['Absorb Blood!','امتصاص الدم!'],['drain 10 HP from the enemy and heal yourself by that much','امتص # صحة من الخصم واشفِ نفسك بنفس القدر'],['drain 10 HP','امتص # صحة'],['Steal 10 HP from the enemy','اسرق # صحة من الخصم'],['your next 3 hits heal you for all the damage','ضرباتك الـ# التالية تشفيك بكامل الضرر'],
    ['Meteor Row','صف النيازك'],['burn a whole side of the board for 3 turns + a meteor hits the foe there','احرق جانبًا كاملًا من اللوحة لـ# أدوار + نيزك يضرب الخصم هناك'],
    ['Shatter Prism','موشور التحطيم'],['freeze the foe in ice for 1 turn; the next hit on them does ×2','جمّد الخصم في الجليد لدور واحد؛ الضربة التالية عليه ×#'],
    ['Phantom Veil','الحجاب الشبحي'],['dodge the next 2 attacks (4 turns) and hit back for half your AP','تفادَ الهجومين التاليين (# أدوار) واضرب بنصف قوة هجومك'],
