@@ -34,6 +34,11 @@ try{
  /* Time warp: the player who used it plays again after this turn */
  const _nx=next;next=function(){try{const p=P&&P[cur];if(!over&&p&&p.xturn){p.xturn=0;log('⏳ '+p.name+' takes an extra turn!');cur=1-cur}}catch(e){}return _nx.apply(this,arguments)};
 
+ /* 11 Dec (Pix): Recall lands you on your base, so the base's land power fires too (e.g. Fire base burns tiles ahead of the foe) */
+ (function rc(){const c=CAT.find(x=>x.id==='recall');if(!c){setTimeout(rc,500);return}if(c.__bl)return;c.__bl=1;const f=c.fx;
+  c.fx=function(i){const p=P[i],was=p.pos!==p.base;const r=f.apply(this,arguments);if(!was)return r;const g0=gid,t0=Date.now();
+   const iv=setInterval(()=>{if(g0!==gid||over){clearInterval(iv);return}if(!window.__arr||window.__arr(i)||Date.now()-t0>8000){clearInterval(iv);if(P[i].pos===P[i].base&&typeof bfx==='function'){try{bfx(i,true)}catch(e){}render()}}},160);return r}})();
+
  /* a short camera shake for the earthquake (3D board) */
  window.__eqShake=function(){try{const G=window.__3;if(!G||!G.cam)return;const c=G.cam,t0=performance.now(),o=c.position.clone();
    (function f(){const t=(performance.now()-t0)/1e3;if(t>.9)return;const k=(1-t/.9)*.25;c.position.x+=(Math.random()-.5)*k;c.position.y+=(Math.random()-.5)*k*.6;requestAnimationFrame(f)})()}catch(e){}};

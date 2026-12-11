@@ -67,8 +67,8 @@ try{
   v:i=>{P[i].spd=1;seq(i,done=>{P[i].bats=3;batFx();log('🦇 A bat swarm surrounds '+P[i].name+'!');say(i,'Bat Swarm!','#ff4d6d');done()})},
   i:i=>{const o=1-i,v=P[o];P[i].spd=1;seq(i,done=>{v.skip=Math.max(v.skip||0,1);v.frz=1;v.prism=1;v.prismT=3;shatterPre(o);log('💎 '+v.name+' is sealed in an ice prism!');say(o,'Frozen!','#7fe3ff');done()})},
   s:i=>{const p=P[i];p.spd=1;seq(i,done=>{p.phan=2;p.phanT=4;log('👻 '+p.name+' fades into the Phantom Veil!');say(i,'Phantom Veil!','#c9a7ff');done()})},
-  h:i=>{const o=1-i,p=P[i];p.spd=1;seq(i,done=>{log('🏹 '+p.name+' fires an Arrow Storm!');let n=0;
-   const one=()=>{if(over){done();return}n++;hit(i,o,ap=>R(ap*.4));render();if(n<5&&!over)idle(one,1600);else idle(done,4000)};one()})},
+  h:i=>{const o=1-i,p=P[i];p.spd=1;seq(i,done=>{log('🏹 '+p.name+' fires an Arrow Storm!');let n=0,left=5;
+   const one=()=>{if(over||n>=5)return;n++;arrowFx(i,o,()=>{if(!over)quick(()=>hit(i,o,ap=>R(ap*.4)));render();if(--left<=0)idle(done,3000)});if(n<5)setTimeout(one,260)};try{window.atkFx&&atkFx(i,o,true,[])}catch(e){}setTimeout(one,250)})},
   f:i=>{P[i].spd=1;seq(i,done=>{const go=s=>fireGo(i,s,done);if(i===0&&!window.__spAuto)sidePick(go);else go(aiSide(i))})}};
  function sideOf(q){for(let s=0;s<4;s++)if(SIDES[s].includes(q))return s;return -1}
  function aiSide(i){const o=P[1-i];let s=sideOf(o.pos);if(s<0)s=sideOf((o.pos+1)%24);return s<0?0:s}
@@ -128,7 +128,7 @@ try{
  const seen=[0,0];let sg=null;
  setInterval(()=>{try{if(!P||typeof gid==='undefined')return;if(sg!==gid){sg=gid;seen[0]=P[0]&&P[0].spd?1:0;seen[1]=P[1]&&P[1].spd?1:0;return}
   for(let k=0;k<2;k++)if(P[k]&&P[k].spd&&!seen[k]){seen[k]=1;splash(k)}}catch(e){}},150);
- function splash(k){try{const p=P[k],h=p.h,d=SPN[h];if(!d)return;const im=(window.__SKI&&(__SKI['b'+(p.skn||0)+h]||__SKI['b0'+h]))||(window.__POR&&__POR[h])||'';
+ function splash(k){try{const p=P[k],h=p.h,d=SPN[h];if(!d)return;let sk=p.skn;if(sk==null&&k===0)try{sk=(SV.skin||{})[h]}catch(e){}const im=(window.__SKI&&(__SKI['b'+(sk||0)+h]||__SKI['b0'+h]))||(window.__POR&&__POR[h])||'';
   const el=document.createElement('div');el.className='spsp '+(k?'en':'me');el.style.setProperty('--sc',COL[h]);
   el.innerHTML='<div class="sl"></div><div class="fl2"></div>'+(im?'<img alt="" src="'+im+'">':'')+'<div class="tx"><small>'+(k?tr('ENEMY SP'):tr('SP ATTACK'))+'</small><b>'+tr(d[0])+'</b><span>'+d[1]+'</span></div>';
   document.body.appendChild(el);setTimeout(()=>el.classList.add('out'),1500);setTimeout(()=>el.remove(),2000);
@@ -173,17 +173,28 @@ try{
    if(k>=1){G.S.remove(m.g);try{boom(m.tgt);window.__eqShake&&__eqShake()}catch(e){}try{m.cb&&m.cb()}catch(e){}return false}return true});
  }catch(e){window.__spErr=e.message+' '+e.stack.slice(0,200)}requestAnimationFrame(loop)})();
 
+ /* an attack without the hero's lunge animation: only the damage numbers pop */
+ function quick(f){const A=window.atkFx;window.atkFx=(i,o,h,lb)=>{try{(lb||[]).forEach(l=>G.popAt(l[0],l[1],l[2]));if(h)G.burst(o,'#8cff7a',10)}catch(e){}};try{f()}finally{window.atkFx=A}}
+ const arrows=[];
+ function arrowFx(i,o,cb){try{const a=heroPos(i),b=heroPos(o);a.y+=1.2;b.y+=1;const g=new V.Group();
+   const sh=new V.Mesh(new V.CylinderGeometry(.03,.03,1,6),new V.MeshBasicMaterial({color:0xfff2c0,fog:false}));sh.rotation.x=Math.PI/2;g.add(sh);
+   const hd=new V.Mesh(new V.ConeGeometry(.09,.25,6),new V.MeshBasicMaterial({color:0xd8ffd0,fog:false}));hd.rotation.x=Math.PI/2;hd.position.z=.6;g.add(hd);
+   const tr=new V.Sprite(new V.SpriteMaterial({map:flameTex(),color:0x8cff7a,transparent:true,opacity:.8,depthWrite:false,fog:false}));tr.scale.set(.35,.9,1);tr.position.z=-.5;g.add(tr);
+   g.position.copy(a);G.S.add(g);const A={g,a,b,t0:performance.now()};A.cb=()=>{if(A.x)return;A.x=1;cb()};arrows.push(A);setTimeout(()=>{if(!A.x){G.S.remove(g);const j=arrows.indexOf(A);if(j>=0)arrows.splice(j,1);A.cb()}},1500)}catch(e){setTimeout(cb,350)}}
+ (function al(){try{for(let j=arrows.length-1;j>=0;j--){const A=arrows[j],k=Math.min(1,(performance.now()-A.t0)/380);const p=A.a.clone().lerp(A.b,k);p.y+=Math.sin(k*Math.PI)*1.1;A.g.lookAt(p.x+(A.b.x-A.a.x),p.y+Math.cos(k*Math.PI)*1.1*.6,p.z+(A.b.z-A.a.z));A.g.position.copy(p);
+   if(k>=1){G.S.remove(A.g);arrows.splice(j,1);try{A.cb()}catch(e){}}}}catch(e){}requestAnimationFrame(al)})();
  function boom(p){try{for(let j=0;j<26;j++){const sp=new V.Sprite(new V.SpriteMaterial({map:flameTex(),color:[0xfff0a0,0xffb02a,0xff5a1a][j%3],transparent:true,depthWrite:false,fog:false}));
    sp.position.copy(p);const a=Math.random()*6.28,v=new V.Vector3(Math.cos(a)*(1+Math.random()*2.5),1.5+Math.random()*3,Math.sin(a)*(1+Math.random()*2.5));G.S.add(sp);booms.push({sp,v,l:0})}}catch(e){}}
  const booms=[];(function bl(){try{for(let j=booms.length-1;j>=0;j--){const b=booms[j];const dt=Math.min(.05,(performance.now()-(b.lt||performance.now()))/1000)||1/60;b.lt=performance.now();b.l+=dt;b.sp.position.addScaledVector(b.v,dt);b.v.y-=4*dt;const s=.9+b.l*1.5;b.sp.scale.set(s,s*1.4,1);b.sp.material.opacity=Math.max(0,1-b.l/.8);if(b.l>.8){G.S.remove(b.sp);booms.splice(j,1)}}}catch(e){}requestAnimationFrame(bl)})();
- function mkFire(){const f=new V.Group();const disc=new V.Mesh(new V.CircleGeometry(.66,28),new V.MeshBasicMaterial({color:0xff4a0a,transparent:true,opacity:.5,depthWrite:false,fog:false}));disc.rotation.x=-Math.PI/2;disc.position.y=.02;f.add(disc);f.userData.d=disc;
-  for(let j=0;j<11;j++){const sp=new V.Sprite(new V.SpriteMaterial({map:flameTex(),color:j%3?0xffc040:0xff6a1a,transparent:true,depthWrite:false,fog:false}));const a=j/11*6.28*3,r=j<3?.1:.42;sp.userData.f=[Math.cos(a)*r,Math.sin(a)*r,j*.29,j<3?2.4:1.6];sp.renderOrder=7;f.add(sp)}
+ function mkFire(){const f=new V.Group();const disc=new V.Mesh(new V.RingGeometry(.46,.68,32),new V.MeshBasicMaterial({color:0xff4a0a,transparent:true,opacity:.35,depthWrite:false,fog:false}));disc.rotation.x=-Math.PI/2;disc.position.y=.02;f.add(disc);f.userData.d=disc;
+  for(let j=0;j<10;j++){const sp=new V.Sprite(new V.SpriteMaterial({map:flameTex(),color:j%3?0xffc040:0xff6a1a,transparent:true,depthWrite:false,fog:false}));const a=j/10*6.28,r=.56;sp.userData.f=[Math.cos(a)*r,Math.sin(a)*r,j*.31,.8];sp.renderOrder=7;f.add(sp)}
   return f}
- function animFire(f,t){f.userData.d.material.opacity=.42+.18*Math.sin(t*9);f.children.forEach(c=>{const u=c.userData.f;if(!u)return;const a=(t*1.6+u[2])%1;
-   c.position.set(u[0]*(1-a*.5),.35+a*.6*u[3],u[1]*(1-a*.5));const s=u[3]*(.7+.3*Math.sin(t*13+u[2]*7))*(1-a*.6);c.scale.set(s*.6,s,1);c.material.opacity=Math.min(1,(1-a)*1.6)})}
+ function animFire(f,t){f.userData.d.material.opacity=.25+.12*Math.sin(t*9);f.children.forEach(c=>{const u=c.userData.f;if(!u)return;const a=(t*1.7+u[2])%1;
+   c.position.set(u[0],.12+a*.45*u[3],u[1]);const s=u[3]*(.75+.25*Math.sin(t*13+u[2]*7))*(1-a*.5);c.scale.set(s*.55,s,1);c.material.opacity=Math.min(.8,(1-a)*1.3)})}
  /* ---------- fire side picker (tap a side of the board) ---------- */
  function sidePick(done){const cv=document.querySelector('#gl canvas')||document.querySelector('canvas');const bar=document.createElement('div');bar.className='spsel';
   bar.innerHTML='<b>☄️ '+tr('Pick a row to burn')+'</b>';document.body.appendChild(bar);
+  const place=()=>{if(!bar.isConnected)return;try{const r=cv.getBoundingClientRect(),v=new V.Vector3(0,.8,0);v.project(G.cam);bar.style.left=((v.x+1)/2*r.width+r.left)+'px';bar.style.top=((1-v.y)/2*r.height+r.top)+'px'}catch(e){}requestAnimationFrame(place)};place();
   let prev=[];const clear=()=>{prev.forEach(m=>m.parent&&m.parent.remove(m));prev=[]};
   SIDES.forEach(S=>S.forEach(q=>{const tl=G.tiles[q];if(!tl)return;const m=new V.Mesh(new V.CircleGeometry(.62,28),new V.MeshBasicMaterial({color:0xffb040,transparent:true,opacity:.6,depthWrite:false,fog:false}));m.rotation.x=-Math.PI/2;m.position.y=.68;m.renderOrder=6;tl.g.add(m);prev.push(m)}));
   let t0=performance.now();(function pulse(){if(!prev.length)return;const o=.55+.25*Math.sin((performance.now()-t0)/180);prev.forEach(m=>m.material.opacity=o);requestAnimationFrame(pulse)})();
@@ -229,9 +240,9 @@ try{
 .spsp.out{opacity:0;transition:opacity .45s}
 .spsp .sl{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,#fff2 0 3deg,transparent 3deg 12deg);animation:spSpin 2s linear infinite}
 .spsp .fl2{position:absolute;inset:0;background:#fff;animation:spFlash .35s ease-out forwards}
-.spsp img{position:absolute;height:min(62vh,460px);max-width:80vw;object-fit:contain;filter:drop-shadow(0 0 22px var(--sc)) drop-shadow(0 8px 10px #000a);animation:spHero 1.9s cubic-bezier(.2,.8,.2,1) forwards}
+.spsp img{position:absolute;top:9vh;height:min(50vh,390px);max-width:78vw;object-fit:contain;filter:drop-shadow(0 0 22px var(--sc)) drop-shadow(0 8px 10px #000a);animation:spHero 1.9s cubic-bezier(.2,.8,.2,1) forwards}
 .spsp.en img{animation-name:spHeroE}
-.spsp .tx{position:absolute;bottom:16vh;left:0;right:0;text-align:center;animation:spTx .5s .15s cubic-bezier(.3,1.6,.5,1) both}
+.spsp .tx{position:absolute;bottom:13vh;left:0;right:0;text-align:center;animation:spTx .5s .15s cubic-bezier(.3,1.6,.5,1) both}
 .spsp .tx small{display:block;font:900 15px system-ui,sans-serif;letter-spacing:3px;color:#fff;text-shadow:0 2px 4px #000}
 .spsp .tx b{display:block;font:900 min(13vw,64px)/1 system-ui,sans-serif;font-style:italic;color:#fff;-webkit-text-stroke:2px #3a2006;text-shadow:0 0 18px var(--sc),0 4px 0 #3a2006;letter-spacing:1px;transform:skewX(-8deg)}
 .spsp .tx span{font-size:46px;display:block;margin-top:6px;filter:drop-shadow(0 0 10px var(--sc))}
@@ -243,8 +254,8 @@ try{
 @keyframes spTx{from{transform:scale(2.6);opacity:0}}
 .spbat{position:fixed;left:-60px;z-index:9400;pointer-events:none;font-style:normal;animation:spBat 1.4s linear forwards;filter:drop-shadow(0 0 6px #ff4d6d)}
 @keyframes spBat{0%{transform:translate(0,0)}25%{transform:translate(30vw,-6vh)}50%{transform:translate(60vw,5vh)}75%{transform:translate(90vw,-4vh)}100%{transform:translate(120vw,2vh)}}
-.spsel{position:fixed;left:50%;top:150px;transform:translateX(-50%);z-index:8000;width:min(88vw,360px);background:linear-gradient(#3a1606f2,#1f0a02f2);border:2px solid #ffb02a;border-radius:16px;padding:10px 12px;color:#fff;text-align:center;box-shadow:0 0 22px #ff7a2a88;font-family:system-ui,sans-serif}
-.spsel b{display:block;font-size:17px}
+.spsel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8000;max-width:130px;background:linear-gradient(#3a1606e8,#1f0a02e8);border:2px solid #ffb02a;border-radius:14px;padding:6px 9px;color:#fff;text-align:center;box-shadow:0 0 16px #ff7a2a88;font-family:system-ui,sans-serif;pointer-events:none}
+.spsel b{display:block;font-size:13px;line-height:1.2;font-weight:800}
 .spsel small{display:block;font-size:11.5px;opacity:.85;margin:4px 0 8px}
 .spsel div{display:flex;gap:8px;justify-content:center}
 .spsel button{font:800 14px system-ui,sans-serif;border-radius:10px;padding:7px 14px;border:2px solid #7a4a08;color:#3a2006;background:linear-gradient(#fff3b0,#ffc63d)}
@@ -261,7 +272,7 @@ try{
 .b4 .b4sp b{font-weight:400;font-size:13px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff6e0;text-shadow:0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000}
 .b4 .b4sp span{font:600 9.5px/1.15 system-ui,sans-serif;color:#e6dcc8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (orientation:landscape) and (max-height:500px){.b4 .b4L .b4st{min-height:60px}.b4 .b4sp{padding:3px 6px}.b4 .b4sp span{font-size:8.5px}.b4 .b4sp b{font-size:12px}}
-@media (orientation:landscape) and (max-height:500px){.spsel{top:70px}.spsp img{height:70vh}.spsp .tx{bottom:8vh}}
+@media (orientation:landscape) and (max-height:500px){.spsp img{top:4vh;height:54vh}.spsp .tx{bottom:5vh}.spsp .tx b{font-size:min(9vh,56px)}.spsp .tx span{font-size:30px;margin-top:2px}}
 `;document.head.appendChild(st);
 
  /* ---------- Arabic ---------- */

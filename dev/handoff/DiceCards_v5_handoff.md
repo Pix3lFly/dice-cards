@@ -168,7 +168,16 @@ A copy of this doc is kept in the repo at `dev/handoff/DiceCards_v5_handoff.md`:
   - **Fire Mage:** no buttons — "☄️ Pick a row to burn" banner, all side tiles pulse orange, one tap picks. A meteor (rock + flame sprites, real-time fall .8 s) drops on the middle tile of the row; on impact: flame burst + shake, the row starts burning (`srt=3`), foe on the row takes the ×2 hit.
   - **Burning tiles now clearly show fire:** flame sprites (canvas flame texture, 11 flickering rising tongues + glowing disc) as children of the tile group, for the SP row AND the Fire base's `__burn` tiles (v3_1's old cone flames were invisible).
   - **Enemy SP bar** was only as wide as its text (`.hc.e .in` aligns right): `.spb` `align-self:stretch`.
-- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1796984221-1b1f`.
+- **11 Dec 12:50 (Pix):**
+  - Tile fire lighter: 10 short flame sprites around the tile EDGE + faint ring (`mkFire`), so the tile's sprite stays visible.
+  - "Pick a row to burn" is a small label pinned over the board centre (projected world (0,.8,0) every frame, pointer-events none).
+  - **Recall** (5U): after the hero arrives on the base, `bfx(i,true)` runs the base's LAND power (fire base burns tiles ahead of the foe, etc.).
+  - Ad button sits just above Continue (`.bh6` top − height − 4) inside the victory art, smaller.
+  - Huntress Arrow Storm: hero shot animation once, then 5 arrow projectiles 260 ms apart (`arrowFx`, 380 ms arc, 1.5 s fallback), each hits on impact (`quick()` = attack without the lunge animation, damage numbers still pop). All 5 fly even if the first one kills.
+  - Gold & Gems shop on PC (landscape): `.spn2:has(>.adrw)` scrolls (the ad row pushed the gem packs out).
+  - Arcane tome level-3 spell **Meteor → Fireball** (patches 'arcane tome: Meteor renamed Fireball 0–2' + 46a Arabic كرة نارية).
+  - SP splash hero smaller (top 9vh, 50vh tall) above the text; picture = the skin the player uses (`P[k].skn`, own fallback `SV.skin[h]`).
+- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1796986398-174c`.
 
 ## Ideas given to Pix, not built ("none yet, I'll tell you later")
 - 5 Dec 04:03 new special cards (10 Dec: Pickpocket, Mirror, Overcharge, Second wind, Summon, Time warp, Lockdown, Earthquake were built — see Changes). 3 pts: Ambush (trap a tile ahead of the foe), Pickpocket (steal a random card), Mirror (reflect the next foe special), Overcharge (next attack ×2), Grapple (pull foe 3 tiles), Loaded die (next move card = any 1–6), Fortify (base acts one level higher, 3 turns), Second wind (+6 HP and cleanse). 4 pts Extreme: Meteor (2× AP hit anywhere), Time warp (extra turn), Lockdown (foe to jail), Switcheroo (swap positions), Earthquake (reshuffle tiles), Doppelgänger (copy foe's last special), Summon (monsters on 3 tiles ahead of foe), Midas touch (gold ×2 for 3 turns). 1–2 pts: Scout, Roadblock, Reroll.
