@@ -58,7 +58,7 @@ try{
  /* ---------- effects ---------- */
  const hit=(i,o,k)=>{const a=P[i],ap=a.ap;a.ap=k(ap);try{attack(i,o)}finally{a.ap=ap}};
  /* the SP effect starts when the full-screen splash has ended (SPD ms); the turn waits meanwhile */
- const SPD=1900;let run=0;window.__spRun=()=>run;
+ const SPD=2900;let run=0;window.__spRun=()=>run;
  const idle=(cb,max)=>{const g=gid,t0=Date.now();const f=()=>{if(g!==gid||over){run=0;return}let b=false;try{b=!!(window.__stageBusy&&__stageBusy())}catch(e){}if(b&&Date.now()-t0<(max||4000)){setTimeout(f,120);return}cb()};setTimeout(f,60)};
  function seq(i,body){const g=gid;run=1;if(i===0)busy=1;render();
   setTimeout(()=>{if(g!==gid||over){run=0;return}try{body(()=>{run=0;if(g!==gid||over)return;if(cur===i&&i===0){busy=0}render()})}catch(e){run=0;if(i===0)busy=0;render()}},SPD)}
@@ -153,7 +153,7 @@ try{
   el.innerHTML='<div class="sl"></div><div class="fl2"></div>'+(im?'<img alt="" src="'+im+'">':'')+'<div class="tx"><small>'+(k?tr('ENEMY SP'):tr('SP ATTACK'))+'</small><b>'+tr(d[0])+'</b><span>'+d[1]+'</span></div>';
   /* 12 Dec (Pix): his SP art (portrait / landscape picture), when it has loaded */
   const A=artFor(h);if(A&&A.complete&&A.naturalWidth){el.classList.add('art');el.innerHTML='<div class="sl"></div><div class="fl2"></div><img class="spa" alt="" src="'+A.src+'">'+(k?'<div class="ens">'+tr('ENEMY')+'</div>':'')}
-  document.body.appendChild(el);setTimeout(()=>el.classList.add('out'),1500);setTimeout(()=>el.remove(),2000);
+  document.body.appendChild(el);setTimeout(()=>el.classList.add('out'),2500);setTimeout(()=>el.remove(),3000);
   }catch(e){}}
  const ART={};const land=()=>innerWidth>innerHeight;
  function artFor(h){const k=(land()?'L_':'P_')+h;let im=ART[k];if(!im){im=new Image();im.decoding='async';im.src='m/sp_'+k+'.webp?v=1';ART[k]=im}return im}
@@ -278,9 +278,9 @@ try{
 .spsp{position:fixed;inset:0;z-index:9500;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,color-mix(in srgb,var(--sc) 45%,transparent),#000c 70%);animation:spIn .25s ease-out}
 .spsp.out{opacity:0;transition:opacity .45s}
 .spsp.art{background:radial-gradient(circle,color-mix(in srgb,var(--sc) 35%,#000a),#000d 75%)}
-.spsp img.spa{position:absolute;top:50%;left:50%;width:min(94vw,600px);height:auto;max-height:86vh;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 0 24px var(--sc));animation:spArt 1.9s cubic-bezier(.2,.9,.25,1) forwards}
-@media (orientation:landscape){.spsp img.spa{width:auto;height:min(80vh,560px);max-width:92vw}}
-@keyframes spArt{0%{transform:translate(-50%,-50%) scale(1.9) rotate(-4deg);opacity:0}14%{transform:translate(-50%,-50%) scale(.94) rotate(1deg);opacity:1}22%{transform:translate(-50%,-50%) scale(1.03)}30%,100%{transform:translate(-50%,-50%) scale(1)}}
+.spsp.art img.spa{position:absolute;top:50%;left:50%;width:min(94vw,600px);height:auto;max-height:86vh;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 0 24px var(--sc));animation:spArt 2.9s cubic-bezier(.2,.9,.25,1) forwards!important}
+@media (orientation:landscape){.spsp.art img.spa{width:auto;height:min(58vh,400px);max-width:70vw}}
+@keyframes spArt{0%{transform:translate(-50%,-50%) scale(1.5) rotate(-3deg);opacity:0}12%{transform:translate(-50%,-50%) scale(.96) rotate(1deg);opacity:1}20%{transform:translate(-50%,-50%) scale(1.02)}28%,100%{transform:translate(-50%,-50%) scale(1)}}
 .spsp .ens{position:absolute;top:6vh;left:50%;transform:translateX(-50%);font:900 18px system-ui,sans-serif;letter-spacing:3px;color:#fff;background:#c8102e;border:2px solid #fff3;border-radius:10px;padding:3px 14px;box-shadow:0 0 14px #ff3a4a}
 .spsp .sl{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,#fff2 0 3deg,transparent 3deg 12deg);animation:spSpin 2s linear infinite}
 .spsp .fl2{position:absolute;inset:0;background:#fff;animation:spFlash .35s ease-out forwards}
