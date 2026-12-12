@@ -231,8 +231,9 @@ P = [
 ('arcane tome: Meteor renamed Fireball 0', "log('📖 Meteor! burns 2 cards')", "log('📖 Fireball! burns 2 cards')"),
 ('arcane tome: Meteor renamed Fireball 1', "if(x===1){nm='Meteor';", "if(x===1){nm='Fireball';"),
 ('arcane tome: Meteor renamed Fireball 2', "'Meteor':'Enemy loses 2 cards'", "'Fireball':'Enemy loses 2 cards'"),
-('ice mage skill freezes a card in hand', "if(Math.random()<.7&&v.hand.length>1){v.hand.splice(Math.floor(Math.random()*v.hand.length),1);log('❄️ A card freezes!')}", "if(Math.random()<.7&&v.hand.length>1){if(!(window.__frzCard&&window.__frzCard(o)))v.hand.splice(Math.floor(Math.random()*v.hand.length),1);log('❄️ A card freezes!')}"),
+('ice mage skill freezes a card in hand', "if(Math.random()<.7&&v.hand.length>1){v.hand.splice(Math.floor(Math.random()*v.hand.length),1);log('❄️ A card freezes!')}", "if(Math.random()<[.3,.5,.7][(a.sk[1]||1)-1]&&v.hand.length>1){if(!(window.__frzCard&&window.__frzCard(o)))v.hand.splice(Math.floor(Math.random()*v.hand.length),1);log('❄️ A card freezes!')}"),
 ('no daily gifts from made-up friends', "if(SV.mday!==day&&!(window.__FRON&&window.__FRON.on)){SV.mday=day;shuf(FR).slice(0,2).forEach((f,k)=>SV.mail.unshift({id:'g'+day+k,f:f.n,t:'sent you a friendly gift.',r:{gold:20}}))}", "/* 12 Dec (Pix): no more daily gifts from made-up friends; unclaimed old ones are removed */SV.mday=day;SV.mail=SV.mail.filter(m=>m.c||m.t!=='sent you a friendly gift.');"),
+('ice mage Freeze skill 30/50/70%', "['❄️','Freeze','70% to freeze a card:',l=>'1 card']", "['❄️','Freeze','chance to freeze 1 card:',l=>[30,50,70][l-1]+'%']"),
 ('link preview picture', "<title>Dice Cards</title>", "<title>Dice Cards</title><link rel=\"artifact-thumbnail\" href=\"thumb.jpg\">"),
 ]
 import os
