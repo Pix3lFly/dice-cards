@@ -168,6 +168,13 @@ try{
  const G=window.__3,V=G.V;
  const glow=c=>new V.MeshBasicMaterial({color:c,transparent:true,opacity:.5,depthWrite:false,fog:false});
  const pris=[null,null],aura=[null,null],hb=[null,null],FL={};let meteors=[];window.__spDbg={pris,aura,FL,hb};
+ /* 12 Dec (Pix): the prism wraps the whole hero model (any skin): measured from the model's meshes */
+ const _bx=new V.Box3(),_tb=new V.Box3();
+ function fitPrism(k,g){try{const H=G.H[k];if(!H)return;_bx.makeEmpty();H.updateMatrixWorld(true);
+   H.traverse(o=>{if(!(o.isMesh||o.isSkinnedMesh)||!o.visible||o.isSprite||o.userData.spfx)return;let vis=true,p=o;while(p){if(p.visible===false){vis=false;break}if(p===H)break;p=p.parent}if(!vis||!o.geometry)return;
+    if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();_tb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);_bx.union(_tb)});
+   if(_bx.isEmpty())return;const sz=new V.Vector3(),c=new V.Vector3();_bx.getSize(sz);_bx.getCenter(c);if(sz.y<.2||sz.y>20)return;
+   const h=sz.y*1.18,w=Math.max(sz.x,sz.z)*1.15;g.scale.set(w/2,h/2,w/2);g.userData.box={cx:c.x,cy:c.y,cz:c.z}}catch(e){}}
  function heroPos(k){const v=new V.Vector3();try{G.H[k].getWorldPosition(v)}catch(e){}return v}
  function shatterFx(k){try{G.burst&&G.burst(k,'#bff4ff',30)}catch(e){}}
  function shatterPre(k){try{G.burst&&G.burst(k,'#7fe3ff',20)}catch(e){}}
@@ -183,10 +190,12 @@ try{
  (function loop(){try{const t=performance.now()/1000;
   for(let k=0;k<2;k++){const p=P&&P[k];
    const wp=!!(p&&p.prism>0&&!over),wa=!!(p&&p.phan>0&&!over);
-   if(wp&&!pris[k]){const g=new V.Group();const m=new V.Mesh(new V.OctahedronGeometry(1,0),new V.MeshPhongMaterial({color:0x9feaff,transparent:true,opacity:.42,shininess:120,emissive:0x1a6a8a,depthWrite:false,fog:false}));m.scale.set(.85,1.55,.85);m.position.y=1.15;
-    const e=new V.LineSegments(new V.EdgesGeometry(m.geometry),new V.LineBasicMaterial({color:0xe8fbff,transparent:true,opacity:.9}));e.scale.copy(m.scale);e.position.copy(m.position);g.add(m,e);G.S.add(g);pris[k]=g}
+   if(wp&&!pris[k]){const g=new V.Group();const mat=new V.MeshPhongMaterial({color:0x9feaff,transparent:true,opacity:.4,shininess:120,emissive:0x1a6a8a,depthWrite:false,fog:false,side:V.DoubleSide}),lm=new V.LineBasicMaterial({color:0xe8fbff,transparent:true,opacity:.9});
+    const add=(geo,y,flip)=>{const m=new V.Mesh(geo,mat);m.position.y=y;if(flip)m.rotation.x=Math.PI;const e=new V.LineSegments(new V.EdgesGeometry(geo),lm);e.position.y=y;if(flip)e.rotation.x=Math.PI;m.userData.spfx=1;g.add(m,e)};
+    add(new V.CylinderGeometry(1,1,2,6,1,true),0);add(new V.ConeGeometry(1,.55,6,1,true),1.275);add(new V.ConeGeometry(1,.55,6,1,true),-1.275,1);
+    g.scale.set(.6,1.1,.6);G.S.add(g);pris[k]=g}
    if(!wp&&pris[k]){G.S.remove(pris[k]);pris[k]=null}
-   if(pris[k]){const v=heroPos(k);pris[k].position.set(v.x,v.y,v.z);pris[k].rotation.y=t*.4}
+   if(pris[k]){const g=pris[k];if(!g.userData.bt||t-g.userData.bt>.5){g.userData.bt=t;fitPrism(k,g)}const b=g.userData.box;if(b){g.position.set(b.cx,b.cy,b.cz)}else{const v=heroPos(k);g.position.set(v.x,v.y+1.15,v.z)}g.rotation.y=t*.4}
    if(wa&&!aura[k]){const g=new V.Group();const s=new V.Mesh(new V.SphereGeometry(1.05,20,14),glow(0x9a6cff));s.scale.set(1,1.4,1);s.position.y=1.1;const r=new V.Mesh(new V.TorusGeometry(.95,.07,6,40),glow(0xe6dcff));r.material.opacity=.85;r.rotation.x=Math.PI/2;r.position.y=.15;g.add(s,r);G.S.add(g);aura[k]={g,s,r}}
    if(!wa&&aura[k]){G.S.remove(aura[k].g);aura[k]=null}
    if(aura[k]){const v=heroPos(k);aura[k].g.position.set(v.x,v.y,v.z);aura[k].s.material.opacity=.32+.12*Math.sin(t*4);aura[k].r.scale.setScalar(1+.15*Math.sin(t*3));aura[k].g.rotation.y=t}}
