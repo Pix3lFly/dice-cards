@@ -10822,8 +10822,13 @@ try{
  function splash(k){try{const p=P[k],h=p.h,d=SPN[h];if(!d)return;let sk=p.skn;if(sk==null&&k===0)try{sk=(SV.skin||{})[h]}catch(e){}const im=(window.__SKI&&(__SKI['b'+(sk||0)+h]||__SKI['b0'+h]))||(window.__POR&&__POR[h])||'';
   const el=document.createElement('div');el.className='spsp '+(k?'en':'me');el.style.setProperty('--sc',COL[h]);
   el.innerHTML='<div class="sl"></div><div class="fl2"></div>'+(im?'<img alt="" src="'+im+'">':'')+'<div class="tx"><small>'+(k?tr('ENEMY SP'):tr('SP ATTACK'))+'</small><b>'+tr(d[0])+'</b><span>'+d[1]+'</span></div>';
+  /* 12 Dec (Pix): his SP art (portrait / landscape picture), when it has loaded */
+  const A=artFor(h);if(A&&A.complete&&A.naturalWidth){el.classList.add('art');el.innerHTML='<div class="sl"></div><div class="fl2"></div><img class="spa" alt="" src="'+A.src+'">'+(k?'<div class="ens">'+tr('ENEMY')+'</div>':'')}
   document.body.appendChild(el);setTimeout(()=>el.classList.add('out'),1500);setTimeout(()=>el.remove(),2000);
   }catch(e){}}
+ const ART={};const land=()=>innerWidth>innerHeight;
+ function artFor(h){const k=(land()?'L_':'P_')+h;let im=ART[k];if(!im){im=new Image();im.decoding='async';im.src='m/sp_'+k+'.webp?v=1';ART[k]=im}return im}
+ setInterval(()=>{try{if(P&&P[0]&&P[1]&&typeof gid!=='undefined'&&!over){artFor(P[0].h);artFor(P[1].h)}}catch(e){}},1500);
 
  /* bats on screen */
  function batFx(){const n=22;for(let j=0;j<n;j++){const b=document.createElement('i');b.className='spbat';b.textContent='🦇';
@@ -10943,6 +10948,11 @@ try{
 .spxa em{position:absolute;bottom:-2px;right:-8px;font:900 9px/1 system-ui,sans-serif;font-style:normal;color:#3a2006;background:linear-gradient(#fff3b0,#ffc63d);border:1px solid #7a4a08;border-radius:6px;padding:2px 4px}
 .spsp{position:fixed;inset:0;z-index:9500;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,color-mix(in srgb,var(--sc) 45%,transparent),#000c 70%);animation:spIn .25s ease-out}
 .spsp.out{opacity:0;transition:opacity .45s}
+.spsp.art{background:radial-gradient(circle,color-mix(in srgb,var(--sc) 35%,#000a),#000d 75%)}
+.spsp img.spa{position:absolute;top:50%;left:50%;width:min(94vw,600px);height:auto;max-height:86vh;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 0 24px var(--sc));animation:spArt 1.9s cubic-bezier(.2,.9,.25,1) forwards}
+@media (orientation:landscape){.spsp img.spa{width:auto;height:min(80vh,560px);max-width:92vw}}
+@keyframes spArt{0%{transform:translate(-50%,-50%) scale(1.9) rotate(-4deg);opacity:0}14%{transform:translate(-50%,-50%) scale(.94) rotate(1deg);opacity:1}22%{transform:translate(-50%,-50%) scale(1.03)}30%,100%{transform:translate(-50%,-50%) scale(1)}}
+.spsp .ens{position:absolute;top:6vh;left:50%;transform:translateX(-50%);font:900 18px system-ui,sans-serif;letter-spacing:3px;color:#fff;background:#c8102e;border:2px solid #fff3;border-radius:10px;padding:3px 14px;box-shadow:0 0 14px #ff3a4a}
 .spsp .sl{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,#fff2 0 3deg,transparent 3deg 12deg);animation:spSpin 2s linear infinite}
 .spsp .fl2{position:absolute;inset:0;background:#fff;animation:spFlash .35s ease-out forwards}
 .spsp img{position:absolute;top:9vh;height:min(50vh,390px);max-width:78vw;object-fit:contain;filter:drop-shadow(0 0 22px var(--sc)) drop-shadow(0 8px 10px #000a);animation:spHero 1.9s cubic-bezier(.2,.8,.2,1) forwards}
@@ -10988,7 +10998,7 @@ html.ls5 .b4p .b4s:has(.b4L){zoom:.91}
    ['Shatter Prism','موشور التحطيم'],['freeze the foe in ice for 1 turn; the next hit on them does ×2','جمّد الخصم في الجليد لدور واحد؛ الضربة التالية عليه ×#'],
    ['Phantom Veil','الحجاب الشبحي'],['dodge the next 2 attacks (4 turns) and hit back for half your AP','تفادَ الهجومين التاليين (# أدوار) واضرب بنصف قوة هجومك'],
    ['Arrow Storm','عاصفة السهام'],['Mighty hit · ×2.5 damage','ضربة جبّارة · ضرر ×#.#'],['Next 3 hits heal you','الضربات الـ# التالية تشفيك'],['Burn a side + meteor','احرق جانبًا + نيزك'],['Freeze · next hit ×2','تجميد · الضربة التالية ×#'],['Dodge 2 attacks, hit back','تفادَ هجومين واضرب'],['5 quick hits in a row','# ضربات سريعة متتالية'],['attack ×2.5','هجوم ×#.#'],['next 3 hits heal you','الضربات الـ# التالية تشفيك'],['burn a board side','احرق جانبًا من اللوحة'],['freeze · next hit ×2','تجميد · الضربة التالية ×#'],['dodge 2 attacks','تفادَ هجومين'],['5 quick hits','# ضربات سريعة'],['5 quick hits in a row (40% AP each)','# ضربات سريعة متتالية (#% من قوة الهجوم لكل منها)'],
-   ['heals left','شفاء متبقٍ'],['dodges','تفادي'],['row','الصف'],['SP used','استُخدمت SP'],['SP READY','SP جاهزة'],['ENEMY SP','SP الخصم'],['SP ATTACK','هجوم SP'],
+   ['heals left','شفاء متبقٍ'],['dodges','تفادي'],['row','الصف'],['SP used','استُخدمت SP'],['SP READY','SP جاهزة'],['ENEMY SP','SP الخصم'],['ENEMY','الخصم'],['SP ATTACK','هجوم SP'],
    ['Pick a row to burn','اختر صفًا لإحراقه'],['Pass: freeze # foe card · Land: freeze # foe cards','المرور: تجميد # بطاقة للخصم · الوقوف: تجميد # بطاقات للخصم'],['Pass: freeze # foe cards · Land: freeze # foe cards','المرور: تجميد # بطاقات للخصم · الوقوف: تجميد # بطاقات للخصم'],
    ['Pass: freeze # foe card','المرور: تجميد # بطاقة للخصم'],['Pass: freeze # foe cards','المرور: تجميد # بطاقات للخصم'],['Land: freeze # foe cards','الوقوف: تجميد # بطاقات للخصم'],
    ['<i>💚</i>Pass: freeze # foe card','<i>💚</i>المرور: تجميد # بطاقة للخصم'],['<i>💚</i>Pass: freeze # foe cards','<i>💚</i>المرور: تجميد # بطاقات للخصم'],['<i>💚</i>Land: freeze # foe cards','<i>💚</i>الوقوف: تجميد # بطاقات للخصم'],
