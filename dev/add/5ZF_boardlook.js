@@ -1,4 +1,4 @@
-/* v5 (16 Dec 18:06, Pix): TEST — the heroes' painted look (5ZE) on the board itself: tiles, the island, the centre, bases, portals.
+/* v5 (16 Dec 18:06, Pix): TEST — the heroes' painted look (5ZE) on the bases and portals (18:43: tiles + island reverted).
    Test board only (__TB()). Not on heroes, monsters, the bat, dice, tile items (chests, potions… = props), sky, water or effects.
    - outlines: the dark ink line becomes near-black and a little thicker; the thin bright edge just inside it (a glow-like band) is hidden;
    - lit models: same painted shading as the heroes (richer colour, contrast, 3 hard light steps with cool purple shadows,
@@ -35,8 +35,11 @@
  function unpatch(m){const b=m.userData.__bdp;if(!b)return;m.onBeforeCompile=b.ob;if(b.ck)m.customProgramCacheKey=b.ck;else delete m.customProgramCacheKey;delete m.userData.__bdp;m.needsUpdate=true}
  const isInk=m=>m&&m.isShaderMaterial&&m.uniforms&&m.uniforms.uC&&m.uniforms.uW&&!m.uniforms.mp&&/gl_FragColor=vec4\(uC,1\.0\)/.test(m.fragmentShader||'');
  const isEdge=m=>m&&m.isShaderMaterial&&m.uniforms&&m.uniforms.mp&&m.uniforms.uT&&m.uniforms.uW&&m.side===V.BackSide;
- function skip(o){let p=o;const H=new Set(G.H||[]);while(p&&p!==S){if(H.has(p)||p===G.die||p.isSprite||p.isPoints)return true;const u=p.userData||{};if(u.__bat||u.glb||u.rig||u.__k2d||u.__k1s||u.__k0s)return true;p=p.parent}return false}
- function scan(){S.traverse(o=>{if(!o.isMesh||done.has(o)||o.isSkinnedMesh)return;done.add(o);if(skip(o))return;
+ function skip(o){let p=o;const H=new Set(G.H||[]);while(p&&p!==S){if(H.has(p)||p===G.die||p.isSprite||p.isPoints)return true;const u=p.userData||{};if(u.__bat||u.rig||u.__k2d||u.__k1s||u.__k0s)return true;p=p.parent}return false}
+ /* 16 Dec 18:43 (Pix): only the bases and the portals (tiles + island back to normal). Their models count as tile "props"
+    (glb / __pcel), so those are included here. */
+ const roots=()=>{const r=[];try{(G.tiles||[]).forEach((o,i)=>{if(o&&o.g&&((typeof BASE!=='undefined'&&BASE.includes(i))||(typeof T!=='undefined'&&T[i]==='portal')))r.push(o.g)})}catch(e){}return r};
+ function scan(){roots().forEach(R=>R.traverse(o=>{if(!o.isMesh||done.has(o)||o.isSkinnedMesh)return;done.add(o);if(skip(o))return;
    const ms=Array.isArray(o.material)?o.material:[o.material];
    if(o.geometry&&o.geometry.boundingSphere==null)try{o.geometry.computeBoundingSphere()}catch(e){}
    const r=o.geometry&&o.geometry.boundingSphere?o.geometry.boundingSphere.radius*Math.max(o.scale.x,o.scale.y,o.scale.z):0;
@@ -44,11 +47,11 @@
     if(isInk(m)){if(!m.userData.__bdi){m.userData.__bdi=[m.uniforms.uW.value,m.uniforms.uC.value.getHex()];m.uniforms.uW.value*=K.inkMul;m.uniforms.uC.value.setHex(K.ink);inks.add(m)}return}
     if(isEdge(m)){if(o.__bdv==null){o.__bdv=o.visible;o.visible=false;edges.add(o)}return}
     if(m.transparent||m.blending!==V.NormalBlending||m.isPointsMaterial||m.isSpriteMaterial||m.isLineBasicMaterial)return;
-    if(m.userData&&(m.userData.__pcel||m.userData.__hb4||m.userData.__v2p))return;/* props on tiles, heroes */
+    if(m.userData&&(m.userData.__hb4||m.userData.__v2p))return;/* heroes */
     if(r>40)return;/* sky dome, far background */
     if(m.side===V.BackSide&&m.isMeshBasicMaterial&&!m.map){/* old dark outline shells */return}
     if(m.isMeshStandardMaterial||m.isMeshToonMaterial||m.isMeshPhongMaterial||m.isMeshPhysicalMaterial)patch(m,true);
-    else if(m.isMeshBasicMaterial||m.isShaderMaterial||m.isMeshLambertMaterial)patch(m,false)})})}
+    else if(m.isMeshBasicMaterial||m.isShaderMaterial||m.isMeshLambertMaterial)patch(m,false)})}))}
  function revert(){mats.forEach(unpatch);mats.clear();inks.forEach(m=>{const a=m.userData.__bdi;if(a){m.uniforms.uW.value=a[0];m.uniforms.uC.value.setHex(a[1]);delete m.userData.__bdi}});inks.clear();
   edges.forEach(o=>{if(o.__bdv!=null){o.visible=o.__bdv;delete o.__bdv}});edges.clear();done.clear()}
  let was=false;setInterval(()=>{const y=on();if(y)scan();else if(was)revert();was=y},1500);
