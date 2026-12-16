@@ -55,7 +55,7 @@
   return {x:cx-hw,y:cy2-hh,w:hw*2,h:hh*2,f:window.__b3FillA||.98}}
  window.__b3area=()=>{const st=document.querySelector("#mb .bv3 .bsh");return st&&arsArea(st)};
  const BNAME=st=>{const n=((st.querySelector('.bnm3')||{}).textContent||'').toLowerCase();return typeof BASES!=='undefined'&&Object.keys(BASES).find(k=>n.startsWith(String(BASES[k].n).toLowerCase()))};
- function target(){let st=document.querySelector('#mb .b4st.bst');if(st&&st.querySelector('.b4base'))return {st,k:typeof SV!=='undefined'&&SV.base,c:'b3on',A:{x:0,y:0,w:st.clientWidth,h:st.clientHeight,f:FILL()}};
+ function target(){let st=document.querySelector('#mb .b4st.bst');/* 16 Dec (Pix): Play page shows the base photo again (window.__b3play=1 brings the model back) */if(st&&st.querySelector('.b4base')&&window.__b3play!==1)st=null;if(st&&st.querySelector('.b4base'))return {st,k:typeof SV!=='undefined'&&SV.base,c:'b3on',A:{x:0,y:0,w:st.clientWidth,h:st.clientHeight,f:FILL()}};
   st=document.querySelector('#mb .bv3 .bsh');if(st)return {st,k:BNAME(st),c:'b3m',A:arsArea(st)};return null}
  function off(){document.querySelectorAll('.b4st.b3on,.bsh.b3m').forEach(e=>e.classList.remove('b3on','b3m'));if(cv&&cv.parentNode)cv.remove()}
  const BP=k=>'m/bp_'+k+'.webp?v=1',ALL=N5.concat('forest');

@@ -197,7 +197,14 @@ A copy of this doc is kept in the repo at `dev/handoff/DiceCards_v5_handoff.md`:
   - SP art splash: no spinning speed lines / white flash behind the picture (`.spsp.art .sl,.fl2{display:none}`, plain dim background, glow kept).
   - Victory ad button in landscape (no room above Continue with 3–4 rewards): sits right of the window, level with Continue (`.ad6.fl.side`, 5V `pos()`).
   - "?" page guide (v3_31 `#tut4`) on PC landscape: the menu is zoomed by `--lsz` (2× at 1920×1080) but the guide box wasn't → `html.ls5 #tut4 .bx{scale:var(--lsz)}` and arrows; box pinned at the bottom centre (no jumping between steps). Sparky bubble `#sp4`/`#sp4n` scaled the same; Sparky no longer pops up while the guide runs (`guide()` checks `#tut4` — fixed elements have no offsetParent). All in 39_sparky.
-- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1797402284-8cc7`.
+- **16 Dec (2) — Play page, splash, hand fx, crisp test board** (Pix 08:33, 4 pictures):
+  - Play page background: `m/pbg_P.webp` / `m/pbg_L.webp` (sources `dev/art/pbg_*.png`), only on `#menu.v2.bt4` (`add/5X_play16.js`).
+  - Play page base window shows the base photo again (no 3D; `5R_base3d target()` skips it unless `window.__b3play=1`), with the hero window's blue light/grid/rays behind it.
+  - Heroes: shadow removed from all 18 skin pictures (`dev/tools/noshadow.py`, originals in `dev/art/skins/pre_noshadow/`); feet pinned to the platform (`feet()` in 5X).
+  - New splash (`add/E8_splash16.js`): Pix's mockups as the screen (labels erased; sources `dev/art/spl16_P/L.png`), invisible TAP TO START hit area, real Log in/Register (or name/Log out) buttons, bottom line = loading bar → "Players online: N" (signed in) or the status text.
+  - Hand cards: burned → burns away bottom-up with a fire edge and embers (2.4 s); lost any other way → cracks and breaks into falling pieces (~2 s). Ghost copies in a second `#hand.hghost`; test hook `__hfx(el,burn,rect)`.
+  - Test board only (`add/5Y_crisp.js`, `__TB()`): renders up to 3× (PC 1× screens at 2×), max anisotropic filtering on every texture, 4096 shadow map. `window.__crisp=0` turns it off; Graphics "low" keeps 1×.
+- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1797408329-0515`.
 
 ## Ideas given to Pix, not built ("none yet, I'll tell you later")
 - 5 Dec 04:03 new special cards (10 Dec: Pickpocket, Mirror, Overcharge, Second wind, Summon, Time warp, Lockdown, Earthquake were built — see Changes). 3 pts: Ambush (trap a tile ahead of the foe), Pickpocket (steal a random card), Mirror (reflect the next foe special), Overcharge (next attack ×2), Grapple (pull foe 3 tiles), Loaded die (next move card = any 1–6), Fortify (base acts one level higher, 3 turns), Second wind (+6 HP and cleanse). 4 pts Extreme: Meteor (2× AP hit anywhere), Time warp (extra turn), Lockdown (foe to jail), Switcheroo (swap positions), Earthquake (reshuffle tiles), Doppelgänger (copy foe's last special), Summon (monsters on 3 tiles ahead of foe), Midas touch (gold ×2 for 3 turns). 1–2 pts: Scout, Roadblock, Reroll.
