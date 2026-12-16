@@ -11418,4 +11418,45 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
  requestAnimationFrame(tick);
  window.__k1sState=()=>st.map(s=>s&&{dir:s.dir,face:s.face,once:s.once&&s.once.a,mv:s.mv>0,hgt:s.hgt});
 }catch(e){console.warn('v5 k1s',e)}})();
+</script><script id="v4_5ZE_v2look">/* v5 (16 Dec 15:50, Pix): TEST — make the 3D Vampire (Legendary skin) look like the hand-drawn 2D Legendary Knight sheet, still 3D.
+   Test board only (__TB()), Vampire with skin 2, either player. On that hero only:
+   - no coloured glow around him (the two see-through red bands) and no red inner outline;
+   - a thicker, near-black ink outline (like the drawn sheet);
+   - painted shading instead of the soft toon light: richer colour and contrast, 3 hard light steps with cool purple shadows,
+     a small bright top highlight, edges darkening towards the silhouette, and dark ink lines where the texture's colours change
+     (WebGL2 devices; others skip only the lines). Hit flashes etc. still work (emissive is kept).
+   window.__v2look=0 turns it off (everything is put back). */
+(function w(){const G=window.__3;if(!G||!G.H||!G.V||typeof window.__TB!=='function'){setTimeout(w,700);return}try{
+ const V=G.V;const K={ink:0x140a14,inkW:.0044};
+ const on=k=>{try{return window.__v2look!==0&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h==='v'&&P[k].skn===2}catch(e){return false}};
+ const FR=`
+{vec3 b4=diffuseColor.rgb;float L4=dot(b4,vec3(.299,.587,.114));
+ b4=mix(vec3(L4),b4,1.45);b4=clamp((b4-.5)*1.15+.5,0.,1.);
+ vec3 n4=normalize(normal);vec3 v4=normalize(vViewPosition);
+ float d4=dot(n4,normalize(vec3(-.45,.6,.65)));
+ float s4=d4>.25?1.0:(d4>-.2?.86:.72);
+ vec3 c4=b4*mix(vec3(.62,.56,.84),vec3(1.0),(s4-.72)/.28)*1.16;
+ c4+=vec3(.10,.09,.07)*smoothstep(.72,.9,d4);
+ float r4=1.0-abs(dot(n4,v4));c4*=1.0-smoothstep(.6,.95,r4)*.25;
+#if __VERSION__>=300
+ float e4=length(vec2(dFdx(L4),dFdy(L4)));c4=mix(c4,vec3(.08,.04,.08),clamp((e4-.06)*3.,0.,.4));
+#endif
+ gl_FragColor=vec4(min(c4,vec3(1.0))+totalEmissiveRadiance,gl_FragColor.a);}
+`;
+ function painted(mat){if(mat.userData.__v2p)return mat;const m=mat.clone();m.userData=Object.assign({},mat.userData,{__v2p:1});const ob=mat.onBeforeCompile;
+  m.onBeforeCompile=function(s,r){if(ob)ob.call(this,s,r);s.fragmentShader=s.fragmentShader.replace(/}\s*$/,FR+'}')};
+  const ck=mat.customProgramCacheKey?mat.customProgramCacheKey.bind(mat):null;m.customProgramCacheKey=()=>(ck?ck():'')+'v2p';return m}
+ const isHeroMesh=c=>c.isMesh&&c.userData.__hk4&&c.material&&!Array.isArray(c.material)&&c.material.map&&c.material.isMaterial&&!c.material.isShaderMaterial;
+ function apply(k,y){const g=H(k);if(!g)return;
+  g.traverse(c=>{if(!isHeroMesh(c)&&!(c.isMesh&&c.userData.__v2o))return;
+   if(y){if(!c.material.userData.__v2p){c.userData.__v2o=c.material;c.material=painted(c.material)}}
+   else if(c.userData.__v2o){c.material=c.userData.__v2o;delete c.userData.__v2o}
+   c.children.forEach(x=>{if(!x.userData.__ink4)return;
+    if(x.userData.__gl4||x.userData.__in4){if(y){if(x.__v2v==null)x.__v2v=x.visible;x.visible=false}else if(x.__v2v!=null){x.visible=x.__v2v;delete x.__v2v}return}
+    const u=x.material&&x.material.uniforms;if(!u||!u.uW||!u.uC)return;
+    if(y){if(!x.__v2u){x.__v2u=[u.uW.value,u.uC.value.getHex()]}u.uW.value=K.inkW;u.uC.value.setHex(K.ink)}
+    else if(x.__v2u){u.uW.value=x.__v2u[0];u.uC.value.setHex(x.__v2u[1]);delete x.__v2u}})})}
+ const H=k=>G.H&&G.H[k];const was=[false,false];
+ setInterval(()=>{for(let k=0;k<2;k++){const y=on(k);if(y||was[k])apply(k,y);was[k]=y}},500);
+}catch(e){console.warn('v5 v2look',e)}})();
 </script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
