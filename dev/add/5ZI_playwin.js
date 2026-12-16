@@ -5,14 +5,19 @@
    m/pw_al.webp / pw_ar.webp navy gold-rimmed toggle arrows. CSS for the inner parts.
    Landscape: both windows' toggle rows are on exactly the same line. */
 (function w(){if(!document.head){setTimeout(w,200);return}
- const K=.415,px=v=>(v*K).toFixed(1)+'px';   /* 1 mockup px -> css px */
+ const K=.44,px=v=>(v*K).toFixed(1)+'px';   /* 1 mockup px -> css px */
  const st=document.createElement('style');st.id='v5_playwin';st.textContent=`
-html body #mb .b4 .b4p{background:url(m/pw_wood.webp?v=1) 0 0/${px(256)} ${px(240)} repeat,#5a2f14!important;border-style:solid!important;border-width:0!important;border-color:transparent!important;border-radius:${px(16)}!important;
+/* frame drawn inside the box (the page clips anything outside #mb): the transparent border = the gold rim area, wood only inside it */
+html body #mb .b4 .b4in{padding-left:0!important;padding-right:0!important;gap:${px(22)}!important}
+html body #mb .b4 .b4p{margin:0!important;box-sizing:border-box!important;
+ border-style:solid!important;border-color:transparent!important;border-width:${px(46)} ${px(47)} ${px(34)} ${px(47)}!important;padding:${px(34)} ${px(6)} ${px(8)}!important;
+ border-radius:${px(46+16)} ${px(47+16)} ${px(34+16)} ${px(34+16)} / ${px(46+16)} ${px(46+16)} ${px(34+16)} ${px(34+16)}!important;
+ background:url(m/pw_wood.webp?v=2) 0 0/${px(512)} ${px(240)} repeat padding-box,#5a2f14 padding-box!important;
  border-image-source:url(m/pw_frame9.webp?v=1)!important;border-image-slice:112 100 130 100!important;border-image-width:${px(112)} ${px(100)} ${px(130)} ${px(100)}!important;
- border-image-outset:${px(46)} ${px(47)} ${px(34)} ${px(47)}!important;border-image-repeat:stretch!important;
- box-shadow:inset 0 6px 12px rgba(0,0,0,.35)!important;overflow:visible!important;margin-left:${px(36)}!important;margin-right:${px(36)}!important}
+ border-image-outset:0!important;border-image-repeat:stretch!important;
+ box-shadow:inset 0 6px 12px rgba(0,0,0,.35)!important;overflow:visible!important}
 html body #mb .b4 .b4p::before,html body #mb .b4 .b4p::after{display:none!important}
-html body #mb .b4 .b4p .b4t{left:50%!important;right:auto!important;transform:translateX(-50%)!important;top:${px(-54)}!important;width:${px(534)}!important;height:${px(76)}!important;padding:0!important;margin:0!important;
+html body #mb .b4 .b4p .b4t{left:${px(163-47)}!important;right:auto!important;transform:none!important;top:${px(-46)}!important;width:${px(534)}!important;height:${px(76)}!important;padding:0!important;margin:0!important;
  background:url(m/pw_banner.webp?v=1) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;z-index:5!important;display:block!important;position:absolute!important}
 html body #mb .b4 .b4p .b4t>img,html body #mb .b4 .b4p .b4t .pwE{display:none!important}
 html body #mb .b4 .b4p .b4t::before{content:attr(data-n)!important;position:absolute!important;left:${px(30)}!important;top:${px(14)}!important;width:${px(52)}!important;height:${px(52)}!important;
@@ -22,13 +27,14 @@ html body #mb .b4 .b4p .b4t::after{display:none!important}
 html body #mb .b4 .b4p .b4t .pwT{position:absolute!important;left:${px(100)}!important;right:${px(70)}!important;top:0!important;bottom:${px(6)}!important;display:flex!important;align-items:center;justify-content:center;white-space:nowrap;
  background:none!important;border:0!important;padding:0!important;margin:0!important;
  font:400 ${px(42)}/1 'Lilita One',system-ui,sans-serif!important;color:#fff2cf!important;-webkit-text-stroke:${px(4)} #2a1203;paint-order:stroke fill;text-shadow:0 ${px(4)} 0 #2a1203,0 ${px(6)} ${px(6)} rgba(0,0,0,.4)!important}
-html body #mb .b4 .b4p .b4t>svg{position:absolute!important;left:calc(100% + 6px)!important;top:50%!important;transform:translateY(-50%)!important}
+/* the yellow "pick here" pointer: clear of the ribbon's curled end */
+html body #mb .b4 .b4p .b4t>svg{position:absolute!important;left:calc(100% + ${px(22)})!important;top:50%!important;transform:translateY(-50%)!important;width:${px(62)}!important;height:auto!important}
 html body #mb .b4 .b4p .b4a{width:${px(60)}!important;height:${px(100)}!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;z-index:6!important;
  background:url(m/pw_al.webp?v=1) center/100% 100% no-repeat!important}
 html body #mb .b4 .b4p .b4a.r{background-image:url(m/pw_ar.webp?v=1)!important}
 html body #mb .b4 .b4p .b4a>*{display:none!important}
-html body #mb .b4 .b4p .b4a.l{left:${px(-45)}!important;right:auto!important}
-html body #mb .b4 .b4p .b4a.r{right:${px(-45)}!important;left:auto!important}
+html body #mb .b4 .b4p .b4a.l{left:${px(2-47-6)}!important;right:auto!important}
+html body #mb .b4 .b4p .b4a.r{right:${px(2-47-6)}!important;left:auto!important}
 html body #mb .b4 .b4p .b4a:active{filter:brightness(.85)}
 html body #mb .b4 .b4p .b4c em{background:linear-gradient(180deg,#26180f,#100804)!important;border:1.5px solid #f0b636!important;box-shadow:0 0 0 1px #3a1c05,0 1.5px 2px rgba(0,0,0,.55)!important;color:#fff4dc!important}
 html body #mb .b4 .b4p:not(.bs) .b4s{background:none!important;border:0!important;box-shadow:none!important}
@@ -40,6 +46,7 @@ html body #mb .b4 .b4p:not(.bs) .b4i{background:linear-gradient(180deg,rgba(40,2
 html body #mb .b4 .b4p .b4k,html body #mb .b4 .b4p .b4bi{background:linear-gradient(180deg,#1f130b,#0f0804)!important;border:1.5px solid #e9ad35!important;border-radius:${px(20)}!important;box-shadow:inset 0 0 10px rgba(0,0,0,.65)!important}
 html.ls5 body #mb .b4 .b4in{align-items:flex-start!important}
 html.ls5 body #mb .b4 .b4p{margin-top:0!important}
+html.ls5 body #mb .b4 .b4in{gap:${px(30)}!important}
 html.ls5 body #mb .b4 .b4p .b4r{margin-top:0!important}
 `;document.head.appendChild(st);
  const T=()=>{const ar=document.documentElement.lang==='ar';document.querySelectorAll('#mb .b4 .b4p .b4t').forEach(t=>{const base=t.closest('.b4p').classList.contains('bs');const n=base?'2':'1';if(t.dataset.n!==n)t.dataset.n=n;if(t.querySelector('.pwT'))return;
