@@ -16,7 +16,7 @@
   const html='<i>HP</i><b>'+s.hp+'</b><i>AP</i><b>'+s.ap+'</b>'+coin+'<b>'+s.gold+'</b>';let b=em.parentElement.querySelector('em.b4hs');
   if(!b){b=document.createElement('em');b.className='b4hs';em.insertAdjacentElement('afterend',b)}if(b.innerHTML!==html)b.innerHTML=html;
   /* long class names (Fire Mage, Huntress): shrink both bubbles a little so they stay on one line */const n=em.parentElement;if(b.offsetTop>em.offsetTop+4)n.classList.add('b4tt')}
- let q=0;const mo=new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;deco()})});
- (function hook(){const mb=document.getElementById('mb');if(!mb){setTimeout(hook,500);return}mo.observe(mb,{childList:true,subtree:true});deco()})();
+ const mo=new MutationObserver(()=>{try{deco()}catch(e){}});
+ (function hook(){/* #mb is rebuilt on every pick: watch the whole page so nothing waits for the 1 s timer */mo.observe(document.body,{childList:true,subtree:true});deco()})();
  setInterval(deco,1000);
 }catch(e){console.warn('v5 herostat',e)}})();

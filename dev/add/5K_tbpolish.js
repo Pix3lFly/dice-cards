@@ -28,7 +28,7 @@ html.tbp-grade #cv{filter:saturate(1.12) contrast(1.06) brightness(1.02) sepia(.
  function tear(p){document.documentElement.classList.remove('tbp-grade');if(!p)return;if(p.vig)p.vig.remove();if(p.motes){S.remove(p.motes.pts);p.motes.pts.geometry.dispose();p.motes.pts.material.dispose()}if(p.rim)p.rim.forEach(l=>S.remove(l));if(p.glow){S.remove(p.glow);p.glow.geometry.dispose();p.glow.material.map.dispose();p.glow.material.dispose()}}
  let last=performance.now(),sig='';
  (function tick(){const t=performance.now(),dt=Math.min(.05,(t-last)/1000);last=t;
-  const want=!!(window.__TB&&window.__TB()),s2=JSON.stringify(O());
+  const want=/* 16 Dec (Pix): Default board = Test board — on for both boards */true,s2=JSON.stringify(O());
   if(want!==on||(on&&s2!==sig)){tear(parts);parts=null;on=want;sig=s2;if(on)parts=build()}
   if(on&&parts){
    if(parts.motes){const a=parts.motes.pts.geometry.attributes.position,v=a.array;for(let i=0;i<parts.motes.N;i++){const d=parts.motes.sd[i];d[0]+=dt*.35;v[i*3]+=Math.cos(d[0])*dt*.12;v[i*3+2]+=Math.sin(d[0]*.8)*dt*.12;v[i*3+1]+=d[1]*dt*.25;if(v[i*3+1]>4.2){v[i*3+1]=.5;const an=Math.random()*6.283,r=Math.sqrt(Math.random())*7;v[i*3]=Math.cos(an)*r;v[i*3+2]=Math.sin(an)*r}}a.needsUpdate=true;parts.motes.pts.material.opacity=.55+.2*Math.sin(t/900)}

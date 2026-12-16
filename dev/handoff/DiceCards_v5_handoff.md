@@ -204,7 +204,15 @@ A copy of this doc is kept in the repo at `dev/handoff/DiceCards_v5_handoff.md`:
   - New splash (`add/E8_splash16.js`): Pix's mockups as the screen (labels erased; sources `dev/art/spl16_P/L.png`), invisible TAP TO START hit area, real Log in/Register (or name/Log out) buttons, bottom line = loading bar → "Players online: N" (signed in) or the status text.
   - Hand cards: burned → burns away bottom-up with a fire edge and embers (2.4 s); lost any other way → cracks and breaks into falling pieces (~2 s). Ghost copies in a second `#hand.hghost`; test hook `__hfx(el,burn,rect)`.
   - Test board only (`add/5Y_crisp.js`, `__TB()`): renders up to 3× (PC 1× screens at 2×), max anisotropic filtering on every texture, 4096 shadow map. `window.__crisp=0` turns it off; Graphics "low" keeps 1×.
-- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1797408329-0515`.
+- **16 Dec (3) — fixes** (Pix 10:39 / 10:53):
+  - Splash uses Pix's new phone-shaped pictures (852×1846 / 1846×852; sources `dev/art/spl17_*_src.png`, labels erased `spl17_*.png`). Phones: full screen. Other shapes: the same picture blurred fills the gaps; landscape may crop up to 8% from the LEFT only (panel on the right stays whole).
+  - Play page flicker: `#mb` is rebuilt on every pick and 5T_herostat/5R_base3d watched the old `#mb` (stats bubble came back only with the 1 s timer, class bubble then shrank) — both now watch the body, herostat runs at once. Hero feet position cached per picture, applied the same frame.
+  - Heroes never stick out of the top: scaled down around the feet if the head is above 3.5% of the window (5X `feet()`).
+  - Arsenal → Bases: only the 3D model (photos hidden even while loading; `html.b3only`, not if no WebGL).
+  - Hand fx no longer at match/tutorial start (skipped for 2.5 s after a new `P[0]`, and when the whole hand is swapped).
+  - Default board = Test board: 5K_tbpolish and 5Y_crisp now on for both boards.
+  - Landscape match tutorial (5S_tutls): the panel is placed through a stylesheet rule (`--lsx/--lsy` + `[data-ls]`), since the base game rewrote its inline top/left each frame (steps 6–9 flipped between two places); place is fixed 900 ms after a step opens.
+- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1797412569-7ede`.
 
 ## Ideas given to Pix, not built ("none yet, I'll tell you later")
 - 5 Dec 04:03 new special cards (10 Dec: Pickpocket, Mirror, Overcharge, Second wind, Summon, Time warp, Lockdown, Earthquake were built — see Changes). 3 pts: Ambush (trap a tile ahead of the foe), Pickpocket (steal a random card), Mirror (reflect the next foe special), Overcharge (next attack ×2), Grapple (pull foe 3 tiles), Loaded die (next move card = any 1–6), Fortify (base acts one level higher, 3 turns), Second wind (+6 HP and cleanse). 4 pts Extreme: Meteor (2× AP hit anywhere), Time warp (extra turn), Lockdown (foe to jail), Switcheroo (swap positions), Earthquake (reshuffle tiles), Doppelgänger (copy foe's last special), Summon (monsters on 3 tiles ahead of foe), Midas touch (gold ×2 for 3 turns). 1–2 pts: Scout, Roadblock, Reroll.

@@ -14,32 +14,40 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
 #mb .b4 .b4st img.b4hero{filter:drop-shadow(0 0 7px #8fd0ff)!important}
 `;document.head.appendChild(st);
  /* heroes stand ON the platform: the picture's lowest solid row (feet / tail) is moved to the middle of the platform's top */
- const FB={};
+ const FB={},DY={};
  function feetOf(im){const k=im.currentSrc||im.src;if(k in FB)return FB[k];FB[k]=null;try{const c=document.createElement('canvas'),w=c.width=im.naturalWidth,h=c.height=im.naturalHeight;if(!w||!h)return null;
-   const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;let y=h-1;
-   for(;y>0;y--){let n=0;for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>60)n++;if(n>=3)break}FB[k]=(y+1)/h}catch(e){FB[k]=.97}return FB[k]}
- function feet(){try{const st=document.querySelector('#mb .b4st:not(.bst)');if(!st)return;const im=st.querySelector('img.b4hero'),pd=st.querySelector('img.b4ped');if(!im||!pd||!im.complete||!im.naturalWidth)return;
-   const fb=feetOf(im);if(fb==null)return;const cur=parseFloat(im.dataset.fy||0)||0,r=im.getBoundingClientRect(),p=pd.getBoundingClientRect();if(!r.height||!p.height)return;
-   const z=r.height/(im.offsetHeight||r.height)||1;const fy=r.top+r.height*fb,ty=p.top+p.height*.30;let dy=cur+(ty-fy)/z;if(Math.abs(dy-cur)<.4)return;
-   im.dataset.fy=dy.toFixed(1);im.style.setProperty('translate','0 '+dy.toFixed(1)+'px','important')}catch(e){}}
- setInterval(feet,400);try{new MutationObserver(()=>setTimeout(feet,30)).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','src']})}catch(e){}
+   const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h).data;const row=y=>{let n=0;for(let i=0;i<w;i++)if(d[(y*w+i)*4+3]>60)n++;return n};
+   let y=h-1;for(;y>0;y--)if(row(y)>=3)break;let t=0;for(;t<y;t++)if(row(t)>=2)break;FB[k]=[(y+1)/h,t/h]}catch(e){FB[k]=[.97,0]}return FB[k]}
+ /* feet on the platform's top; if the head would then stick out of the top of the window, the hero is scaled down around its feet */
+ const put=(im,v)=>{im.dataset.fy=v;const a=v.split(',');im.style.setProperty('translate','0 '+a[0]+'px','important');im.style.setProperty('scale',a[1],'important');im.style.setProperty('transform-origin','50% '+a[2]+'%','important')};
+ function feet(){try{const st=document.querySelector('#mb .b4st:not(.bst)');if(!st)return;const im=st.querySelector('img.b4hero'),pd=st.querySelector('img.b4ped');if(!im||!pd)return;const ck=(im.getAttribute('src')||'').slice(-60)+'|'+innerWidth+'x'+innerHeight+'|'+(im.className||'');
+   if(!im.dataset.fy&&DY[ck]!=null)put(im,DY[ck]);
+   if(!im.complete||!im.naturalWidth){if(!im.__fl){im.__fl=1;im.addEventListener('load',feet)}return}
+   const f=feetOf(im);if(!f)return;const old=im.dataset.fy||'';
+   im.style.removeProperty('translate');im.style.removeProperty('scale');
+   const r=im.getBoundingClientRect(),p=pd.getBoundingClientRect(),w=st.getBoundingClientRect();if(!r.height||!p.height){if(old)put(im,old);return}
+   const z=r.height/(im.offsetHeight||r.height)||1;const fy=r.top+r.height*f[0],ty=p.top+p.height*.30,hy=r.top+r.height*f[1]+(ty-fy),lim=w.top+w.height*.035;
+   let sc=1;if(hy<lim&&ty-hy>1)sc=Math.max(.6,(ty-lim)/(ty-hy));
+   const v=((ty-fy)/z).toFixed(1)+','+sc.toFixed(3)+','+(f[0]*100).toFixed(1);DY[ck]=v;put(im,v)}catch(e){}}
+ setInterval(feet,400);try{new MutationObserver(L=>{if(L.every(m=>m.type==='attributes'&&m.target.classList&&m.target.classList.contains('b4hero')))return;feet();setTimeout(feet,30)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','src']})}catch(e){}
 
  /* ---------- your hand: a burned card slowly burns away; a card lost any other way cracks and breaks ---------- */
  (function hw(){if(typeof render!=='function'||typeof play!=='function'||typeof log!=='function'){setTimeout(hw,400);return}
   const key=c=>c?(c.id||c.n||'?')+(c.sp?'*':''):'';
-  let last=[],lastG=null,skip=[],burnT=0;
+  let last=[],lastG=null,lastP=null,tNew=0,skip=[],burnT=0;
   const flag=t=>{if(/burn/i.test(String(t||''))&&!/burning (tile|row)|burn hurts|burn damage/i.test(String(t||'')))burnT=Date.now()+1800};
   const _lg=log;log=function(t){flag(t);return _lg.apply(this,arguments)};
   if(typeof lab==='function'){const _lb=lab;lab=function(i,L){try{if(i===0)(L||[]).forEach(x=>flag(x&&x[0]))}catch(e){}return _lb.apply(this,arguments)}}
   const _pl=play;play=function(i,ci){try{if(i===0&&P&&P[0]&&P[0].hand[ci])skip.push(key(P[0].hand[ci]))}catch(e){}return _pl.apply(this,arguments)};
   if(typeof sy==='function'){const _sy=sy;sy=function(){try{const c=P[0].hand[FT.sell];if(c)skip.push(key(c))}catch(e){}return _sy.apply(this,arguments)}}
-  const _rd=render;render=function(){let snap=null;try{const h=document.getElementById('hand');if(h&&P&&P[0]&&typeof gid!=='undefined'&&gid===lastG&&!over)snap=[...h.children].map((e,j)=>({e,k:last[j],r:e.getBoundingClientRect()}))}catch(e){}
+  const _rd=render;render=function(){let snap=null;try{const h=document.getElementById('hand');if(h&&P&&P[0]&&typeof gid!=='undefined'&&gid===lastG&&!over)if(P[0]===lastP&&Date.now()-tNew>2500)snap=[...h.children].map((e,j)=>({e,k:last[j],r:e.getBoundingClientRect()}))}catch(e){}
    const out=_rd.apply(this,arguments);
    try{if(!P||!P[0])return out;const now=P[0].hand.map(key);
     if(snap&&gid===lastG){const cnt={};now.forEach(k=>cnt[k]=(cnt[k]||0)+1);skip.forEach(k=>cnt[k]=(cnt[k]||0)+1);
      const gone=[];snap.forEach(x=>{if(!x.k||!x.r.width||/^sp_/.test(x.k))return;if(cnt[x.k]>0)cnt[x.k]--;else gone.push(x)});
+     const kept=snap.length-gone.length;if(gone.length>=2&&kept<=0&&now.length>0)gone.length=0;/* whole hand swapped (new deal / new match): no fx */
      const burn=Date.now()<burnT;gone.forEach((x,n)=>setTimeout(()=>fxCard(x,burn),n*120))}
-    skip=[];last=now;lastG=gid}catch(e){}return out};
+    skip=[];last=now;if(lastG!==gid||P[0]!==lastP)tNew=Date.now();lastG=gid;lastP=P[0]}catch(e){}return out};
   /* the card's looks come from "#hand .c" rules: the copies live in a second, click-through "#hand" box laid over the screen
      (added at the end of the page, so getElementById('hand') still finds the real hand) */
   function gh(){let b=document.querySelector('body>.hghost');if(!b){b=document.createElement('div');b.id='hand';b.className='hghost';document.body.appendChild(b)}return b}

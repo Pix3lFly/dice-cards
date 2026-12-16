@@ -70,7 +70,7 @@
   holder.rotation.y=Math.sin(s*.55)*SW();holder.position.y=Math.sin(s*1.7)*2;R.render(S,cam);raf=requestAnimationFrame(frame)}
  function go(){if(!raf&&cv&&cv.isConnected)raf=requestAnimationFrame(frame)}
  let q=0;const mo=new MutationObserver(()=>{if(q)return;q=1;setTimeout(()=>{q=0;sync()},60)});
- (function hook(){const mb=document.getElementById('mb');if(!mb){setTimeout(hook,500);return}mo.observe(mb,{childList:true,subtree:true});sync()})();
+ (function hook(){/* #mb is rebuilt on every pick: watch the whole page so nothing waits for the 1 s timer */mo.observe(document.body,{childList:true,subtree:true});sync()})();
  addEventListener('resize',()=>{key='';setTimeout(sync,150)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
  setInterval(()=>{if(!cv||!cv.isConnected)sync();else{const T=target();if(T&&T.st===cv.parentNode){const k2=T.k+'|'+T.st.clientWidth+'x'+T.st.clientHeight+'|'+[T.A.x,T.A.y,T.A.w,T.A.h,T.A.f].map(v=>Math.round(v)).join(',');if(k2!==key)sync()}else sync()}},700);
  window.__b3sync=()=>{key='';sync()};
@@ -84,3 +84,8 @@
   let i=0;const next=()=>{if(i>=urls.length)return;const u=urls[i++];fetch(u,{cache:'force-cache'}).then(r=>r.ok?r.blob():null).then(b=>{if(b)PRE[u]=b}).catch(()=>{}).then(()=>setTimeout(next,150))};
   setTimeout(next,2500)})();
 }catch(e){console.warn('v5 base3d',e)}})();
+/* 16 Dec (Pix): Arsenal → Bases shows ONLY the 3D model — no photo first, even while the model loads
+   (the photo stays only if this device has no WebGL or window.__base3d=0). */
+(function(){try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))return;
+ const st=document.createElement('style');st.textContent='html.b3only #mb .bv3 .bsh>img.isl,html.b3only #mb .bv3 .bsh>img.bbig,html.b3only #mb .bv3 .bsh>img.b2d,html.b3only #mb .bv3 .bsh>img.bp5{visibility:hidden!important}';document.head.appendChild(st);
+ const t=()=>document.documentElement.classList.toggle('b3only',window.__base3d!==0);t();setInterval(t,2000)}catch(e){}})();

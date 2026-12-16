@@ -6,6 +6,7 @@
    rule made it a thin band), and tile labels hidden under the panel are hidden. Portrait is untouched. window.__tutLS=0 off. */
 (function(){try{
  const css=document.createElement('style');css.textContent=`
+html.lsg #tut3 .bx[data-ls],html.lsg #tut4 .bx[data-ls]{left:var(--lsx)!important;top:var(--lsy)!important}
 html.lsg #tut3 .bx,html.lsg #tut4 .bx{width:300px!important;transform:none!important;animation:none!important;transition:none!important}
 html.lsg #tut3 .bx .uc,html.lsg #tut4 .bx .uc{padding:8px 12px 8px!important}
 html.lsg .mscb .msh{gap:8px;margin:0 0 6px;padding-bottom:6px}
@@ -73,7 +74,11 @@ html.lsg #tut3 .bx[data-ls="9"]{width:210px!important}
    else{x=W-w-m;y=G.top}}
   else{/* anything else (tips, the last card): beside the target, away from it */let side='right';if(spr&&spr.width>4){const cx=spr.left+spr.width/2;side=cx<W/2?'right':'left';if(Math.abs(cx-W/2)<W*.12)side=(W-spr.right)>=spr.left?'right':'left'}
    x=side==='right'?W-w-m:m;y=G.top+((G.low-G.top)-h)/2}
-  set(bx,'left',clampX(x,w)+'px');set(bx,'top',clampY(y,h)+'px');
+  /* 16 Dec (Pix): the panel never moves during a step — its place is worked out while the step opens (900 ms), then kept */
+  {const k=n+'|'+W+'x'+H+'|'+(isT3?3:4)+'|'+((bx.textContent||'').length),now=Date.now();if(bx.__lk!==k){bx.__lk=k;bx.__lt=now;bx.__lp=null}
+   const px=clampX(x,w),py=clampY(y,h);if(bx.__lp&&now-bx.__lt>900){x=bx.__lp[0];y=bx.__lp[1]}else{x=px;y=py;bx.__lp=[px,py]}}
+  /* through a stylesheet rule: the base game re-sets the box's own top/left every frame, which used to flip it between two places */
+  bx.style.setProperty('--lsx',x+'px');bx.style.setProperty('--lsy',y+'px');bx.style.removeProperty('left');bx.style.removeProperty('top');
   if(isT3)mySp(T,own);const ar=T.querySelector('.ar');if(ar){if(n===4||n===5)set(ar,'visibility','hidden');else ar.style.removeProperty('visibility')}
   /* tile labels never under the panel */
   const br=bx.getBoundingClientRect();document.querySelectorAll('.tlab').forEach(e=>{const r=e.getBoundingClientRect();e.classList.toggle('lsh',r.right>br.left-4&&r.left<br.right+4&&r.bottom>br.top-4&&r.top<br.bottom+4)})}

@@ -1,4 +1,4 @@
-/* 5Y_crisp — Test board only (__TB()): sharper board graphics.
+/* 5Y_crisp — sharper board graphics (Test board 16 Dec; both boards since 16 Dec 10:39).
    - renders at the full screen resolution (up to 3x) instead of max 2x; PCs with 1x screens render at 2x and scale down (smoother edges)
    - all textures (heroes, sprites, tiles, bases) get the GPU's best anisotropic filtering, so they stay sharp at an angle
    - sharper shadows (4096 shadow map)
@@ -6,7 +6,7 @@
 (function w(){const G=window.__3;if(!G||!G.R||!G.S||!G.V||typeof window.__TB!=='function'){setTimeout(w,500);return}
  const R=G.R,V=G.V,S=G.S;if(R.__crisp)return;R.__crisp=1;
  const osp=R.setPixelRatio.bind(R);let want=R.getPixelRatio(),cur=-1;
- const on=()=>{try{return window.__crisp!==0&&window.__TB()}catch(e){return false}};
+ /* 16 Dec (Pix): Default board = Test board — on for both boards */const on=()=>window.__crisp!==0;
  const hi=v=>{const d=window.devicePixelRatio||1;if(v<=1&&d>1)return v;return Math.min(3,Math.max(d,2))};
  const apply=()=>{const r=on()?hi(want):want;if(r!==cur){cur=r;osp(r)}};
  R.setPixelRatio=function(v){want=v;cur=-1;apply()};
