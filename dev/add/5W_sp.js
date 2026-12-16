@@ -145,6 +145,8 @@ try{
   const me=P[0];[...(document.getElementById('hand')||{children:[]}).children].forEach((e,j)=>{const c=me.hand[j];if(e.classList){e.classList.toggle('spx',isX(c));e.classList.toggle('frz',isF(c));if(isF(c))e.disabled=true}})}catch(e){}return r};
 
  /* ---------- splash (shown on both phones: watches spd) ---------- */
+ /* 12 Dec (Pix): jail wipes buffs and debuffs, so it also removes the ice prism and the Phantom Veil */
+ setInterval(()=>{try{if(!P||over)return;for(let k=0;k<2;k++){const p=P[k];if(p&&p.jail>0&&(p.prism>0||p.phan>0)){p.prism=0;p.prismT=0;p.phan=0;p.phanT=0;render()}}}catch(e){}},150);
  const seen=[0,0];let sg=null;
  setInterval(()=>{try{if(!P||typeof gid==='undefined')return;if(sg!==gid){sg=gid;seen[0]=P[0]&&P[0].spd?1:0;seen[1]=P[1]&&P[1].spd?1:0;return}
   for(let k=0;k<2;k++)if(P[k]&&P[k].spd&&!seen[k]){seen[k]=1;splash(k)}}catch(e){}},150);
@@ -286,7 +288,8 @@ try{
 .spxa em{position:absolute;bottom:-2px;right:-8px;font:900 9px/1 system-ui,sans-serif;font-style:normal;color:#3a2006;background:linear-gradient(#fff3b0,#ffc63d);border:1px solid #7a4a08;border-radius:6px;padding:2px 4px}
 .spsp{position:fixed;inset:0;z-index:9500;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,color-mix(in srgb,var(--sc) 45%,transparent),#000c 70%);animation:spIn .25s ease-out}
 .spsp.out{opacity:0;transition:opacity .45s}
-.spsp.art{background:radial-gradient(circle,color-mix(in srgb,var(--sc) 35%,#000a),#000d 75%)}
+.spsp.art{background:radial-gradient(circle,color-mix(in srgb,var(--sc) 22%,#000b),#000c 75%)}
+.spsp.art .sl,.spsp.art .fl2{display:none}
 .spsp.art img.spa{position:absolute;top:50%;left:50%;width:min(94vw,600px);height:auto;max-height:86vh;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 0 24px var(--sc));animation:spArt 2.9s cubic-bezier(.2,.9,.25,1) forwards!important}
 @media (orientation:landscape){.spsp.art img.spa{width:auto;height:min(58vh,400px);max-width:70vw}}
 @keyframes spArt{0%{transform:translate(-50%,-50%) scale(1.5) rotate(-3deg);opacity:0}12%{transform:translate(-50%,-50%) scale(.96) rotate(1deg);opacity:1}20%{transform:translate(-50%,-50%) scale(1.02)}28%,100%{transform:translate(-50%,-50%) scale(1)}}

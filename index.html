@@ -8190,8 +8190,13 @@ window.__kf=n=>{n=+n||0;const a=Math.abs(n),t=(v,d)=>(+v.toFixed(d)).toString();
 #sp4n span{position:absolute;right:8px;top:-12px;font:400 22px 'Lilita One',system-ui,sans-serif;color:#cfe4ff;text-shadow:0 2px 0 #0008;animation:zz 2.2s ease-in-out infinite}
 #sp4n .zb{position:relative;margin-top:10px;background:linear-gradient(#26305a,#161c3a);border:2.5px solid #e8b84e;border-radius:14px;padding:9px 12px;color:#fff;font:600 13.5px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 4px 10px #0008;animation:sp4in2 .45s ease-out both}
 #sp4n .zb:before{content:"";position:absolute;left:50%;top:-9px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom:9px solid #e8b84e}
-@keyframes zz{0%{opacity:0;transform:translate(0,6px) scale(.7)}40%{opacity:1}100%{opacity:0;transform:translate(10px,-16px) scale(1.15)}}`;document.head.appendChild(st);
- const guide=()=>[...document.body.children].some(e=>e.id!=='menu'&&e.id!=='app'&&e.offsetParent!==null&&/Tap to continue|اضغط للمتابعة|اضغط للإنهاء/i.test(e.textContent||''));
+@keyframes zz{0%{opacity:0;transform:translate(0,6px) scale(.7)}40%{opacity:1}100%{opacity:0;transform:translate(10px,-16px) scale(1.15)}}
+/* 16 Dec (Pix): landscape (PC) — the menu is zoomed up (--lsz), so Sparky and the "?" page guide are scaled the same; the guide box stays in one place */
+html.ls5 #sp4{scale:var(--lsz,1);transform-origin:50% 100%;bottom:calc(var(--lsz,1) * 100px)}
+html.ls5 #sp4n{scale:var(--lsz,1)}
+html.ls5 #tut4 .bx{scale:var(--lsz,1);transform-origin:50% 100%;top:auto!important;bottom:calc(var(--lsz,1) * 8px);transition:none}
+html.ls5 #tut4 .ar{scale:var(--lsz,1)}`;document.head.appendChild(st);
+ const guide=()=>{const t4=document.getElementById('tut4');if(t4&&t4.style.display==='block')return true;return [...document.body.children].some(e=>e.id!=='menu'&&e.id!=='app'&&e.offsetParent!==null&&/Tap to continue|اضغط للمتابعة|اضغط للإنهاء/i.test(e.textContent||''))};
  const inMenu=()=>{const m=document.getElementById('menu');return !(window.__nmHold&&__nmHold())&&m&&m.style.display==='flex'&&!document.querySelector('#menu .mpop,#tut3[style*="flex"],#v3wel[style*="flex"]')&&!guide()};
  let TK='',TS=0,TO=0;const close=()=>{const e=document.getElementById('sp4');if(e)e.remove()};
  window.__sp4Close=close;
@@ -10633,7 +10638,9 @@ try{
   if(!gain())return;
   const host=w6||ov.querySelector('.ov3');if(!host||ov.querySelector('.ad6'))return;
   const b=document.createElement('button');b.className='ad6';b.innerHTML='📺 Watch ad · <b>Double rewards</b>';
-  if(w6){b.classList.add('fl');const pos=()=>{if(!b.isConnected){clearInterval(pv);return}const c=w6.querySelector('.bh6'),r=(c||w6).getBoundingClientRect(),o=ov.getBoundingClientRect(),z=parseFloat(getComputedStyle(ov).zoom)||1,h=b.getBoundingClientRect().height;b.style.top=(c?(r.top-o.top-h)/z-4:(r.bottom-o.top)/z+6)+'px'};const pv=setInterval(pos,400);setTimeout(pos,0)}
+  if(w6){b.classList.add('fl');const pos=()=>{if(!b.isConnected){clearInterval(pv);return}const c=w6.querySelector('.bh6'),r=(c||w6).getBoundingClientRect(),o=ov.getBoundingClientRect(),z=parseFloat(getComputedStyle(ov).zoom)||1,h=b.getBoundingClientRect().height;const side=innerWidth>innerHeight&&c;b.classList.toggle('side',!!side);
+   if(side){/* 16 Dec (Pix): landscape has no room above Continue — sit right of the window, level with Continue */const wr=w6.getBoundingClientRect();b.style.top=((r.top+r.height/2-o.top-h/2)/z)+'px';b.style.left=((wr.right-o.left)/z+10)+'px'}
+   else{b.style.left='';b.style.top=(c?(r.top-o.top-h)/z-4:(r.bottom-o.top)/z+6)+'px'}};const pv=setInterval(pos,400);setTimeout(pos,0)}
   else{const bt=host.querySelector('.bt3');if(bt)bt.parentNode.insertBefore(b,bt)}
   b.onclick=e=>{e.stopPropagation();if(used)return;b.disabled=true;window.__adShow(ok=>{if(!ok){b.disabled=false;return}const d=gain();if(!d)return;used=true;
    SV.gold=(SV.gold||0)+d.g;SV.gems=(SV.gems||0)+d.m;SV.sh=SV.sh||{};SV.bs=SV.bs||{};Object.entries(d.sh).forEach(([h,x])=>{SV.sh[h]=(SV.sh[h]||0)+x});Object.entries(d.bs).forEach(([k,x])=>{SV.bs[k]=(SV.bs[k]||0)+x});
@@ -10656,6 +10663,7 @@ html.ls5 #mb .spn2:has(.adrw)::-webkit-scrollbar{width:6px}html.ls5 #mb .spn2:ha
 #mb .ocd.ad5 .adl{display:block;text-align:center;font:700 10.5px system-ui;color:#e8dcc0cc;margin-top:3px}
 #ov .ad6.fl{position:absolute;left:50%;transform:translateX(-50%);z-index:99!important;pointer-events:auto!important;padding:4px 14px!important;font-size:13.5px!important;margin:0!important;opacity:1!important;animation:ad6p 1.6s ease-in-out infinite!important}
 #ov .ad6.fl.done{animation:none!important}
+.ad6.fl.side{transform:none!important;white-space:normal!important;max-width:170px;text-align:center;line-height:1.15}
 #ov .ad6{height:auto;padding:7px 16px;border-radius:12px;border:2px solid #1d5a24;background:linear-gradient(#7de08a,#38a84a 60%,#2a8a3a);color:#fff;font:400 15px 'Lilita One',system-ui,sans-serif;text-shadow:0 1px 0 #0008;box-shadow:inset 0 2px 0 #c8ffd0,0 3px 6px #0008;cursor:pointer;white-space:nowrap;animation:ad6p 1.6s ease-in-out infinite}
 #ov .ad6 b{font-weight:400;color:#fff6b0}
 #ov .ad6.done{animation:none;background:linear-gradient(#ffe38e,#e9ac2e);border-color:#8a5f17;color:#3a2508;text-shadow:none}
@@ -10816,6 +10824,8 @@ try{
   const me=P[0];[...(document.getElementById('hand')||{children:[]}).children].forEach((e,j)=>{const c=me.hand[j];if(e.classList){e.classList.toggle('spx',isX(c));e.classList.toggle('frz',isF(c));if(isF(c))e.disabled=true}})}catch(e){}return r};
 
  /* ---------- splash (shown on both phones: watches spd) ---------- */
+ /* 12 Dec (Pix): jail wipes buffs and debuffs, so it also removes the ice prism and the Phantom Veil */
+ setInterval(()=>{try{if(!P||over)return;for(let k=0;k<2;k++){const p=P[k];if(p&&p.jail>0&&(p.prism>0||p.phan>0)){p.prism=0;p.prismT=0;p.phan=0;p.phanT=0;render()}}}catch(e){}},150);
  const seen=[0,0];let sg=null;
  setInterval(()=>{try{if(!P||typeof gid==='undefined')return;if(sg!==gid){sg=gid;seen[0]=P[0]&&P[0].spd?1:0;seen[1]=P[1]&&P[1].spd?1:0;return}
   for(let k=0;k<2;k++)if(P[k]&&P[k].spd&&!seen[k]){seen[k]=1;splash(k)}}catch(e){}},150);
@@ -10957,7 +10967,8 @@ try{
 .spxa em{position:absolute;bottom:-2px;right:-8px;font:900 9px/1 system-ui,sans-serif;font-style:normal;color:#3a2006;background:linear-gradient(#fff3b0,#ffc63d);border:1px solid #7a4a08;border-radius:6px;padding:2px 4px}
 .spsp{position:fixed;inset:0;z-index:9500;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,color-mix(in srgb,var(--sc) 45%,transparent),#000c 70%);animation:spIn .25s ease-out}
 .spsp.out{opacity:0;transition:opacity .45s}
-.spsp.art{background:radial-gradient(circle,color-mix(in srgb,var(--sc) 35%,#000a),#000d 75%)}
+.spsp.art{background:radial-gradient(circle,color-mix(in srgb,var(--sc) 22%,#000b),#000c 75%)}
+.spsp.art .sl,.spsp.art .fl2{display:none}
 .spsp.art img.spa{position:absolute;top:50%;left:50%;width:min(94vw,600px);height:auto;max-height:86vh;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 0 24px var(--sc));animation:spArt 2.9s cubic-bezier(.2,.9,.25,1) forwards!important}
 @media (orientation:landscape){.spsp.art img.spa{width:auto;height:min(58vh,400px);max-width:70vw}}
 @keyframes spArt{0%{transform:translate(-50%,-50%) scale(1.5) rotate(-3deg);opacity:0}12%{transform:translate(-50%,-50%) scale(.96) rotate(1deg);opacity:1}20%{transform:translate(-50%,-50%) scale(1.02)}28%,100%{transform:translate(-50%,-50%) scale(1)}}

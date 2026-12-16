@@ -21,8 +21,13 @@
 #sp4n span{position:absolute;right:8px;top:-12px;font:400 22px 'Lilita One',system-ui,sans-serif;color:#cfe4ff;text-shadow:0 2px 0 #0008;animation:zz 2.2s ease-in-out infinite}
 #sp4n .zb{position:relative;margin-top:10px;background:linear-gradient(#26305a,#161c3a);border:2.5px solid #e8b84e;border-radius:14px;padding:9px 12px;color:#fff;font:600 13.5px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 4px 10px #0008;animation:sp4in2 .45s ease-out both}
 #sp4n .zb:before{content:"";position:absolute;left:50%;top:-9px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom:9px solid #e8b84e}
-@keyframes zz{0%{opacity:0;transform:translate(0,6px) scale(.7)}40%{opacity:1}100%{opacity:0;transform:translate(10px,-16px) scale(1.15)}}`;document.head.appendChild(st);
- const guide=()=>[...document.body.children].some(e=>e.id!=='menu'&&e.id!=='app'&&e.offsetParent!==null&&/Tap to continue|اضغط للمتابعة|اضغط للإنهاء/i.test(e.textContent||''));
+@keyframes zz{0%{opacity:0;transform:translate(0,6px) scale(.7)}40%{opacity:1}100%{opacity:0;transform:translate(10px,-16px) scale(1.15)}}
+/* 16 Dec (Pix): landscape (PC) — the menu is zoomed up (--lsz), so Sparky and the "?" page guide are scaled the same; the guide box stays in one place */
+html.ls5 #sp4{scale:var(--lsz,1);transform-origin:50% 100%;bottom:calc(var(--lsz,1) * 100px)}
+html.ls5 #sp4n{scale:var(--lsz,1)}
+html.ls5 #tut4 .bx{scale:var(--lsz,1);transform-origin:50% 100%;top:auto!important;bottom:calc(var(--lsz,1) * 8px);transition:none}
+html.ls5 #tut4 .ar{scale:var(--lsz,1)}`;document.head.appendChild(st);
+ const guide=()=>{const t4=document.getElementById('tut4');if(t4&&t4.style.display==='block')return true;return [...document.body.children].some(e=>e.id!=='menu'&&e.id!=='app'&&e.offsetParent!==null&&/Tap to continue|اضغط للمتابعة|اضغط للإنهاء/i.test(e.textContent||''))};
  const inMenu=()=>{const m=document.getElementById('menu');return !(window.__nmHold&&__nmHold())&&m&&m.style.display==='flex'&&!document.querySelector('#menu .mpop,#tut3[style*="flex"],#v3wel[style*="flex"]')&&!guide()};
  let TK='',TS=0,TO=0;const close=()=>{const e=document.getElementById('sp4');if(e)e.remove()};
  window.__sp4Close=close;
