@@ -235,6 +235,8 @@ P = [
 ('no daily gifts from made-up friends', "if(SV.mday!==day&&!(window.__FRON&&window.__FRON.on)){SV.mday=day;shuf(FR).slice(0,2).forEach((f,k)=>SV.mail.unshift({id:'g'+day+k,f:f.n,t:'sent you a friendly gift.',r:{gold:20}}))}", "/* 12 Dec (Pix): no more daily gifts from made-up friends; unclaimed old ones are removed */SV.mday=day;SV.mail=SV.mail.filter(m=>m.c||m.t!=='sent you a friendly gift.');"),
 ('ice mage Freeze skill 30/50/70%', "['❄️','Freeze','70% to freeze a card:',l=>'1 card']", "['❄️','Freeze','chance to freeze 1 card:',l=>[30,50,70][l-1]+'%']"),
 ('link preview picture', "<title>Dice Cards</title>", "<title>Dice Cards</title><link rel=\"artifact-thumbnail\" href=\"thumb.jpg\">"),
+# 16 Dec 19:43: keep blob: links of model pictures (re-decode after the graphics context comes back)
+('keep blob links', 'try{window.createImageBitmap=undefined}catch(e){}</script>', 'try{window.createImageBitmap=undefined}catch(e){}/* 16 Dec: GLTFLoader shows model pictures through blob: links and throws the link away once loaded; a phone that drops the decoded pictures in the background then cannot decode them again after the graphics come back (invisible items, flat-coloured heroes). Keep the links. */try{URL.revokeObjectURL=function(){}}catch(e){}</script>'),
 # 16 Dec 18:27 (Pix): new Knight attack shot (add/5ZG_kslash.js builds it)
 ('knight slash shot', "function shot(h){const g=new V.Group();\n  if(h==='k'){", "function shot(h){const g=new V.Group();\n  if(h==='k'&&window.__kSlash){try{return window.__kSlash(V)}catch(e){}}\n  if(h==='k'){"),
 # 16 Dec (Pix): the start screen shows a small copy of the new picture at once, never the old splash (assets/splpre.html)

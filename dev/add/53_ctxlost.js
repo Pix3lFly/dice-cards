@@ -5,5 +5,9 @@
  b.innerHTML='Your phone cleared the game graphics while it was in the background.<br><button style="margin-top:10px;padding:8px 18px;border-radius:10px;border:0;background:linear-gradient(#ffe38e,#e9ac2e);color:#3a2508;font:700 15px system-ui">Reload game</button>';
  b.querySelector('button').onclick=()=>location.reload();document.body.appendChild(b)};
  const chk=()=>{if(!lost||document.hidden)return;setTimeout(()=>{try{const c=document.getElementById('cv');const gl=window.__3&&window.__3.R&&window.__3.R.getContext();if(lost&&!document.hidden&&(!gl||gl.isContextLost()))bar(1)}catch(e){}},4000)};
- const hook=()=>{const c=document.getElementById('cv');if(!c){setTimeout(hook,500);return}c.addEventListener('webglcontextlost',()=>{lost=true;chk()});c.addEventListener('webglcontextrestored',()=>{lost=false;bar(0)})};hook();
+ const hook=()=>{const c=document.getElementById('cv');if(!c){setTimeout(hook,500);return}c.addEventListener('webglcontextlost',()=>{lost=true;chk()});c.addEventListener('webglcontextrestored',()=>{lost=false;bar(0);
+  /* 16 Dec: upload every picture again (and re-decode any the phone threw away) */
+  setTimeout(()=>{try{const G=window.__3;if(!G||!G.S)return;const seen=new Set();G.S.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];ms.forEach(m=>{if(!m)return;['map','emissiveMap','alphaMap','normalMap','gradientMap'].forEach(k=>{const t=m[k];if(t&&!seen.has(t)){seen.add(t);fix(t)}});if(m.uniforms)Object.values(m.uniforms).forEach(u=>{const t=u&&u.value;if(t&&t.isTexture&&!seen.has(t)){seen.add(t);fix(t)}})})})}catch(e){}},300)})};
+ function fix(t){const im=t.image;if(im&&im.tagName==='IMG'&&(!im.complete||!im.naturalWidth)&&im.src){const s=im.src;im.onload=()=>{t.needsUpdate=true};im.src='';im.src=s}else t.needsUpdate=true}
+ const _noop=()=>{};hook();
  document.addEventListener('visibilitychange',chk)})();
