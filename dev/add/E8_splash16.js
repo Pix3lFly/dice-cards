@@ -22,6 +22,7 @@ html body #splash.s16>:not(.s16w):not(.s16b):not(.s16x){display:none!important}
 #splash.s16 #bgn,#splash.s16 .s16w>.xau,#splash.s16 .s16w>.s16l{z-index:3}
 #splash.s16 #bgn{left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh);margin:0!important;padding:0!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important;cursor:pointer;animation:none!important;filter:none!important;transform:none!important}
 #splash.s16 #bgn::before,#splash.s16 #bgn::after{display:none!important}
+html body #splash.s16 #bgn.wait{pointer-events:auto!important;visibility:visible!important;filter:none!important;opacity:1!important}/* 16 Dec 14:28: while loading the old splash made the button untappable (pointer-events:none), so the Still loading… bubble never came */
 #splash.s16 #bgn:active{background:#0002!important}
 #splash.s16 #bgn.lk::after{content:'🔒'!important;display:block!important;position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:4cqh!important;color:initial}
 #splash.s16 .xau{left:var(--ax);top:var(--ay);width:var(--aw);height:var(--ah);display:flex!important;gap:var(--ag);margin:0!important;padding:0!important}
