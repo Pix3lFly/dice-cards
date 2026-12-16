@@ -11437,7 +11437,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
  window.__k1sState=()=>st.map(s=>s&&{dir:s.dir,face:s.face,once:s.once&&s.once.a,mv:s.mv>0,hgt:s.hgt});
 }catch(e){console.warn('v5 k1s',e)}})();
 </script><script id="v4_5ZE_v2look">/* v5 (16 Dec 15:50, Pix; all heroes + skins since 16:34): TEST — make the 3D heroes look like the hand-drawn 2D Legendary Knight sheet, still 3D.
-   Test board only (__TB()), Vampire with skin 2, either player. On that hero only:
+   (17 Dec 00:07, Pix: now on ALL boards, like the Test board) Test board only (__TB()), Vampire with skin 2, either player. On that hero only:
    - no coloured glow around him (the two see-through red bands) and no red inner outline;
    - a thicker, near-black ink outline (like the drawn sheet);
    - painted shading instead of the soft toon light: richer colour and contrast, 3 hard light steps with cool purple shadows,
@@ -11446,7 +11446,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
    window.__v2look=0 turns it off (everything is put back). */
 (function w(){const G=window.__3;if(!G||!G.H||!G.V||typeof window.__TB!=='function'){setTimeout(w,700);return}try{
  const V=G.V;const K={ink:0x140a14,inkW:.0044};
- const on=k=>{try{return window.__v2look!==0&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h/* 16 Dec 16:34 (Pix): every hero and every skin */}catch(e){return false}};
+ const on=k=>{try{return window.__v2look!==0&&typeof P!=='undefined'&&P&&P[k]&&P[k].h/* 16 Dec 16:34 (Pix): every hero and every skin */}catch(e){return false}};
  const FR=`
 {vec3 b4=diffuseColor.rgb;float L4=dot(b4,vec3(.299,.587,.114));
  b4=mix(vec3(L4),b4,1.45);b4=clamp((b4-.5)*1.15+.5,0.,1.);
@@ -11477,7 +11477,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
  /* the vampire's bat (flies while he moves): bigger on every board (it was too small and dark to see against the sky);
     on the test board it also gets the painted finish and the ink outline */
  const VS='uniform float uW;void main(){vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;gl_Position=c;}';
- function bats(){const S=G.S;if(!S)return;const tb=(()=>{try{return window.__v2look!==0&&window.__TB()}catch(e){return false}})();
+ function bats(){const S=G.S;if(!S)return;const tb=(()=>{try{return window.__v2look!==0}catch(e){return false}})();
   S.children.forEach(b=>{if(!b.userData||!b.userData.__bat)return;if(b.userData.s0===1)b.userData.s0=window.__batS||1.7;
    b.traverse(c=>{if(!c.isMesh||c.userData.__v2ink)return;
     if(tb){if(!c.material.userData.__v2p&&c.material.map){c.userData.__v2o=c.material;c.material=painted(c.material)}
@@ -11488,7 +11488,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
  setInterval(()=>{for(let k=0;k<2;k++){const y=on(k);if(y||was[k])apply(k,y);was[k]=y}},500);
 }catch(e){console.warn('v5 v2look',e)}})();
 </script><script id="v4_5ZF_boardlook">/* v5 (16 Dec 18:06, Pix): TEST — the heroes' painted look (5ZE) on the bases and portals (18:43: tiles + island reverted).
-   Test board only (__TB()). Not on heroes, monsters, the bat, dice, tile items (chests, potions… = props), sky, water or effects.
+   (17 Dec 00:07, Pix: now on ALL boards, like the Test board) Test board only (__TB()). Not on heroes, monsters, the bat, dice, tile items (chests, potions… = props), sky, water or effects.
    - outlines: the dark ink line becomes near-black and a little thicker; the thin bright edge just inside it (a glow-like band) is hidden;
    - lit models: same painted shading as the heroes (richer colour, contrast, 3 hard light steps with cool purple shadows,
      top highlight, darker silhouette edges, ink lines where the texture's colours change — lines on WebGL2 only);
@@ -11496,7 +11496,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
    Materials are changed in place (onBeforeCompile) and put back when leaving the Test board. window.__bdlook=0 turns it off. */
 (function w(){const G=window.__3;if(!G||!G.S||!G.V||!G.tiles||!G.tiles.length||typeof window.__TB!=='function'){setTimeout(w,800);return}try{
  const V=G.V,S=G.S;const K={ink:0x140a0e,inkMul:1.35};
- const on=()=>{try{return window.__bdlook!==0&&window.__TB()}catch(e){return false}};
+ const on=()=>{try{return window.__bdlook!==0}catch(e){return false}};
  const LIT=`
 {vec3 b4=diffuseColor.rgb;float L4=dot(b4,vec3(.299,.587,.114));
  b4=mix(vec3(L4),b4,1.38);b4=clamp((b4-.5)*1.12+.5,0.,1.);

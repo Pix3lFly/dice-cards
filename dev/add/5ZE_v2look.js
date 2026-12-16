@@ -1,5 +1,5 @@
 /* v5 (16 Dec 15:50, Pix; all heroes + skins since 16:34): TEST — make the 3D heroes look like the hand-drawn 2D Legendary Knight sheet, still 3D.
-   Test board only (__TB()), Vampire with skin 2, either player. On that hero only:
+   (17 Dec 00:07, Pix: now on ALL boards, like the Test board) Test board only (__TB()), Vampire with skin 2, either player. On that hero only:
    - no coloured glow around him (the two see-through red bands) and no red inner outline;
    - a thicker, near-black ink outline (like the drawn sheet);
    - painted shading instead of the soft toon light: richer colour and contrast, 3 hard light steps with cool purple shadows,
@@ -8,7 +8,7 @@
    window.__v2look=0 turns it off (everything is put back). */
 (function w(){const G=window.__3;if(!G||!G.H||!G.V||typeof window.__TB!=='function'){setTimeout(w,700);return}try{
  const V=G.V;const K={ink:0x140a14,inkW:.0044};
- const on=k=>{try{return window.__v2look!==0&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h/* 16 Dec 16:34 (Pix): every hero and every skin */}catch(e){return false}};
+ const on=k=>{try{return window.__v2look!==0&&typeof P!=='undefined'&&P&&P[k]&&P[k].h/* 16 Dec 16:34 (Pix): every hero and every skin */}catch(e){return false}};
  const FR=`
 {vec3 b4=diffuseColor.rgb;float L4=dot(b4,vec3(.299,.587,.114));
  b4=mix(vec3(L4),b4,1.45);b4=clamp((b4-.5)*1.15+.5,0.,1.);
@@ -39,7 +39,7 @@
  /* the vampire's bat (flies while he moves): bigger on every board (it was too small and dark to see against the sky);
     on the test board it also gets the painted finish and the ink outline */
  const VS='uniform float uW;void main(){vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;gl_Position=c;}';
- function bats(){const S=G.S;if(!S)return;const tb=(()=>{try{return window.__v2look!==0&&window.__TB()}catch(e){return false}})();
+ function bats(){const S=G.S;if(!S)return;const tb=(()=>{try{return window.__v2look!==0}catch(e){return false}})();
   S.children.forEach(b=>{if(!b.userData||!b.userData.__bat)return;if(b.userData.s0===1)b.userData.s0=window.__batS||1.7;
    b.traverse(c=>{if(!c.isMesh||c.userData.__v2ink)return;
     if(tb){if(!c.material.userData.__v2p&&c.material.map){c.userData.__v2o=c.material;c.material=painted(c.material)}

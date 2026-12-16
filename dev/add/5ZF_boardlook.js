@@ -1,5 +1,5 @@
 /* v5 (16 Dec 18:06, Pix): TEST — the heroes' painted look (5ZE) on the bases and portals (18:43: tiles + island reverted).
-   Test board only (__TB()). Not on heroes, monsters, the bat, dice, tile items (chests, potions… = props), sky, water or effects.
+   (17 Dec 00:07, Pix: now on ALL boards, like the Test board) Test board only (__TB()). Not on heroes, monsters, the bat, dice, tile items (chests, potions… = props), sky, water or effects.
    - outlines: the dark ink line becomes near-black and a little thicker; the thin bright edge just inside it (a glow-like band) is hidden;
    - lit models: same painted shading as the heroes (richer colour, contrast, 3 hard light steps with cool purple shadows,
      top highlight, darker silhouette edges, ink lines where the texture's colours change — lines on WebGL2 only);
@@ -7,7 +7,7 @@
    Materials are changed in place (onBeforeCompile) and put back when leaving the Test board. window.__bdlook=0 turns it off. */
 (function w(){const G=window.__3;if(!G||!G.S||!G.V||!G.tiles||!G.tiles.length||typeof window.__TB!=='function'){setTimeout(w,800);return}try{
  const V=G.V,S=G.S;const K={ink:0x140a0e,inkMul:1.35};
- const on=()=>{try{return window.__bdlook!==0&&window.__TB()}catch(e){return false}};
+ const on=()=>{try{return window.__bdlook!==0}catch(e){return false}};
  const LIT=`
 {vec3 b4=diffuseColor.rgb;float L4=dot(b4,vec3(.299,.587,.114));
  b4=mix(vec3(L4),b4,1.38);b4=clamp((b4-.5)*1.12+.5,0.,1.);
