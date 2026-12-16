@@ -8067,7 +8067,7 @@ window.__PONDIMG='data:image/webp;base64,UklGRnQjAwBXRUJQVlA4WAoAAAAQAAAA/wMA6AM
     b.setFromObject(o);if(b.isEmpty())return;b.getCenter(c);if(Math.hypot(c.x,c.z)<2.2&&b.max.y<.8&&b.min.y>-1){window.__pondHide(o);if(o.parent&&o.parent!==S&&o.parent.isMesh)window.__pondHide(o.parent)}})}
   /* catch-all: any other flat mesh lying over the middle (phones built the old centre differently) */
   if(on&&scan&&tick.n%15==2){const b=new V.Box3(),c=new V.Vector3(),sz=new V.Vector3(),T=new Set((G.tiles||[]).map(o=>o&&o.g)),H=new Set(G.H||[]);
-   S.traverse(o=>{if(!(o.isMesh||o.isLine||o.isLineSegments)||!o.visible||o===M)return;let p=o;while(p&&p!==S){if(T.has(p)||H.has(p)||p===G.die||p===window.__pondG||p===M||p===window.__isl3||p.isSprite)return;p=p.parent}
+   S.traverse(o=>{if(!(o.isMesh||o.isLine||o.isLineSegments)||!o.visible||o===M)return;let p=o;while(p&&p!==S){if(T.has(p)||H.has(p)||p===G.die||p===window.__pondG||p===M||p===window.__isl3||p.isSprite||p.userData.__bat||!p.visible)return;p=p.parent}/* 16 Dec: never the vampire's bat (parked hidden in the middle until he flies) or anything inside a hidden group */
     const g=o.geometry&&o.geometry.type;if(g==='OctahedronGeometry')return;b.setFromObject(o);if(b.isEmpty())return;b.getCenter(c);b.getSize(sz);
     if(Math.hypot(c.x,c.z)<2.4&&b.min.y>-1.3&&b.max.y<1.15&&Math.max(sz.x,sz.z)>.6)window.__pondHide(o)})}
   if(!on&&window.__pondHid){window.__pondHid.forEach(o=>o.visible=true);window.__pondHid=null}
@@ -11255,7 +11255,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
  const M={"cols":8,"rows":5,"cw":230,"ch":150,"ax":0.41304347826086957,"fy":0.04,"fig":0.7066666666666667,"a":{"idle":[0,1,2,3,4,5],"walk":[6,7,8,9,10,11,12,13],"atk":[14,15,16,17,18,19,20],"hit":[21,22,23],"stun":[24,25,26],"win":[27,28,29],"die":[30,31,32,33]}};
  const FPS={idle:6,walk:12,atk:10,hit:10,stun:6,win:5,die:7,cast:6};
  let TEX=null;const tex=()=>{if(TEX)return TEX;TEX=new V.TextureLoader().load('m/k2d_knight.webp?v=1');TEX.minFilter=V.LinearMipmapLinearFilter;TEX.magFilter=V.LinearFilter;try{TEX.anisotropy=G.R.capabilities.getMaxAnisotropy()}catch(e){}return TEX};
- const on=k=>{try{return window.__k2d!==0&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h==='k'&&P[k].skn===2}catch(e){return false}};
+ const on=k=>{try{return window.__k2d===1/* 16 Dec 16:34 (Pix): back to 3D (painted look) — only with __k2d=1 */&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h==='k'&&P[k].skn===2}catch(e){return false}};
  const st=[null,null];
  /* the 3D hero is kept (other code moves / turns / shows it every frame) but drawn on a layer the camera does not render */
  let hc=0;function hide(g,y){if(y&&g.__k2hid&&(hc++%30))return;g.__k2hid=y;g.children.forEach(c=>{if(c.userData.k2d||c===g.userData.halo)return;if(!(c.isGroup||c.type==='Object3D'))return;
@@ -11367,7 +11367,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
  const M={"cw":320,"ch":337,"ax":0.5,"fy":0.2093,"upx":289.191,"n":5};
  const DUR={atk:.95,hit:.55,cast:.9,die:.7};const REL=.42;
  let TEX=null;const tex=()=>{if(TEX)return TEX;TEX=new V.TextureLoader().load('m/k1s_knight.webp?v=2');TEX.minFilter=V.LinearFilter;TEX.magFilter=V.LinearFilter;TEX.generateMipmaps=false;return TEX};
- const on=k=>{try{return window.__k1s!==0&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h==='k'&&P[k].skn===1}catch(e){return false}};
+ const on=k=>{try{return window.__k1s===1/* 16 Dec 16:34 (Pix): back to 3D (painted look) — only with __k1s=1 */&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h==='k'&&P[k].skn===1}catch(e){return false}};
  const st=[null,null];
  let hc=0;function hide(g,y){if(y&&g.__k1hid&&(hc++%30))return;g.__k1hid=y;g.children.forEach(c=>{if(c.userData.k1s)return;if(!(c.isGroup||c.type==='Object3D'))return;
    c.traverse(o=>{if(y){if(o.__k1L==null)o.__k1L=o.layers.mask;o.layers.set(7)}else if(o.__k1L!=null){o.layers.mask=o.__k1L;delete o.__k1L}})})}
@@ -11418,7 +11418,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
  requestAnimationFrame(tick);
  window.__k1sState=()=>st.map(s=>s&&{dir:s.dir,face:s.face,once:s.once&&s.once.a,mv:s.mv>0,hgt:s.hgt});
 }catch(e){console.warn('v5 k1s',e)}})();
-</script><script id="v4_5ZE_v2look">/* v5 (16 Dec 15:50, Pix): TEST — make the 3D Vampire (Legendary skin) look like the hand-drawn 2D Legendary Knight sheet, still 3D.
+</script><script id="v4_5ZE_v2look">/* v5 (16 Dec 15:50, Pix; all heroes + skins since 16:34): TEST — make the 3D heroes look like the hand-drawn 2D Legendary Knight sheet, still 3D.
    Test board only (__TB()), Vampire with skin 2, either player. On that hero only:
    - no coloured glow around him (the two see-through red bands) and no red inner outline;
    - a thicker, near-black ink outline (like the drawn sheet);
@@ -11428,7 +11428,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
    window.__v2look=0 turns it off (everything is put back). */
 (function w(){const G=window.__3;if(!G||!G.H||!G.V||typeof window.__TB!=='function'){setTimeout(w,700);return}try{
  const V=G.V;const K={ink:0x140a14,inkW:.0044};
- const on=k=>{try{return window.__v2look!==0&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h==='v'&&P[k].skn===2}catch(e){return false}};
+ const on=k=>{try{return window.__v2look!==0&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h/* 16 Dec 16:34 (Pix): every hero and every skin */}catch(e){return false}};
  const FR=`
 {vec3 b4=diffuseColor.rgb;float L4=dot(b4,vec3(.299,.587,.114));
  b4=mix(vec3(L4),b4,1.45);b4=clamp((b4-.5)*1.15+.5,0.,1.);
@@ -11456,7 +11456,17 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
     const u=x.material&&x.material.uniforms;if(!u||!u.uW||!u.uC)return;
     if(y){if(!x.__v2u){x.__v2u=[u.uW.value,u.uC.value.getHex()]}u.uW.value=K.inkW;u.uC.value.setHex(K.ink)}
     else if(x.__v2u){u.uW.value=x.__v2u[0];u.uC.value.setHex(x.__v2u[1]);delete x.__v2u}})})}
- const H=k=>G.H&&G.H[k];const was=[false,false];
+ /* the vampire's bat (flies while he moves): bigger on every board (it was too small and dark to see against the sky);
+    on the test board it also gets the painted finish and the ink outline */
+ const VS='uniform float uW;void main(){vec4 c=projectionMatrix*modelViewMatrix*vec4(position,1.0);vec3 n=normalize(normalMatrix*normal);vec2 o=(projectionMatrix*vec4(n,0.0)).xy;float l=length(o);if(l>1e-5)c.xy+=o/l*uW*c.w;gl_Position=c;}';
+ function bats(){const S=G.S;if(!S)return;const tb=(()=>{try{return window.__v2look!==0&&window.__TB()}catch(e){return false}})();
+  S.children.forEach(b=>{if(!b.userData||!b.userData.__bat)return;if(b.userData.s0===1)b.userData.s0=window.__batS||1.7;
+   b.traverse(c=>{if(!c.isMesh||c.userData.__v2ink)return;
+    if(tb){if(!c.material.userData.__v2p&&c.material.map){c.userData.__v2o=c.material;c.material=painted(c.material)}
+     if(!c.userData.__v2h){const m=new V.ShaderMaterial({side:V.BackSide,uniforms:{uW:{value:.0036},uC:{value:new V.Color(K.ink)}},vertexShader:VS,fragmentShader:'uniform vec3 uC;void main(){gl_FragColor=vec4(uC,1.0);}'});m.userData.__ct=1;
+      const h=new V.Mesh(c.geometry,m);h.userData.__v2ink=1;h.userData.__mine=1;h.raycast=()=>{};h.renderOrder=-1;c.add(h);c.userData.__v2h=h}c.userData.__v2h.visible=true}
+    else{if(c.userData.__v2o){c.material=c.userData.__v2o;delete c.userData.__v2o}if(c.userData.__v2h)c.userData.__v2h.visible=false}})})}
+ const H=k=>G.H&&G.H[k];const was=[false,false];setInterval(()=>{try{bats()}catch(e){}},700);
  setInterval(()=>{for(let k=0;k<2;k++){const y=on(k);if(y||was[k])apply(k,y);was[k]=y}},500);
 }catch(e){console.warn('v5 v2look',e)}})();
 </script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>

@@ -9,7 +9,7 @@
  const M={"cols":8,"rows":5,"cw":230,"ch":150,"ax":0.41304347826086957,"fy":0.04,"fig":0.7066666666666667,"a":{"idle":[0,1,2,3,4,5],"walk":[6,7,8,9,10,11,12,13],"atk":[14,15,16,17,18,19,20],"hit":[21,22,23],"stun":[24,25,26],"win":[27,28,29],"die":[30,31,32,33]}};
  const FPS={idle:6,walk:12,atk:10,hit:10,stun:6,win:5,die:7,cast:6};
  let TEX=null;const tex=()=>{if(TEX)return TEX;TEX=new V.TextureLoader().load('m/k2d_knight.webp?v=1');TEX.minFilter=V.LinearMipmapLinearFilter;TEX.magFilter=V.LinearFilter;try{TEX.anisotropy=G.R.capabilities.getMaxAnisotropy()}catch(e){}return TEX};
- const on=k=>{try{return window.__k2d!==0&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h==='k'&&P[k].skn===2}catch(e){return false}};
+ const on=k=>{try{return window.__k2d===1/* 16 Dec 16:34 (Pix): back to 3D (painted look) — only with __k2d=1 */&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h==='k'&&P[k].skn===2}catch(e){return false}};
  const st=[null,null];
  /* the 3D hero is kept (other code moves / turns / shows it every frame) but drawn on a layer the camera does not render */
  let hc=0;function hide(g,y){if(y&&g.__k2hid&&(hc++%30))return;g.__k2hid=y;g.children.forEach(c=>{if(c.userData.k2d||c===g.userData.halo)return;if(!(c.isGroup||c.type==='Object3D'))return;

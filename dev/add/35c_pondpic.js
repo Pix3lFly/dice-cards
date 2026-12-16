@@ -28,7 +28,7 @@
     b.setFromObject(o);if(b.isEmpty())return;b.getCenter(c);if(Math.hypot(c.x,c.z)<2.2&&b.max.y<.8&&b.min.y>-1){window.__pondHide(o);if(o.parent&&o.parent!==S&&o.parent.isMesh)window.__pondHide(o.parent)}})}
   /* catch-all: any other flat mesh lying over the middle (phones built the old centre differently) */
   if(on&&scan&&tick.n%15==2){const b=new V.Box3(),c=new V.Vector3(),sz=new V.Vector3(),T=new Set((G.tiles||[]).map(o=>o&&o.g)),H=new Set(G.H||[]);
-   S.traverse(o=>{if(!(o.isMesh||o.isLine||o.isLineSegments)||!o.visible||o===M)return;let p=o;while(p&&p!==S){if(T.has(p)||H.has(p)||p===G.die||p===window.__pondG||p===M||p===window.__isl3||p.isSprite)return;p=p.parent}
+   S.traverse(o=>{if(!(o.isMesh||o.isLine||o.isLineSegments)||!o.visible||o===M)return;let p=o;while(p&&p!==S){if(T.has(p)||H.has(p)||p===G.die||p===window.__pondG||p===M||p===window.__isl3||p.isSprite||p.userData.__bat||!p.visible)return;p=p.parent}/* 16 Dec: never the vampire's bat (parked hidden in the middle until he flies) or anything inside a hidden group */
     const g=o.geometry&&o.geometry.type;if(g==='OctahedronGeometry')return;b.setFromObject(o);if(b.isEmpty())return;b.getCenter(c);b.getSize(sz);
     if(Math.hypot(c.x,c.z)<2.4&&b.min.y>-1.3&&b.max.y<1.15&&Math.max(sz.x,sz.z)>.6)window.__pondHide(o)})}
   if(!on&&window.__pondHid){window.__pondHid.forEach(o=>o.visible=true);window.__pondHid=null}

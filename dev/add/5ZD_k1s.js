@@ -11,7 +11,7 @@
  const M={"cw":320,"ch":337,"ax":0.5,"fy":0.2093,"upx":289.191,"n":5};
  const DUR={atk:.95,hit:.55,cast:.9,die:.7};const REL=.42;
  let TEX=null;const tex=()=>{if(TEX)return TEX;TEX=new V.TextureLoader().load('m/k1s_knight.webp?v=2');TEX.minFilter=V.LinearFilter;TEX.magFilter=V.LinearFilter;TEX.generateMipmaps=false;return TEX};
- const on=k=>{try{return window.__k1s!==0&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h==='k'&&P[k].skn===1}catch(e){return false}};
+ const on=k=>{try{return window.__k1s===1/* 16 Dec 16:34 (Pix): back to 3D (painted look) — only with __k1s=1 */&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h==='k'&&P[k].skn===1}catch(e){return false}};
  const st=[null,null];
  let hc=0;function hide(g,y){if(y&&g.__k1hid&&(hc++%30))return;g.__k1hid=y;g.children.forEach(c=>{if(c.userData.k1s)return;if(!(c.isGroup||c.type==='Object3D'))return;
    c.traverse(o=>{if(y){if(o.__k1L==null)o.__k1L=o.layers.mask;o.layers.set(7)}else if(o.__k1L!=null){o.layers.mask=o.__k1L;delete o.__k1L}})})}
