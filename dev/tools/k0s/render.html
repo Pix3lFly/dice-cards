@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><body style="margin:0;background:#0000">
+<canvas id="c" width="768" height="768"></canvas>
+<script src="three.min.js"></script><script src="GLTFLoader.js"></script>
+<script>
+const V=THREE,cv=document.getElementById('c');
+const R=new V.WebGLRenderer({canvas:cv,alpha:true,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(768,768,false);R.setClearColor(0x000000,0);
+const S=new V.Scene();S.add(new V.AmbientLight(0xffffff,.85));const dl=new V.DirectionalLight(0xfff4e0,.75);dl.position.set(-1.2,2.4,2);S.add(dl);const d2=new V.DirectionalLight(0xbcd4ff,.25);d2.position.set(2,1,-1.5);S.add(d2);
+const grad=new V.DataTexture(new Uint8Array([160,186,208,228,245,255]),6,1,V.LuminanceFormat);grad.minFilter=grad.magFilter=V.LinearFilter;grad.generateMipmaps=false;grad.needsUpdate=true;
+let root,mx,A={};const EL=(window.EL||37)*Math.PI/180,HALF=1.2;
+const cam=new V.OrthographicCamera(-HALF,HALF,HALF,-HALF,.1,50);
+const TY=.55;cam.position.set(0,TY+10*Math.sin(EL),10*Math.cos(EL));cam.lookAt(0,TY,0);
+window.ready=new Promise(res=>{new V.GLTFLoader().load('knight.glb',g=>{root=g.scene;
+ root.traverse(o=>{if(o.isMesh){const m0=o.material;o.material=new V.MeshToonMaterial({map:m0.map,color:0xffffff,gradientMap:grad,skinning:!!o.isSkinnedMesh});o.frustumCulled=false}});
+ const piv=new V.Group();piv.add(root);S.add(piv);root.updateMatrixWorld(true);
+ const b=new V.Box3(),pv=new V.Vector3();root.traverse(o=>{if(o.isBone)b.expandByPoint(o.getWorldPosition(pv))});const sz=b.getSize(new V.Vector3()),k=1/(sz.y*1.12);root.scale.multiplyScalar(k);root.position.set(-(b.min.x+b.max.x)/2*k,-(b.min.y-sz.y*.02)*k,-(b.min.z+b.max.z)/2*k);
+ g.animations.forEach(c=>c.tracks.forEach(tr=>{if(/\.position$/.test(tr.name)&&/hips/i.test(tr.name)){const v=tr.values;for(let j=3;j<v.length;j+=3){v[j]=v[0];v[j+2]=v[2]}}}));/* no root travel: the board moves the hero */
+ mx=new V.AnimationMixer(root);g.animations.forEach(c=>{A[c.name]=mx.clipAction(c)});window.piv=piv;window.durs=Object.fromEntries(g.animations.map(c=>[c.name,c.duration]));res(Object.keys(A))})});
+window.frame=(name,t,yaw)=>{Object.values(A).forEach(a=>{a.stop()});const a=A[name];a.reset();a.play();a.paused=false;mx.setTime(0);mx.update(0);a.time=t;mx.update(0);
+ piv.rotation.y=yaw*Math.PI/180;R.render(S,cam);return cv.toDataURL('image/png')};
+window.anchor=()=>{cam.updateMatrixWorld();const v=new V.Vector3(0,0,0).project(cam);return [(v.x*.5+.5)*768,(-v.y*.5+.5)*768]};
+</script></body></html>
+<script>
+window.track=(name,n)=>{const out=[];let foot=null;root.traverse(o=>{if(o.isBone&&/foot|Foot/.test(o.name)&&!foot)foot=o});const d=durs[name];
+ for(let i=0;i<n;i++){const t=i*d/n;frame(name,t,0);const p=new THREE.Vector3();foot.getWorldPosition(p);out.push([+t.toFixed(3),+p.y.toFixed(3),+p.z.toFixed(3)])}return [foot.name,out]};
+</script>
