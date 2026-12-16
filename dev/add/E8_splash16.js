@@ -39,6 +39,9 @@ html body #splash.s16 .s16w .s16l{left:var(--ox);width:var(--ow);top:var(--oy);h
 #splash.s16 .s16l i.no{display:none}
 #splash.s16 .s16l .pb{width:34%;height:42%;border-radius:999px;background:#2a1606;box-shadow:inset 0 0 0 .25cqh #f0b040;overflow:hidden;flex:none}
 #splash.s16 .s16l .pb b{display:block;height:100%;width:0;background:linear-gradient(#ffe68a,#f0a020);transition:width .2s}
+#splash.s16 .s16m{left:50%;top:var(--my);transform:translate(-50%,-100%);z-index:4;padding:1.1cqh 2.6cqh;border-radius:1.4cqh;background:linear-gradient(#3a2410,#1e1206);border:.35cqh solid #f0b040;box-shadow:0 .6cqh 1.4cqh #000a;font:400 var(--fs)/1.1 'Lilita One',system-ui,sans-serif;color:#fff0cf;text-shadow:0 .25cqh 0 #000;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s}
+#splash.s16 .s16m.on{opacity:1;animation:s16mb .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes s16mb{from{transform:translate(-50%,-100%) scale(.7)}}
 `;document.head.appendChild(st);
  /* 16 Dec 10:53 (Pix): new pictures shaped like phones (852×1846 / 1846×852) — they fill a phone screen; on other shapes (tablet, PC)
     the gaps show the same picture, blurred; landscape may crop up to 8% from the left */
@@ -47,7 +50,7 @@ html body #splash.s16 .s16w .s16l{left:var(--ox);width:var(--ow);top:var(--oy);h
    :{i:IP,a:'852/1846',w:'103vw',e:'P',
    bx:'11.4%',by:'71.8%',bw:'77.5%',bh:'6.5%',ax:'6.1%',ay:'79.5%',aw:'87.8%',ah:'4%',ag:'2.4%',fs:'2.15cqh',ox:'0%',ow:'100%',oy:'83.8%',oh:'2.4%',fs2:'1.75cqh'};
   const S=sp.style;S.setProperty('--si','url('+c.i+')');['t','b','l','r'].forEach(k=>S.setProperty('--e'+k,'url('+EDG[c.e+k]+')'));S.setProperty('--sa',c.a);S.setProperty('--sw',c.w);
-  ['bx','by','bw','bh','ax','ay','aw','ah','ag','fs','ox','ow','oy','oh','fs2'].forEach(k=>S.setProperty('--'+k,c[k]));/* landscape: a wider screen than the picture's crops only its LEFT side (tree), so the panel on the right stays whole */
+  ['bx','by','bw','bh','ax','ay','aw','ah','ag','fs','ox','ow','oy','oh','fs2'].forEach(k=>S.setProperty('--'+k,c[k]));S.setProperty('--my','calc('+c.by+' - 0.8%)');/* landscape: a wider screen than the picture's crops only its LEFT side (tree), so the panel on the right stays whole */
   const ar=land?1846/852:852/1846,wpx=Math.min(innerWidth*(land?1.08:1.03),innerHeight*ar);S.setProperty('--shx',land?Math.max(0,(wpx-innerWidth)/2)+'px':'0px');
   const im=sp.querySelector('img.s16i');if(im&&im.getAttribute('src')!==c.i)im.src=c.i};
  function build(){if(sp.querySelector('.s16w'))return true;const bgn=document.getElementById('bgn'),xau=sp.querySelector('.xau');if(!bgn||!xau)return false;
@@ -65,5 +68,9 @@ html body #splash.s16 .s16w .s16l{left:var(--ox);width:var(--ow);top:var(--oy);h
    pb.style.display='none';const xs=sp.querySelector('.xsoon'),ok=xs&&xs.classList.contains('ok');
    if(ok&&ON){i.className='';t.textContent=(document.documentElement.lang==='ar'?'اللاعبون المتصلون: ':'Players online: ')+ON.toLocaleString('en-US')}
    else{i.className=ok?'':'no';t.textContent=xs?xs.textContent:''}}catch(e){}}
- (function go(){if(!build()){setTimeout(go,100);return}line();setInterval(()=>{if(sp.style.display==='none')return;line();count()},500);addEventListener('resize',lay)})();
+ /* 16 Dec 11:30 (Pix): TAP TO START while the game is still loading → a small "Still loading…" message */
+ const loadPct=()=>{const xpi=document.getElementById('xpi'),xpt=document.getElementById('xpt');const pct=xpi?parseFloat(xpi.style.width)||0:100;return pct<99.5&&!(xpt&&/Ready/i.test(xpt.textContent))?Math.round(pct):-1};
+ let mT=0;function busy(e){const p=loadPct();if(p<0)return;e.stopImmediatePropagation();e.preventDefault();const w=sp.querySelector('.s16w');if(!w)return;let m=w.querySelector('.s16m');if(!m){m=document.createElement('div');m.className='s16m';w.appendChild(m)}
+  m.textContent=(document.documentElement.lang==='ar'?'لا تزال اللعبة قيد التحميل… ':'Still loading… ')+p+'%';m.classList.remove('on');void m.offsetWidth;m.classList.add('on');clearTimeout(mT);mT=setTimeout(()=>m.classList.remove('on'),1800)}
+ (function go(){if(!build()){setTimeout(go,100);return}const bg=document.getElementById('bgn');if(bg&&!bg.__ld){bg.__ld=1;bg.addEventListener('click',busy,true);bg.addEventListener('pointerdown',e=>{if(loadPct()>=0)e.stopImmediatePropagation()},true)}line();setInterval(()=>{if(sp.style.display==='none')return;line();count()},500);addEventListener('resize',lay)})();
 }catch(e){console.warn('v5 splash16',e)}})();

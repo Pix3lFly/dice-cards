@@ -212,7 +212,11 @@ A copy of this doc is kept in the repo at `dev/handoff/DiceCards_v5_handoff.md`:
   - Hand fx no longer at match/tutorial start (skipped for 2.5 s after a new `P[0]`, and when the whole hand is swapped).
   - Default board = Test board: 5K_tbpolish and 5Y_crisp now on for both boards.
   - Landscape match tutorial (5S_tutls): the panel is placed through a stylesheet rule (`--lsx/--lsy` + `[data-ls]`), since the base game rewrote its inline top/left each frame (steps 6–9 flipped between two places); place is fixed 900 ms after a step opens.
-- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1797412569-7ede`.
+- **16 Dec (4)** (Pix 11:30):
+  - Start screen never shows the old splash while the page loads: `<style id="v5splpre">` right after `<head>` (also patch in `dev/patches.py`, text in `dev/assets/splpre.html`) hides the old splash content and shows a small copy of the new picture until E8 takes over.
+  - TAP TO START while loading → "Still loading… N%" bubble above the button (E8, capture click on `#bgn`).
+  - Claim all (Mail gifts and Achievements) → the usual rewards window (`__rwShow`, as chests): gold, gems, hero shards, base blueprints (`add/5Z_claimpop.js`).
+- Latest: artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` version `1797413719-9460`.
 
 ## Ideas given to Pix, not built ("none yet, I'll tell you later")
 - 5 Dec 04:03 new special cards (10 Dec: Pickpocket, Mirror, Overcharge, Second wind, Summon, Time warp, Lockdown, Earthquake were built — see Changes). 3 pts: Ambush (trap a tile ahead of the foe), Pickpocket (steal a random card), Mirror (reflect the next foe special), Overcharge (next attack ×2), Grapple (pull foe 3 tiles), Loaded die (next move card = any 1–6), Fortify (base acts one level higher, 3 turns), Second wind (+6 HP and cleanse). 4 pts Extreme: Meteor (2× AP hit anywhere), Time warp (extra turn), Lockdown (foe to jail), Switcheroo (swap positions), Earthquake (reshuffle tiles), Doppelgänger (copy foe's last special), Summon (monsters on 3 tiles ahead of foe), Midas touch (gold ×2 for 3 turns). 1–2 pts: Scout, Roadblock, Reroll.
