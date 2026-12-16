@@ -1,8 +1,9 @@
 import numpy as np,json,cv2,sys
 from PIL import Image
 from scipy import ndimage as nd
+from paint import paint
 PRE=sys.argv[1];OUT=sys.argv[2];AX,AY=512,784.6;FIG=330
-ims=[np.array(Image.open(f'{PRE}_{y}.png')) for y in [0,45,90,135,180]]
+ims=[np.array(paint(Image.open(f'{PRE}_{y}.png'))) for y in [0,45,90,135,180]]
 L=T=10**9;R=B=-1
 for a in ims:
   ys,xs=np.where(a[...,3]>8);L=min(L,xs.min());R=max(R,xs.max());T=min(T,ys.min());B=max(B,ys.max())

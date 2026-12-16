@@ -4,8 +4,8 @@
 <script>
 const V=THREE,cv=document.getElementById('c'),N=1024;
 const R=new V.WebGLRenderer({canvas:cv,alpha:true,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(N,N,false);R.setClearColor(0,0);
-const S=new V.Scene();S.add(new V.AmbientLight(0xffffff,.95));const dl=new V.DirectionalLight(0xfff4e0,.7);dl.position.set(-1.2,2.4,2);S.add(dl);const d2=new V.DirectionalLight(0xbcd4ff,.22);d2.position.set(2,1,-1.5);S.add(d2);
-const grad=new V.DataTexture(new Uint8Array([170,195,215,232,246,255]),6,1,V.LuminanceFormat);grad.minFilter=grad.magFilter=V.LinearFilter;grad.generateMipmaps=false;grad.needsUpdate=true;
+const S=new V.Scene();S.add(new V.AmbientLight(0xffffff,window.AMB||.42));const dl=new V.DirectionalLight(0xfff0d8,1.05);dl.position.set(-1.2,2.4,2);S.add(dl);const d2=new V.DirectionalLight(0x9fc0ff,.35);d2.position.set(2,1,-1.5);S.add(d2);
+const grad=new V.DataTexture(new Uint8Array([70,110,150,200,235,255]),6,1,V.LuminanceFormat);grad.minFilter=grad.magFilter=V.LinearFilter;grad.generateMipmaps=false;grad.needsUpdate=true;
 const EL=37*Math.PI/180,HALF=.75,TY=.5;const cam=new V.OrthographicCamera(-HALF,HALF,HALF,-HALF,.1,50);cam.position.set(0,TY+10*Math.sin(EL),10*Math.cos(EL));cam.lookAt(0,TY,0);cam.updateMatrixWorld();
 const piv=new V.Group();S.add(piv);
 window.ready=new Promise(res=>{new V.GLTFLoader().load(new URLSearchParams(location.search).get('m')||'k1.glb',g=>{const r=g.scene;
