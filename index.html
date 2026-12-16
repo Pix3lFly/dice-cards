@@ -10931,8 +10931,14 @@ try{
   document.body.appendChild(el);setTimeout(()=>el.classList.add('out'),2500);setTimeout(()=>el.remove(),3000);
   }catch(e){}}
  const ART={};const land=()=>innerWidth>innerHeight;
- function artFor(h){const k=(land()?'L_':'P_')+h;let im=ART[k];if(!im){im=new Image();im.decoding='async';im.src='m/sp_'+k+'.webp?v=1';ART[k]=im}return im}
+ function artFor(h){const k=(land()?'L_':'P_')+h;let im=ART[k];
+  /* 16 Dec (Pix: Huntress SP showed the old hero-picture splash): a picture that failed to load was kept failed forever — now it is
+     loaded again (new address) until it works */
+  if(im&&im.__bad&&Date.now()-im.__bad>2500){im=null}
+  if(!im){const n=(ART['n'+k]=(ART['n'+k]||0)+1);im=new Image();im.decoding='async';im.onerror=()=>{im.__bad=Date.now()};im.src='m/sp_'+k+'.webp?v=1'+(n>1?'&r='+n:'');ART[k]=im}return im}
  setInterval(()=>{try{if(P&&P[0]&&P[1]&&typeof gid!=='undefined'&&!over){artFor(P[0].h);artFor(P[1].h)}}catch(e){}},1500);
+ /* also fetch both pictures for every hero early (menu), so the first SP of a match never misses its art */
+ setTimeout(()=>{try{['k','v','s','f','i','h'].forEach(h=>{artFor(h)})}catch(e){}},8000);
 
  /* bats on screen */
  function batFx(){const n=22;for(let j=0;j<n;j++){const b=document.createElement('i');b.className='spbat';b.textContent='🦇';
