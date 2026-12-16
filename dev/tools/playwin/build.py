@@ -27,11 +27,17 @@ d=cv2.distanceTransform(inner,cv2.DIST_L2,5);sh=np.clip(1-d/14,0,1)*.5
 B[m,:3]=0;B[m,3]=(sh[m]*255).astype(np.uint8)
 W2=np.tile(wood,(2,1,1));Image.fromarray(wood).save('wood.png')
 Image.fromarray(B).save('frame_clean.png')
-# --- 9-slice source ---
-cL,cR,cT,cB=100,100,112,130
+# erase the arrow buttons from the rim: fill rows 100..225 with the plain side rim
+side=B[420:460].copy();
+for y in range(120,226):
+  B[y,0:70]=side[(y-120)%40,0:70];B[y,W-70:W]=side[(y-120)%40,W-70:W]
+# --- 9-slice source (big corners: they hold the gold horns + scrolls) ---
+cL,cR,cT,cB=140,140,125,150
 TL=B[0:cT,0:cL];TR=B[0:cT,W-cR:W];BL=B[H-cB:H,0:cL];BR=B[H-cB:H,W-cR:W]
-top=B[0:cT,105:150];bot=B[H-cB:H,300:345];lef=B[262:302,0:cL];rig=B[262:302,W-cR:W]
-cen=B[200:240,300:345]
+col=B[0:cT,700:701];top=np.repeat(col,40,1)                 # clean wood band between ribbon end and horn
+top[46:]=0
+bot=B[H-cB:H,300:340].copy();lef=B[420:460,0:cL];rig=B[420:460,W-cR:W]
+cen=np.zeros((40,40,4),np.uint8)
 row1=np.concatenate([TL,top,TR],1);row2=np.concatenate([lef,cen,rig],1);row3=np.concatenate([BL,bot,BR],1)
 S=np.concatenate([row1,row2,row3],0);Image.fromarray(S).save('frame9.png');print('frame9',S.shape)
 # --- banner: crop, erase words + number ---
