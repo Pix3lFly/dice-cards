@@ -24,7 +24,7 @@ html body #splash.s16>:not(.s16w):not(.s16b):not(.s16x){display:none!important}
 #splash.s16 #bgn::before,#splash.s16 #bgn::after{display:none!important}
 html body #splash.s16 #bgn.wait{pointer-events:auto!important;visibility:visible!important;filter:none!important;opacity:1!important}/* 16 Dec 14:28: while loading the old splash made the button untappable (pointer-events:none), so the Still loading… bubble never came */
 #splash.s16 #bgn:active{background:#0002!important}
-#splash.s16 #bgn.lk::after{content:'🔒'!important;display:block!important;position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:4cqh!important;color:initial}
+#splash.s16 #bgn.lk::after{display:none!important}/* 16 Dec 18:27 (Pix): no gold lock on TAP TO START */
 #splash.s16 .xau{left:var(--ax);top:var(--ay);width:var(--aw);height:var(--ah);display:flex!important;gap:var(--ag);margin:0!important;padding:0!important}
 html body #splash.s16 .s16w .xau button{flex:1;height:100%;margin:0!important;padding:0 4%!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;display:flex!important;align-items:center;justify-content:center;gap:4%;
  font:400 var(--fs)/1 'Lilita One',system-ui,sans-serif!important;color:#fff0cf!important;text-shadow:0 .25cqh 0 #3a1a04,0 0 .3cqh #3a1a04!important;letter-spacing:.02em;white-space:nowrap;overflow:hidden;cursor:pointer;opacity:1!important;filter:none!important;min-width:0}
