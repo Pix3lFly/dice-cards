@@ -13,7 +13,7 @@
  /* seconds each animation lasts on the board (loops: one cycle) */
  const DUR={idle:4,walk:1.0,atk:1.35,hit:.8,win:3.2,die:2.2,cast:1.6};const REL=.55;/* attack: time of the slash */
  const TX={};const tex=a=>{if(TX[a])return TX[a];const t=new V.TextureLoader().load('m/k0s_'+a+'.webp?v=1');t.minFilter=V.LinearFilter;t.magFilter=V.LinearFilter;t.generateMipmaps=false;t.repeat.set(1/M.a[a].n,1/5);TX[a]=t;return t};
- const on=k=>{try{return window.__k0s!==0&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h==='k'&&!P[k].skn}catch(e){return false}};
+ const on=k=>{try{return window.__k0s===1/* 16 Dec 13:59 (Pix didn't like it): off unless __k0s=1 */&&window.__TB()&&typeof P!=='undefined'&&P&&P[k]&&P[k].h==='k'&&!P[k].skn}catch(e){return false}};
  const st=[null,null];
  let hc=0;function hide(g,y){if(y&&g.__k0hid&&(hc++%30))return;g.__k0hid=y;g.children.forEach(c=>{if(c.userData.k0s)return;if(!(c.isGroup||c.type==='Object3D'))return;
    c.traverse(o=>{if(y){if(o.__k0L==null)o.__k0L=o.layers.mask;o.layers.set(7)}else if(o.__k0L!=null){o.layers.mask=o.__k0L;delete o.__k0L}})})}

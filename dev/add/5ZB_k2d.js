@@ -15,7 +15,7 @@
  let hc=0;function hide(g,y){if(y&&g.__k2hid&&(hc++%30))return;g.__k2hid=y;g.children.forEach(c=>{if(c.userData.k2d||c===g.userData.halo)return;if(!(c.isGroup||c.type==='Object3D'))return;
    c.traverse(o=>{if(y){if(o.__k2L==null)o.__k2L=o.layers.mask;o.layers.set(7)}else if(o.__k2L!=null){o.layers.mask=o.__k2L;delete o.__k2L}})})}
  /* sprite + shadow live in the scene and follow the hero group (position read again just before drawing) */
- const tmp=new V.Vector3();function place(s,k){const g=H[k];g.updateMatrixWorld();g.getWorldPosition(tmp);s.sp.position.copy(tmp);s.sh.position.set(tmp.x,tmp.y+.035,tmp.z)}
+ const tmp=new V.Vector3();function place(s,k){const g=H[k];g.updateMatrixWorld();g.getWorldPosition(tmp);/* standing still: ignore the 3D hero's small idle bob */if(!s.fz||s.mv>0||s.once||Math.hypot(tmp.x-s.fz.x,tmp.z-s.fz.z)>.05||Math.abs(tmp.y-s.fz.y)>.25)s.fz=tmp.clone();s.sp.position.copy(s.fz);s.sh.position.set(s.fz.x,s.fz.y+.035,s.fz.z)}
  function make(k){const t=tex().clone();t.needsUpdate=true;t.repeat.set(1/M.cols,1/M.rows);
   /* an upright card turned to the camera around the vertical only (a full camera-facing sprite leans back into the ground behind it) */const mat=new V.MeshBasicMaterial({map:t,transparent:true,alphaTest:.08,fog:false,depthWrite:true,side:V.DoubleSide});const geo=new V.PlaneGeometry(1,1);geo.translate(.5-M.ax,.5-M.fy,0);const sp=new V.Mesh(geo,mat);sp.renderOrder=2;sp.userData.k2d=1;sp.onBeforeRender=()=>{try{const kk=st.findIndex(x=>x&&x.sp===sp);if(kk>=0){place(st[kk],kk);sp.updateMatrixWorld();st[kk].sh.updateMatrixWorld()}}catch(e){}};
   const sh=new V.Mesh(new V.CircleGeometry(.36,24),new V.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.32,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.scale.set(1,.62,1);sh.position.y=.035;sh.userData.k2d=1;
@@ -48,7 +48,7 @@
     if(s.once){const o=s.once,u=(now-o.t0)/1000/o.dur;if(u>=1)s.once=null;else{a=o.a;i=Math.min(M.a[a].length-1,Math.floor(u*M.a[a].length))}}
     if(!s.once){if(s.mv>0||(G.hop&&G.hop[k])){a='walk';i=Math.floor(t*FPS.walk)%M.a.walk.length}
      else if(p.skip>0&&!p.frz){a='stun';i=Math.floor(t*FPS.stun)%3}
-     else{/* idle: face the enemy, ping-pong */try{const ox=scr(H[1-k].position);if(Math.abs(ox-x)>.02)s.face=ox>=x?1:-1}catch(e){}const L=M.a.idle.length,c=Math.floor(t*FPS.idle)%(L*2-2);i=c<L?c:L*2-2-c}}}
+     else{/* idle: face the enemy, ping-pong */try{const ox=scr(H[1-k].position);if(Math.abs(ox-x)>.02)s.face=ox>=x?1:-1}catch(e){}i=0/* 16 Dec 13:59 (Pix): standing still = one still frame */}}}
    s.cur=a;frame(s,M.a[a][i]);size(s,k)}}
  requestAnimationFrame(tick);
  window.__k2dState=()=>st.map(s=>s&&{a:s.cur,once:s.once&&s.once.a,face:s.face,hgt:s.hgt});
