@@ -11510,13 +11510,15 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
  function skip(o){let p=o;const H=new Set(G.H||[]);while(p&&p!==S){if(H.has(p)||p===G.die||p.isSprite||p.isPoints)return true;const u=p.userData||{};if(u.__bat||u.rig||u.__k2d||u.__k1s||u.__k0s)return true;p=p.parent}return false}
  /* 16 Dec 18:43 (Pix): only the bases and the portals (tiles + island back to normal). Their models count as tile "props"
     (glb / __pcel), so those are included here. */
- const roots=()=>{const r=[];try{(G.tiles||[]).forEach((o,i)=>{if(o&&o.g&&((typeof BASE!=='undefined'&&BASE.includes(i))||(typeof T!=='undefined'&&T[i]==='portal')))r.push(o.g)})}catch(e){}return r};
- function scan(){roots().forEach(R=>R.traverse(o=>{if(!o.isMesh||done.has(o)||o.isSkinnedMesh)return;done.add(o);if(skip(o))return;
+ /* 16 Dec 19:04 (Pix): bases back to normal; portals keep it; the items on the tiles (chests, potions, swords, shop, books, dragons…)
+    get it too but with a much lighter outline (thinner, colour unchanged) */
+ const roots=()=>{const r=[];try{(G.tiles||[]).forEach((o,i)=>{if(!o)return;if(typeof T!=='undefined'&&T[i]==='portal'){if(o.g)r.push([o.g,0])}else if(o.prop)r.push([o.prop,1])})}catch(e){}return r};
+ function scan(){roots().forEach(([R,lite])=>R.traverse(o=>{if(!o.isMesh||done.has(o)||o.isSkinnedMesh)return;done.add(o);if(skip(o))return;
    const ms=Array.isArray(o.material)?o.material:[o.material];
    if(o.geometry&&o.geometry.boundingSphere==null)try{o.geometry.computeBoundingSphere()}catch(e){}
    const r=o.geometry&&o.geometry.boundingSphere?o.geometry.boundingSphere.radius*Math.max(o.scale.x,o.scale.y,o.scale.z):0;
    ms.forEach(m=>{if(!m)return;
-    if(isInk(m)){if(!m.userData.__bdi){m.userData.__bdi=[m.uniforms.uW.value,m.uniforms.uC.value.getHex()];m.uniforms.uW.value*=K.inkMul;m.uniforms.uC.value.setHex(K.ink);inks.add(m)}return}
+    if(isInk(m)){if(!m.userData.__bdi){m.userData.__bdi=[m.uniforms.uW.value,m.uniforms.uC.value.getHex()];if(lite){m.uniforms.uW.value*=.55}else{m.uniforms.uW.value*=K.inkMul;m.uniforms.uC.value.setHex(K.ink)}inks.add(m)}return}
     if(isEdge(m)){if(o.__bdv==null){o.__bdv=o.visible;o.visible=false;edges.add(o)}return}
     if(m.transparent||m.blending!==V.NormalBlending||m.isPointsMaterial||m.isSpriteMaterial||m.isLineBasicMaterial)return;
     if(m.userData&&(m.userData.__hb4||m.userData.__v2p))return;/* heroes */
