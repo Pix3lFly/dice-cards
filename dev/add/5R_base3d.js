@@ -79,7 +79,7 @@
     unpack them and the picture rarely shows. Skipped when the phone asks to save data. window.__b3pre=0 turns it off. */
  (function pre(){if(window.__b3pre===0)return;if(typeof SV==='undefined'||!SV){setTimeout(pre,1000);return}
   const own=ALL.includes(SV.base)?SV.base:'forest';load(own);
-  const c=navigator.connection;if(c&&c.saveData)return;
+  const c=navigator.connection;if(c&&c.saveData)return;/* 18 Dec: phones with little memory (4 GB or less) don't keep the other six bases in memory */if(navigator.deviceMemory&&navigator.deviceMemory<=4)return;
   const urls=[];ALL.filter(k=>k!==own).forEach(k=>{if(N5.includes(k))urls.push('m/nb5_'+k+'.js?v=3','m/nb5_'+k+'.jpg?v=1');else urls.push('m/nb4sq_forest.js?v=6')});
   let i=0;const next=()=>{if(i>=urls.length)return;const u=urls[i++];fetch(u,{cache:'force-cache'}).then(r=>r.ok?r.blob():null).then(b=>{if(b)PRE[u]=b}).catch(()=>{}).then(()=>setTimeout(next,150))};
   setTimeout(next,2500)})();

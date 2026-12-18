@@ -7,7 +7,7 @@
  const R=G.R,V=G.V,S=G.S;if(R.__crisp)return;R.__crisp=1;
  const osp=R.setPixelRatio.bind(R);let want=R.getPixelRatio(),cur=-1;
  /* 16 Dec (Pix): Default board = Test board — on for both boards */const on=()=>window.__crisp!==0;
- const hi=v=>{const d=window.devicePixelRatio||1;if(v<=1&&d>1)return v;return Math.min(3,Math.max(d,2))};
+ const hi=v=>{const d=window.devicePixelRatio||1;if(v<=1&&d>1)return v;return Math.min(window.__prCap||3,3,Math.max(d,2))};/* 18 Dec: __prCap set by 5ZL_perf on slow phones */
  const apply=()=>{const r=on()?hi(want):want;if(r!==cur){cur=r;osp(r)}};
  R.setPixelRatio=function(v){want=v;cur=-1;apply()};
  let mx=4;try{mx=R.capabilities.getMaxAnisotropy()||4}catch(e){}
@@ -18,7 +18,7 @@
  let sh=null;
  const scan=()=>{apply();const o=on();
   S.traverse(n=>{const m=n.material;if(m){(Array.isArray(m)?m:[m]).forEach(mm=>KEYS.forEach(k=>fixT(mm[k])))}
-   if(n.isDirectionalLight&&n.castShadow&&n.shadow){if(n.shadow.__crO===undefined)n.shadow.__crO=n.shadow.mapSize.x;const sz=o?4096:n.shadow.__crO;
+   if(n.isDirectionalLight&&n.castShadow&&n.shadow){if(n.shadow.__crO===undefined)n.shadow.__crO=n.shadow.mapSize.x;const sz=o?(window.__shCap||4096):n.shadow.__crO;
     if(n.shadow.mapSize.x!==sz){n.shadow.mapSize.set(sz,sz);if(n.shadow.map){n.shadow.map.dispose();n.shadow.map=null}}}})};
  setInterval(scan,1500);scan();
 })();

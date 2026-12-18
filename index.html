@@ -10510,7 +10510,7 @@ const st=document.createElement('style');st.textContent='#menu .fr3.rq.out .ff{c
     unpack them and the picture rarely shows. Skipped when the phone asks to save data. window.__b3pre=0 turns it off. */
  (function pre(){if(window.__b3pre===0)return;if(typeof SV==='undefined'||!SV){setTimeout(pre,1000);return}
   const own=ALL.includes(SV.base)?SV.base:'forest';load(own);
-  const c=navigator.connection;if(c&&c.saveData)return;
+  const c=navigator.connection;if(c&&c.saveData)return;/* 18 Dec: phones with little memory (4 GB or less) don't keep the other six bases in memory */if(navigator.deviceMemory&&navigator.deviceMemory<=4)return;
   const urls=[];ALL.filter(k=>k!==own).forEach(k=>{if(N5.includes(k))urls.push('m/nb5_'+k+'.js?v=3','m/nb5_'+k+'.jpg?v=1');else urls.push('m/nb4sq_forest.js?v=6')});
   let i=0;const next=()=>{if(i>=urls.length)return;const u=urls[i++];fetch(u,{cache:'force-cache'}).then(r=>r.ok?r.blob():null).then(b=>{if(b)PRE[u]=b}).catch(()=>{}).then(()=>setTimeout(next,150))};
   setTimeout(next,2500)})();
@@ -11227,7 +11227,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
  const R=G.R,V=G.V,S=G.S;if(R.__crisp)return;R.__crisp=1;
  const osp=R.setPixelRatio.bind(R);let want=R.getPixelRatio(),cur=-1;
  /* 16 Dec (Pix): Default board = Test board — on for both boards */const on=()=>window.__crisp!==0;
- const hi=v=>{const d=window.devicePixelRatio||1;if(v<=1&&d>1)return v;return Math.min(3,Math.max(d,2))};
+ const hi=v=>{const d=window.devicePixelRatio||1;if(v<=1&&d>1)return v;return Math.min(window.__prCap||3,3,Math.max(d,2))};/* 18 Dec: __prCap set by 5ZL_perf on slow phones */
  const apply=()=>{const r=on()?hi(want):want;if(r!==cur){cur=r;osp(r)}};
  R.setPixelRatio=function(v){want=v;cur=-1;apply()};
  let mx=4;try{mx=R.capabilities.getMaxAnisotropy()||4}catch(e){}
@@ -11238,7 +11238,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
  let sh=null;
  const scan=()=>{apply();const o=on();
   S.traverse(n=>{const m=n.material;if(m){(Array.isArray(m)?m:[m]).forEach(mm=>KEYS.forEach(k=>fixT(mm[k])))}
-   if(n.isDirectionalLight&&n.castShadow&&n.shadow){if(n.shadow.__crO===undefined)n.shadow.__crO=n.shadow.mapSize.x;const sz=o?4096:n.shadow.__crO;
+   if(n.isDirectionalLight&&n.castShadow&&n.shadow){if(n.shadow.__crO===undefined)n.shadow.__crO=n.shadow.mapSize.x;const sz=o?(window.__shCap||4096):n.shadow.__crO;
     if(n.shadow.mapSize.x!==sz){n.shadow.mapSize.set(sz,sz);if(n.shadow.map){n.shadow.map.dispose();n.shadow.map=null}}}})};
  setInterval(scan,1500);scan();
 })();
@@ -11698,5 +11698,34 @@ html.ls5 body #menu.v2 .mpop>.uc.p9,body #menu .mpop>.uc.p9{overflow:visible!imp
    if(Math.abs(z-z0)>.01)uc.style.zoom=z<1?z.toFixed(3):'';
   })}catch(e){console.warn('prof9',e)}}
  let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;deco()})}).observe(document.getElementById('menu'),{childList:true,subtree:true});deco();
+})();
+</script><script id="v4_5ZL_perf">/* 18 Dec (Pix: "weak phone pass") — keeps the board smooth on slow phones without changing anything on good ones.
+   During a match the frame rate is measured every 4 s. If it stays under 40 fps, the board drops one step:
+     step 0  full sharpness (screen resolution up to 3x, 4096 shadows)  ← every phone starts here
+     step 1  2x resolution
+     step 2  2x resolution, 2048 shadows
+     step 3  1.5x resolution, 2048 shadows
+   The step is remembered on this phone (localStorage dc_perf); each new session first tries one step sharper again.
+   Phones with 4 GB memory or less also get the big base/portal textures at 2048 instead of 4096 (a quarter of the memory —
+   the board going blank after reopening the game is usually a phone running out of graphics memory).
+   window.__perf=0 turns it all off. window.__perfStep(n) forces a step (testing). */
+(function w(){if(window.__perf===0)return;
+ const CAPS=[[3,4096],[2,4096],[2,2048],[1.5,2048]];
+ let step=0;try{const s=+localStorage.getItem('dc_perf');if(s>0)step=Math.max(0,Math.min(3,s)-1)}catch(e){}
+ const set=n=>{step=Math.max(0,Math.min(3,n));window.__prCap=CAPS[step][0];window.__shCap=CAPS[step][1];window.__perfNow=step;try{localStorage.setItem('dc_perf',String(step))}catch(e){}};
+ set(step);window.__perfStep=set;
+ /* frame-rate watch, only while a match is on screen */
+ const live=()=>{try{return typeof P!=='undefined'&&P&&!over&&document.visibilityState==='visible'&&!document.documentElement.classList.contains('mnOn')}catch(e){return false}};
+ let n=0,t0=0,low=0,last=0;
+ const loop=t=>{requestAnimationFrame(loop);if(!live()){t0=0;return}
+  if(!t0){t0=t;n=0;return}n++;const dt=t-t0;if(dt<4000)return;const fps=n*1000/dt;t0=t;n=0;
+  if(fps<40&&step<3&&t-last>6000){low++;if(low>=2){low=0;last=t;set(step+1)}}else low=0};
+ requestAnimationFrame(loop);
+ /* smaller textures on low-memory phones */
+ const weak=()=>(navigator.deviceMemory&&navigator.deviceMemory<=4)||step>=2;
+ (function wrap(){const o=window.__texJ;if(!o){setTimeout(wrap,300);return}if(o.__pf)return;
+  const nw=(u,cb,k)=>{const t=o(u,tt=>{try{const im=tt.image;if(weak()&&im&&im.width>2048){const s=2048/Math.max(im.width,im.height),c=document.createElement('canvas');
+      c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);tt.image=c;tt.needsUpdate=true}}catch(e){}if(cb)cb(tt)},k);return t};
+  nw.__pf=1;window.__texJ=nw})();
 })();
 </script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
