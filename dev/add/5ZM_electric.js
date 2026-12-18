@@ -59,15 +59,18 @@
    document.body.appendChild(g);const box0=document.createElement('div');g.appendChild(box0);
    zapAt(r,c);/* zapAt puts the box in <body>; move it inside the #hand ghost so the card keeps its look */const b=document.body.lastElementChild;if(b&&b.classList.contains('zfx')){g.appendChild(b)}setTimeout(()=>g.remove(),2100*(window.__zapK||1))}catch(e){}};
  /* enemy card: a card back next to the enemy panel */
- function zapEnemy(){try{const h=document.querySelector('#hud .hc.e')||document.querySelector('#hud');if(!h)return;const r=h.getBoundingClientRect();const w=Math.min(64,innerWidth*.14),hh=w*1.4;
-   const rect={left:r.left+r.width/2-w/2,top:r.bottom+8,width:w,height:hh};const bk=document.createElement('div');bk.className='zbk';bk.textContent='?';zapAt(rect,bk)}catch(e){}}
+ function zapEnemy2(){zapEnemy(1)}
+ function zapEnemy(two){try{const h=document.querySelector('#hud .hc.e')||document.querySelector('#hud');if(!h)return;const r=h.getBoundingClientRect();const w=Math.min(64,innerWidth*.14),hh=w*1.4;
+   const rect={left:r.left+r.width/2-w/2-(two?w+8:0),top:r.bottom+8,width:w,height:hh};const bk=document.createElement('div');bk.className='zbk';bk.textContent='?';zapAt(rect,bk)}catch(e){}}
 
  /* ---------- the base effect ---------- */
  const _bf=bfx;bfx=function(i,land){const p=P&&P[i];if(!p||p.bt!=='electric')return _bf.apply(this,arguments);
   const o=P[1-i],nm='Electric base';
-  if(land){if(!o.jail){o.skip=Math.max(o.skip||0,1);try{lab(1-i,[['Stunned','#ffd166']])}catch(e){}}toast(i,nm+': foe stunned','#fff27a');return}
-  const pool=o.hand.map((c,k)=>k).filter(k=>!o.hand[k].spx);if(!pool.length){toast(i,nm+': no card to destroy','#fff27a');return}
-  const k=pool[Math.floor(Math.random()*pool.length)];
-  if(1-i===0){window.__zapT=Date.now()+1500}else zapEnemy();
-  o.hand.splice(k,1);  try{lab(1-i,[['Card destroyed','#9fe3ff']])}catch(e){}toast(i,nm+': card destroyed','#fff27a');try{render()}catch(e){}};
+  /* 19 Dec (Pix): base level 4 → pass destroys 2 cards, level 5 → landing stuns 2 turns (your own level; the AI's base is level 1) */
+  const L=i===0?((SV.blv&&SV.blv.electric)||1):1,nC=L>=4?2:1,nT=L>=5?2:1;
+  if(land){if(!o.jail){o.skip=Math.max(o.skip||0,nT);try{lab(1-i,[['Stunned'+(nT>1?' x'+nT:''),'#ffd166']])}catch(e){}}toast(i,nm+': foe stunned','#fff27a');return}
+  let done=0;for(let n=0;n<nC;n++){const pool=o.hand.map((c,k)=>k).filter(k=>!o.hand[k].spx);if(!pool.length)break;
+   const k=pool[Math.floor(Math.random()*pool.length)];o.hand.splice(k,1);done++}
+  if(!done){toast(i,nm+': no card to destroy','#fff27a');return}
+  if(1-i===0){window.__zapT=Date.now()+1500;window.__zapN=done}else{zapEnemy();if(done>1)setTimeout(zapEnemy2,140)}  try{lab(1-i,[['Card destroyed','#9fe3ff']])}catch(e){}toast(i,nm+': card destroyed','#fff27a');try{render()}catch(e){}};
 })();

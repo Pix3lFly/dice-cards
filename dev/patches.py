@@ -261,6 +261,10 @@ def apply(s):
  ('electric base v2 text','electric:`Pass: foe stunned ${v.p} turn · Land: stunned ${v.l} turns`','electric:`Pass: foe loses ${v.p} card · Land: foe stunned ${v.l} turn`'),
 
  ('electric base v2 old text',"d:'Pass: the foe is stunned for 1 turn · Land: stunned for 2 turns'","d:'Pass: the foe loses 1 card · Land: stunned for 1 turn'"),
+
+ ('electric base v3 numbers','electric:L=>({p:1,l:1})','electric:L=>({p:L>=4?2:1,l:L>=5?2:1})'),
+
+ ('electric base v3 text','electric:`Pass: foe loses ${v.p} card · Land: foe stunned ${v.l} turn`',"electric:`Pass: foe loses ${v.p} card${v.p>1?'s':''} · Land: foe stunned ${v.l} turn${v.l>1?'s':''}`"),
 ] if len(t)>3 else 1
         c=s.count(o)
         assert c==k, f'patch "{n}": found {c} times'
