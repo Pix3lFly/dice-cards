@@ -1,4 +1,4 @@
-# Dice Cards — Version 4 dev kit (not used by the game)
+# Dice Cards — Version 4 dev kit (OLD, not used — see the README in the main folder)
 
 - `add/` — the V4 add-ons. The game = the V3 game (`base.html`) + these files, each in its own
   `<script id="v4_NN">` / `<style id="v4_NN">` before `</body>` (`build.py`).
