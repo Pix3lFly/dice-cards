@@ -1,3 +1,5 @@
+/* 18 Dec: debug reports and cheat alerts use ids <uid>_<UTC day>_<n> so one player can add at most 10 / 30 a day (rules v14) */
+window.capId=window.capId||function(n){try{return window.__FRON.uid+'_'+Math.floor(Date.now()/864e5)+'_'+Math.floor(Math.random()*n)}catch(e){return 'x'}};
 /* V4: owner + moderator panel, bans, warnings, redeem codes, rankings, cheat alerts, guild editing, staff chat.
    Owners = the two UIDs below (the Firestore rules check the same UIDs, so nobody else can do owner things even by editing the page).
    Moderators = players with a mods/{uid} document (owners add / remove them). Every staff action goes to modlog. */
@@ -27,7 +29,7 @@ window.__dbgOK=()=>{try{return ON()&&isOwner()}catch(e){return false}};
  if(ON()&&isOwner()){const L=Q.splice(0);L.forEach(x=>{try{window.__dbg&&0}catch(e){}});return}
  if(!ON()||n>=25)return;const L=Q.splice(0).filter(x=>{const k=x.m.slice(0,160);if(sent.has(k))return false;sent.add(k);return true});if(!L.length)return;n++;
  let ver='';try{ver=(document.querySelector('script[id^=v4_]')?'v4':'')+' '+(window.__V4B||'')}catch(e){}
- db().collection('debug').doc(rid()).set({uid:UID(),name:myName(),num:(FR.prof&&FR.prof.num)||'',ua:navigator.userAgent.slice(0,160),scr:innerWidth+'x'+innerHeight,app:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),t:Date.now(),lines:L.map(x=>new Date(x.t).toISOString().slice(11,19)+' '+x.m).join('\n').slice(0,4000)}).catch(e=>console.log('debug up',e&&e.code))}catch(e){}},15000)})();
+ db().collection('debug').doc(capId(10)).set({uid:UID(),name:myName(),num:(FR.prof&&FR.prof.num)||'',ua:navigator.userAgent.slice(0,160),scr:innerWidth+'x'+innerHeight,app:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),t:Date.now(),lines:L.map(x=>new Date(x.t).toISOString().slice(11,19)+' '+x.m).join('\n').slice(0,4000)}).catch(e=>console.log('debug up',e&&e.code))}catch(e){}},15000)})();
 /* ---------- owner player number ---------- */
 let numBusy=false;
 async function ownerNum(){const u=UID(),want=OWN[u];if(!want||numBusy||!FR.prof||FR.prof.num===want)return;numBusy=true;
@@ -95,7 +97,7 @@ function track(){if(!ON()||isOwner())return;const s=snap(),now=Date.now();
  LAST=s;SAMP.push({t:now,...s});SAMP=SAMP.filter(x=>now-x.t<=10*60e3);
  Object.keys(LIM).forEach(k=>{const lo=SAMP.reduce((a,x)=>Math.min(a,x[k]),s[k]),gain=s[k]-lo;if(gain>=LIM[k][0]&&now-(ALT[k]||0)>30*60e3){ALT[k]=now;
   const rec=LOG.filter(x=>now-x.t<=10*60e3).slice(-20);
-  db().collection('alerts').doc(rid()).set({uid:UID(),name:myName(),num:(FR.prof&&FR.prof.num)||'',kind:LIM[k][1],amt:gain,from:lo,to:s[k],t:now,log:JSON.stringify(rec)}).catch(e=>console.log('alert',e&&e.code))}})}
+  db().collection('alerts').doc(capId(30)).set({uid:UID(),name:myName(),num:(FR.prof&&FR.prof.num)||'',kind:LIM[k][1],amt:gain,from:lo,to:s[k],t:now,log:JSON.stringify(rec)}).catch(e=>console.log('alert',e&&e.code))}})}
 const _si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){const r=_si.apply(this,arguments);if(k==='dc7'&&this===window.localStorage){try{track()}catch(e){}}return r};
 window.addEventListener('dc-synced',()=>{LAST=null;SAMP=[];LOG=[]});
 
