@@ -255,7 +255,13 @@ def tile_model(s):
 def apply(s):
     s=tile_model(s)
     for t in P:
-        n,o,w=t[:3];k=t[3] if len(t)>3 else 1
+        n,o,w=t[:3];k=t[3
+ ('electric base v2 numbers','electric:L=>({p:1,l:2+(L>=5?1:0)})','electric:L=>({p:1,l:1})'),
+
+ ('electric base v2 text','electric:`Pass: foe stunned ${v.p} turn · Land: stunned ${v.l} turns`','electric:`Pass: foe loses ${v.p} card · Land: foe stunned ${v.l} turn`'),
+
+ ('electric base v2 old text',"d:'Pass: the foe is stunned for 1 turn · Land: stunned for 2 turns'","d:'Pass: the foe loses 1 card · Land: stunned for 1 turn'"),
+] if len(t)>3 else 1
         c=s.count(o)
         assert c==k, f'patch "{n}": found {c} times'
         s=s.replace(o,w)

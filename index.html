@@ -952,7 +952,7 @@ function closeHelp(){$('help').style.display='none';document.querySelectorAll('.
 function openHelp(){$('help').innerHTML='<div class="uc qg"><b class="qt">Board tiles</b><div class="ql"><div class="qr"><span>⚔️</span><b>Sword</b><em>hit your enemy</em></div><div class="qr"><span>❤️</span><b>Potion</b><em>+4 HP</em></div><div class="qr"><span>💰</span><b>Gold sack</b><em>+5 gold</em></div><div class="qr"><span>💥</span><b>Trap</b><em>−3 HP</em></div><div class="qr"><span>🎁</span><b>Chest</b><em>free card</em></div><div class="qr"><span>👹</span><b>Monster</b><em>win the roll to level up</em></div><div class="qr"><span>🛒</span><b>Shop</b><em>buy cards</em></div><div class="qr"><span>📖</span><b>Magic book</b><em>random spell</em></div><div class="qs"></div><div class="qr"><span>🌀</span><b>Portal</b><em>jump to the other portal</em></div><div class="qr"><span>🏰</span><b>Your base</b><em>level up</em></div><div class="qr"><span>⛓️</span><b>Enemy base</b><em>you go to jail</em></div></div><div class="qc">Tap anywhere to close</div></div>';$('help').style.display='flex';
  const hc=document.querySelectorAll('#hud .hc'),ov=(el,t)=>{if(!el||(el.style&&el.style.display==='none'))return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='hl';d.textContent=t;d.style.left=r.left+'px';d.style.top=r.top+'px';d.style.width=Math.max(r.width,120)+'px';d.style.height=Math.max(r.height,44)+'px';document.body.appendChild(d)};
  ov(hc[0],'Player stats');ov(hc[1],'Opponent stats');ov($('tb'),'Turn details / timer');ov($('hand'),'Dice cards');ov(LOGO?$('log'):$('logt'),'Turn history')}
-const BASES={forest:{n:'Forest',e:'🌲',d:'Pass: heal 2 HP · Land: heal 6 HP'},mine:{n:'Mine',e:'⛏️',d:'Pass: +4 gold · Land: +10 gold'},fire:{n:'Fire',e:'🔥',d:'Pass: 1 tile ahead of the foe burns · Land: 3 burning tiles'},ice:{n:'Ice',e:'❄️',d:'Pass: the foe loses a card · Land: the foe is slowed for 2 turns'},castle:{n:'Castle',e:'🏰',d:'Pass: +1 AP · Land: +2 AP'},electric:{n:'Electric',e:'⚡',d:'Pass: the foe is stunned for 1 turn · Land: stunned for 2 turns'},market:{n:'Market',e:'🛍️',d:'Pass: +3 gold · Land: the shop opens at 30% off'}};
+const BASES={forest:{n:'Forest',e:'🌲',d:'Pass: heal 2 HP · Land: heal 6 HP'},mine:{n:'Mine',e:'⛏️',d:'Pass: +4 gold · Land: +10 gold'},fire:{n:'Fire',e:'🔥',d:'Pass: 1 tile ahead of the foe burns · Land: 3 burning tiles'},ice:{n:'Ice',e:'❄️',d:'Pass: the foe loses a card · Land: the foe is slowed for 2 turns'},castle:{n:'Castle',e:'🏰',d:'Pass: +1 AP · Land: +2 AP'},electric:{n:'Electric',e:'⚡',d:'Pass: the foe loses 1 card · Land: stunned for 1 turn'},market:{n:'Market',e:'🛍️',d:'Pass: +3 gold · Land: the shop opens at 30% off'}};
 if(!SV.base||!BASES[SV.base])SV.base='forest';
 function bfx(i,land){const p=P[i],o=P[1-i],b=p.bt;if(!b||!BASES[b])return;const nm=BASES[b].n+' base';
  if(b==='forest')heal(i,land?6:2);
@@ -1012,8 +1012,8 @@ const _sk3=sk;sk=function(k){const p=P[k];if(B(p,'immune')){p.slow=p.burn=p.curs
 const _i9=init;init=function(){_i9();P.forEach(p=>{p.bf={}});render()};
 /* ===== base levels, compact hero window, collection tabs, journal, fit-to-screen ===== */
 SV.blv=SV.blv||{};const BL=b=>SV.blv[b]||1,BCOST=[0,150,300,600,1200];
-const BN={forest:L=>({p:2+(L-1),l:6+2*(L-1)}),mine:L=>({p:4+2*(L-1),l:10+3*(L-1)}),fire:L=>({p:L>=4?2:1,l:3+(L>=3?1:0)+(L>=5?1:0)}),ice:L=>({p:L>=3?2:1,l:2+(L>=3?1:0)+(L>=5?1:0)}),castle:L=>({p:L>=4?2:1,l:2+(L>=3?1:0)+(L>=5?1:0)}),electric:L=>({p:1,l:2+(L>=5?1:0)}),market:L=>({p:3+(L-1),l:30+5*(L-1)})};
-function bdesc(b,L){const v=BN[b](L);return {forest:`Pass: heal ${v.p} HP · Land: heal ${v.l} HP`,mine:`Pass: +${v.p} gold · Land: +${v.l} gold`,fire:`Pass: ${v.p} burning tile${v.p>1?'s':''} ahead of the foe · Land: ${v.l} burning tiles`,ice:`Pass: foe loses ${v.p} card${v.p>1?'s':''} · Land: foe slowed ${v.l} turns`,castle:`Pass: +${v.p} AP · Land: +${v.l} AP`,electric:`Pass: foe stunned ${v.p} turn · Land: stunned ${v.l} turns`,market:`Pass: +${v.p} gold · Land: shop ${v.l}% off`}[b]}
+const BN={forest:L=>({p:2+(L-1),l:6+2*(L-1)}),mine:L=>({p:4+2*(L-1),l:10+3*(L-1)}),fire:L=>({p:L>=4?2:1,l:3+(L>=3?1:0)+(L>=5?1:0)}),ice:L=>({p:L>=3?2:1,l:2+(L>=3?1:0)+(L>=5?1:0)}),castle:L=>({p:L>=4?2:1,l:2+(L>=3?1:0)+(L>=5?1:0)}),electric:L=>({p:1,l:1}),market:L=>({p:3+(L-1),l:30+5*(L-1)})};
+function bdesc(b,L){const v=BN[b](L);return {forest:`Pass: heal ${v.p} HP · Land: heal ${v.l} HP`,mine:`Pass: +${v.p} gold · Land: +${v.l} gold`,fire:`Pass: ${v.p} burning tile${v.p>1?'s':''} ahead of the foe · Land: ${v.l} burning tiles`,ice:`Pass: foe loses ${v.p} card${v.p>1?'s':''} · Land: foe slowed ${v.l} turns`,castle:`Pass: +${v.p} AP · Land: +${v.l} AP`,electric:`Pass: foe loses ${v.p} card · Land: foe stunned ${v.l} turn`,market:`Pass: +${v.p} gold · Land: shop ${v.l}% off`}[b]}
 bfx=function(i,land){const p=P[i],o=P[1-i],b=p.bt;if(!b||!BN[b])return;const v=BN[b](i===0?BL(b):1),nm=BASES[b].n+' base',n0=land?v.l:v.p;
  if(b==='forest')heal(i,n0);
  else if(b==='mine'){p.gold+=n0;toast(i,nm+': +'+n0+' Gold','#ffd166')}
@@ -10637,7 +10637,7 @@ html.lsg #tut3 .bx[data-ls="9"]{width:210px!important}
  setInterval(deco,1000);
 }catch(e){console.warn('v5 herostat',e)}})();
 </script><script id="v4_5U_cards8">/* v5 (10 Dec, Pix): 8 new special cards.
-   3 points: Pickpocket, Mirror, Overcharge, Second wind, Summon.  4 points (Extreme): Time warp, Lockdown, Earthquake.
+   2 points (18 Dec): Pickpocket, Time warp (no longer Extreme).  3 points: Mirror, Overcharge, Second wind, Summon.  4 points (Extreme): Lockdown, Earthquake.
    Rules run on the phone whose turn it is (live matches stream the state), so random parts are fine.
    Card pictures: painted placeholders (emoji on a coloured card) until Pix has real art — set window.__CARD8ART[id]=url to swap. */
 (function w(){if(typeof CAT==='undefined'||typeof ST==='undefined'||typeof DEBUFF==='undefined'||typeof attack!=='function'||typeof next!=='function'||typeof addS!=='function'||typeof shuf!=='function'){setTimeout(w,300);return}
@@ -10647,14 +10647,14 @@ try{
  const say=(i,t,col)=>{try{lab(i,[[t,col]])}catch(e){}};
  const free=q=>T[q]!=='base'&&T[q]!=='portal';
  CAT.push(
-  {id:'pick',n:'Pickpocket',h:'steal a random foe card',a:'🧤',cost:3,fx:i=>{const p=P[i],o=P[1-i];if(!o.hand.length){say(1-i,'Empty hand','#ffffff');return}
+  {id:'pick',n:'Pickpocket',h:'steal a random foe card',a:'🧤',cost:2,fx:i=>{const p=P[i],o=P[1-i];if(!o.hand.length){say(1-i,'Empty hand','#ffffff');return}
     const c=o.hand.splice(Math.floor(Math.random()*o.hand.length),1)[0];if(p.hand.length<6)p.hand.push(c);else p.disc.push(c);log(p.name+' steals a card from '+o.name+'!');say(1-i,'Card stolen!','#ff8a7e')}},
   {id:'mirror',n:'Mirror',h:'bounce the foe’s next special back (3 turns)',a:'🪞',cost:3,fx:i=>addS(i,'mirror',3)},
   {id:'overch',n:'Overcharge',h:'next attack ×2 (3 turns)',a:'🔋',cost:3,fx:i=>addS(i,'overch',3)},
   {id:'swind',n:'Second wind',h:'+6 HP and remove bad effects',a:'🌬️',cost:3,fx:i=>{const p=P[i];p.bf=p.bf||{};DEBUFF.forEach(x=>{p.bf[x]=0});p.slow=p.burn=p.curse=p.ent=0;say(i,'Cleansed!','#6fe39a');heal(i,6)}},
   {id:'summon',n:'Summon',h:'monsters on 3 tiles ahead of the foe',a:'👹',cost:3,fx:i=>{const o=P[1-i];let n=0;
     for(let d=1;d<24&&n<3;d++){const q=(o.pos+d)%24;if(free(q)&&T[q]!=='mon'&&P[0].pos!==q&&P[1].pos!==q){T[q]='mon';n++}}log('👹 Monsters appear ahead of '+o.name+'!');say(1-i,'Monsters ahead!','#ff8a7e')}},
-  {id:'ex5',x:1,n:'Time warp',h:'take an extra turn',a:'⏳',cost:4,fx:i=>{P[i].xturn=1;say(i,'Extra turn!','#ffd166')}},
+  {id:'ex5',n:'Time warp',h:'take an extra turn',a:'⏳',cost:3,fx:i=>{P[i].xturn=1;say(i,'Extra turn!','#ffd166')}},
   {id:'ex6',x:1,n:'Lockdown',h:'send the foe to jail',a:'⛓️',cost:4,fx:i=>{const p=P[i],o=P[1-i];if(o.jail){say(1-i,'Already jailed','#ffffff');return}
     o.via=o.pos;o.wf=i;o.pos=p.base;o.jail=1;o.fails=0;o.esc=null;log(o.name+' is thrown into jail!');say(1-i,'Jailed!','#ff8a7e')}},
   {id:'ex7',x:1,n:'Earthquake',h:'shuffle the board tiles',a:'🌋',cost:4,fx:i=>{const ix=[];for(let q=0;q<24;q++)if(free(q)&&T[q])ix.push(q);
@@ -11187,7 +11187,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
     if(snap&&gid===lastG){const cnt={};now.forEach(k=>cnt[k]=(cnt[k]||0)+1);skip.forEach(k=>cnt[k]=(cnt[k]||0)+1);
      const gone=[];snap.forEach(x=>{if(!x.k||!x.r.width||/^sp_/.test(x.k))return;if(cnt[x.k]>0)cnt[x.k]--;else gone.push(x)});
      const kept=snap.length-gone.length;if(gone.length>=2&&kept<=0&&now.length>0)gone.length=0;/* whole hand swapped (new deal / new match): no fx */
-     const burn=Date.now()<burnT;gone.forEach((x,n)=>setTimeout(()=>fxCard(x,burn),n*120))}
+     const burn=Date.now()<burnT,zap=Date.now()<(window.__zapT||0);if(zap)window.__zapT=0;gone.forEach((x,n)=>setTimeout(()=>zap&&n===0&&window.__zapFx?window.__zapFx(x.e,x.r):fxCard(x,burn),n*120))}
     skip=[];last=now;if(lastG!==gid||P[0]!==lastP)tNew=Date.now();lastG=gid;lastP=P[0]}catch(e){}return out};
   /* the card's looks come from "#hand .c" rules: the copies live in a second, click-through "#hand" box laid over the screen
      (added at the end of the page, so getElementById('hand') still finds the real hand) */
@@ -11729,5 +11729,78 @@ html.ls5 body #menu.v2 .mpop>.uc.p9,body #menu .mpop>.uc.p9{overflow:visible!imp
   const nw=(u,cb,k)=>{const t=o(u,tt=>{try{const im=tt.image;if(weak()&&im&&im.width>2048){const s=2048/Math.max(im.width,im.height),c=document.createElement('canvas');
       c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);tt.image=c;tt.needsUpdate=true}}catch(e){}if(cb)cb(tt)},k);return t};
   nw.__pf=1;window.__texJ=nw})();
+})();
+</script><script id="v4_5ZM_electric">/* 18 Dec (Pix): Electric base reworked.
+   Pass your Electric base: one enemy card is destroyed — a small lightning bolt hits the card and slowly spreads
+   over it until the card breaks apart.   Land on it: the enemy is stunned for 1 turn.
+   (Base levels: Electric no longer changes with its level — always 1 card / 1 turn.)
+   Your cards: the zap plays on the real card in your hand. Enemy cards: a card back pops up by the enemy's panel and is zapped. */
+(function w(){if(typeof bfx!=='function'||typeof P==='undefined'||typeof BASES==='undefined'||!window.__ARD){setTimeout(w,400);return}
+ if(window.__elec2)return;window.__elec2=1;
+ try{BASES.electric.d='Pass: the foe loses 1 card · Land: stunned for 1 turn'}catch(e){}
+ const D=window.__ARD,add=(k,v)=>{if(!D[k])D[k]=v};
+ [['Land: foe stunned # turn','الوقوف: الخصم مصعوق # دور'],['<i>💚</i>Land: foe stunned # turn','<i>💚</i>الوقوف: الخصم مصعوق # دور'],
+  ['<i>💚</i>Pass: foe loses # card','<i>💚</i>المرور: الخصم يخسر # بطاقة'],
+  ['<b>Electric Lv #:</b> Pass: foe loses # card · Land: foe stunned # turn','<b>الكهرباء مستوى #:</b> المرور: الخصم يخسر # بطاقة · الوقوف: الخصم مصعوق # دور'],
+  ['<b>⚡ Electric (Lv #)</b>: Pass: foe loses # card · Land: foe stunned # turn','<b>⚡ الكهرباء (مستوى #)</b>: المرور: الخصم يخسر # بطاقة · الوقوف: الخصم مصعوق # دور'],
+  ['Pass: foe loses # card · Land: foe stunned # turn','المرور: الخصم يخسر # بطاقة · الوقوف: الخصم مصعوق # دور'],
+  ['Pass: the foe loses # card · Land: stunned for # turn','المرور: الخصم يخسر # بطاقة · الوقوف: مصعوق لمدة # دور'],
+  ['<b>⚡ Electric</b>: Pass: the foe loses # card · Land: stunned for # turn','<b>⚡ الكهرباء</b>: المرور: الخصم يخسر # بطاقة · الوقوف: مصعوق لمدة # دور'],
+  ['Electric base: card destroyed','قاعدة الكهرباء: تم تدمير بطاقة'],['Card destroyed','تم تدمير بطاقة'],['⚡ Zapped!','⚡ صعقة!']].forEach(([k,v])=>add(k,v));
+
+ /* ---------- the zap animation ---------- */
+ const st=document.createElement('style');st.textContent=`
+.zfx{position:fixed;z-index:9400;pointer-events:none}
+.zfx>.zc{position:absolute;inset:0;margin:0!important;transform:none!important;animation:zCard 1.9s linear forwards}
+@keyframes zCard{0%{filter:none}8%{filter:brightness(2.2) saturate(.4)}14%{filter:none}40%{filter:brightness(1.15) hue-rotate(-20deg) saturate(.7)}
+ 70%{filter:brightness(1.6) saturate(.3) contrast(1.3);opacity:1;transform:scale(1)}82%{filter:brightness(3) saturate(0);opacity:1}100%{filter:brightness(4) saturate(0);opacity:0;transform:scale(.92)}}
+.zfx>canvas{position:absolute;left:-15%;top:-12%;width:130%;height:124%}
+.zfx>.zbk{position:absolute;inset:0;border-radius:9px;border:2px solid #f0c040;background:linear-gradient(160deg,#3a2a7a,#1b1240);box-shadow:0 3px 10px #0008;display:grid;place-items:center;font:700 22px system-ui;color:#ffd84a;animation:zCard 1.9s linear forwards}
+.zfx .zsp{position:absolute;width:4px;height:4px;border-radius:50%;background:#e9f6ff;box-shadow:0 0 8px #7fd0ff,0 0 3px #fff;opacity:0;animation:zSp .7s ease-out forwards}
+@keyframes zSp{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--sx),var(--sy))}}`;
+ document.head.appendChild(st);
+ function bolt(ctx,x0,y0,x1,y1,dep,out){const segs=[[x0,y0]];const n=8;for(let k=1;k<n;k++){const t=k/n;segs.push([x0+(x1-x0)*t+(Math.random()-.5)*22,y0+(y1-y0)*t+(Math.random()-.5)*22])}segs.push([x1,y1]);out.push(segs);
+  if(dep>0)for(let k=2;k<n-1;k+=2)if(Math.random()<.55){const [bx,by]=segs[k];const a=Math.atan2(y1-y0,x1-x0)+(Math.random()-.5)*2.2,L=25+Math.random()*40;bolt(ctx,bx,by,bx+Math.cos(a)*L,by+Math.sin(a)*L,dep-1,out)}}
+ function zapAt(rect,inner){const box=document.createElement('div');box.className='zfx';box.style.cssText+=`left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
+  inner.classList.add('zc');if(window.__zapK)inner.style.animationDuration=(1.9*window.__zapK)+'s';box.appendChild(inner);const cv=document.createElement('canvas');const W=cv.width=Math.round(rect.width*1.3*2),H=cv.height=Math.round(rect.height*1.24*2);box.appendChild(cv);
+  (document.body).appendChild(box);const ctx=cv.getContext('2d');const ox=W*.115,oy=H*.097,cw=W*.77,ch=H*.806;
+  /* the strike lands at the top, then new bolts keep spreading further over the card */
+  const hitX=ox+cw*(.3+Math.random()*.4),hitY=oy+ch*.08;const paths=[];const t0=performance.now();let lastAdd=0;
+  const add=f=>{const n=paths.length;const sx=n?paths[Math.floor(Math.random()*n)].pts:null;let x=hitX,y=hitY;if(sx){const q=sx[Math.floor(Math.random()*sx.length)];x=q[0];y=q[1]}
+   const reach=.25+f*.9;const a=Math.PI/2+(Math.random()-.5)*2.4,L=Math.min(cw,ch)*reach*(.5+Math.random()*.5);const out=[];bolt(ctx,x,y,Math.max(ox,Math.min(ox+cw,x+Math.cos(a)*L)),Math.max(oy,Math.min(oy+ch,y+Math.sin(a)*L)),1,out);
+   out.forEach(pts=>paths.push({pts,b:performance.now()}))};
+  /* the first strike comes from above the card */
+  const first=[];bolt(ctx,hitX+(Math.random()-.5)*30,-10,hitX,hitY,0,first);first.forEach(pts=>paths.push({pts,b:t0,big:1}));
+  const CL=q=>[Math.max(ox-6,Math.min(ox+cw+6,q[0])),Math.max(-20,Math.min(oy+ch+6,q[1]))];paths.forEach(p=>{if(!p.c){p.pts=p.pts.map(CL);p.c=1}});
+  const draw=()=>{paths.forEach(p=>{if(!p.c){p.pts=p.pts.map(CL);p.c=1}});const t=(performance.now()-t0)/(window.__zapK||1);ctx.clearRect(0,0,W,H);const f=Math.min(1,t/1500);
+   if(t<1550&&t-lastAdd>(f<.5?110:70)){lastAdd=t;add(f);if(f>.4)add(f)}
+   const fade=t>1550?Math.max(0,1-(t-1550)/350):1;ctx.lineCap='round';ctx.lineJoin='round';
+   paths.forEach(p=>{const age=t-(p.b-t0);const life=p.big?380:700;let a=age<life?1:Math.max(.25,1-(age-life)/500);if(p.big&&age>life)a=0;a*=fade;if(a<=0)return;
+    const flick=.75+Math.random()*.25;ctx.globalAlpha=a*flick;
+    ctx.strokeStyle='#5ab8ff';ctx.lineWidth=p.big?9:5;ctx.shadowColor='#7fd0ff';ctx.shadowBlur=14;ctx.beginPath();p.pts.forEach((q,k)=>k?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();
+    ctx.strokeStyle='#f4fbff';ctx.lineWidth=p.big?3.5:2;ctx.shadowBlur=4;ctx.stroke()});
+   ctx.globalAlpha=1;ctx.shadowBlur=0;
+   if(t<1900)requestAnimationFrame(draw);else box.remove()};
+  requestAnimationFrame(draw);
+  /* sparks when the card breaks */
+  setTimeout(()=>{for(let k=0;k<14;k++){const s=document.createElement('i');s.className='zsp';s.style.left=(20+Math.random()*60)+'%';s.style.top=(20+Math.random()*60)+'%';
+   const a=Math.random()*6.28,d=30+Math.random()*40;s.style.setProperty('--sx',Math.cos(a)*d+'px');s.style.setProperty('--sy',Math.sin(a)*d+'px');box.appendChild(s)}},1500*(window.__zapK||1));}
+ /* your card: copy of the real card */
+ window.__zapFx=(el,r)=>{try{const c=el.cloneNode(true);c.removeAttribute('data-ci');c.removeAttribute('id');c.style.cssText+=';position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important';
+   const g=document.createElement('div');g.id='hand';g.className='hghost';g.style.cssText='position:fixed!important;inset:0!important;pointer-events:none!important;z-index:9390!important;background:none!important;border:0!important;padding:0!important;margin:0!important;transform:none!important';
+   document.body.appendChild(g);const box0=document.createElement('div');g.appendChild(box0);
+   zapAt(r,c);/* zapAt puts the box in <body>; move it inside the #hand ghost so the card keeps its look */const b=document.body.lastElementChild;if(b&&b.classList.contains('zfx')){g.appendChild(b)}setTimeout(()=>g.remove(),2100*(window.__zapK||1))}catch(e){}};
+ /* enemy card: a card back next to the enemy panel */
+ function zapEnemy(){try{const h=document.querySelector('#hud .hc.e')||document.querySelector('#hud');if(!h)return;const r=h.getBoundingClientRect();const w=Math.min(64,innerWidth*.14),hh=w*1.4;
+   const rect={left:r.left+r.width/2-w/2,top:r.bottom+8,width:w,height:hh};const bk=document.createElement('div');bk.className='zbk';bk.textContent='?';zapAt(rect,bk)}catch(e){}}
+
+ /* ---------- the base effect ---------- */
+ const _bf=bfx;bfx=function(i,land){const p=P&&P[i];if(!p||p.bt!=='electric')return _bf.apply(this,arguments);
+  const o=P[1-i],nm='Electric base';
+  if(land){if(!o.jail){o.skip=Math.max(o.skip||0,1);try{lab(1-i,[['Stunned','#ffd166']])}catch(e){}}toast(i,nm+': foe stunned','#fff27a');return}
+  const pool=o.hand.map((c,k)=>k).filter(k=>!o.hand[k].spx);if(!pool.length){toast(i,nm+': no card to destroy','#fff27a');return}
+  const k=pool[Math.floor(Math.random()*pool.length)];
+  if(1-i===0){window.__zapT=Date.now()+1500}else zapEnemy();
+  o.hand.splice(k,1);  try{lab(1-i,[['Card destroyed','#9fe3ff']])}catch(e){}toast(i,nm+': card destroyed','#fff27a');try{render()}catch(e){}};
 })();
 </script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>

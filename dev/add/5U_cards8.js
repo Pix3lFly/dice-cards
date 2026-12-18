@@ -1,5 +1,5 @@
 /* v5 (10 Dec, Pix): 8 new special cards.
-   3 points: Pickpocket, Mirror, Overcharge, Second wind, Summon.  4 points (Extreme): Time warp, Lockdown, Earthquake.
+   2 points (18 Dec): Pickpocket, Time warp (no longer Extreme).  3 points: Mirror, Overcharge, Second wind, Summon.  4 points (Extreme): Lockdown, Earthquake.
    Rules run on the phone whose turn it is (live matches stream the state), so random parts are fine.
    Card pictures: painted placeholders (emoji on a coloured card) until Pix has real art — set window.__CARD8ART[id]=url to swap. */
 (function w(){if(typeof CAT==='undefined'||typeof ST==='undefined'||typeof DEBUFF==='undefined'||typeof attack!=='function'||typeof next!=='function'||typeof addS!=='function'||typeof shuf!=='function'){setTimeout(w,300);return}
@@ -9,14 +9,14 @@ try{
  const say=(i,t,col)=>{try{lab(i,[[t,col]])}catch(e){}};
  const free=q=>T[q]!=='base'&&T[q]!=='portal';
  CAT.push(
-  {id:'pick',n:'Pickpocket',h:'steal a random foe card',a:'🧤',cost:3,fx:i=>{const p=P[i],o=P[1-i];if(!o.hand.length){say(1-i,'Empty hand','#ffffff');return}
+  {id:'pick',n:'Pickpocket',h:'steal a random foe card',a:'🧤',cost:2,fx:i=>{const p=P[i],o=P[1-i];if(!o.hand.length){say(1-i,'Empty hand','#ffffff');return}
     const c=o.hand.splice(Math.floor(Math.random()*o.hand.length),1)[0];if(p.hand.length<6)p.hand.push(c);else p.disc.push(c);log(p.name+' steals a card from '+o.name+'!');say(1-i,'Card stolen!','#ff8a7e')}},
   {id:'mirror',n:'Mirror',h:'bounce the foe’s next special back (3 turns)',a:'🪞',cost:3,fx:i=>addS(i,'mirror',3)},
   {id:'overch',n:'Overcharge',h:'next attack ×2 (3 turns)',a:'🔋',cost:3,fx:i=>addS(i,'overch',3)},
   {id:'swind',n:'Second wind',h:'+6 HP and remove bad effects',a:'🌬️',cost:3,fx:i=>{const p=P[i];p.bf=p.bf||{};DEBUFF.forEach(x=>{p.bf[x]=0});p.slow=p.burn=p.curse=p.ent=0;say(i,'Cleansed!','#6fe39a');heal(i,6)}},
   {id:'summon',n:'Summon',h:'monsters on 3 tiles ahead of the foe',a:'👹',cost:3,fx:i=>{const o=P[1-i];let n=0;
     for(let d=1;d<24&&n<3;d++){const q=(o.pos+d)%24;if(free(q)&&T[q]!=='mon'&&P[0].pos!==q&&P[1].pos!==q){T[q]='mon';n++}}log('👹 Monsters appear ahead of '+o.name+'!');say(1-i,'Monsters ahead!','#ff8a7e')}},
-  {id:'ex5',x:1,n:'Time warp',h:'take an extra turn',a:'⏳',cost:4,fx:i=>{P[i].xturn=1;say(i,'Extra turn!','#ffd166')}},
+  {id:'ex5',n:'Time warp',h:'take an extra turn',a:'⏳',cost:3,fx:i=>{P[i].xturn=1;say(i,'Extra turn!','#ffd166')}},
   {id:'ex6',x:1,n:'Lockdown',h:'send the foe to jail',a:'⛓️',cost:4,fx:i=>{const p=P[i],o=P[1-i];if(o.jail){say(1-i,'Already jailed','#ffffff');return}
     o.via=o.pos;o.wf=i;o.pos=p.base;o.jail=1;o.fails=0;o.esc=null;log(o.name+' is thrown into jail!');say(1-i,'Jailed!','#ff8a7e')}},
   {id:'ex7',x:1,n:'Earthquake',h:'shuffle the board tiles',a:'🌋',cost:4,fx:i=>{const ix=[];for(let q=0;q<24;q++)if(free(q)&&T[q])ix.push(q);

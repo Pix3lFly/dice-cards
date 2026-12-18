@@ -46,7 +46,7 @@ html.ls5 body #menu.v2.bt4{background:url(m/pbg_L.webp?v=1) center/cover no-repe
     if(snap&&gid===lastG){const cnt={};now.forEach(k=>cnt[k]=(cnt[k]||0)+1);skip.forEach(k=>cnt[k]=(cnt[k]||0)+1);
      const gone=[];snap.forEach(x=>{if(!x.k||!x.r.width||/^sp_/.test(x.k))return;if(cnt[x.k]>0)cnt[x.k]--;else gone.push(x)});
      const kept=snap.length-gone.length;if(gone.length>=2&&kept<=0&&now.length>0)gone.length=0;/* whole hand swapped (new deal / new match): no fx */
-     const burn=Date.now()<burnT;gone.forEach((x,n)=>setTimeout(()=>fxCard(x,burn),n*120))}
+     const burn=Date.now()<burnT,zap=Date.now()<(window.__zapT||0);if(zap)window.__zapT=0;gone.forEach((x,n)=>setTimeout(()=>zap&&n===0&&window.__zapFx?window.__zapFx(x.e,x.r):fxCard(x,burn),n*120))}
     skip=[];last=now;if(lastG!==gid||P[0]!==lastP)tNew=Date.now();lastG=gid;lastP=P[0]}catch(e){}return out};
   /* the card's looks come from "#hand .c" rules: the copies live in a second, click-through "#hand" box laid over the screen
      (added at the end of the page, so getElementById('hand') still finds the real hand) */
