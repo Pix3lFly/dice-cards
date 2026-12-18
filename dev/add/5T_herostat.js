@@ -14,7 +14,7 @@
  function deco(){if(window.__heroStat===0)return;const em=document.querySelector('#mb .b4p:not(.bs) .b4n:not(.emp)>em:not(.b4hs)');if(!em)return;const h=SV.mine,s=stats(h);if(!s)return;
   const coin=(typeof U!=='undefined'&&U.coin)?'<img alt="" src="'+U.coin+'">':'🪙';
   const html='<i>HP</i><b>'+s.hp+'</b><i>AP</i><b>'+s.ap+'</b>'+coin+'<b>'+s.gold+'</b>';let b=em.parentElement.querySelector('em.b4hs');
-  if(!b){b=document.createElement('em');b.className='b4hs';em.insertAdjacentElement('afterend',b)}if(b.innerHTML!==html)b.innerHTML=html;
+  if(!b){b=document.createElement('em');b.className='b4hs';em.insertAdjacentElement('afterend',b)}/* 18 Dec: compare with what WE last wrote, not with innerHTML — in Arabic the translator rewrites HP/AP, the bubble was rewritten, translated again… forever (game froze) */if(b.dataset.k!==html){b.dataset.k=html;b.innerHTML=html}
   /* long class names (Fire Mage, Huntress): shrink both bubbles a little so they stay on one line */const n=em.parentElement;if(b.offsetTop>em.offsetTop+4)n.classList.add('b4tt')}
  const mo=new MutationObserver(()=>{try{deco()}catch(e){}});
  (function hook(){/* #mb is rebuilt on every pick: watch the whole page so nothing waits for the 1 s timer */mo.observe(document.body,{childList:true,subtree:true});deco()})();
