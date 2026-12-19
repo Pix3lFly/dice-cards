@@ -1,0 +1,16 @@
+/* 19 Dec (Pix): the "Replay tutorial?" question (the ? next to Casual / Ranked) opens in the same blue-gold window as the
+   profile windows (built in 5ZK: class "pfe p9o"), with a gold Yes and a red No. Yes starts the guided match as before. */
+(function w(){if(typeof window.v3TutAsk!=='function'||typeof window.v3Tut!=='function'||!document.getElementById('menu')){setTimeout(w,500);return}
+ if(window.__win5)return;window.__win5=1;
+ const tr=s=>{try{return SV.lang==='ar'&&window.__ARD&&__ARD[s]?__ARD[s]:s}catch(e){return s}};
+ const _old=window.v3TutAsk;
+ window.v3TutAsk=function(){const M=document.getElementById('menu');if(!M||getComputedStyle(M).display==='none')return _old.apply(this,arguments);
+  try{snd(500,.05,'triangle')}catch(e){}
+  let p=M.querySelector('.mpop');if(p)p.remove();p=document.createElement('div');p.className='mpop spop';
+  p.innerHTML='<div class="uc pfe p9o"><b class="st">'+tr('Replay tutorial?')+'</b><p>'+tr('Learn how to play in a short guided match.')+'</p><div class="us2"><button class="opr">'+tr('Yes')+'</button><button class="opr rm">'+tr('No')+'</button></div></div>';
+  p.onclick=e=>{if(e.target===p)p.remove()};
+  p.querySelector('.opr.rm').onclick=e=>{e.stopPropagation();p.remove()};
+  p.querySelector('.opr:not(.rm)').onclick=e=>{e.stopPropagation();p.remove();try{window.v3Tut()}catch(x){console.warn('tut',x)}};
+  M.appendChild(p)};
+ setInterval(()=>{try{const b=document.getElementById('v3tq');if(b&&b.onclick!==window.v3TutAsk)b.onclick=window.v3TutAsk}catch(e){}},500);
+})();

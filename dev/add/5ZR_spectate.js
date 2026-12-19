@@ -33,7 +33,7 @@ html.wtch #hand,html.wtch #bot .act,html.wtch #qb,html.wtch #tipc,html.wtch #st,
  function askWatch(id){const f=window.__frPr(id)||{},fl=(window.__friends&&window.__friends()||[]).find(x=>x.id===id)||{},nm=String(fl.n||f.name||'?').replace(/[<>&"']/g,''),lm=liveOf(id),vs=lm&&lm.vs?String(lm.vs).replace(/[<>&"']/g,''):'';
   window.__wNo=()=>{const q=document.querySelector('#menu .mpop');if(q)q.remove()};window.__wGo=()=>{const q=document.querySelector('#menu .mpop');if(q)q.remove();watch(id)};
   const h='<b class="st">'+tr('Watch match?')+'</b><p>'+tr('Watch')+' <b>'+nm+'</b>'+(vs?' vs <b>'+vs+'</b>':'')+' '+tr('live?')+'</p><div class="us2"><button class="opr" onclick="__wGo()">'+tr('Yes, watch')+'</button><button class="opr rm" onclick="__wNo()">'+tr('No')+'</button></div>';
-  const M=document.getElementById('menu');let p=M.querySelector('.mpop');if(p)p.remove();p=document.createElement('div');p.className='mpop spop';p.innerHTML='<div class="uc">'+h+'</div>';p.onclick=e=>{if(e.target===p)p.remove()};M.appendChild(p)}
+  const M=document.getElementById('menu');let p=M.querySelector('.mpop');if(p)p.remove();p=document.createElement('div');p.className='mpop spop';p.innerHTML='<div class="uc pfe p9o">'+h+'</div>';p.onclick=e=>{if(e.target===p)p.remove()};M.appendChild(p)}
  /* ---------- 3) watching ---------- */
  let W=null;
  const bar=()=>{let b=document.getElementById('wbar');if(!b){b=document.createElement('div');b.id='wbar';b.innerHTML='<span class="ey">👁</span><span class="tx"></span><button>'+tr('Leave')+'</button>';document.body.appendChild(b);b.querySelector('button').onclick=leave}return b};
