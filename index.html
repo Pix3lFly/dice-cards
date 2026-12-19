@@ -609,7 +609,7 @@ function finalLook(){
   for(let k=0;k<3;k++){const a=Math.random()*6.28,hd=new V.Mesh(new V.ConeGeometry(.05,.22,5),rockM);hd.position.set(Math.cos(a)*.4,.28,Math.sin(a)*.4);hd.rotation.x=Math.PI;o.g.add(hd)}});
  if(GM.cisland){const m=mk('cisland',5.51);if(m){const TI=window.__TOYI;m.rotation.y=TI?-.04:-Math.PI/2;const k=5.51/(TI?.951:.9541);m.position.y+=.13-(TI?.377:.4618)*k;m.traverse(c=>{if(c.isMesh){c.castShadow=c.receiveShadow=true;if(c.material&&c.material.color)c.material.color.setRGB(.4,.4,.35)}});m.userData.toonW=.01;S.add(m);if(window.__POND)window.__POND(V,S,m)}
  S.children.forEach(o=>{if(o.userData.pf)o.visible=false});die.scale.setScalar(.72);window.__dB=.72;
- DY=.13+.122*5.775+.42+.35;}else{
+ DY=.13+.122*5.775+.42+.31;}else{
  /* centre island: rounded grassy top with a rocky underside */
  const HS=2.62,se=a=>HS*Math.pow(Math.pow(Math.abs(Math.cos(a)),4)+Math.pow(Math.abs(Math.sin(a)),4),-.25);
  const ish=new V.Shape();for(let k=0;k<=96;k++){const a=k/96*6.283,r=se(a)*(1+.018*Math.sin(a*7)+.012*Math.cos(a*13));k?ish.lineTo(Math.cos(a)*r,Math.sin(a)*r):ish.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
@@ -8180,7 +8180,7 @@ setInterval(()=>{try{const b=document.querySelector('#mb .sset .sbub');if(!b||b.
   /* the dice never sinks into the middle (top of the dais + half the dice) */
   /* 3 Dec: bigger dice on the Floating Island Board */if(window.__dB0==null)window.__dB0=window.__dB||1;window.__dB=window.__dB0*(two&&CUR==='4'?(window.__dK4||1.12):1);/* 3 Dec: 20% smaller than the first 1.4 */
   /* the Floating Island Board's middle platform is a little behind the board centre: the dice lands on its middle */window.__dieZ=two&&CUR==='4'?(window.__dZ4!=null?window.__dZ4:-.16/* 9 Dec (Pix): a bit further up the screen, to land in the middle of the platform (was -.108) */)*B.s:0;
-  window.__dieFloor=two?B.y+(WB[CUR]&&WB[CUR].mid?WB[CUR].mid:B.mid)*B.s+.52:P.y+.671*P.sy+.52}catch(e){if(!tick.e){tick.e=1;console.warn("b2tick",e&&e.stack)}}}
+  window.__dieFloor=two?B.y+(WB[CUR]&&WB[CUR].mid?WB[CUR].mid:B.mid)*B.s+.48:P.y+.671*P.sy+.48}catch(e){if(!tick.e){tick.e=1;console.warn("b2tick",e&&e.stack)}}}
  const loop=()=>{tick();requestAnimationFrame(loop)};requestAnimationFrame(loop);
 })();
 </script><script id="v4_35e_tileisl">/* ===== v4 (27 Nov): Pix's floating-island tile (patches "island tile…", assets/tile_new.b64).
@@ -11854,7 +11854,7 @@ html.ls5 body #menu.v2 .mpop>.uc.p9,body #menu .mpop>.uc.p9{overflow:visible!imp
  background:linear-gradient(180deg,#5a3418,#3e220e);border:1.5px solid #d79a3a;box-shadow:inset 0 0 8px rgba(0,0,0,.45);text-align:left}
 #menu .mpop .mhr .rs{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:400 15px 'Lilita One',system-ui;color:#fff;-webkit-text-stroke:2px #2a1406;paint-order:stroke fill}
 #menu .mpop .mhr .rs.w{background:linear-gradient(#5fd36a,#2c8f3a);border:1.5px solid #c9ffb0}#menu .mpop .mhr .rs.l{background:linear-gradient(#e2574c,#9a1f1a);border:1.5px solid #ffc2b8}
-#menu .mpop .mhr .pc{position:relative;width:30px;height:30px}#menu .mpop .mhr .pc i{position:absolute;right:-5px;bottom:-4px;font:normal 12px/1 system-ui;filter:drop-shadow(0 1px 1px #000)}
+#menu .mpop .mhr .hpc{position:relative;width:30px;height:30px}#menu .mpop .mhr .hpc i{position:absolute;right:-5px;bottom:-4px;font:normal 12px/1 system-ui;filter:drop-shadow(0 1px 1px #000)}
 #menu .mpop .mhr img{width:30px;height:30px;border-radius:50%;border:2px solid #f2b736;background:#1e140b;display:block}
 #menu .mpop .mhr .vs{font:400 11px 'Lilita One',system-ui;color:#ffe9a8;text-align:center}
 #menu .mpop .mhr .in{min-width:0;line-height:1.15}#menu .mpop .mhr .in b{display:block;font:400 14px 'Lilita One',system-ui;color:#fff3dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -11865,7 +11865,7 @@ html.ls5 body #menu.v2 .mpop>.uc.p9,body #menu .mpop>.uc.p9{overflow:visible!imp
  const POR=()=>window.__POR||{};const HN=h=>(typeof HD!=='undefined'&&HD[h]&&HD[h].n)||'';const BE=b=>(typeof BASES!=='undefined'&&BASES[b]&&BASES[b].e)||'';
  const ago=t=>{const s=(Date.now()-t)/1000;if(s<90)return 'just now';const m=s/60;if(m<60)return Math.round(m)+' min ago';const h=m/60;if(h<24)return Math.round(h)+' h ago';const d=h/24;return Math.round(d)+(Math.round(d)===1?' day ago':' days ago')};
  const MN={c:'Casual',r:'Ranked',f:'Friend'};
- const pic=(h,b)=>'<span class="pc"><img alt="" src="'+(POR()[h]||'')+'">'+(BE(b)?'<i>'+BE(b)+'</i>':'')+'</span>';
+ const pic=(h,b)=>'<span class="hpc"><img alt="" src="'+(POR()[h]||'')+'">'+(BE(b)?'<i>'+BE(b)+'</i>':'')+'</span>';
  const row=e=>'<div class="mhr"><span class="rs '+(e.w?'w':'l')+'">'+(e.w?'W':'L')+'</span>'+pic(e.h,e.b)+'<span class="vs">vs</span>'+pic(e.oh,e.ob)+
   '<span class="in"><b>'+esc(e.on||HN(e.oh))+'</b><small>'+(MN[e.m]||'')+' · '+(e.r||0)+' turns</small></span>'+
   '<span class="ex">'+(e.m==='r'?'<b class="'+(e.rp>0?'up':e.rp<0?'dn':'nn')+'">'+(e.rp>0?'+':'')+(e.rp||0)+' RP</b>':'<b class="nn">'+(e.w?'Win':'Loss')+'</b>')+ago(e.t)+'</span></div>';
@@ -12343,12 +12343,13 @@ html.wtch #hand,html.wtch #bot .act,html.wtch #qb,html.wtch #tipc,html.wtch #st,
  window.__replayPlay=play;
  /* ▶ on your own Match history rows */
  const st=document.createElement('style');st.textContent=`
-#menu .mpop .mhr .rpb{display:inline-block;margin:3px 0 0;height:20px;padding:0 8px 1px;border-radius:10px;border:1.5px solid #6b3f0a;background:linear-gradient(#ffe38e,#e9ac2e);
- box-shadow:0 1.5px 0 #5a3608;font:400 11.5px/1 'Lilita One',system-ui,sans-serif;color:#4a2706;cursor:pointer;white-space:nowrap}`;document.head.appendChild(st);
+#menu .mpop .mhr.rpl{grid-template-columns:30px 30px 12px 30px minmax(0,1fr) auto 28px}
+#menu .mpop .mhr .rpb{width:28px;height:28px;border-radius:50%;padding:0 0 0 2px;border:2px solid #6b3f0a;background:linear-gradient(#ffe38e,#e9ac2e);box-shadow:0 2px 0 #5a3608,0 2px 5px #0008;
+ font:normal 12px/1 system-ui;color:#4a2706;cursor:pointer}`;document.head.appendChild(st);
  const _hm=window.__histMine;window.__histMine=function(){const r=_hm.apply(this,arguments);
   keys().then(ks=>{const have=new Set(ks||[]);const p=document.querySelector('#menu .mpop .p9hw');if(!p||p.querySelector('.psel'))return;
    const L=SV.hist||[];p.querySelectorAll('.mhr').forEach((row,i)=>{const e=L[i];if(!e||!have.has(e.t)||row.querySelector('.rpb'))return;
-    const b=document.createElement('button');b.className='rpb';b.textContent='▶ '+tr('Replay');b.onclick=ev=>{ev.stopPropagation();play(e.t)};(row.querySelector('.in')||row).appendChild(b)})}).catch(()=>{});
+    const b=document.createElement('button');b.className='rpb';b.textContent='▶';b.title=tr('Replay');b.onclick=ev=>{ev.stopPropagation();play(e.t)};{row.classList.add('rpl');row.appendChild(b)}})}).catch(()=>{});
   return r};
  setTimeout(tidy,5000);
  try{const A=window.__ARD;if(A&&!A['Replay'])A['Replay']='إعادة'}catch(e){}

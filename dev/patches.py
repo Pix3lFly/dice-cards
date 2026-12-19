@@ -277,6 +277,10 @@ def apply(s):
  ('colorblind numbers (cb)','const _f=fl;fl=function(i,t,c){popAt(i,t,c);','const _f=fl;fl=function(i,t,c){if(window.__cbC){const q=__cbC(t,c);t=q[0];c=q[1]}popAt(i,t,c);'),
 
  ('colorblind toasts (cb)','toast=function(i,text,col,raw){if(SKIP.test(String(text)))return;',"toast=function(i,text,col,raw){if(window.__cbC)col=__cbC('',col)[1];if(SKIP.test(String(text)))return;"),
+
+ ('dice lands lower (19 Dec)','DY=.13+.122*5.775+.42+.35;','DY=.13+.122*5.775+.42+.31;'),
+
+ ('dice floor lower (19 Dec)','B.mid)*B.s+.52:P.y+.671*P.sy+.52}','B.mid)*B.s+.48:P.y+.671*P.sy+.48}'),
 ] if len(t)>3 else 1
         c=s.count(o)
         assert c==k, f'patch "{n}": found {c} times'

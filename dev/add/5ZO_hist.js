@@ -26,7 +26,7 @@
  background:linear-gradient(180deg,#5a3418,#3e220e);border:1.5px solid #d79a3a;box-shadow:inset 0 0 8px rgba(0,0,0,.45);text-align:left}
 #menu .mpop .mhr .rs{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:400 15px 'Lilita One',system-ui;color:#fff;-webkit-text-stroke:2px #2a1406;paint-order:stroke fill}
 #menu .mpop .mhr .rs.w{background:linear-gradient(#5fd36a,#2c8f3a);border:1.5px solid #c9ffb0}#menu .mpop .mhr .rs.l{background:linear-gradient(#e2574c,#9a1f1a);border:1.5px solid #ffc2b8}
-#menu .mpop .mhr .pc{position:relative;width:30px;height:30px}#menu .mpop .mhr .pc i{position:absolute;right:-5px;bottom:-4px;font:normal 12px/1 system-ui;filter:drop-shadow(0 1px 1px #000)}
+#menu .mpop .mhr .hpc{position:relative;width:30px;height:30px}#menu .mpop .mhr .hpc i{position:absolute;right:-5px;bottom:-4px;font:normal 12px/1 system-ui;filter:drop-shadow(0 1px 1px #000)}
 #menu .mpop .mhr img{width:30px;height:30px;border-radius:50%;border:2px solid #f2b736;background:#1e140b;display:block}
 #menu .mpop .mhr .vs{font:400 11px 'Lilita One',system-ui;color:#ffe9a8;text-align:center}
 #menu .mpop .mhr .in{min-width:0;line-height:1.15}#menu .mpop .mhr .in b{display:block;font:400 14px 'Lilita One',system-ui;color:#fff3dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -37,7 +37,7 @@
  const POR=()=>window.__POR||{};const HN=h=>(typeof HD!=='undefined'&&HD[h]&&HD[h].n)||'';const BE=b=>(typeof BASES!=='undefined'&&BASES[b]&&BASES[b].e)||'';
  const ago=t=>{const s=(Date.now()-t)/1000;if(s<90)return 'just now';const m=s/60;if(m<60)return Math.round(m)+' min ago';const h=m/60;if(h<24)return Math.round(h)+' h ago';const d=h/24;return Math.round(d)+(Math.round(d)===1?' day ago':' days ago')};
  const MN={c:'Casual',r:'Ranked',f:'Friend'};
- const pic=(h,b)=>'<span class="pc"><img alt="" src="'+(POR()[h]||'')+'">'+(BE(b)?'<i>'+BE(b)+'</i>':'')+'</span>';
+ const pic=(h,b)=>'<span class="hpc"><img alt="" src="'+(POR()[h]||'')+'">'+(BE(b)?'<i>'+BE(b)+'</i>':'')+'</span>';
  const row=e=>'<div class="mhr"><span class="rs '+(e.w?'w':'l')+'">'+(e.w?'W':'L')+'</span>'+pic(e.h,e.b)+'<span class="vs">vs</span>'+pic(e.oh,e.ob)+
   '<span class="in"><b>'+esc(e.on||HN(e.oh))+'</b><small>'+(MN[e.m]||'')+' · '+(e.r||0)+' turns</small></span>'+
   '<span class="ex">'+(e.m==='r'?'<b class="'+(e.rp>0?'up':e.rp<0?'dn':'nn')+'">'+(e.rp>0?'+':'')+(e.rp||0)+' RP</b>':'<b class="nn">'+(e.w?'Win':'Loss')+'</b>')+ago(e.t)+'</span></div>';

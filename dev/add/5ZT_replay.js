@@ -49,12 +49,13 @@
  window.__replayPlay=play;
  /* ▶ on your own Match history rows */
  const st=document.createElement('style');st.textContent=`
-#menu .mpop .mhr .rpb{display:inline-block;margin:3px 0 0;height:20px;padding:0 8px 1px;border-radius:10px;border:1.5px solid #6b3f0a;background:linear-gradient(#ffe38e,#e9ac2e);
- box-shadow:0 1.5px 0 #5a3608;font:400 11.5px/1 'Lilita One',system-ui,sans-serif;color:#4a2706;cursor:pointer;white-space:nowrap}`;document.head.appendChild(st);
+#menu .mpop .mhr.rpl{grid-template-columns:30px 30px 12px 30px minmax(0,1fr) auto 28px}
+#menu .mpop .mhr .rpb{width:28px;height:28px;border-radius:50%;padding:0 0 0 2px;border:2px solid #6b3f0a;background:linear-gradient(#ffe38e,#e9ac2e);box-shadow:0 2px 0 #5a3608,0 2px 5px #0008;
+ font:normal 12px/1 system-ui;color:#4a2706;cursor:pointer}`;document.head.appendChild(st);
  const _hm=window.__histMine;window.__histMine=function(){const r=_hm.apply(this,arguments);
   keys().then(ks=>{const have=new Set(ks||[]);const p=document.querySelector('#menu .mpop .p9hw');if(!p||p.querySelector('.psel'))return;
    const L=SV.hist||[];p.querySelectorAll('.mhr').forEach((row,i)=>{const e=L[i];if(!e||!have.has(e.t)||row.querySelector('.rpb'))return;
-    const b=document.createElement('button');b.className='rpb';b.textContent='▶ '+tr('Replay');b.onclick=ev=>{ev.stopPropagation();play(e.t)};(row.querySelector('.in')||row).appendChild(b)})}).catch(()=>{});
+    const b=document.createElement('button');b.className='rpb';b.textContent='▶';b.title=tr('Replay');b.onclick=ev=>{ev.stopPropagation();play(e.t)};{row.classList.add('rpl');row.appendChild(b)}})}).catch(()=>{});
   return r};
  setTimeout(tidy,5000);
  try{const A=window.__ARD;if(A&&!A['Replay'])A['Replay']='إعادة'}catch(e){}
