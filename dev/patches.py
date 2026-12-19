@@ -281,6 +281,8 @@ def apply(s):
  ('dice lands lower (19 Dec)','DY=.13+.122*5.775+.42+.35;','DY=.13+.122*5.775+.42+.31;'),
 
  ('dice floor lower (19 Dec)','B.mid)*B.s+.52:P.y+.671*P.sy+.52}','B.mid)*B.s+.48:P.y+.671*P.sy+.48}'),
+
+ ('splash bar smooth (19 Dec)','f=window.__loadF?window.__loadF():Math.min(1,n/N),stuck=false;','f=(window.__spS||(window.__spS=(()=>{let d=0,last=performance.now(),tc=0;return r=>{const now=performance.now(),dt=Math.min(1000,now-last);last=now;if(r>=1){d=1;return 1}let tg;if(r<.955)tg=r*.8;else{if(!tc)tc=now;tg=.77+.22*(1-Math.exp(-(now-tc)/8000))}if(tg>d)d+=(tg-d)*(1-Math.exp(-dt/450));return Math.min(.99,d)}})()))(window.__loadF?window.__loadF():Math.min(1,n/N)),stuck=false;'),
 ] if len(t)>3 else 1
         c=s.count(o)
         assert c==k, f'patch "{n}": found {c} times'

@@ -23,3 +23,9 @@ html.ar4 #mb .dkh small{flex:1 1 0!important;min-width:0!important;white-space:n
   add('Defeat # monsters','اهزم # وحوش');add('Defeat # monster','اهزم # وحش');add('Defeat # monsters · Completed','اهزم # وحوش · مكتملة');add('Replay tutorial?','إعادة الدرس التعليمي؟');add('Learn how to play in a short guided match.','تعلّم طريقة اللعب في مباراة قصيرة مع إرشاد.');add('Yes','نعم');add('No','لا')})();
  setInterval(()=>{try{const b=document.getElementById('v3tq');if(b&&b.onclick!==window.v3TutAsk)b.onclick=window.v3TutAsk}catch(e){}},500);
 })();
+
+/* 19 Dec (Pix): on pages that scroll (Settings on a phone with more rows), the gold corner pieces of the panel are drawn inside
+   the scrolling box, so they slid up with the content and ended in the middle of the page. They are now moved back by the scroll
+   amount, so they stay on the panel's real corners while the content scrolls under them. */
+document.addEventListener('scroll',e=>{try{const sp=e.target;if(!sp||!sp.classList||!sp.classList.contains('spn2'))return;const y=sp.scrollTop;
+ sp.querySelectorAll(':scope>.cco,:scope>.pc').forEach(c=>{c.style.translate=y?'0 '+y+'px':''})}catch(x){}},true);

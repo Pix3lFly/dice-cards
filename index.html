@@ -1735,7 +1735,7 @@ try{const sp=document.getElementById('splash');if(sp){const ss=document.createEl
 `;document.head.appendChild(ss);
  sp.classList.add('nw');sp.innerHTML='<div class="xl"><img alt="Dice Cards" src="'+U.x_logo+'"><b>DICE CARDS</b></div><img class="xs" alt="" src="'+U.x_scene+'"><div><div class="xt">Roll, play your cards, and take down your rival</div><div class="xau"><button disabled>Log in</button><button disabled>Register</button></div><div class="xsoon">Accounts are coming soon</div><button class="xb" id="bgn" onclick="$(\'splash\').style.display=\'none\';snd(523,.15,\'triangle\');setTimeout(()=>snd(784,.2,\'triangle\'),120)">TAP TO START</button><div class="xp" style="margin-left:auto;margin-right:auto"><div class="xpb"><i id="xpi"></i></div><div class="xpt" id="xpt">Loading…</div></div></div>';
  ['l','r','t','b','cn cn1','cn cn2','cn cn3','cn cn4','g'].forEach(c=>{const e=document.createElement('i');e.className='mfr '+c;sp.appendChild(e)});
- const t0=Date.now(),tick=()=>{const bar=document.getElementById('xpi'),tx=document.getElementById('xpt');if(!bar)return;const G=window.__GM,n=G?Object.keys(G).length:0,N=window.__GMN||24,f=window.__loadF?window.__loadF():Math.min(1,n/N),stuck=false;const bb=document.getElementById('bgn');if(bb)bb.classList.toggle('wait',!(f>=1||stuck));
+ const t0=Date.now(),tick=()=>{const bar=document.getElementById('xpi'),tx=document.getElementById('xpt');if(!bar)return;const G=window.__GM,n=G?Object.keys(G).length:0,N=window.__GMN||24,f=(window.__spS||(window.__spS=(()=>{let d=0,last=performance.now(),tc=0;return r=>{const now=performance.now(),dt=Math.min(1000,now-last);last=now;if(r>=1){d=1;return 1}let tg;if(r<.955)tg=r*.8;else{if(!tc)tc=now;tg=.77+.22*(1-Math.exp(-(now-tc)/8000))}if(tg>d)d+=(tg-d)*(1-Math.exp(-dt/450));return Math.min(.99,d)}})()))(window.__loadF?window.__loadF():Math.min(1,n/N)),stuck=false;const bb=document.getElementById('bgn');if(bb)bb.classList.toggle('wait',!(f>=1||stuck));
   bar.style.width=Math.max(6,Math.round(f*100))+'%';if(f>=1||stuck){tx.textContent=f>=1?'Ready!':'Ready';bar.style.width='100%';return}tx.textContent='Loading… '+Math.round(f*100)+'%';setTimeout(tick,200)};tick()}
 }catch(e){console.warn('splash skin',e)}
 
@@ -12496,4 +12496,10 @@ html.ar4 #mb .dkh small{flex:1 1 0!important;min-width:0!important;white-space:n
   add('Defeat # monsters','اهزم # وحوش');add('Defeat # monster','اهزم # وحش');add('Defeat # monsters · Completed','اهزم # وحوش · مكتملة');add('Replay tutorial?','إعادة الدرس التعليمي؟');add('Learn how to play in a short guided match.','تعلّم طريقة اللعب في مباراة قصيرة مع إرشاد.');add('Yes','نعم');add('No','لا')})();
  setInterval(()=>{try{const b=document.getElementById('v3tq');if(b&&b.onclick!==window.v3TutAsk)b.onclick=window.v3TutAsk}catch(e){}},500);
 })();
+
+/* 19 Dec (Pix): on pages that scroll (Settings on a phone with more rows), the gold corner pieces of the panel are drawn inside
+   the scrolling box, so they slid up with the content and ended in the middle of the page. They are now moved back by the scroll
+   amount, so they stay on the panel's real corners while the content scrolls under them. */
+document.addEventListener('scroll',e=>{try{const sp=e.target;if(!sp||!sp.classList||!sp.classList.contains('spn2'))return;const y=sp.scrollTop;
+ sp.querySelectorAll(':scope>.cco,:scope>.pc').forEach(c=>{c.style.translate=y?'0 '+y+'px':''})}catch(x){}},true);
 </script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
