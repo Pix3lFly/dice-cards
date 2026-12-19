@@ -18,7 +18,7 @@ try{
  const card=(k,img,lbl)=>{const a=AD(),left=PERDAY-(k==='g'?a.g:a.m);
   const n=PERDAY-left;
   return '<div class="ocd ad5'+(n===0&&left>0?' adfr':'')+'"><i class="pc pc1"></i><i class="pc pc2"></i><i class="pc pc3"></i><i class="pc pc4"></i>'+(n===0&&left>0?'<i class="addot"></i>':'')+'<span class="adtv">'+(n===0&&left>0?'🎁 Free':'📺 Free')+'</span><div class="otop"><div class="omed big"><img alt="" src="'+img+'"></div></div><div class="onm">'+lbl+'</div>'+
-   '<button class="opr adb'+(n===0&&left>0?' fr':'')+'" '+(left>0?'':'disabled ')+'onclick="__adFree(\''+k+'\')">'+(n===0&&left>0?'FREE':'▶ Watch ad')+'</button><small class="adl">'+(left>0?left+' left today':'Come back tomorrow')+'</small></div>'};
+   '<button class="opr adb'+(n===0&&left>0?' fr':'')+'" '+(left>0?'':'disabled ')+'onclick="__adFree(\''+k+'\')">'+(n===0&&left>0?'FREE<i class="addot bd"></i>':'▶ Watch ad')+'</button><small class="adl">'+(left>0?left+' left today':'Come back tomorrow')+'</small></div>'};
  function shop(){try{if(window.__ADS===0||typeof tab==='undefined'||tab!=='shop')return;const sp=document.querySelector('#mb .spn2');if(!sp||!sp.querySelector('.gpk3')||sp.querySelector('.adrw'))return;
   const g=sp.querySelector('.gpk3')||sp.querySelector('.ogr');if(!g)return;
   g.insertAdjacentHTML(g.classList.contains('gpk3')?'afterend':'beforebegin','<div class="adrw ogr c3">'+card('g',U().coin||'',GOLD+' gold')+card('m',U().gem||'',GEMS+' gems')+'</div>')}catch(e){console.warn('ads shop',e)}}
@@ -65,6 +65,8 @@ try{
 #mb .adrw{margin:10px 0 8px}
 #mb .adrw.ogr.c3{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 #mb .ocd.ad5 .addot{position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;background:#ff3b30;border:2px solid #fff;box-shadow:0 1px 3px #0008;z-index:4;pointer-events:none}
+#mb .ogr .ocd.ad5 .opr.adb.fr{position:relative!important;overflow:visible!important}
+#mb .ocd.ad5 .opr.adb .addot.bd{top:-6px;right:-6px;width:13px;height:13px}
 #mb .ogr .ocd.ad5 .opr.adb.fr{background:linear-gradient(#ffe38e,#f0b43a 60%,#d8901e)!important;border-color:#8a5f17!important;color:#fff!important;-webkit-text-stroke:2px #7a3f00;paint-order:stroke fill;font-size:16px!important}
 #ov .w6 .x2t{color:#7dff8a;font-weight:inherit}
 html.ls5 body #menu.v2 #mb>.spn2:has(>.adrw){overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e8b84e #0000}
