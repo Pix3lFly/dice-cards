@@ -11685,10 +11685,10 @@ html.ls5 body #menu.v2 .mpop>.uc.p9,body #menu .mpop>.uc.p9{overflow:visible!imp
 /* ---- 19 Dec: other windows in the same frame (p9o): rank popups, tutorial question, confirms ---- */
 #menu .mpop>.uc.p9.p9o{padding-top:18px!important}
 #menu .mpop>.uc.p9.p9o .p9g{display:none}
-#menu .mpop>.uc.p9.p9o>b.rb3,#menu .mpop>.uc.p9.p9o>b.st{position:absolute!important;z-index:3;left:50%;top:-50px;transform:translateX(-50%);min-width:176px;height:44px;margin:0!important;display:flex!important;align-items:center;justify-content:center;
+#menu .mpop>.uc.p9.p9o>.p9t{position:absolute!important;z-index:3;left:50%;top:-50px;transform:translateX(-50%);min-width:176px;height:44px;margin:0!important;display:flex!important;align-items:center;justify-content:center;
  background:var(--p9banner) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;padding:0 18px 3px!important;box-sizing:border-box;
  font:400 19px/1 'Lilita One',system-ui,sans-serif!important;color:#fff!important;-webkit-text-stroke:3px #0b2a6a;paint-order:stroke fill;text-shadow:0 2px 0 #0b2a6a!important;white-space:nowrap}
-#menu .mpop>.uc.p9.p9o>b.rb3::before,#menu .mpop>.uc.p9.p9o>b.rb3::after,#menu .mpop>.uc.p9.p9o>b.st::before,#menu .mpop>.uc.p9.p9o>b.st::after{display:none!important}
+#menu .mpop>.uc.p9.p9o>.p9t::before,#menu .mpop>.uc.p9.p9o>.p9t::after{display:none!important}
 #menu .mpop>.uc.p9.p9o .em3{display:block!important;position:relative!important;width:96px!important;height:auto!important;margin:2px auto 0!important;top:auto!important;left:auto!important;transform:none!important;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
 #menu .mpop>.uc.p9.p9o p,#menu .mpop>.uc.p9.p9o .rsz,#menu .mpop>.uc.p9.p9o .tqm{color:#4a2a10!important;font:700 14px/1.3 system-ui,sans-serif!important;text-shadow:none!important;margin:6px 4px!important;opacity:1!important}
 #menu .mpop>.uc.p9.p9o p b,#menu .mpop>.uc.p9.p9o .rsz b{color:#b0600a!important;text-shadow:none!important}
@@ -11698,31 +11698,91 @@ html.ls5 body #menu.v2 .mpop>.uc.p9,body #menu .mpop>.uc.p9{overflow:visible!imp
  background:var(--p9goldb) center/100% 100% no-repeat!important;display:flex!important;align-items:flex-start;justify-content:center;padding:12px 0 0!important;margin:0!important;
  font:400 23px/1 'Lilita One',system-ui,sans-serif!important;color:#fff!important;-webkit-text-stroke:3px #7a3f00;paint-order:stroke fill;text-shadow:0 2px 0 #7a3f00!important;letter-spacing:.3px;cursor:pointer}
 #menu .mpop>.uc.p9 .us2 .opr:not(.rm):active,#menu .mpop>.uc.p9.p9o .rbt button:active{filter:brightness(.92)}
-#menu .mpop>.uc.p9 .us2:has(.opr:not(.rm)) .opr{width:124px!important;height:61px!important;font-size:21px!important;padding-top:11px!important}
-#menu .mpop>.uc.p9 .us2:has(.opr:not(.rm)){flex-wrap:nowrap!important;gap:4px!important}
+#menu .mpop>.uc.p9 .us2:has(.opr+.opr) .opr{width:132px!important;height:61px!important;font-size:21px!important;padding-top:11px!important}
+#menu .mpop>.uc.p9 .us2:has(.opr+.opr){flex-wrap:nowrap!important;gap:4px!important}
 #menu .mpop>.uc.p9.p9c .p9x{display:none!important}
 #menu .mpop>.uc.p9.p9o .rgt{display:flex!important;justify-content:center;gap:8px;margin:6px 0!important}
 #menu .mpop>.uc.p9.p9o .rgt span{display:inline-flex;align-items:center;gap:4px;padding:3px 12px 4px;border-radius:12px;background:linear-gradient(180deg,#5a3418,#3e220e);box-shadow:inset 0 0 0 1.5px #d79a3a;font:400 18px/1 'Lilita One',system-ui,sans-serif!important;color:#fff3dc!important;-webkit-text-stroke:2px #2a1406;paint-order:stroke fill;text-shadow:none!important}
-`;document.head.appendChild(st);
- const close=uc=>{const b=uc.querySelector('.us2 .opr.rm');const t=b&&b.textContent.trim();if(t==='Back'||uc.classList.contains('pfe')){const p=uc.closest('.mpop');if(p)p.remove();return}if(b){b.click();return}const p=uc.closest('.mpop');if(p)p.remove()};
- function deco(){try{document.querySelectorAll('#menu .mpop>.uc').forEach(uc=>{
+/* ---- 19 Dec (later): all other menu windows ---- */
+#menu .mpop>.uc.p9.p9o.p9nt{padding-top:10px!important}
+#menu .mpop>.uc.p9.p9o .lbs,#menu .mpop>.uc.p9.p9o .smsg,#menu .mpop>.uc.p9.p9o .cl-n{color:#6a4418!important;text-shadow:none!important}
+#menu .mpop>.uc.p9.p9o .rrl>div,#menu .mpop>.uc.p9.p9o .lbl>.lbr,#menu .mpop>.uc.p9.p9o .lbme>.lbr,#menu .mpop>.uc.p9.p9o .tl>.tr,#menu .mpop>.uc.p9.p9o .clist .cl-r,#menu .mpop>.uc.p9.p9o .rpl label{
+ background:linear-gradient(180deg,#5a3418,#3e220e)!important;border:1.5px solid #d79a3a!important;box-shadow:inset 0 0 8px rgba(0,0,0,.45)!important;color:#fff3dc!important;opacity:1!important}
+#menu .mpop>.uc.p9.p9o .rrl>div.on,#menu .mpop>.uc.p9.p9o .rrl>div.me,#menu .mpop>.uc.p9.p9o .lbme>.lbr,#menu .mpop>.uc.p9.p9o .lbr.me,#menu .mpop>.uc.p9.p9o .tl>.tr.cu,#menu .mpop>.uc.p9.p9o .rpl label.on{box-shadow:inset 0 0 0 2px #ffe27a,0 0 8px #ffd34a!important}
+#menu .mpop>.uc.p9.p9o .tl>.tr.lk{filter:grayscale(.6) brightness(.85)}
+#menu .mpop>.uc.p9.p9o .clist{background:none!important;border:0!important}
+#menu .mpop>.uc.p9.p9o .clist .cl-h span{color:#6a4418!important;text-shadow:none!important}
+#menu .mpop>.uc.p9.p9o .clist .cl-r{border-radius:10px;margin:3px 0}
+#menu .mpop>.uc.p9.p9o input:not([type=radio]):not([type=checkbox]),#menu .mpop>.uc.p9.p9o textarea,#menu .mpop>.uc.p9.p9o select{background:#fff6e0!important;color:#4a2a10!important;border:2px solid #b07a2a!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.2)!important}
+#menu .mpop>.uc.p9.p9o input::placeholder,#menu .mpop>.uc.p9.p9o textarea::placeholder{color:#a07a4a!important}
+#menu .mpop>.uc.p9.p9o .lbt button{color:#fff!important}
+/* bottom button rows: gold (go) / red (cancel, close, danger) */
+#menu .mpop>.uc.p9.p9o .bts3{display:flex!important;justify-content:center;gap:4px;margin:6px 0 -26px!important;padding:0!important;background:none!important}
+#menu .mpop>.uc.p9.p9o .bts3 button,#menu .mpop>.uc.p9.p9o .bt:not(.x):not(.trp),#menu .mpop>.uc.p9.p9o>.bt.x{width:137px!important;height:67px!important;flex:0 0 auto!important;max-width:none!important;min-width:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:var(--p9goldb) center/100% 100% no-repeat!important;display:flex!important;align-items:flex-start;justify-content:center;padding:12px 4px 0!important;margin:0!important;white-space:nowrap;
+ font:400 23px/1 'Lilita One',system-ui,sans-serif!important;color:#fff!important;-webkit-text-stroke:3px #7a3f00;paint-order:stroke fill;text-shadow:0 2px 0 #7a3f00!important;letter-spacing:.3px;cursor:pointer}
+#menu .mpop>.uc.p9.p9o>.bt.x{background-image:var(--p9red)!important;-webkit-text-stroke-color:#6a0f0f;text-shadow:0 2px 0 #6a0f0f!important;margin:8px auto -26px!important;position:relative;z-index:2}
+#menu .mpop>.uc.p9.p9o>div:has(>.bt){gap:4px!important;margin:8px 0 -26px!important}
+#menu .mpop>.uc.p9.p9o>div:has(>.bt)>.bt+.bt{background-image:var(--p9red)!important;-webkit-text-stroke-color:#6a0f0f;text-shadow:0 2px 0 #6a0f0f!important}
+#menu .mpop>.uc.p9.p9o>div:has(>.bt)>.bt,#menu .mpop>.uc.p9.p9o .rbt:has(button+button) button,#menu .mpop>.uc.p9.p9o .bts3:has(button+button) button{width:132px!important;height:61px!important;font-size:21px!important;padding-top:11px!important}
+#menu .mpop>.uc.p9.p9o .rbt:has(button+button){gap:4px!important}
+#menu .mpop>.uc.p9 .us2 .opr,#menu .mpop>.uc.p9.p9o .rbt button{white-space:nowrap!important;overflow:hidden}
+#menu .mpop>.uc.p9 .us2 .opr:disabled,#menu .mpop>.uc.p9.p9o button:disabled{filter:grayscale(.8) brightness(.9);opacity:.75}
+
+#menu .mpop>.uc.p9.p9o .us button{width:137px!important;height:67px!important;flex:0 0 auto!important;max-width:none!important;min-width:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:var(--p9goldb) center/100% 100% no-repeat!important;display:flex!important;align-items:flex-start;justify-content:center;padding:12px 4px 0!important;margin:0!important;white-space:nowrap;
+ font:400 23px/1 'Lilita One',system-ui,sans-serif!important;color:#fff!important;-webkit-text-stroke:3px #7a3f00;paint-order:stroke fill;text-shadow:0 2px 0 #7a3f00!important;cursor:pointer}
+#menu .mpop>.uc.p9.p9o .us{display:flex!important;justify-content:center;gap:4px;margin:8px 0 -26px!important;padding:0!important;background:none!important}
+#menu .mpop>.uc.p9.p9o .us:has(button+button) button{width:132px!important;height:61px!important;font-size:21px!important;padding-top:11px!important}
+#menu .mpop>.uc.p9.p9o .us button+button{}
+#menu .mpop>.uc.p9.p9o>div,#menu .mpop>.uc.p9.p9o>p{color:#4a2a10}
+#menu .mpop>.uc.p9.p9o .wpr span{background:#f3dcae!important;border:1.5px dashed #b98a44!important;color:#5a3612!important;text-shadow:none!important}
+#menu .mpop>.uc.p9.p9o>div:not([class])>b{color:#b0600a!important;text-shadow:none!important}
+#menu .mpop>.uc.p9.p9o .gl,#menu .mpop>.uc.p9.p9o .bnr,#menu .mpop>.uc.p9.p9o .bns{color:#5a3612!important;text-shadow:none!important}
+`;
+ /* the same look for the full-screen windows outside the menu (tiles guide, welcome card, ban / warning notices) */
+ {const T=st.textContent,i=T.indexOf('#menu .mpop>.uc.p9{');const B=T.slice(i);const FS=['#help','#v3wel','#v4ban','#v4warn','#v3tqa'];
+  st.textContent=T+FS.map(id=>B.split('#menu .mpop>.uc.p9').join(id+'>.uc.p9').split('html.ls5 body #menu.v2 .mpop>.uc.p9').join('html.ls5 body '+id+'>.uc.p9')).join('\n')+
+   FS.map(id=>id+'>.uc.p9{margin:auto!important}').join('\n')}
+ document.head.appendChild(st);
+ const close=uc=>{const p=uc.closest('.mpop');const bs=[...uc.querySelectorAll('button')].filter(b=>/^(Close|Cancel|No|Back|Later|Not now|OK|إغلاق|إلغاء|لا|رجوع|لاحقًا)$/i.test(b.textContent.trim()));
+  if(uc.classList.contains('pfe')||!bs.length){if(p)p.remove();return}bs[bs.length-1].click();setTimeout(()=>{if(p&&p.isConnected&&uc.isConnected)p.remove()},60)};
+ function deco(){try{document.querySelectorAll('#menu .mpop>.uc,#menu .mpop>.pn').forEach(uc=>{
    /* 19 Dec: the rank popups (Season over! / Rank up!) and windows that ask for it (class p9o) get the same frame */
-   const isO=uc.classList.contains('p9o')||(!!uc.querySelector(':scope>.rb3')&&!!uc.querySelector(':scope>.rbt')&&!uc.querySelector(':scope>.rrl'));if(isO)uc.classList.add('p9o');
+   /* 19 Dec (later): every other menu window too */
+   if(uc.classList.contains('pn'))uc.classList.add('uc');
+   const isO=!uc.querySelector(':scope>.pfp')&&!uc.classList.contains('pfe');if(isO)uc.classList.add('p9o');
    const isP=!!uc.querySelector(':scope>.pfp'),isE=uc.classList.contains('pfe')||isO;if(!isP&&!isE){uc.classList.remove('p9');return}
    if(isO&&uc.querySelector(':scope>.rbt'))uc.classList.add('p9c');
    uc.classList.add('p9');
    if(!uc.querySelector(':scope>.p9g')){const g=document.createElement('i');g.className='p9g';uc.appendChild(g)}
    if(!uc.querySelector(':scope>.p9x')){const x=document.createElement('button');x.className='p9x';x.title='Close';x.onclick=e=>{e.stopPropagation();close(uc)};uc.appendChild(x)}
-   if(isE){const t=uc.querySelector('b.st')||uc.querySelector(':scope>b.rb3');if(t&&t!==uc.firstChild)uc.insertBefore(t,uc.firstChild)}
+   if(isE){let t=uc.querySelector(':scope>b.st')||uc.querySelector(':scope>b.rb3')||uc.querySelector(':scope>.rpw>b.st')||uc.querySelector(':scope>.lb4>b.st')||(uc.classList.contains('pfe')?uc.querySelector('b.st'):null);
+    if(!t&&isO){const f=uc.firstElementChild;if(f&&f.tagName==='B'&&f.textContent.trim().length<34)t=f}
+    if(t){t.classList.add('p9t');if(t!==uc.firstChild)uc.insertBefore(t,uc.firstChild)}else uc.classList.add('p9nt')}
    if(isP){const gs=uc.querySelectorAll('.pfp>.pgr');if(gs[0])gs[0].classList.add('p9st');const gr=gs[1];if(gr&&!gr.classList.contains('p9gr')){gr.classList.add('p9gr');if(gr.children.length>1)gr.classList.add('two')}
     if(gr){const d=gr.children[0];if(d&&!d.querySelector('.p9lg')){const nm=(d.querySelector('b')||{}).textContent||'';
       if(nm&&nm!=='No guild'&&window.__glgH){const s=document.createElement('span');s.className='p9lg';s.innerHTML=window.__glgH(nm,0,'');d.insertBefore(s,d.firstChild)}}}}
    uc.querySelectorAll('.pgr>div>b').forEach(b=>{if(b.dataset.p9f===b.textContent)return;b.dataset.p9f=b.textContent;b.style.fontSize='';let f=parseFloat(getComputedStyle(b).fontSize)||19;
      while(b.scrollWidth>b.clientWidth+1&&f>8){f-=1;b.style.setProperty('font-size',f+'px','important')}});
+   if(uc.classList.contains('p9o'))fitB(uc);
+   if(0)uc.querySelectorAll('.us2 .opr,.rbt button,.bts3 button,.bt').forEach(b=>{const k=b.textContent+'|'+b.offsetWidth;if(b.dataset.p9b===k||!b.offsetWidth)return;b.dataset.p9b=k;b.style.removeProperty('font-size');
+     let f=parseFloat(getComputedStyle(b).fontSize)||21;while(b.scrollWidth>b.clientWidth&&f>11){f-=1;b.style.setProperty('font-size',f+'px','important')}});
    /* fit the whole window (frame, X, gem) on short screens */
    const r=uc.getBoundingClientRect(),z0=parseFloat(uc.style.zoom)||1,h=r.height/z0+30,vh=(uc.closest('.mpop')||document.body).getBoundingClientRect().height||innerHeight,z=Math.min(1,(vh-16)/h);
    if(Math.abs(z-z0)>.01)uc.style.zoom=z<1?z.toFixed(3):'';
   })}catch(e){console.warn('prof9',e)}}
+ function fitB(uc){uc.querySelectorAll('.us2 .opr,.rbt button,.bts3 button,.bt:not(.trp),.us button').forEach(b=>{const k=b.textContent+'|'+b.offsetWidth;if(b.dataset.p9b===k||!b.offsetWidth)return;b.dataset.p9b=k;b.style.removeProperty('font-size');
+   let f=parseFloat(getComputedStyle(b).fontSize)||21;const R=document.createRange();R.selectNodeContents(b);const tw=()=>R.getBoundingClientRect().width,mx=b.getBoundingClientRect().width-22;
+   while(tw()>mx&&f>11){f-=1;b.style.setProperty('font-size',f+'px','important')}})}
+ function deco2(){try{['help','v3wel','v4ban','v4warn','v3tqa'].forEach(id=>{const o=document.getElementById(id);if(!o||getComputedStyle(o).display==='none')return;const uc=o.querySelector(':scope>.uc');if(!uc)return;
+   uc.classList.add('p9','p9o');if(id!=='help')uc.classList.add('p9c');
+   let t=uc.querySelector(':scope>.p9t')||uc.querySelector(':scope>b.st')||uc.querySelector(':scope>b.wt')||uc.querySelector(':scope>b.tqt')||(uc.firstElementChild&&uc.firstElementChild.tagName==='B'?uc.firstElementChild:null);
+   if(t&&!t.classList.contains('p9t')){t.classList.add('p9t');t.style.fontSize='';if(t!==uc.firstChild)uc.insertBefore(t,uc.firstChild)}
+   if(id==='help'&&!uc.querySelector(':scope>.p9x')){const x=document.createElement('button');x.className='p9x';x.title='Close';x.onclick=e=>{e.stopPropagation();o.style.display='none'};uc.appendChild(x)}
+   fitB(uc);
+   const r=uc.getBoundingClientRect(),z0=parseFloat(uc.style.zoom)||1,h=r.height/z0+40,z=Math.min(1,(innerHeight-16)/h);if(Math.abs(z-z0)>.01)uc.style.zoom=z<1?z.toFixed(3):''})}catch(e){}}
+ setInterval(deco2,300);
  let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;deco()})}).observe(document.getElementById('menu'),{childList:true,subtree:true});deco();
 })();
 </script><script id="v4_5ZL_perf">/* 18 Dec (Pix: "weak phone pass") — keeps the board smooth on slow phones without changing anything on good ones.
