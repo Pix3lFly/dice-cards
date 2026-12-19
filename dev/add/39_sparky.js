@@ -41,7 +41,7 @@ html.ls5 #tut4 .ar{scale:var(--lsz,1)}`;document.head.appendChild(st);
  /* nap: 45 s with no touches on the menu */
  let last=Date.now();['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{last=Date.now();const n=document.getElementById('sp4n');if(n)n.remove()},{passive:true,capture:true}));
  setInterval(()=>{try{const n=document.getElementById('sp4n');if(!inMenu()||document.getElementById('sp4')){if(n)n.remove();return}
-  if(!n&&Date.now()-last>45000&&M.sleep){const d=document.createElement('div');d.id='sp4n';d.innerHTML='<div class="zw"><img alt="" src="'+M.sleep+'"><span>z</span></div><div class="zb"></div>';document.body.appendChild(d);say(d)}
+  if(!n&&Date.now()-last>120000&&M.sleep){const d=document.createElement('div');d.id='sp4n';d.innerHTML='<div class="zw"><img alt="" src="'+M.sleep+'"><span>z</span></div><div class="zb"></div>';document.body.appendChild(d);say(d)}
   /* a new cheeky line every 14 s while still idle */
   else if(n&&Date.now()-(n.__t||0)>14000)say(n)}catch(e){}},1000);
  /* 2 Dec: idle lines (approved by Pix) */

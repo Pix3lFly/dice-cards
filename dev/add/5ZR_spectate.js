@@ -23,9 +23,10 @@
  padding:8px 10px 8px 16px;border-radius:999px;background:linear-gradient(180deg,#2a3b78,#141d45);border:2.5px solid #ffd35a;box-shadow:0 6px 16px rgba(0,0,0,.55);
  font:400 15px/1.1 'Lilita One',system-ui,sans-serif;color:#fff;white-space:nowrap;max-width:94vw}
 #wbar .ey{font-size:20px}#wbar .tx{overflow:hidden;text-overflow:ellipsis}#wbar small{display:block;font:700 11px system-ui;color:#bcd3ff}
+#wbar .wsp{padding:0 10px 2px!important;background:linear-gradient(180deg,#5fb4ff,#1f5fc8)!important;-webkit-text-stroke:2px #0a2a5a!important;min-width:46px}
 #wbar button{height:34px;padding:0 16px 2px;border-radius:17px;border:2px solid #fff3c0;background:linear-gradient(180deg,#ff6b5a,#c01f1f);color:#fff;
  font:400 16px 'Lilita One',system-ui;-webkit-text-stroke:2px #5a0a0a;paint-order:stroke fill;cursor:pointer}
-html.wtch #hand,html.wtch #bot .act,html.wtch #qb,html.wtch #tipc,html.wtch #st,html.wtch .bfr,html.wtch #intro,html.wtch #fgt,html.wtch #upm,html.wtch .cmx .wd,html.wtch #app>.act{display:none!important}`;document.head.appendChild(st);
+html.wtch #hand,html.wtch #bot .act,html.wtch #qb,html.wtch #tipc,html.wtch #st,html.wtch .bfr,html.wtch #intro,html.wtch #fgt,html.wtch #upm,html.wtch .cmx .wd,html.wtch #app>.act,html.wtch #tb{display:none!important}`;document.head.appendChild(st);
  setInterval(()=>{try{document.querySelectorAll('#menu .fbt').forEach(b=>{const m=(b.getAttribute('onclick')||'').match(/fbat\('([^']+)'\)/);if(!m)return;const id=m[1],lm=liveOf(id);
    let x=b.parentElement.querySelector('.fbt.wch');if(lm&&!x){x=document.createElement('button');x.className='fbt wch';x.innerHTML='<img alt="" src="'+WIMG+'"><small>'+tr('Watch')+'</small>';x.onclick=e=>{e.stopPropagation();askWatch(id)};b.before(x)}
    else if(!lm&&x)x.remove();b.style.display=lm?'none':''})}catch(e){}},700);
@@ -48,7 +49,7 @@ html.wtch #hand,html.wtch #bot .act,html.wtch #qb,html.wtch #tipc,html.wtch #st,
   try{busy=1;cur=0;over=0;FT=null}catch(e){}
   ['intro','fgt','upm','ov'].forEach(k=>{const e=document.getElementById(k);if(e)e.style.display='none'});
   W={mid:lm.mid,a,b,un:[],last:{},q:[],off:{},lastDue:{},names:[(window.__frPr(fid)||{}).name||'',lm.vs||''],h0:null,h1:null,over:0};
-  const B=bar();B.style.display='flex';B.querySelector('.tx').innerHTML=esc(W.names[0])+' <span style="color:#ffd35a">vs</span> '+esc(W.names[1])+'<small>'+tr('Watching live')+'</small>';
+  const B=bar();B.style.display='flex';B.querySelector('.ey').textContent='👁';B.querySelector('.tx').innerHTML=esc(W.names[0])+' <span style="color:#ffd35a">vs</span> '+esc(W.names[1])+'<small>'+tr('Watching live')+'</small>';
   const col=D.collection('matches').doc(lm.mid).collection('m');
   [a,b].forEach(sd=>{let first=true;W.un.push(col.where('s','==',sd).onSnapshot(q=>{if(!W)return;const its=[];
      q.docChanges().forEach(ch=>{if(ch.type!=='added')return;const d=ch.doc.data()||{};let L=[];try{L=d.it||JSON.parse(d.j||'[]')}catch(e){}L.forEach(x=>its.push({n:d.n||0,x}))});
@@ -59,6 +60,8 @@ html.wtch #hand,html.wtch #bot .act,html.wtch #qb,html.wtch #tipc,html.wtch #st,
   try{render()}catch(e){}}
  function queue(sd,x){if(!W||!x)return;const now=Date.now();if(W.off[sd]==null)W.off[sd]=now-(x.t||now)+200;let due=(x.t||now)+W.off[sd];if(due<(W.lastDue[sd]||0))due=W.lastDue[sd];W.lastDue[sd]=due;W.q.push({due,sd,x})}
  const X=()=>window.__lvX;
+ const FLIPT=[[/^Attack player!$/,'Enemy attacks you!'],[/^Enemy attacks you!$/,'Attack player!'],[/^You use (.+)$/,'Enemy uses $1'],[/^Enemy uses (.+)$/,'You use $1']];
+ const flipT=t=>{t=String(t);for(const [r,s2] of FLIPT)if(r.test(t))return t.replace(r,s2);return t};
  function stateFrom(sd,x,full){const S=sd===W.a?x.d:X().mir(x.d);if(!S||!P)return;
   for(let k=0;k<2;k++){const s=S.P[k],d=P[k];if(!s||!d)continue;const h0=d.h,bt0=d.bt,sk0=d.skn;
    for(const key in s){const v=s[key];d[key]=(key==='hand'||key==='deck'||key==='disc')?(v||[]).map(o=>X().deC(o)):(v==null?v:JSON.parse(JSON.stringify(v)))}
@@ -73,15 +76,36 @@ html.wtch #hand,html.wtch #bot .act,html.wtch #qb,html.wtch #tipc,html.wtch #st,
  function runX(sd,x){if(!W)return;
   if(x.k==='s'||x.k==='pass'){stateFrom(sd,x,true);return}
   if(x.k==='e'){const o=sd===W.a?(i=>i):(i=>typeof i==='number'?1-i:i),a=x.a||[],I=n=>X().inner(n),call=(n,args)=>{const f=I(n);if(typeof f==='function')try{f.apply(null,args)}catch(e){}};const e=x.e;
-   if(e==='fl')call('fl',[o(a[0]),a[1],a[2]]);else if(e==='to')call('toast',[o(a[0]),a[1],a[2],a[3]]);else if(e==='ro')call('roll',[a[0]]);else if(e==='la')call('lab',[o(a[0]),a[1]]);
+   if(e==='fl')call('fl',[o(a[0]),a[1],a[2]]);else if(e==='to')call('toast',[o(a[0]),sd===W.a?a[1]:flipT(a[1]),a[2],a[3]]);else if(e==='lv')call('lvl',[o(a[0])]);else if(e==='ro')call('roll',[a[0]]);else if(e==='la')call('lab',[o(a[0]),a[1]]);
    else if(e==='ca')call('cast',[a[0],o(a[1]),o(a[2]),a[3]]);else if(e==='ak')call('atkFx',[o(a[0]),o(a[1]),a[2],(a[3]||[]).map(l=>[o(l[0]),l[1],l[2]])]);
    else if(e==='mf')call('__monFx',[o(a[0]),a[1],a[2]]);else if(e==='x2')call('__x2',[]);else if(e==='mo')call('mfight',[o(a[0])]);return}
   if(x.k==='emo'){try{window.__emoShow&&__emoShow(sd===W.a?0:1,x.i)}catch(e){}return}
   if(x.k==='ff'||x.k==='left'){const B=bar();B.querySelector('small').textContent=(sd===W.a?W.names[0]:W.names[1])+' '+(x.k==='ff'?tr('gave up'):tr('left'))}}
- function leave(){if(!W)return;W.un.forEach(f=>{try{f()}catch(e){}});clearInterval(W.tick);W=null;window.__watching=0;document.documentElement.classList.remove('wtch');
+ function leave(){if(!W)return;const back=W.back,tb=W.tab;W.un.forEach(f=>{try{f()}catch(e){}});clearInterval(W.tick);W=null;window.__watching=0;document.documentElement.classList.remove('wtch');
   const B=document.getElementById('wbar');if(B)B.style.display='none';
   try{over=1;busy=1}catch(e){}try{if(typeof gid!=='undefined')gid++}catch(e){}
-  try{document.getElementById('menu').style.display='flex';tab='comm';menu()}catch(e){}}
+  try{document.getElementById('menu').style.display='flex';tab=back?(tb||'main'):'comm';menu()}catch(e){}
+  const sb=document.querySelector('#wbar .wsp');if(sb)sb.remove();
+  if(back)setTimeout(()=>{try{back()}catch(e){}},50)}
+ /* ---------- 4) replays (the same quiet board, fed from a recording instead of the server) ---------- */
+ function replayRun(rec,back){if(!rec||!rec.items||!rec.items.length)return;if(W)leave();const tb=typeof tab!=='undefined'?tab:'main';
+  window.__watching=1;freeze(true);document.documentElement.classList.add('wtch');
+  try{const q=document.querySelector('#menu .mpop');if(q)q.remove()}catch(e){}
+  try{window.__mmOK=1;mode='casual';document.getElementById('menu').style.display='none';init()}catch(e){console.warn('replay init',e)}finally{window.__mmOK=0}
+  try{busy=1;cur=0;over=0;FT=null}catch(e){}
+  ['intro','fgt','upm','ov'].forEach(k=>{const e=document.getElementById(k);if(e)e.style.display='none'});
+  const it=rec.items;W={mid:null,a:'A',b:'B',un:[],q:[],off:{},lastDue:{},names:rec.names||['',''],over:0,back,tab:tb,rp:{i:0,vt:0,last:Date.now(),sp:1,t0:it[0].t}};
+  const B=bar();B.style.display='flex';B.querySelector('.ey').textContent='🎬';B.querySelector('.tx').innerHTML=esc(W.names[0])+' <span style="color:#ffd35a">vs</span> '+esc(W.names[1])+'<small>'+tr('Replay')+'</small>';
+  let sp=B.querySelector('.wsp');if(!sp){sp=document.createElement('button');sp.className='wsp';B.insertBefore(sp,B.querySelector('button:not(.wsp)'))}sp.textContent='1×';
+  sp.onclick=()=>{if(!W||!W.rp)return;W.rp.sp=W.rp.sp>=4?1:W.rp.sp*2;sp.textContent=W.rp.sp+'×'};
+  /* first state straight away */
+  const f=it.findIndex(x=>x.k==='s');if(f>=0){try{stateFrom('A',it[f],true)}catch(e){}}
+  W.tick=setInterval(()=>{if(!W||!W.rp)return;const R=W.rp,now=Date.now();R.vt+=(now-R.last)*R.sp;R.last=now;
+   while(R.i<it.length&&it[R.i].t-R.t0<=R.vt){const x=it[R.i++];try{runX(x.o?'B':'A',x)}catch(e){console.log('replay run',e)}}
+   if(R.i<it.length){const gap=it[R.i].t-R.t0-R.vt;if(gap>2500)R.vt+=gap-400}
+   else if(!R.done){R.done=1;const sm=bar().querySelector('small');if(sm&&!W.over)sm.textContent=tr('Replay over')}},40);
+  try{render()}catch(e){}}
+ window.__replayRun=replayRun;
  window.__watch=watch;window.__watchLeave=leave;
- try{const A=window.__ARD;if(A){const add=(k,v)=>{if(!A[k])A[k]=v};[['Watch','شاهد'],['Watch match?','مشاهدة المباراة؟'],['live?','مباشرة؟'],['Yes, watch','نعم، شاهد'],['Leave','مغادرة'],['Watching live','مشاهدة مباشرة'],['That match has ended','انتهت هذه المباراة'],['wins!','يفوز!'],['Match over','انتهت المباراة'],['gave up','استسلم'],['left','غادر']].forEach(([k,v])=>add(k,v))}}catch(e){}
+ try{const A=window.__ARD;if(A){const add=(k,v)=>{if(!A[k])A[k]=v};[['Watch','شاهد'],['Watch match?','مشاهدة المباراة؟'],['live?','مباشرة؟'],['Yes, watch','نعم، شاهد'],['Leave','مغادرة'],['Watching live','مشاهدة مباشرة'],['That match has ended','انتهت هذه المباراة'],['wins!','يفوز!'],['Match over','انتهت المباراة'],['gave up','استسلم'],['left','غادر'],['Replay','إعادة'],['Replay over','انتهت الإعادة']].forEach(([k,v])=>add(k,v))}}catch(e){}
 })();

@@ -269,6 +269,14 @@ def apply(s):
  ('expose live helpers (spectate)','window.__LIVE=()=>L;\n','window.__LIVE=()=>L;window.__lvX={deC:o=>deC(o),mir:S=>mir(S),inner:n=>inner(n)};\n'),
 
  ('expose friend profiles (spectate)','window.__friends=function(){if(!ON())return _fr?_fr():[];','window.__frPr=id=>frP[id];window.__friends=function(){if(!ON())return _fr?_fr():[];'),
+
+ ('expose snap (replays)','window.__lvX={deC:o=>deC(o),mir:S=>mir(S),inner:n=>inner(n)};','window.__lvX={deC:o=>deC(o),mir:S=>mir(S),inner:n=>inner(n),snap:()=>snap()};'),
+
+ ('replay hook (replays)','function replay(e,a){a=a||[];const o=i=>','function replay(e,a){a=a||[];try{window.__rpHook&&window.__rpHook(e,a)}catch(_){}const o=i=>'),
+
+ ('colorblind numbers (cb)','const _f=fl;fl=function(i,t,c){popAt(i,t,c);','const _f=fl;fl=function(i,t,c){if(window.__cbC){const q=__cbC(t,c);t=q[0];c=q[1]}popAt(i,t,c);'),
+
+ ('colorblind toasts (cb)','toast=function(i,text,col,raw){if(SKIP.test(String(text)))return;',"toast=function(i,text,col,raw){if(window.__cbC)col=__cbC('',col)[1];if(SKIP.test(String(text)))return;"),
 ] if len(t)>3 else 1
         c=s.count(o)
         assert c==k, f'patch "{n}": found {c} times'
