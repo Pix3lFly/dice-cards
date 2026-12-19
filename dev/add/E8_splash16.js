@@ -16,9 +16,10 @@ html body #splash.s16>:not(.s16w):not(.s16b):not(.s16x){display:none!important}
 #splash.s16 .s16w>.s16x.b{left:0;right:0;top:calc(100% - 1px);height:100svh;background-image:var(--eb)}
 #splash.s16 .s16w>.s16x.l{top:0;bottom:0;right:calc(100% - 1px);width:100vw;background-image:var(--el)}
 #splash.s16 .s16w>.s16x.r{top:0;bottom:0;left:calc(100% - 1px);width:100vw;background-image:var(--er)}
-#splash.s16 .s16w{position:absolute;left:50%;top:50%;transform:translate(calc(-50% - var(--shx,0px)),-50%);aspect-ratio:var(--sa);width:min(var(--sw),calc(100svh * var(--sa)));container-type:size;z-index:2}
+#splash.s16 .s16w{position:absolute;left:50%;top:50%;transform:translate(calc(-50% - var(--shx,0px)),-50%);aspect-ratio:var(--sa);/* 19 Dec: fill the screen (crop a little) instead of leaving bands; at most ~9% off top/bottom or ~8% off the sides so the logo and buttons stay in */width:calc(1.03 * min(max(100vw,calc(100svh * var(--sa))),calc(100svh * var(--sa) / .82),calc(100vw / .84)));container-type:size;z-index:2}
 #splash.s16 .s16w>img.s16i{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;-webkit-mask:linear-gradient(transparent,#000 1.2%,#000 98.8%,transparent),linear-gradient(90deg,transparent,#000 1.2%,#000 98.8%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 1.2%,#000 98.8%,transparent),linear-gradient(90deg,transparent,#000 1.2%,#000 98.8%,transparent);mask-composite:intersect;pointer-events:none;user-select:none}
 #splash.s16 .s16w>*{position:absolute}
+@media (orientation:landscape){html body #splash.s16 .s16w{left:auto;right:-1.2%;transform:translate(0,-50%);width:calc(1.03 * min(max(100vw,calc(100svh * var(--sa))),calc(100vw / .80)))}}
 #splash.s16 #bgn,#splash.s16 .s16w>.xau,#splash.s16 .s16w>.s16l{z-index:3}
 #splash.s16 #bgn{left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh);margin:0!important;padding:0!important;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important;cursor:pointer;animation:none!important;filter:none!important;transform:none!important}
 #splash.s16 #bgn::before,#splash.s16 #bgn::after{display:none!important}
