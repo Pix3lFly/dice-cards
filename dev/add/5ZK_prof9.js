@@ -96,9 +96,10 @@ html.ls5 body #menu.v2 .mpop>.uc.p9,body #menu .mpop>.uc.p9{overflow:visible!imp
 /* ---- 19 Dec (later): all other menu windows ---- */
 #menu .mpop>.uc.p9.p9o.p9nt{padding-top:10px!important}
 #menu .mpop>.uc.p9.p9o .lbs,#menu .mpop>.uc.p9.p9o .smsg,#menu .mpop>.uc.p9.p9o .cl-n{color:#6a4418!important;text-shadow:none!important}
-#menu .mpop>.uc.p9.p9o .rrl>div,#menu .mpop>.uc.p9.p9o .lbl>.lbr,#menu .mpop>.uc.p9.p9o .lbme>.lbr,#menu .mpop>.uc.p9.p9o .tl>.tr,#menu .mpop>.uc.p9.p9o .clist .cl-r,#menu .mpop>.uc.p9.p9o .rpl label{
+#menu .mpop>.uc.p9.p9o .rrl>div,#menu .mpop>.uc.p9.p9o .lbl>.lbr,#menu .mpop>.uc.p9.p9o .lbme>.lbr,#menu .mpop>.uc.p9.p9o .tl>.tr,#menu .mpop>.uc.p9.p9o .clist .cl-r,#menu .mpop>.uc.p9.p9o .rpl label,#menu .mpop>.uc.p9.p9o .ql2>.qr2{
  background:linear-gradient(180deg,#5a3418,#3e220e)!important;border:1.5px solid #d79a3a!important;box-shadow:inset 0 0 8px rgba(0,0,0,.45)!important;color:#fff3dc!important;opacity:1!important}
 #menu .mpop>.uc.p9.p9o .rrl>div.on,#menu .mpop>.uc.p9.p9o .rrl>div.me,#menu .mpop>.uc.p9.p9o .lbme>.lbr,#menu .mpop>.uc.p9.p9o .lbr.me,#menu .mpop>.uc.p9.p9o .tl>.tr.cu,#menu .mpop>.uc.p9.p9o .rpl label.on{box-shadow:inset 0 0 0 2px #ffe27a,0 0 8px #ffd34a!important}
+#menu .mpop>.uc.p9.p9o .ql2>.qr2{border-radius:10px!important;margin:3px 0!important}#menu .mpop>.uc.p9.p9o .ql2>.qr2 b{color:#ffe08a!important}#menu .mpop>.uc.p9.p9o .ql2>.qr2 span{color:#fff3dc!important}#menu .mpop>.uc.p9.p9o .qc{color:#6a4418!important}
 #menu .mpop>.uc.p9.p9o .tl>.tr.lk{filter:grayscale(.6) brightness(.85)}
 #menu .mpop>.uc.p9.p9o .clist{background:none!important;border:0!important}
 #menu .mpop>.uc.p9.p9o .clist .cl-h span{color:#6a4418!important;text-shadow:none!important}

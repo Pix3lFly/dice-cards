@@ -11706,9 +11706,10 @@ html.ls5 body #menu.v2 .mpop>.uc.p9,body #menu .mpop>.uc.p9{overflow:visible!imp
 /* ---- 19 Dec (later): all other menu windows ---- */
 #menu .mpop>.uc.p9.p9o.p9nt{padding-top:10px!important}
 #menu .mpop>.uc.p9.p9o .lbs,#menu .mpop>.uc.p9.p9o .smsg,#menu .mpop>.uc.p9.p9o .cl-n{color:#6a4418!important;text-shadow:none!important}
-#menu .mpop>.uc.p9.p9o .rrl>div,#menu .mpop>.uc.p9.p9o .lbl>.lbr,#menu .mpop>.uc.p9.p9o .lbme>.lbr,#menu .mpop>.uc.p9.p9o .tl>.tr,#menu .mpop>.uc.p9.p9o .clist .cl-r,#menu .mpop>.uc.p9.p9o .rpl label{
+#menu .mpop>.uc.p9.p9o .rrl>div,#menu .mpop>.uc.p9.p9o .lbl>.lbr,#menu .mpop>.uc.p9.p9o .lbme>.lbr,#menu .mpop>.uc.p9.p9o .tl>.tr,#menu .mpop>.uc.p9.p9o .clist .cl-r,#menu .mpop>.uc.p9.p9o .rpl label,#menu .mpop>.uc.p9.p9o .ql2>.qr2{
  background:linear-gradient(180deg,#5a3418,#3e220e)!important;border:1.5px solid #d79a3a!important;box-shadow:inset 0 0 8px rgba(0,0,0,.45)!important;color:#fff3dc!important;opacity:1!important}
 #menu .mpop>.uc.p9.p9o .rrl>div.on,#menu .mpop>.uc.p9.p9o .rrl>div.me,#menu .mpop>.uc.p9.p9o .lbme>.lbr,#menu .mpop>.uc.p9.p9o .lbr.me,#menu .mpop>.uc.p9.p9o .tl>.tr.cu,#menu .mpop>.uc.p9.p9o .rpl label.on{box-shadow:inset 0 0 0 2px #ffe27a,0 0 8px #ffd34a!important}
+#menu .mpop>.uc.p9.p9o .ql2>.qr2{border-radius:10px!important;margin:3px 0!important}#menu .mpop>.uc.p9.p9o .ql2>.qr2 b{color:#ffe08a!important}#menu .mpop>.uc.p9.p9o .ql2>.qr2 span{color:#fff3dc!important}#menu .mpop>.uc.p9.p9o .qc{color:#6a4418!important}
 #menu .mpop>.uc.p9.p9o .tl>.tr.lk{filter:grayscale(.6) brightness(.85)}
 #menu .mpop>.uc.p9.p9o .clist{background:none!important;border:0!important}
 #menu .mpop>.uc.p9.p9o .clist .cl-h span{color:#6a4418!important;text-shadow:none!important}
@@ -12438,7 +12439,7 @@ html.wtch #hand,html.wtch #bot .act,html.wtch #qb,html.wtch #tipc,html.wtch #st,
  setTimeout(tidy,5000);
  try{const A=window.__ARD;if(A&&!A['Replay'])A['Replay']='إعادة'}catch(e){}
 })();
-</script><script id="v4_5ZU_cb">/* 19 Dec (Pix): Colorblind mode (Settings → "Colorblind mode", default Off). When on, the red / green pairs players must tell
+</script><script id="v4_5ZU_cb">/* 19 Dec (Pix): Colorblind mode (the existing Settings toggle "Colour-blind mode", same SV.set.cb). When on, the red / green pairs players must tell
    apart become blue / orange: the HP bars (you blue, the foe orange), the floating damage / heal numbers and the coloured
    toasts. Heal numbers also get a ♥ so they don't rely on colour at all. SV.set.cb = true when on. */
 (function w(){if(typeof SV==='undefined'){setTimeout(w,500);return}
@@ -12457,12 +12458,7 @@ html.cbm #menu .mpop .mhr .ex b.up{color:#7cc4ff!important}html.cbm #menu .mpop 
   if(g>r*1.25&&g>b*1.1&&g>90)return '#4aa8ff';
   if(r>g*1.6&&r>b*1.6&&r>120)return '#ff9d1f';return c};
  window.__cbC=(t,c)=>{if(!on())return [t,c];if(typeof t==='string'&&/^\+\d/.test(t))t='♥'+t;return [t,map(c)]};
- /* Settings row (menu Settings and the in-game settings bubble), right after Vibration */
- const tr=s=>{try{return SV.lang==='ar'&&window.__ARD&&__ARD[s]?__ARD[s]:s}catch(e){return s}};
- setInterval(()=>{try{document.querySelectorAll('.sbub').forEach(b=>{if(b.querySelector('.cbset'))return;const r=document.createElement('label');r.className='fr3 st cbset';
-   r.innerHTML='<b>'+tr('Colorblind mode')+'</b><select><option value="0">'+tr('Off')+'</option><option value="1">'+tr('On')+'</option></select>';const s=r.querySelector('select');s.value=on()?'1':'0';
-   s.onchange=()=>{SV.set=SV.set||{};SV.set.cb=s.value==='1';try{sv()}catch(e){}cls();try{typeof render==='function'&&P&&render()}catch(e){}};
-   const v=b.querySelector('.vibset')||[...b.children].find(x=>/Graphics|الرسومات/.test(x.textContent));v?v.after(r):b.appendChild(r)})}catch(e){}},500);
+ /* the game's own Settings toggle "Colour-blind mode" (SV.set.cb) switches all of this on */
  try{const D=window.__ARD;if(D){if(!D['Colorblind mode'])D['Colorblind mode']='وضع عمى الألوان';if(!D['On'])D['On']='تشغيل';if(!D['Off'])D['Off']='إيقاف'}}catch(e){}
 })();
 </script><script id="v4_5ZV_win">/* 19 Dec (Pix): the "Replay tutorial?" question (the ? next to Casual / Ranked) opens in the same blue-gold window as the
