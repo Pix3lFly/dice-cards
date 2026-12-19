@@ -265,6 +265,10 @@ def apply(s):
  ('electric base v3 numbers','electric:L=>({p:1,l:1})','electric:L=>({p:L>=4?2:1,l:L>=5?2:1})'),
 
  ('electric base v3 text','electric:`Pass: foe loses ${v.p} card · Land: foe stunned ${v.l} turn`',"electric:`Pass: foe loses ${v.p} card${v.p>1?'s':''} · Land: foe stunned ${v.l} turn${v.l>1?'s':''}`"),
+
+ ('expose live helpers (spectate)','window.__LIVE=()=>L;\n','window.__LIVE=()=>L;window.__lvX={deC:o=>deC(o),mir:S=>mir(S),inner:n=>inner(n)};\n'),
+
+ ('expose friend profiles (spectate)','window.__friends=function(){if(!ON())return _fr?_fr():[];','window.__frPr=id=>frP[id];window.__friends=function(){if(!ON())return _fr?_fr():[];'),
 ] if len(t)>3 else 1
         c=s.count(o)
         assert c==k, f'patch "{n}": found {c} times'
