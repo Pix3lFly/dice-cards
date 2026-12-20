@@ -1,4 +1,4 @@
-/* 20 Dec (Pix): TEST — hero win clips (Higgsfield, 5 s), one per hero and skin. Test board only (__TB()), the player's own hero,
+/* 20 Dec (Pix): hero win clips (12:30: on both boards, everyone) (Higgsfield, 5 s), one per hero and skin. the player's own hero,
    on a win, when a clip exists for that hero + skin: m/win_<hero><skin>.mp4 (skin 0 Basic, 1 Champion, 2 Legendary), listed in HAS.
    Knight Basic = Kling 4.0 720p; the rest Kling 4.5 (free trial, 480p). Plays in a gold frame over the Victory window, then fades away; tap to skip.
    Each clip (480², ~0.5 MB) loads only at match end. Sound follows SV.vol × the SFX setting. window.__winClip=0 turns it off. */
@@ -13,7 +13,7 @@ const st=document.createElement('style');st.textContent=`
 document.head.appendChild(st);
 const HAS=['k0','k1','k2','v0','v1','v2','s0','s1','s2','f0','f1','f2','i0','i1','i2','h0','h1','h2'];
 function key(){try{return P[0].h+(+P[0].skn||0)}catch(e){return ''}}
-function want(win){try{return win&&window.__winClip!==0&&typeof window.__TB==='function'&&window.__TB()&&typeof P!=='undefined'&&P&&P[0]&&HAS.includes(key())}catch(e){return false}}
+function want(win){try{return win&&window.__winClip!==0&&typeof P!=='undefined'&&P&&P[0]&&HAS.includes(key())}catch(e){return false}}
 function play(k){if(document.getElementById('wclip'))return;k=k||key()||'k0';
  const d=document.createElement('div');d.id='wclip';d.innerHTML='<div class="fr"><video playsinline preload="auto" src="m/win_'+k+'.mp4?v=1"></video></div><div class="sk">Tap to skip</div>';
  const v=d.querySelector('video');let gone=0,shown=0;
