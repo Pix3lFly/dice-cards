@@ -1,0 +1,9 @@
+a1 intro img 434f1d97-ca06-4dfd-85cf-7d8a7f736cd9 vid 9bcd6c24-25ef-4b8a-b3f1-9410a3f6c2a8
+a2 knight img cf87fab6-c7e8-42c6-a0ff-192b62fe1f66 vid cf3a61ca-cb8f-4692-b67f-aed35713e94b
+a3 vamp img 57a4f84f-18bf-440f-b5b8-7e3c71f3b520 vid 6cb2e398-c876-4413-80b3-14ea71434018
+a4 spec img ab1a0ac7-86d4-4c42-b5f9-0eb51159e4e4 vid bc2a70a1-f733-45f5-bf22-39b2808325a1
+a5 fire img 787c06fd-10cb-4400-9d26-5a32ad2c0de9 vid 2ccf07d6-0858-4ea9-bfb6-d03c679fb064
+a6 ice img 6bb29960-6b45-401d-a6dd-c90d80b007a2 vid a8e3bee8-c3be-403d-93ce-dbc0c2c3a915
+a7 hunt img 0f498251-bd5f-4529-97b2-bf41e30b1878 vid 43372f0d-edcd-4eea-8dd5-492f2ce35416
+a8 clash img e656a1ce-7aed-41f5-ae7b-d0f02b638571 vid 95502b41-7693-42bf-ad5c-bc244add402b
+a9 finale img 94d84e34-d52c-4ae5-a956-b8140facd0bf vid 7529e34f-9aac-4da7-9010-637506670a39
