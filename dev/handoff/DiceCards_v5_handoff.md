@@ -1,5 +1,16 @@
 # Dice Cards — Version 5 (started 3 Dec 2026)
 
+
+## VERSION 5 IS LOCKED (21 Dec 2026)
+- Locked copy: artifact `bca19dbb-5106-4abc-8aaf-78ec1bef4d53` ("Dice Cards — Version 5 (locked)", https://claude.ai/artifact/QHzeZmSgYno9j8LKbXACYz), byte-identical to the working artifact version `1797798929-30b4` (index.html sha 2efa413b…, 131 files). Do not edit it.
+- Repo: branch `v5-locked` = main at the lock. V6 work continues in the working artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` and repo `Pix3lFly/dice-cards` main.
+- Open at the lock:
+  - Firebase Hosting hit the free storage quota (deploys failed 16–20 Dec). Pix cleared old releases on 21 Dec and the deploy went through. Recommend setting release retention (keep ~3) and offered a workflow `paths-ignore` for `dev/**` so notes/art commits don't deploy; Pix hasn't answered.
+  - Higgsfield (Plus free trial until 18 Jan 2027): free 5-hour limit + daily session cover Kling 4.5 Preview (480p only), Nano Banana 3, Seedance 2.5 etc.; audio blocked on the trial. The sandbox can't reach the Higgsfield CDN: Pix downloads results and sends zips. Job ids in dev/art/winclips/jobs.txt and dev/art/anime/jobs.txt.
+  - 30 s anime short made (dev/art/anime/build.py, 9 Kling 4.5 shots, logo end card, no music by Pix's choice). Pix will decide its use (fun trailer / Kickstarter / social).
+  - Ideas offered, not started: defeat clips per hero+skin, rank-up / chest / base level-up clips.
+  - Release reminders: notifications, money costs (Blaze), Legendary skins real money or gems.
+
 Read `v4` to `v4f` first. Version 4 is locked (artifact `fc2c7fc5-…`, repo branch `v4-locked`). V5 work goes into the working game artifact `0c297988-53e6-4740-b0aa-40ecdb2eb1bc` and repo `Pix3lFly/dice-cards` (main).
 
 **Pix's focus (4 Dec 21:27): "I'm currently satisfied with menus. My focus for the remaining 20% usage is the actual board game page."**
