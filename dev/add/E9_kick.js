@@ -28,7 +28,7 @@
  function txt(a){const ar=document.documentElement.lang==='ar';const k=ar?'ar':'en';if(a.dataset.l===k)return;a.dataset.l=k;
   a.innerHTML='<span class="kin"><span class="kk"></span><span class="kt"><small>'+(ar?'ادعم Dice Cards على':'Back Dice Cards on')+'</small><b>KICKSTARTER</b></span></span>'}
  function tick(){try{const s=sp();if(!s)return;const w=s.querySelector('.s16w');let a=w&&w.querySelector('a.ks6');
-  const off=window.__kick===0||Date.now()>END;
+  const off=window.__kick!==1||Date.now()>END;/* 22 Dec (Pix): off for now — set window.__kick=1 (or change this line) to bring it back */
   if(off){if(a)a.remove();return}
   if(!w)return;
   if(!a){a=document.createElement('a');a.className='ks6 notr';a.href=URL;a.target='_blank';a.rel='noopener';
