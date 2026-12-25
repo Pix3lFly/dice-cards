@@ -4,6 +4,7 @@ FONT=open('/home/claude/lib/LilitaOne.ttf','rb').read()
 CSS="@font-face{font-family:'Lilita One';src:url(/__f.ttf)}"
 TAG=sys.argv[1] if len(sys.argv)>1 else 'a'
 EXTRA=sys.argv[2] if len(sys.argv)>2 else ''
+if EXTRA.startswith('@'): EXTRA=open(EXTRA[1:]).read()
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
@@ -21,7 +22,10 @@ async def main():
       await pg.wait_for_timeout(5000)
       await pg.evaluate("()=>{window.__3&&(__3.R.render=()=>{});document.getElementById('splash').style.display='none';SV.m1=1;SV.played=12;SV.mt=SV.mt||{};['main','comm','shop','coll','jour','bat','batl'].forEach(k=>SV.mt[k]=1);document.getElementById('menu').style.display='flex';tab='main';menu('main')}")
       await pg.wait_for_timeout(3500)
-      if EXTRA: await pg.evaluate(EXTRA); await pg.wait_for_timeout(1500)
+      if EXTRA:
+        r=await pg.evaluate(EXTRA)
+        if r: print(n,r)
+        await pg.wait_for_timeout(1500)
       await pg.screenshot(path=f'/home/claude/t/play_{TAG}_{n}.png')
       if n=='P':
         info=await pg.evaluate("(()=>{const p=document.querySelector('#mb .b4p:not(.bs)');if(!p)return 'no panel';const out=[p.className];const walk=(e,d)=>{if(d>7)return;const cs=getComputedStyle(e);const r=e.getBoundingClientRect();out.push('  '.repeat(d)+e.tagName.toLowerCase()+(e.className&&e.className.baseVal===undefined?'.'+String(e.className).replace(/ /g,'.'):'')+' '+Math.round(r.width)+'x'+Math.round(r.height)+' bg:'+cs.backgroundImage.replace(/data:[^)]+/g,'DATA').slice(0,90)+' '+cs.backgroundColor+' bd:'+cs.borderTopWidth+' '+cs.borderTopColor+' rad:'+cs.borderTopLeftRadius+' sh:'+cs.boxShadow.slice(0,80)+(e.children.length?'':' txt:'+(e.textContent||'').slice(0,30)));if(e.tagName!=='svg')[...e.children].forEach(c=>walk(c,d+1))};walk(p,0);return out.join('\\n')})()")
