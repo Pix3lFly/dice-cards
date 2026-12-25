@@ -4,8 +4,8 @@
      ribbon words are live text (Arabic works), the art is cut from the mock-up with the words erased.
    - Windows: dark slate panel with a gold frame. Icon row with the two arrows inside the window; icon names hidden; picked icon glows.
    - Heroes: big hero picture on the left; right: shield + name + class box, HP / AP / gold box, three skill boxes;
-     bottom row: Customize (gold button) under the picture and the SP super attack box (portrait only; landscape like the mock-up:
-     Customize over the bottom of the picture, no SP box).
+     bottom row: Customize (gold button) under the picture and the SP super attack box (both views; Pix 25 Dec 11:20 moved them under
+     the picture in landscape too).
    - Bases: big base picture on a blue glow on the left; right: parchment ribbon with the base name, level, Pass/Land box,
      Upgrade button (opens Arsenal → Bases on that base).
    - Portrait: the windows reach nearly the screen edges (6 px), the whole page is scaled to fit between the top bar and the nav.
@@ -60,9 +60,11 @@ ${A}>.b4p>.b4s{display:grid!important;grid-template-columns:minmax(0,1.07fr) min
  width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;zoom:1!important;position:relative!important}
 ${A}>.b4p>.b4s::before,${A}>.b4p>.b4s::after{display:none!important}
 ${A}>.b4p>.b4s .b4i,${A}>.b4p>.b4s>.b4L{display:contents!important}
+/* 5W's own SP badge (made by its playFix on real devices) — ours (.bpSP) replaces it */
+${A}>.b4p>.b4s .b4sp{display:none!important}
 ${A}>.b4p>.b4s .b4st{grid-area:pic;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;align-self:stretch}
 /* heroes */
-${H}>.b4s{grid-template-areas:"pic n" "pic st" "pic k" "cu sp";grid-template-rows:auto auto minmax(0,1fr) 40px;height:200px!important}
+${H}>.b4s{grid-template-areas:"pic n" "pic st" "pic k" "cu sp";grid-template-rows:auto auto minmax(0,1fr) 40px;height:218px!important}
 ${H}>.b4s .b4st{min-height:0!important}
 ${H}>.b4s .b4n{grid-area:n;display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:7px;row-gap:2px;
  margin:0!important;padding:5px 7px!important;${BOX}}
@@ -93,7 +95,7 @@ ${H}>.b4s>.bpSP>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 ${H}>.b4s>.bpSP b{font:400 15px/1.05 'Lilita One',system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 ${H}>.b4s>.bpSP span{font-size:10px;line-height:1.1;color:#e6dfcc}
 /* bases */
-${B}>.b4s{grid-template-areas:"pic nm" "pic lv" "pic fx" "pic up";grid-template-rows:33px auto minmax(0,1fr) 38px;row-gap:4px;height:152px!important}
+${B}>.b4s{grid-template-areas:"pic nm" "pic lv" "pic fx" "pic up";grid-template-rows:33px auto minmax(0,1fr) 38px;row-gap:4px;height:140px!important}
 ${B}>.b4s .b4st.bst{min-height:0!important;border:0!important;border-radius:12px!important;
  background:radial-gradient(60% 55% at 50% 50%,#8fd0ff 0%,#3d86e0 30%,#1d4596 62%,#142554 100%)!important;box-shadow:inset 0 0 18px #0a1a44,0 0 0 1px #0006!important}
 ${B}>.b4s .b4st.bst>.pla{display:none!important}
@@ -121,11 +123,14 @@ ${BL}{grid-column:2;border-radius:0 14px 14px 0!important;border-left:2px solid 
 ${L}>.b4p>.bpR{top:21px;height:38px;width:196px}
 ${L}>.b4p.bs>.bpR{width:190px}
 ${L}>.b4g{grid-column:1/-1;grid-row:3;justify-self:center;margin:4px 0 0!important}
-${HL}>.b4s{grid-template-areas:"pic n" "pic st" "pic k";grid-template-rows:auto auto minmax(0,1fr);height:160px!important}
+${HL}>.b4s{grid-template-areas:"pic n" "pic st" "pic k" "cu sp";grid-template-rows:auto auto minmax(0,1fr) 36px;height:194px!important}
 ${HL}>.b4s .b4st{min-height:0!important}
-${HL}>.b4s .b4cu,${HL}>.b4s .b4wt{grid-area:pic;align-self:end;justify-self:center;width:82%!important;margin:0 0 7px!important;z-index:4;position:relative}
-${HL}>.b4s>.bpSP{display:none!important}
-${BL}>.b4s{height:160px!important}
+${HL}>.b4s .b4cu{height:36px!important}
+${HL}>.b4s{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)!important}
+${HL}>.b4s .b4n{padding:4px 7px!important}
+${HL}>.b4s>.bpSt{padding:2px 4px}
+${HL}>.b4s>.bpSP{min-height:36px}
+${BL}>.b4s{height:194px!important;grid-template-rows:33px auto minmax(0,1fr) 38px}
 ${BL}>.b4s .b4st.bst{min-height:0!important}
 `;
  const st=document.createElement('style');st.id='v6bp';st.textContent=css;document.head.appendChild(st);
