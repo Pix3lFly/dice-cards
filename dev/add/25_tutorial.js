@@ -64,7 +64,7 @@ try{const _fin=fin;fin=function(win){const first=!SV.m1&&typeof mode!=='undefine
  try{if(first&&!SV.tutGift){SV.tutGift=1;SV.mail=SV.mail||[];const HK='kvsfih',BK=Object.keys(BASES),sh={},bp={};for(let i=0;i<5;i++){const h=HK[Math.floor(Math.random()*HK.length)];sh[h]=(sh[h]||0)+1}
   bp[BK[Math.floor(Math.random()*BK.length)]]=2;SV.mail.unshift({id:'tutgift',f:'Sparky',t:'You finished the tutorial! Here’s a gift to start your adventure 🎁',r:{gold:100,gems:20,sh,bp}});try{sv()}catch(e){}}}catch(e){console.warn('tut gift',e)}return r}}catch(e){}
 /* ---------- 3) replay from the ? help screen ---------- */
-window.__tutReplay=function(){window.__tutNext=1;try{SV.tutAsked=1;sv()}catch(e){}const h=$('help');if(h)h.style.display='none';
+window.__tutReplay=function(){window.__tutNext=1;try{SV.tutAsked=1;sv()}catch(e){}const h=$('help');if(h)h.style.display='none';document.querySelectorAll('.hl').forEach(e=>e.remove());
  const n=document.createElement('div');n.className='m3note';n.textContent=NAME+' will guide you in your next match!';document.body.appendChild(n);setTimeout(()=>n.remove(),2200)};
 setInterval(()=>{try{const h=$('help');if(!h||getComputedStyle(h).display==='none'||h.querySelector('.trp'))return;const box=h.querySelector('.uc')||h.firstElementChild;if(!box)return;
  const b=document.createElement('button');b.className='bt trp';b.innerHTML='<img alt="" src="'+M.cheer+'"> Replay tutorial';b.onclick=e=>{e.stopPropagation();window.__tutReplay()};box.appendChild(b)}catch(e){}},500);
