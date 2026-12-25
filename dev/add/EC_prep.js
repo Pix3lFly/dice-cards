@@ -116,22 +116,28 @@ ${A}>.b4g{zoom:1!important;margin:7px 0 0!important;width:auto!important;justify
 ${A}>.b4g>.b4m{width:154px!important;height:auto!important}
 ${A}>.b4g>.b4m>img{width:100%!important;height:auto!important}
 /* ---------- landscape: one frame with two halves ---------- */
-${L}{width:var(--bpW,780px)!important;height:410px!important;align-content:start!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto auto!important;column-gap:0!important;row-gap:0!important}
+${L}{width:var(--bpW,780px)!important;height:420px!important;align-content:start!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto auto!important;column-gap:0!important;row-gap:0!important}
 ${L}>.bpT{grid-column:1/-1;grid-row:1;justify-self:center;margin:-6px 0 -24px;width:320px;height:52px}
-${L}>.b4p{grid-row:2;margin:0!important;padding:60px 10px 9px!important;justify-self:stretch!important;align-self:stretch!important;max-width:none!important;min-width:0!important}
+${L}>.b4p{grid-row:2;margin:0!important;padding:34px 10px 9px!important;justify-self:stretch!important;align-self:stretch!important;max-width:none!important;min-width:0!important}
 ${HL}{grid-column:1;border-radius:14px 0 0 14px!important;border-right-width:0!important}
 ${BL}{grid-column:2;border-radius:0 14px 14px 0!important;border-left:2px solid #6b4a1c!important}
-${L}>.b4p>.bpR{top:21px;height:38px;width:196px}
-${L}>.b4p.bs>.bpR{width:190px}
+/* Pix 11:45: ribbons sit on the frame's top edge like portrait; each is centred in the part of its half not covered by the title */
+${L}>.b4p>.bpR{top:-19px;height:37px;width:182px}
+${L}>.b4p.bs>.bpR{width:178px}
+${HL}>.bpR{left:calc((100% - 172px) / 2)}
+${BL}>.bpR{left:calc(172px + (100% - 172px) / 2)}
+${L}>.b4p>.b4r>.b4c>.b4cc{width:52px!important;height:52px!important}
+${L}>.b4p.bs>.b4r>.b4c>.b4cc{width:45px!important;height:45px!important}
+${L}>.b4p>.b4r>.b4a{height:48px!important;width:28px!important}
 ${L}>.b4g{grid-column:1/-1;grid-row:3;justify-self:center;margin:4px 0 0!important}
-${HL}>.b4s{grid-template-areas:"pic n" "pic st" "pic k" "cu sp";grid-template-rows:auto auto minmax(0,1fr) 36px;height:194px!important}
+${HL}>.b4s{grid-template-areas:"pic n" "pic st" "pic k" "cu sp";grid-template-rows:auto auto minmax(0,1fr) 36px;height:222px!important}
 ${HL}>.b4s .b4st{min-height:0!important}
 ${HL}>.b4s .b4cu{height:36px!important}
-${HL}>.b4s{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)!important}
+${HL}>.b4s{grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr)!important}
 ${HL}>.b4s .b4n{padding:4px 7px!important}
 ${HL}>.b4s>.bpSt{padding:2px 4px}
 ${HL}>.b4s>.bpSP{min-height:36px}
-${BL}>.b4s{height:194px!important;grid-template-rows:33px auto minmax(0,1fr) 38px}
+${BL}>.b4s{height:222px!important;grid-template-rows:33px auto minmax(0,1fr) 38px}
 ${BL}>.b4s .b4st.bst{min-height:0!important}
 `;
  const st=document.createElement('style');st.id='v6bp';st.textContent=css;document.head.appendChild(st);
@@ -202,7 +208,7 @@ ${BL}>.b4s .b4st.bst{min-height:0!important}
   /* keep the tallest height seen for this screen size, so the page doesn't change size between picks */
   /* every row has a fixed height, so the page height is a fixed number too (measured, with a few px spare): using it instead of a
      live measurement means the windows never change size while picking (Pix 25 Dec 11:29). A taller page (should not happen) still fits. */
-  const HF=ls?410:672;Hd=Math.max(HF,Math.ceil(Hd)>HF+8?Math.ceil(Hd):HF);
+  const HF=ls?420:672;Hd=Math.max(HF,Math.ceil(Hd)>HF+8?Math.ceil(Hd):HF);
   const bottom=(nv&&nv.getBoundingClientRect().top>mbR.top+50?nv.getBoundingClientRect().top:mbR.bottom)-4;const availH=bottom-mbR.top;
   let s,left;
   /* landscape: the frame is made wider (up to 1300 design px) so that, at the scale the height allows, it fills the screen width minus 50 px */
