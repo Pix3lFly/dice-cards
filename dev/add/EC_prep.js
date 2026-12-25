@@ -24,8 +24,8 @@
  const css=`
 html.bp6on body #menu#menu #mb#mb.b4on{overflow:visible!important}
 html.bp6on body #menu#menu #mb#mb>.b4{justify-content:flex-start!important;align-items:flex-start!important;overflow:visible!important}
-${A}{zoom:var(--bpz,1)!important;width:378px!important;min-width:0!important;max-width:none!important;height:auto!important;margin:0!important;padding:0 0 4px!important;
- position:relative!important;left:var(--bpx,0px)!important;top:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;transform:none!important}
+${A}{zoom:var(--bpz,1)!important;width:378px!important;min-width:0!important;max-width:none!important;height:672px!important;box-sizing:border-box!important;margin:0!important;padding:0 0 4px!important;
+ position:relative!important;left:var(--bpx,0px)!important;top:0!important;transition:none!important;animation:none!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;transform:none!important}
 ${A}>.bpT{position:relative;z-index:6;align-self:center;width:290px;height:48px;margin:-9px 0 -9px;display:flex;align-items:center;justify-content:center;
  background:url("${ART.title}") center/contain no-repeat;pointer-events:none}
 ${A}>.bpT>span{font:400 20px/1 'Lilita One',system-ui,sans-serif;color:#ffe9a6;letter-spacing:.01em;margin-top:-5px;
@@ -35,6 +35,7 @@ ${A}>.b4p{zoom:1!important;width:auto!important;height:auto!important;min-height
  background:radial-gradient(120% 80% at 50% 0%,#353a47,#22252e 60%,#1b1d24)!important;border:3px solid #d1a043!important;border-radius:14px!important;border-image:none!important;
  box-shadow:0 0 0 2px #3a2208,inset 0 0 0 2px #5a3c14,inset 0 0 0 3.5px #f4d98055,inset 0 0 22px #0008,0 5px 12px #000a!important}
 ${A}>.b4p::before,${A}>.b4p::after{display:none!important}
+${A}>.b4p,${A}>.b4p *{transition-property:opacity,filter,box-shadow,transform!important}
 ${A}>.b4p>.b4t{display:none!important}
 ${A}>.b4p>.bpR{position:absolute;z-index:5;left:50%;top:-20px;transform:translateX(-50%);width:200px;height:40px;display:flex;align-items:center;justify-content:center;
  padding-left:44px;box-sizing:border-box;background:url("${ART.rh}") center/100% 100% no-repeat;pointer-events:none}
@@ -115,9 +116,9 @@ ${A}>.b4g{zoom:1!important;margin:7px 0 0!important;width:auto!important;justify
 ${A}>.b4g>.b4m{width:154px!important;height:auto!important}
 ${A}>.b4g>.b4m>img{width:100%!important;height:auto!important}
 /* ---------- landscape: one frame with two halves ---------- */
-${L}{width:780px!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto auto!important;column-gap:0!important;row-gap:0!important}
+${L}{width:var(--bpW,780px)!important;height:410px!important;align-content:start!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto auto!important;column-gap:0!important;row-gap:0!important}
 ${L}>.bpT{grid-column:1/-1;grid-row:1;justify-self:center;margin:-6px 0 -24px;width:320px;height:52px}
-${L}>.b4p{grid-row:2;margin:0!important;padding:60px 10px 9px!important}
+${L}>.b4p{grid-row:2;margin:0!important;padding:60px 10px 9px!important;justify-self:stretch!important;align-self:stretch!important;max-width:none!important;min-width:0!important}
 ${HL}{grid-column:1;border-radius:14px 0 0 14px!important;border-right-width:0!important}
 ${BL}{grid-column:2;border-radius:0 14px 14px 0!important;border-left:2px solid #6b4a1c!important}
 ${L}>.b4p>.bpR{top:21px;height:38px;width:196px}
@@ -149,7 +150,7 @@ ${BL}>.b4s .b4st.bst{min-height:0!important}
  const ARROW='<svg viewBox="0 0 24 24"><path d="M12 2.5 3 12h5.6v9.5h6.8V12H21Z" fill="#2a1404"/></svg>';
  function el(tag,cls,html){const e=document.createElement(tag);e.className=cls;if(html!=null)e.innerHTML=html;return e}
  window.__bpUp=function(){try{const b=(window.SV&&SV.base)||null;menu('coll');try{c3t('base')}catch(e){}if(b){try{c3b(b)}catch(e){}}}catch(e){}};
- let lastZ='';const HM={k:'',h:0};
+ let lastZ='';
  function fix(){try{
   const html=document.documentElement;html.classList.toggle('bp6on',on());if(!on())return;
   /* only while the menu is open (never costs anything during a match) */
@@ -194,18 +195,24 @@ ${BL}>.b4s .b4st.bst{min-height:0!important}
  function scale(inn,all){try{const html=document.documentElement;
   /* scale: portrait = as wide as the screen (6 px margins) and fit between the top bar and the nav; landscape = fit the menu area */
   const mb=document.getElementById('mb'),b4=inn.parentElement,nv=document.getElementById('nv');if(!mb||!b4)return;
-  const ls=html.classList.contains('ls5');const W=ls?780:378;
+  const ls=html.classList.contains('ls5');let W=ls?780:378;
   const mbR=mb.getBoundingClientRect(),b4R=b4.getBoundingClientRect();if(!mbR.width||!mb.offsetWidth)return;
   const Zc=mbR.width/mb.offsetWidth;const zc=parseFloat(getComputedStyle(inn).zoom)||1;const inR=inn.getBoundingClientRect();
-  let Hd=inR.height/(Zc*zc);if(!Hd)return;
+  let Hd=inR.height/(Zc*zc);if(!Hd)return;{const lc=inn.lastElementChild;if(lc){const r2=lc.getBoundingClientRect();Hd=Math.max(1,(r2.bottom-inR.top)/(Zc*zc))}}
   /* keep the tallest height seen for this screen size, so the page doesn't change size between picks */
-  const sk=innerWidth+'x'+innerHeight+(ls?'L':'P');if(HM.k!==sk){HM.k=sk;HM.h=0}HM.h=Math.max(HM.h,Math.ceil(Hd));Hd=HM.h;
+  /* every row has a fixed height, so the page height is a fixed number too (measured, with a few px spare): using it instead of a
+     live measurement means the windows never change size while picking (Pix 25 Dec 11:29). A taller page (should not happen) still fits. */
+  const HF=ls?410:672;Hd=Math.max(HF,Math.ceil(Hd)>HF+8?Math.ceil(Hd):HF);
   const bottom=(nv&&nv.getBoundingClientRect().top>mbR.top+50?nv.getBoundingClientRect().top:mbR.bottom)-4;const availH=bottom-mbR.top;
   let s,left;
-  if(ls){s=Math.min((innerWidth-40)/W,availH/Hd);left=mbR.left+(mbR.width-W*s)/2}
+  /* landscape: the frame is made wider (up to 1300 design px) so that, at the scale the height allows, it fills the screen width minus 50 px */
+  if(ls){const sH=availH/Hd;W=Math.round(Math.max(780,Math.min(1300,(innerWidth-50)/sH)));s=Math.min((innerWidth-50)/W,sH);left=(innerWidth-W*s)/2}
   else{s=Math.min((innerWidth-12)/W,availH/Hd,1.3);left=(innerWidth-W*s)/2}
   const z=s/Zc,x=(left-b4R.left)/(Zc*z);
-  window.__bpD={Hd:Math.round(Hd),s:+s.toFixed(3),availH:Math.round(availH)};const key=z.toFixed(4)+'|'+x.toFixed(1);all.forEach(i=>{if(key!==lastZ||i.style.getPropertyValue('--bpz')===''){i.style.setProperty('--bpz',z.toFixed(4));i.style.setProperty('--bpx',x.toFixed(1)+'px')}});lastZ=key;
+  window.__bpD={Hd:Math.round(Hd),s:+s.toFixed(3),W,availH:Math.round(availH)};
+  /* kept on <html> (inherited; #mb itself can be replaced), so a page the game rebuilds on a pick has the right size from its first frame — no resizing */
+  const key=z.toFixed(4)+'|'+x.toFixed(1)+'|'+W;const hs=html.style;if(key!==lastZ||hs.getPropertyValue('--bpz')===''){hs.setProperty('--bpz',z.toFixed(4));hs.setProperty('--bpx',x.toFixed(1)+'px');hs.setProperty('--bpW',W+'px')}lastZ=key;
+  all.forEach(i=>{['--bpz','--bpx','--bpW'].forEach(v=>i.style.removeProperty(v))});
  }catch(e){}}
  fix();setInterval(fix,300);addEventListener('resize',()=>setTimeout(fix,60));
  /* re-apply right after the Play page is rebuilt (a pick re-renders #mb), at most once per frame, and only for changes inside the menu */
