@@ -19,7 +19,10 @@ async def main():
         await route.continue_()
       await pg.route('**/*',rt)
       await pg.goto('http://localhost:8799/index.html',timeout=90000)
-      await pg.wait_for_timeout(5000)
+      for _ in range(80):
+        await pg.wait_for_timeout(500)
+        if await pg.evaluate('typeof window.__spInfo==="function"'): break
+        if _==6: await pg.evaluate('window.__3=window.__3||{R:{render(){}},stub:1}')
       await pg.evaluate("()=>{window.__3&&(__3.R.render=()=>{});document.getElementById('splash').style.display='none';SV.m1=1;SV.played=12;SV.mt=SV.mt||{};['main','comm','shop','coll','jour','bat','batl'].forEach(k=>SV.mt[k]=1);document.getElementById('menu').style.display='flex';tab='main';menu('main')}")
       await pg.wait_for_timeout(3500)
       if EXTRA:
