@@ -33,7 +33,7 @@
   const tt=document.querySelectorAll('#mb .b4t');tt.forEach((h,i)=>{const im=h.querySelector('img');if(!im||!im.complete)return;cover(h,im.src,{x:.17,y:.17,w:.72,h:.64},i===0?'اختر بطلك':'اختر قاعدتك',{img:im,fs:17,c:'#fff3d0',r:3})});
   /* Casual / Ranked buttons */
   document.querySelectorAll('#mb button.b4m').forEach((b,i)=>{const im=b.querySelector('img');if(!im||!im.complete)return;const rk=/rank/i.test(b.getAttribute('onclick')||'')||i===1;
-   cover(b,im.src,rk?{x:.415,y:.19,w:.49,h:.62}:{x:.44,y:.19,w:.46,h:.62},rk?'مباراة\nمصنفة':'مباراة\nودية',{img:im,two:1,fs:15,c:'#ffe9a8',r:3})});
+   const lg=im.naturalWidth>600;cover(b,im.src,rk?(lg?{x:.447,y:.19,w:.258,h:.62}:{x:.415,y:.19,w:.49,h:.62}):(lg?{x:.469,y:.19,w:.23,h:.62}:{x:.44,y:.19,w:.46,h:.62}),rk?'مباراة\nمصنفة':'مباراة\nودية',{img:im,two:1,fs:15,c:'#ffe9a8',r:3})});
   /* "Choose a hero first" plates */
   document.querySelectorAll('#mb img.b4wt').forEach(im=>{const h=im.parentElement;if(!h||!im.complete)return;const base=/base/i.test(im.getAttribute('src')||'')&&0;cover(h,im.src,{x:.235,y:.17,w:.69,h:.66},'اختر بطلًا أولًا',{img:im,fs:12.5,c:'#3a2006',sh:'none',r:4})});
  }

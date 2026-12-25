@@ -96,7 +96,7 @@ ${H}>.b4s>.bpSP>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 ${H}>.b4s>.bpSP b{font:400 15px/1.05 'Lilita One',system-ui,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 ${H}>.b4s>.bpSP span{font-size:10px;line-height:1.1;color:#e6dfcc}
 /* bases */
-${B}>.b4s{grid-template-areas:"pic nm" "pic lv" "pic fx" "pic up";grid-template-rows:33px auto minmax(0,1fr) 38px;row-gap:4px;height:140px!important}
+${B}>.b4s{grid-template-areas:"pic nm" "pic lv" "pic fx" "pic up";grid-template-rows:33px auto minmax(0,1fr) 38px;row-gap:3px;height:140px!important}
 ${B}>.b4s .b4st.bst{min-height:0!important;border:0!important;border-radius:12px!important;
  background:radial-gradient(60% 55% at 50% 50%,#8fd0ff 0%,#3d86e0 30%,#1d4596 62%,#142554 100%)!important;box-shadow:inset 0 0 18px #0a1a44,0 0 0 1px #0006!important}
 ${B}>.b4s .b4st.bst>.pla{display:none!important}
@@ -107,6 +107,8 @@ ${B}>.b4s .b4bn>b{grid-area:nm;justify-self:stretch;height:33px;display:flex!imp
  white-space:nowrap;-webkit-text-stroke:0!important}
 ${B}>.b4s .b4bn>em{grid-area:lv;justify-self:center;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;
  font:400 15px/1 'Lilita One',system-ui,sans-serif!important;color:#f3ead2!important}
+/* 25 Dec (Pix): portrait level line smaller so Pass / Land get more room (landscape keeps 15px below) */
+${B}>.b4s .b4bn>em{font-size:11.5px!important;margin:-2px 0!important}
 ${B}>.b4s .b4bl{grid-area:fx;display:flex!important;flex-direction:column;justify-content:center;gap:4px;margin:0!important;padding:5px 8px!important;overflow:hidden;min-height:0;${BOX}}
 ${B}>.b4s .b4bl>span{font-size:calc(13px * var(--fz,1))!important;line-height:1.15!important}
 ${B}>.b4s>.bpUp{grid-area:up}
@@ -138,6 +140,10 @@ ${HL}>.b4s .b4n{padding:4px 7px!important}
 ${HL}>.b4s>.bpSt{padding:2px 4px}
 ${HL}>.b4s>.bpSP{min-height:36px}
 ${BL}>.b4s{height:222px!important;grid-template-rows:33px auto minmax(0,1fr) 38px}
+${BL}>.b4s{row-gap:4px}
+${BL}>.b4s .b4bn>em{font-size:15px!important;margin:0!important}
+/* 25 Dec (Pix): landscape Casual / Ranked twice as long */
+${L}>.b4g>.b4m{width:308px!important}
 ${BL}>.b4s .b4st.bst{min-height:0!important}
 `;
  const st=document.createElement('style');st.id='v6bp';st.textContent=css;document.head.appendChild(st);
@@ -168,6 +174,8 @@ ${BL}>.b4s .b4st.bst{min-height:0!important}
   scale(inn,all);
  }catch(e){}}
  function dress(inn){try{
+  /* 25 Dec (Pix): landscape Casual / Ranked twice as long — the game's pictures widened (dev/tools/prep/longbtn.py); portrait keeps the originals */
+  {const ls=document.documentElement.classList.contains('ls5');inn.querySelectorAll(':scope>.b4g>.b4m>img').forEach(im=>{const b=im.parentElement,rk=/b4go\(1\)/.test(b.getAttribute('onclick')||'');const cur=im.getAttribute('src')||'';if(cur!==ART.clong&&cur!==ART.rlong)im.dataset.o0=cur;const want=ls?(rk?ART.rlong:ART.clong):im.dataset.o0;if(want&&cur!==want){im.src=want;delete b.dataset.arc;b.querySelectorAll(':scope>.arc4').forEach(e=>e.remove())}})}
   if(!inn.querySelector(':scope>.bpT')){const t=el('div','bpT');t.appendChild(el('span','','Battle Preparation'));inn.insertBefore(t,inn.firstChild)}
   const hp=inn.querySelector(':scope>.b4p:not(.bs)'),bp=inn.querySelector(':scope>.b4p.bs');
   [[hp,'Heroes'],[bp,'Bases']].forEach(([p,w])=>{if(p&&!p.querySelector(':scope>.bpR')){const r=el('div','bpR');r.appendChild(el('span','',w));p.insertBefore(r,p.firstChild)}});
