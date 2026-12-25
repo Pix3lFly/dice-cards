@@ -14,7 +14,7 @@ try{
  window.__adFree=function(k){if(busy)return;const a=AD(),n=k==='g'?a.g:a.m;if(n>=PERDAY){note('No more today — come back tomorrow!');return}busy=true;
   /* 19 Dec (Pix): the first one each day is free (no ad), the next two need an ad */
   (n===0?(cb=>cb(true)):window.__adShow)(ok=>{busy=false;if(!ok)return;const a2=AD();if(k==='g'){a2.g++;SV.gold=(SV.gold||0)+GOLD;note('+'+GOLD+' gold!')}else{a2.m++;SV.gems=(SV.gems||0)+GEMS;note('+'+GEMS+' gems!')}
-   try{snd(880,.08,'triangle')}catch(e){}try{sv()}catch(e){}try{menu()}catch(e){}})};
+   try{snd(880,.08,'triangle')}catch(e){}try{sv()}catch(e){}/* 25 Dec (Pix): the shop keeps its scroll place after the claim (menu() rebuilds .spn2 at the top) */const sp0=document.querySelector('#mb .spn2'),y0=sp0?sp0.scrollTop:0;try{menu()}catch(e){}    if(y0>0){let t0=performance.now();const put=()=>{const s=document.querySelector('#mb .spn2');if(s&&Math.abs(s.scrollTop-y0)>2&&performance.now()-t0<700)s.scrollTop=y0};put();requestAnimationFrame(put);[60,200,450].forEach(t=>setTimeout(put,t))}})};
  const card=(k,img,lbl)=>{const a=AD(),left=PERDAY-(k==='g'?a.g:a.m);
   const n=PERDAY-left;
   return '<div class="ocd ad5'+(n===0&&left>0?' adfr':'')+'"><i class="pc pc1"></i><i class="pc pc2"></i><i class="pc pc3"></i><i class="pc pc4"></i>'+(n===0&&left>0?'<i class="addot"></i>':'')+'<span class="adtv">'+(n===0&&left>0?'🎁 Free':'📺 Free')+'</span><div class="otop"><div class="omed big"><img alt="" src="'+img+'"></div></div><div class="onm">'+lbl+'</div>'+

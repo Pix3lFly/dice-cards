@@ -241,6 +241,8 @@ P = [
 ('knight slash shot', "function shot(h){const g=new V.Group();\n  if(h==='k'){", "function shot(h){const g=new V.Group();\n  if(h==='k'&&window.__kSlash){try{return window.__kSlash(V)}catch(e){}}\n  if(h==='k'){"),
 # 16 Dec (Pix): the start screen shows a small copy of the new picture at once, never the old splash (assets/splpre.html)
 ('start screen: no old splash while loading', "<title>Dice Cards</title>", "<title>Dice Cards</title>"+open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'assets','splpre.html')).read()),
+ # 25 Dec (Pix): Portal card used from a base: an enemy standing on EITHER portal is jailed (the hero passes through both)
+ ('portal card from base jails on both portals', "p.via=p.pos;p.via2=a;p.pos=b;if(o.pos===b){o.via=o.pos;", "p.via=p.pos;p.via2=a;p.pos=b;if(o.pos===a||o.pos===b){o.via=o.pos;"),
 ]
 import os
 def tile_model(s):
