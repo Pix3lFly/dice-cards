@@ -206,7 +206,7 @@ ${BL}>.b4s .b4st.bst{min-height:0!important}
   const bottom=(nv&&nv.getBoundingClientRect().top>mbR.top+50?nv.getBoundingClientRect().top:mbR.bottom)-4;const availH=bottom-mbR.top;
   let s,left;
   /* landscape: the frame is made wider (up to 1300 design px) so that, at the scale the height allows, it fills the screen width minus 50 px */
-  if(ls){const sH=availH/Hd;W=Math.round(Math.max(780,Math.min(1300,(innerWidth-50)/sH)));s=Math.min((innerWidth-50)/W,sH);left=(innerWidth-W*s)/2}
+  if(ls){const sH=availH/Hd;const Wf=Math.max(780,Math.min(1300,(innerWidth-50)/sH));W=Math.round((780+Wf)/2);/* Pix 11:40: midway between the old width (780) and filling the screen */s=Math.min((innerWidth-50)/W,sH);left=(innerWidth-W*s)/2}
   else{s=Math.min((innerWidth-12)/W,availH/Hd,1.3);left=(innerWidth-W*s)/2}
   const z=s/Zc,x=(left-b4R.left)/(Zc*z);
   window.__bpD={Hd:Math.round(Hd),s:+s.toFixed(3),W,availH:Math.round(availH)};
