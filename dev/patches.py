@@ -243,6 +243,8 @@ P = [
 ('start screen: no old splash while loading', "<title>Dice Cards</title>", "<title>Dice Cards</title>"+open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'assets','splpre.html')).read()),
  # 25 Dec (Pix): Portal card used from a base: an enemy standing on EITHER portal is jailed (the hero passes through both)
  ('portal card from base jails on both portals', "p.via=p.pos;p.via2=a;p.pos=b;if(o.pos===b){o.via=o.pos;", "p.via=p.pos;p.via2=a;p.pos=b;if(o.pos===a||o.pos===b){o.via=o.pos;"),
+ # 26 Dec (Pix): Fire-base burning tiles (3), Tornado (4) and Soul Drain (5) now deal their damage (their sources were filtered out by hurt())
+ ('hurt accepts fire/tornado/soul drain', "if(!['attack','trap','burn','curse','reflect','monster'].includes(s))return;", "if(!['attack','trap','burn','curse','reflect','monster','fire','tornado','soul drain'].includes(s))return;"),
 ]
 import os
 def tile_model(s):
