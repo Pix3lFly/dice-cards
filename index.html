@@ -10997,7 +10997,7 @@ try{
   {id:'swind',n:'Second wind',h:'+6 HP and remove bad effects',a:'🌬️',cost:3,fx:i=>{const p=P[i];p.bf=p.bf||{};DEBUFF.forEach(x=>{p.bf[x]=0});p.slow=p.burn=p.curse=p.ent=0;say(i,'Cleansed!','#6fe39a');heal(i,6)}},
   {id:'summon',n:'Summon',h:'monsters on 3 tiles ahead of the foe',a:'👹',cost:3,fx:i=>{const o=P[1-i];let n=0;
     for(let d=1;d<24&&n<3;d++){const q=(o.pos+d)%24;if(free(q)&&T[q]!=='mon'&&P[0].pos!==q&&P[1].pos!==q){T[q]='mon';n++}}log('👹 Monsters appear ahead of '+o.name+'!');say(1-i,'Monsters ahead!','#ff8a7e')}},
-  {id:'ex5',n:'Time warp',h:'take an extra turn',a:'⏳',cost:3,fx:i=>{P[i].xturn=1;say(i,'Extra turn!','#ffd166')}},
+  {id:'ex5',n:'Time warp',h:'take an extra turn',a:'⏳',cost:2/* 30 Dec (Pix): 2 points, as the 18 Dec note above says */,fx:i=>{P[i].xturn=1;say(i,'Extra turn!','#ffd166')}},
   {id:'ex6',x:1,n:'Lockdown',h:'send the foe to jail',a:'⛓️',cost:4,fx:i=>{const p=P[i],o=P[1-i];if(o.jail){say(1-i,'Already jailed','#ffffff');return}
     o.via=o.pos;o.wf=i;o.pos=p.base;o.jail=1;o.fails=0;o.esc=null;log(o.name+' is thrown into jail!');say(1-i,'Jailed!','#ff8a7e')}},
   {id:'ex7',x:1,n:'Earthquake',h:'shuffle the board tiles',a:'🌋',cost:4,fx:i=>{const ix=[];for(let q=0;q<24;q++)if(free(q)&&T[q])ix.push(q);
